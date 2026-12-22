@@ -1,0 +1,25 @@
+{
+  "name": "celebahq_128",
+  "num_images": 30000,
+  "image_dir": "celebahq_128",
+  "image_size": [
+    128,
+    128
+  ],
+  "channels": 3,
+  "format": "PNG",
+  "preprocess": "RGB; center-crop to square; PIL LANCZOS resize",
+  "source_dataset": "bitmind/celeb-a-hq",
+  "source_url": "https://huggingface.co/datasets/bitmind/celeb-a-hq",
+  "upstream": "tkarras/progressive_growing_of_gans (CelebA-HQ, 30,000 x 1024x1024, CC BY-NC 4.0)",
+  "license": "CC BY-NC 4.0 (non-commercial)",
+  "split": {
+    "train": 27000,
+    "val": 3000,
+    "seed": 42,
+    "train_split_sha256": "a08eef08530015ef72d7e7703734d12c4d2aaa8cc41004e35de2bcfabb55d5d8",
+    "val_split_sha256": "b22286ef0516ee7f62c1bcf2038ddc23fe285f46ecbb8110f09f97884bf3647a"
+  },
+  "pixel_normalization": "[-1, 1] via dataset.py (x/127.5 - 1)",
+  "generated_by": "prepare_data.py"
+}
