@@ -1,0 +1,35 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 大数据集与压缩包（通过 GitHub Releases 分发，禁止误提交进 Git）
+ldm-project/data/celebahq_128/
+ldm-project/data/raw_celebahq/
+*.zip
+*.tar
+*.tar.gz
+*.parquet
+
+# 模型权重与缓存潜变量（体积过大，统一存服务器/Releases）
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+checkpoints/
+wandb/
+runs/
+lightning_logs/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
