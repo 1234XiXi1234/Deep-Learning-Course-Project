@@ -1,0 +1,38 @@
+{
+  "model": "vq-f4",
+  "model_slug": "vqf4",
+  "regularization": "VQ",
+  "f": 4,
+  "z_shape": [
+    3,
+    32,
+    32
+  ],
+  "latent_dim": 3072,
+  "compression_ratio": 16.0,
+  "num_images": 27000,
+  "scale_factor": 0.9303169058757875,
+  "z_std": 1.0749025344848633,
+  "z_mean": 0.059209998697042465,
+  "post_scale_std": 1.0,
+  "latents_scaled": true,
+  "latent_file": "latents_vqf4_train.pt",
+  "latent_tensor_shape": [
+    27000,
+    3,
+    32,
+    32
+  ],
+  "latent_dtype": "float32",
+  "latent_file_sha256": "3d94da055ba53f17f896958fbec6773b316e863570795e7719083ff4ca4c24cb",
+  "split": "train",
+  "split_file": "train_split.txt",
+  "split_sha256": "a08eef08530015ef72d7e7703734d12c4d2aaa8cc41004e35de2bcfabb55d5d8",
+  "order": "line order of train_split.txt",
+  "encode": "VQ pre-quantization continuous latent h = quant_conv(encoder(x)) (official LDM VQModelInterface.encode; quantization happens in decode)",
+  "scale_formula": "scale_factor = 1 / z_std; z_std = std of all elements of all training latents (torch.std, unbiased=True)",
+  "scale_applied": "z_scaled = z * scale_factor (stored in latent_file)",
+  "downstream_note": "Latents in the .pt file are ALREADY multiplied by scale_factor. Do not multiply by scale_factor again.",
+  "weights": "weights/stage1/vq-f4",
+  "created_at": "2026-12-23 14:58:44"
+}

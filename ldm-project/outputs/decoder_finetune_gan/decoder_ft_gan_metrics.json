@@ -1,0 +1,85 @@
+{
+  "baseline_val_recon": {
+    "psnr": 29.5277,
+    "ssim": 0.9,
+    "rfid": 5.7848
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_l1": 0.03677,
+      "train_perc": 0.31414,
+      "train_d": 0.93446,
+      "elapsed_sec": 161.8,
+      "psnr": 30.614,
+      "ssim": 0.915,
+      "rfid": 7.9071
+    },
+    {
+      "epoch": 2,
+      "train_l1": 0.03724,
+      "train_perc": 0.31229,
+      "train_d": 0.98433,
+      "elapsed_sec": 322.3,
+      "psnr": 30.4497,
+      "ssim": 0.9128,
+      "rfid": 7.6469
+    },
+    {
+      "epoch": 3,
+      "train_l1": 0.03735,
+      "train_perc": 0.31223,
+      "train_d": 0.97571,
+      "elapsed_sec": 482.9,
+      "psnr": 30.5387,
+      "ssim": 0.913,
+      "rfid": 7.1252
+    },
+    {
+      "epoch": 4,
+      "train_l1": 0.03738,
+      "train_perc": 0.31197,
+      "train_d": 0.96434,
+      "elapsed_sec": 643.5,
+      "psnr": 30.5406,
+      "ssim": 0.9128,
+      "rfid": 7.6443
+    },
+    {
+      "epoch": 5,
+      "train_l1": 0.03738,
+      "train_perc": 0.3117,
+      "train_d": 0.95477,
+      "elapsed_sec": 803.9,
+      "psnr": 30.4211,
+      "ssim": 0.9117,
+      "rfid": 7.8216
+    },
+    {
+      "epoch": 6,
+      "train_l1": 0.03746,
+      "train_perc": 0.312,
+      "train_d": 0.95232,
+      "elapsed_sec": 964.3,
+      "psnr": 30.53,
+      "ssim": 0.9123,
+      "rfid": 5.6134
+    }
+  ],
+  "lr_g": 2e-05,
+  "lr_d": 0.0001,
+  "perc_weight": 0.5,
+  "adv_weight": 0.05,
+  "best_ft_val_recon": {
+    "psnr": 30.53,
+    "ssim": 0.9123,
+    "rfid": 5.6134
+  },
+  "dropin_generation_eval": {
+    "n_samples": 3000,
+    "sampler": "dpmsolver++_20steps",
+    "orig_decoder_fid": 16.9446,
+    "ft_decoder_fid": 15.8471,
+    "fid_delta": -1.0976
+  }
+}

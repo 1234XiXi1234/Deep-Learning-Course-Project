@@ -1,0 +1,169 @@
+{
+  "ldm4_ckpt": "outputs/ldm4_vqf4_minsnr5/checkpoints/best_ema.pt",
+  "n_fid_samples": 3000,
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "sampler_curves": [
+    {
+      "sampler": "ddpm",
+      "steps": 10,
+      "fid": 56.0263,
+      "throughput_img_s": 161.919,
+      "elapsed_sec": 18.53,
+      "peak_vram_gb": 7.259
+    },
+    {
+      "sampler": "ddpm",
+      "steps": 20,
+      "fid": 34.0892,
+      "throughput_img_s": 108.985,
+      "elapsed_sec": 27.53,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddpm",
+      "steps": 50,
+      "fid": 21.9491,
+      "throughput_img_s": 50.216,
+      "elapsed_sec": 59.74,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddpm",
+      "steps": 100,
+      "fid": 19.0376,
+      "throughput_img_s": 26.491,
+      "elapsed_sec": 113.25,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddpm",
+      "steps": 250,
+      "fid": 16.33,
+      "throughput_img_s": 10.948,
+      "elapsed_sec": 274.03,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddim",
+      "steps": 10,
+      "fid": 33.9543,
+      "throughput_img_s": 183.023,
+      "elapsed_sec": 16.39,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddim",
+      "steps": 20,
+      "fid": 22.8521,
+      "throughput_img_s": 110.742,
+      "elapsed_sec": 27.09,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddim",
+      "steps": 50,
+      "fid": 17.8894,
+      "throughput_img_s": 50.938,
+      "elapsed_sec": 58.9,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddim",
+      "steps": 100,
+      "fid": 16.6792,
+      "throughput_img_s": 26.809,
+      "elapsed_sec": 111.9,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "ddim",
+      "steps": 200,
+      "fid": 16.2162,
+      "throughput_img_s": 13.795,
+      "elapsed_sec": 217.47,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "sampler": "dpmsolver++",
+      "steps": 10,
+      "fid": 22.1125,
+      "throughput_img_s": 196.538,
+      "elapsed_sec": 15.26,
+      "peak_vram_gb": 5.573
+    },
+    {
+      "sampler": "dpmsolver++",
+      "steps": 20,
+      "fid": 17.1727,
+      "throughput_img_s": 122.775,
+      "elapsed_sec": 24.43,
+      "peak_vram_gb": 5.573
+    },
+    {
+      "sampler": "dpmsolver++",
+      "steps": 50,
+      "fid": 15.9675,
+      "throughput_img_s": 58.01,
+      "elapsed_sec": 51.72,
+      "peak_vram_gb": 5.573
+    },
+    {
+      "sampler": "dpmsolver++",
+      "steps": 100,
+      "fid": 15.8088,
+      "throughput_img_s": 30.817,
+      "elapsed_sec": 97.35,
+      "peak_vram_gb": 5.573
+    }
+  ],
+  "cross_model_speed": [
+    {
+      "model": "LDM-4 (vq-f4)",
+      "n_params": 64640771,
+      "ddim_steps": 50,
+      "fid": 17.8894,
+      "throughput_img_s": 50.938,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "model": "LDM-4 (vq-f4)",
+      "n_params": 64640771,
+      "ddim_steps": 100,
+      "fid": 16.6792,
+      "throughput_img_s": 26.809,
+      "peak_vram_gb": 5.571
+    },
+    {
+      "model": "LDM-8 (vq-f8)",
+      "n_params": 65991172,
+      "ddim_steps": 50,
+      "fid": 16.6926,
+      "throughput_img_s": 68.139,
+      "peak_vram_gb": 3.829
+    },
+    {
+      "model": "LDM-8 (vq-f8)",
+      "n_params": 65991172,
+      "ddim_steps": 100,
+      "fid": 16.7602,
+      "throughput_img_s": 36.0,
+      "peak_vram_gb": 3.83
+    },
+    {
+      "model": "Pixel-DDPM (LDM-1)",
+      "n_params": 64048643,
+      "ddim_steps": 50,
+      "fid": 33.4172,
+      "throughput_img_s": 14.907,
+      "peak_vram_gb": 2.133
+    },
+    {
+      "model": "Pixel-DDPM (LDM-1)",
+      "n_params": 64048643,
+      "ddim_steps": 100,
+      "fid": 29.9276,
+      "throughput_img_s": 7.478,
+      "peak_vram_gb": 1.49
+    }
+  ]
+}

@@ -1,0 +1,911 @@
+{
+  "run_name": "ldm8_vqf8_base",
+  "mode": "ldm8",
+  "n_params": 65991172,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "min_snr_gamma": 0.0,
+  "scale_factor": 0.9735856843603543,
+  "total_steps": 60000,
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "loss_log": [
+    {
+      "step": 100,
+      "loss": 0.6561802545189858,
+      "train_wall_sec": 7.26,
+      "steps_per_sec": 13.783,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 500,
+      "loss": 0.2341298522427678,
+      "train_wall_sec": 28.47,
+      "steps_per_sec": 17.563,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 1000,
+      "loss": 0.19403463216125966,
+      "train_wall_sec": 54.94,
+      "steps_per_sec": 18.201,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 1500,
+      "loss": 0.1841662173718214,
+      "train_wall_sec": 81.44,
+      "steps_per_sec": 18.418,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 2000,
+      "loss": 0.180391420006752,
+      "train_wall_sec": 107.89,
+      "steps_per_sec": 18.537,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 2500,
+      "loss": 0.17701109828054906,
+      "train_wall_sec": 134.34,
+      "steps_per_sec": 18.609,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 3000,
+      "loss": 0.17721632751822472,
+      "train_wall_sec": 160.86,
+      "steps_per_sec": 18.65,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 3500,
+      "loss": 0.17253906638920308,
+      "train_wall_sec": 187.26,
+      "steps_per_sec": 18.69,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 4000,
+      "loss": 0.17028918635845183,
+      "train_wall_sec": 213.82,
+      "steps_per_sec": 18.707,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 4500,
+      "loss": 0.17294948138296604,
+      "train_wall_sec": 240.2,
+      "steps_per_sec": 18.735,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 5000,
+      "loss": 0.1698819260895252,
+      "train_wall_sec": 266.72,
+      "steps_per_sec": 18.746,
+      "peak_vram_gb": 2.966
+    },
+    {
+      "step": 5500,
+      "loss": 0.16838823728263377,
+      "train_wall_sec": 293.4,
+      "steps_per_sec": 18.745,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 6000,
+      "loss": 0.16739821003377436,
+      "train_wall_sec": 319.83,
+      "steps_per_sec": 18.76,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 6500,
+      "loss": 0.1679962204694748,
+      "train_wall_sec": 346.3,
+      "steps_per_sec": 18.77,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 7000,
+      "loss": 0.1669823569357395,
+      "train_wall_sec": 372.77,
+      "steps_per_sec": 18.778,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 7500,
+      "loss": 0.1654239493906498,
+      "train_wall_sec": 399.38,
+      "steps_per_sec": 18.779,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 8000,
+      "loss": 0.16611586938798428,
+      "train_wall_sec": 425.88,
+      "steps_per_sec": 18.785,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 8500,
+      "loss": 0.1650494967252016,
+      "train_wall_sec": 452.3,
+      "steps_per_sec": 18.793,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 9000,
+      "loss": 0.16440688586235047,
+      "train_wall_sec": 478.94,
+      "steps_per_sec": 18.792,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 9500,
+      "loss": 0.16533758737146853,
+      "train_wall_sec": 505.35,
+      "steps_per_sec": 18.799,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 10000,
+      "loss": 0.16379265192151068,
+      "train_wall_sec": 531.94,
+      "steps_per_sec": 18.799,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 10500,
+      "loss": 0.16380476100742816,
+      "train_wall_sec": 558.7,
+      "steps_per_sec": 18.794,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 11000,
+      "loss": 0.16494525760412215,
+      "train_wall_sec": 585.15,
+      "steps_per_sec": 18.798,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 11500,
+      "loss": 0.1645997210741043,
+      "train_wall_sec": 611.64,
+      "steps_per_sec": 18.802,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 12000,
+      "loss": 0.16208015765249728,
+      "train_wall_sec": 638.21,
+      "steps_per_sec": 18.802,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 12500,
+      "loss": 0.16276934596896173,
+      "train_wall_sec": 664.79,
+      "steps_per_sec": 18.803,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 13000,
+      "loss": 0.16173840267956258,
+      "train_wall_sec": 691.32,
+      "steps_per_sec": 18.805,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 13500,
+      "loss": 0.162665479272604,
+      "train_wall_sec": 717.96,
+      "steps_per_sec": 18.803,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 14000,
+      "loss": 0.16044748997688293,
+      "train_wall_sec": 744.6,
+      "steps_per_sec": 18.802,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 14500,
+      "loss": 0.1596305905431509,
+      "train_wall_sec": 771.15,
+      "steps_per_sec": 18.803,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 15000,
+      "loss": 0.16068343515694142,
+      "train_wall_sec": 797.7,
+      "steps_per_sec": 18.804,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 15500,
+      "loss": 0.15997750332951546,
+      "train_wall_sec": 824.28,
+      "steps_per_sec": 18.804,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 16000,
+      "loss": 0.15858095268905162,
+      "train_wall_sec": 850.78,
+      "steps_per_sec": 18.806,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 16500,
+      "loss": 0.15857954666018487,
+      "train_wall_sec": 877.27,
+      "steps_per_sec": 18.808,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 17000,
+      "loss": 0.15842509323358536,
+      "train_wall_sec": 903.89,
+      "steps_per_sec": 18.808,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 17500,
+      "loss": 0.16119647012650967,
+      "train_wall_sec": 930.36,
+      "steps_per_sec": 18.81,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 18000,
+      "loss": 0.1592449314147234,
+      "train_wall_sec": 956.82,
+      "steps_per_sec": 18.812,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 18500,
+      "loss": 0.16069729202985764,
+      "train_wall_sec": 983.31,
+      "steps_per_sec": 18.814,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 19000,
+      "loss": 0.1602085536569357,
+      "train_wall_sec": 1009.88,
+      "steps_per_sec": 18.814,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 19500,
+      "loss": 0.1608336936533451,
+      "train_wall_sec": 1036.53,
+      "steps_per_sec": 18.813,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 20000,
+      "loss": 0.1589809157848358,
+      "train_wall_sec": 1063.07,
+      "steps_per_sec": 18.813,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 20500,
+      "loss": 0.15561095376312734,
+      "train_wall_sec": 1089.77,
+      "steps_per_sec": 18.811,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 21000,
+      "loss": 0.15670262593030929,
+      "train_wall_sec": 1116.32,
+      "steps_per_sec": 18.812,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 21500,
+      "loss": 0.15750049389898776,
+      "train_wall_sec": 1142.78,
+      "steps_per_sec": 18.814,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 22000,
+      "loss": 0.1582692268192768,
+      "train_wall_sec": 1169.22,
+      "steps_per_sec": 18.816,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 22500,
+      "loss": 0.1565973365753889,
+      "train_wall_sec": 1195.75,
+      "steps_per_sec": 18.817,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 23000,
+      "loss": 0.1567826081365347,
+      "train_wall_sec": 1222.37,
+      "steps_per_sec": 18.816,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 23500,
+      "loss": 0.15701340107619763,
+      "train_wall_sec": 1248.86,
+      "steps_per_sec": 18.817,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 24000,
+      "loss": 0.15844093215465546,
+      "train_wall_sec": 1275.54,
+      "steps_per_sec": 18.816,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 24500,
+      "loss": 0.15687133944034576,
+      "train_wall_sec": 1302.16,
+      "steps_per_sec": 18.815,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 25000,
+      "loss": 0.1578192438185215,
+      "train_wall_sec": 1328.61,
+      "steps_per_sec": 18.817,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 25500,
+      "loss": 0.15604629346728324,
+      "train_wall_sec": 1355.01,
+      "steps_per_sec": 18.819,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 26000,
+      "loss": 0.156377983212471,
+      "train_wall_sec": 1381.62,
+      "steps_per_sec": 18.818,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 26500,
+      "loss": 0.15740096963942052,
+      "train_wall_sec": 1408.2,
+      "steps_per_sec": 18.818,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 27000,
+      "loss": 0.15685078105330466,
+      "train_wall_sec": 1434.59,
+      "steps_per_sec": 18.821,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 27500,
+      "loss": 0.15423228223621846,
+      "train_wall_sec": 1461.16,
+      "steps_per_sec": 18.821,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 28000,
+      "loss": 0.15846907430887222,
+      "train_wall_sec": 1487.8,
+      "steps_per_sec": 18.82,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 28500,
+      "loss": 0.15595108151435852,
+      "train_wall_sec": 1514.34,
+      "steps_per_sec": 18.82,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 29000,
+      "loss": 0.15565202520787716,
+      "train_wall_sec": 1540.76,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 29500,
+      "loss": 0.15570986850559712,
+      "train_wall_sec": 1567.35,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 30000,
+      "loss": 0.15559705221652984,
+      "train_wall_sec": 1593.9,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 30500,
+      "loss": 0.15560113842785359,
+      "train_wall_sec": 1620.27,
+      "steps_per_sec": 18.824,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 31000,
+      "loss": 0.15787688378989698,
+      "train_wall_sec": 1646.93,
+      "steps_per_sec": 18.823,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 31500,
+      "loss": 0.15528261311352254,
+      "train_wall_sec": 1673.49,
+      "steps_per_sec": 18.823,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 32000,
+      "loss": 0.1561724141538143,
+      "train_wall_sec": 1700.11,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 32500,
+      "loss": 0.15496238158643247,
+      "train_wall_sec": 1726.47,
+      "steps_per_sec": 18.825,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 33000,
+      "loss": 0.15398353907465934,
+      "train_wall_sec": 1753.15,
+      "steps_per_sec": 18.823,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 33500,
+      "loss": 0.15378897589445115,
+      "train_wall_sec": 1779.8,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 34000,
+      "loss": 0.15495460237562655,
+      "train_wall_sec": 1806.22,
+      "steps_per_sec": 18.824,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 34500,
+      "loss": 0.15521132066845894,
+      "train_wall_sec": 1832.93,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 35000,
+      "loss": 0.15474831058084965,
+      "train_wall_sec": 1859.42,
+      "steps_per_sec": 18.823,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 35500,
+      "loss": 0.15343539001047612,
+      "train_wall_sec": 1886.1,
+      "steps_per_sec": 18.822,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 36000,
+      "loss": 0.15405833055078982,
+      "train_wall_sec": 1912.52,
+      "steps_per_sec": 18.823,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 36500,
+      "loss": 0.15303728517889975,
+      "train_wall_sec": 1939.14,
+      "steps_per_sec": 18.823,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 37000,
+      "loss": 0.1549568163305521,
+      "train_wall_sec": 1968.73,
+      "steps_per_sec": 18.794,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 37500,
+      "loss": 0.15386403484642505,
+      "train_wall_sec": 1995.38,
+      "steps_per_sec": 18.793,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 38000,
+      "loss": 0.1542133205085993,
+      "train_wall_sec": 2021.9,
+      "steps_per_sec": 18.794,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 38500,
+      "loss": 0.1541912699341774,
+      "train_wall_sec": 2048.28,
+      "steps_per_sec": 18.796,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 39000,
+      "loss": 0.15383460418879985,
+      "train_wall_sec": 2074.78,
+      "steps_per_sec": 18.797,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 39500,
+      "loss": 0.15290889422595502,
+      "train_wall_sec": 2101.28,
+      "steps_per_sec": 18.798,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 40000,
+      "loss": 0.154242061778903,
+      "train_wall_sec": 2127.97,
+      "steps_per_sec": 18.797,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 40500,
+      "loss": 0.15129489508271218,
+      "train_wall_sec": 2154.61,
+      "steps_per_sec": 18.797,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 41000,
+      "loss": 0.15329653933644294,
+      "train_wall_sec": 2181.02,
+      "steps_per_sec": 18.799,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 41500,
+      "loss": 0.15264662317931652,
+      "train_wall_sec": 2207.65,
+      "steps_per_sec": 18.798,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 42000,
+      "loss": 0.15493486839532852,
+      "train_wall_sec": 2234.12,
+      "steps_per_sec": 18.799,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 42500,
+      "loss": 0.15410369853675365,
+      "train_wall_sec": 2260.65,
+      "steps_per_sec": 18.8,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 43000,
+      "loss": 0.15302942155301572,
+      "train_wall_sec": 2287.04,
+      "steps_per_sec": 18.802,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 43500,
+      "loss": 0.15307163546979427,
+      "train_wall_sec": 2313.68,
+      "steps_per_sec": 18.801,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 44000,
+      "loss": 0.15037413035333155,
+      "train_wall_sec": 2340.37,
+      "steps_per_sec": 18.8,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 44500,
+      "loss": 0.15324664720892905,
+      "train_wall_sec": 2366.81,
+      "steps_per_sec": 18.802,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 45000,
+      "loss": 0.15195752258598805,
+      "train_wall_sec": 2393.28,
+      "steps_per_sec": 18.803,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 45500,
+      "loss": 0.15150695836544037,
+      "train_wall_sec": 2419.77,
+      "steps_per_sec": 18.803,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 46000,
+      "loss": 0.15335579627752305,
+      "train_wall_sec": 2446.26,
+      "steps_per_sec": 18.804,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 46500,
+      "loss": 0.15327990503609182,
+      "train_wall_sec": 2472.65,
+      "steps_per_sec": 18.806,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 47000,
+      "loss": 0.15286913172900676,
+      "train_wall_sec": 2499.31,
+      "steps_per_sec": 18.805,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 47500,
+      "loss": 0.15230368037521838,
+      "train_wall_sec": 2525.97,
+      "steps_per_sec": 18.805,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 48000,
+      "loss": 0.1511916518509388,
+      "train_wall_sec": 2552.48,
+      "steps_per_sec": 18.805,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 48500,
+      "loss": 0.15169383358955382,
+      "train_wall_sec": 2579.01,
+      "steps_per_sec": 18.806,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 49000,
+      "loss": 0.1496847657561302,
+      "train_wall_sec": 2605.46,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 49500,
+      "loss": 0.15183136078715326,
+      "train_wall_sec": 2632.04,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 50000,
+      "loss": 0.15189499317109584,
+      "train_wall_sec": 2658.54,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 50500,
+      "loss": 0.15071657285094262,
+      "train_wall_sec": 2685.08,
+      "steps_per_sec": 18.808,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 51000,
+      "loss": 0.15023381674289704,
+      "train_wall_sec": 2711.75,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 51500,
+      "loss": 0.1533516499698162,
+      "train_wall_sec": 2738.12,
+      "steps_per_sec": 18.809,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 52000,
+      "loss": 0.15054042108356952,
+      "train_wall_sec": 2764.86,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 52500,
+      "loss": 0.14988263958692552,
+      "train_wall_sec": 2791.47,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 53000,
+      "loss": 0.14876053653657437,
+      "train_wall_sec": 2818.04,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 53500,
+      "loss": 0.15167238350212575,
+      "train_wall_sec": 2844.46,
+      "steps_per_sec": 18.809,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 54000,
+      "loss": 0.15061416392028332,
+      "train_wall_sec": 2871.05,
+      "steps_per_sec": 18.808,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 54500,
+      "loss": 0.15206578055024147,
+      "train_wall_sec": 2897.81,
+      "steps_per_sec": 18.807,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 55000,
+      "loss": 0.15109201867878436,
+      "train_wall_sec": 2924.3,
+      "steps_per_sec": 18.808,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 55500,
+      "loss": 0.14988257445394992,
+      "train_wall_sec": 2950.88,
+      "steps_per_sec": 18.808,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 56000,
+      "loss": 0.15116033254563807,
+      "train_wall_sec": 2977.31,
+      "steps_per_sec": 18.809,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 56500,
+      "loss": 0.15005454832315446,
+      "train_wall_sec": 3003.86,
+      "steps_per_sec": 18.809,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 57000,
+      "loss": 0.15016286772489548,
+      "train_wall_sec": 3030.39,
+      "steps_per_sec": 18.809,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 57500,
+      "loss": 0.15217424063384533,
+      "train_wall_sec": 3056.96,
+      "steps_per_sec": 18.81,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 58000,
+      "loss": 0.1507692573517561,
+      "train_wall_sec": 3083.56,
+      "steps_per_sec": 18.809,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 58500,
+      "loss": 0.15046992982923985,
+      "train_wall_sec": 3110.0,
+      "steps_per_sec": 18.81,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 59000,
+      "loss": 0.14886510033905506,
+      "train_wall_sec": 3136.57,
+      "steps_per_sec": 18.81,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 59500,
+      "loss": 0.1486198828071356,
+      "train_wall_sec": 3163.0,
+      "steps_per_sec": 18.811,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 60000,
+      "loss": 0.1491306845396757,
+      "train_wall_sec": 3189.61,
+      "steps_per_sec": 18.811,
+      "peak_vram_gb": 8.267
+    }
+  ],
+  "eval_log": [
+    {
+      "step": 5000,
+      "train_wall_sec": 266.72,
+      "fid": 44.5883,
+      "n_fid_samples": 1000,
+      "ddim_steps": 50,
+      "sample_throughput_img_s": 64.031,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 10000,
+      "train_wall_sec": 531.94,
+      "fid": 33.9273,
+      "n_fid_samples": 1000,
+      "ddim_steps": 50,
+      "sample_throughput_img_s": 67.665,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 20000,
+      "train_wall_sec": 1063.07,
+      "fid": 28.1501,
+      "n_fid_samples": 1000,
+      "ddim_steps": 50,
+      "sample_throughput_img_s": 67.945,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 40000,
+      "train_wall_sec": 2127.97,
+      "fid": 25.3973,
+      "n_fid_samples": 1000,
+      "ddim_steps": 50,
+      "sample_throughput_img_s": 67.606,
+      "peak_vram_gb": 8.267
+    },
+    {
+      "step": 60000,
+      "train_wall_sec": 3189.61,
+      "fid": 16.6389,
+      "n_fid_samples": 3000,
+      "ddim_steps": 50,
+      "sample_throughput_img_s": 68.002,
+      "peak_vram_gb": 8.267
+    }
+  ],
+  "best_fid": 16.6389,
+  "final_train_wall_sec": 3189.61,
+  "avg_steps_per_sec": 18.811,
+  "peak_train_vram_gb": 8.267
+}

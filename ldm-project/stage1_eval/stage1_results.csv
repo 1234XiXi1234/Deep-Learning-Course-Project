@@ -1,0 +1,6 @@
+model,type,f,latent_shape,latent_dim,compression_ratio,psnr,psnr_std,ssim,ssim_std,rfid,ms_per_image,n_images,device
+kl-f4,KL,4,3x32x32,3072,16.0,30.3642,1.9687,0.9046,0.0289,3.6124,7.603,3000,cuda: NVIDIA GeForce RTX 4090
+vq-f4,VQ,4,3x32x32,3072,16.0,29.6472,1.882,0.9011,0.0284,5.8227,8.939,3000,cuda: NVIDIA GeForce RTX 4090
+kl-f8,KL,8,4x16x16,1024,48.0,25.6243,1.9192,0.7806,0.0574,6.3169,9.434,3000,cuda: NVIDIA GeForce RTX 4090
+vq-f8,VQ,8,4x16x16,1024,48.0,23.1424,1.6528,0.7129,0.0636,8.9679,11.451,3000,cuda: NVIDIA GeForce RTX 4090
+vq-f16,VQ,16,8x8x8,512,96.0,20.6584,1.6326,0.5898,0.0798,20.1305,13.449,3000,cuda: NVIDIA GeForce RTX 4090

@@ -1,0 +1,219 @@
+{
+  "dataset": {
+    "name": "CelebA-HQ",
+    "split": "val",
+    "n_images": 3000,
+    "image_size": [
+      128,
+      128
+    ],
+    "image_dir": "/root/ldm_stage1/celebahq_128",
+    "split_file": "/root/ldm_stage1/ldm-project/data/val_split.txt"
+  },
+  "device": "cuda: NVIDIA GeForce RTX 4090",
+  "batch_size": 32,
+  "torch": "2.13.0+cu132",
+  "eval_protocol": {
+    "input_range": "[-1, 1]",
+    "kl_latent": "posterior mean (mode), deterministic",
+    "recon_metric_range": "[0, 1], clipped",
+    "psnr": "per-image RGB MSE, data_range=1",
+    "ssim": "11x11 Gaussian window sigma=1.5, data_range=1, channel mean",
+    "rfid": "FID between real and recon using torchvision InceptionV3 (IMAGENET1K_V1) pool3 2048-d features, input resized to 299x299",
+    "speed": "batch=1 encode+decode, milliseconds/image, mean"
+  },
+  "models": {
+    "kl-f4": {
+      "type": "KL",
+      "ddconfig": {
+        "double_z": true,
+        "z_channels": 3,
+        "resolution": 256,
+        "in_channels": 3,
+        "out_ch": 3,
+        "ch": 128,
+        "ch_mult": [
+          1,
+          2,
+          4
+        ],
+        "num_res_blocks": 2,
+        "attn_resolutions": [],
+        "dropout": 0.0
+      },
+      "embed_dim": 3,
+      "n_embed": null,
+      "ignored_loss_keys": 56,
+      "model": "kl-f4",
+      "f": 4,
+      "latent_shape": "3x32x32",
+      "latent_dim": 3072,
+      "compression_ratio": 16.0,
+      "psnr": 30.3642,
+      "psnr_std": 1.9687,
+      "ssim": 0.9046,
+      "ssim_std": 0.0289,
+      "rfid": 3.6124,
+      "ms_per_image": 7.603,
+      "n_images": 3000,
+      "device": "cuda: NVIDIA GeForce RTX 4090"
+    },
+    "vq-f4": {
+      "type": "VQ",
+      "ddconfig": {
+        "double_z": false,
+        "z_channels": 3,
+        "resolution": 256,
+        "in_channels": 3,
+        "out_ch": 3,
+        "ch": 128,
+        "ch_mult": [
+          1,
+          2,
+          4
+        ],
+        "num_res_blocks": 2,
+        "attn_resolutions": [],
+        "dropout": 0.0
+      },
+      "embed_dim": 3,
+      "n_embed": 8192,
+      "ignored_loss_keys": 55,
+      "model": "vq-f4",
+      "f": 4,
+      "latent_shape": "3x32x32",
+      "latent_dim": 3072,
+      "compression_ratio": 16.0,
+      "psnr": 29.6472,
+      "psnr_std": 1.882,
+      "ssim": 0.9011,
+      "ssim_std": 0.0284,
+      "rfid": 5.8227,
+      "ms_per_image": 8.939,
+      "n_images": 3000,
+      "device": "cuda: NVIDIA GeForce RTX 4090"
+    },
+    "kl-f8": {
+      "type": "KL",
+      "ddconfig": {
+        "double_z": true,
+        "z_channels": 4,
+        "resolution": 256,
+        "in_channels": 3,
+        "out_ch": 3,
+        "ch": 128,
+        "ch_mult": [
+          1,
+          2,
+          4,
+          4
+        ],
+        "num_res_blocks": 2,
+        "attn_resolutions": [],
+        "dropout": 0.0
+      },
+      "embed_dim": 4,
+      "n_embed": null,
+      "ignored_loss_keys": 56,
+      "model": "kl-f8",
+      "f": 8,
+      "latent_shape": "4x16x16",
+      "latent_dim": 1024,
+      "compression_ratio": 48.0,
+      "psnr": 25.6243,
+      "psnr_std": 1.9192,
+      "ssim": 0.7806,
+      "ssim_std": 0.0574,
+      "rfid": 6.3169,
+      "ms_per_image": 9.434,
+      "n_images": 3000,
+      "device": "cuda: NVIDIA GeForce RTX 4090"
+    },
+    "vq-f8": {
+      "type": "VQ",
+      "ddconfig": {
+        "double_z": false,
+        "z_channels": 4,
+        "resolution": 256,
+        "in_channels": 3,
+        "out_ch": 3,
+        "ch": 128,
+        "ch_mult": [
+          1,
+          2,
+          2,
+          4
+        ],
+        "num_res_blocks": 2,
+        "attn_resolutions": [
+          32
+        ],
+        "dropout": 0.0
+      },
+      "embed_dim": 4,
+      "n_embed": 16384,
+      "ignored_loss_keys": 49,
+      "model": "vq-f8",
+      "f": 8,
+      "latent_shape": "4x16x16",
+      "latent_dim": 1024,
+      "compression_ratio": 48.0,
+      "psnr": 23.1424,
+      "psnr_std": 1.6528,
+      "ssim": 0.7129,
+      "ssim_std": 0.0636,
+      "rfid": 8.9679,
+      "ms_per_image": 11.451,
+      "n_images": 3000,
+      "device": "cuda: NVIDIA GeForce RTX 4090"
+    },
+    "vq-f16": {
+      "type": "VQ",
+      "ddconfig": {
+        "double_z": false,
+        "z_channels": 8,
+        "resolution": 256,
+        "in_channels": 3,
+        "out_ch": 3,
+        "ch": 128,
+        "ch_mult": [
+          1,
+          1,
+          2,
+          2,
+          4
+        ],
+        "num_res_blocks": 2,
+        "attn_resolutions": [
+          16
+        ],
+        "dropout": 0.0
+      },
+      "embed_dim": 8,
+      "n_embed": 16384,
+      "ignored_loss_keys": 49,
+      "model": "vq-f16",
+      "f": 16,
+      "latent_shape": "8x8x8",
+      "latent_dim": 512,
+      "compression_ratio": 96.0,
+      "psnr": 20.6584,
+      "psnr_std": 1.6326,
+      "ssim": 0.5898,
+      "ssim_std": 0.0798,
+      "rfid": 20.1305,
+      "ms_per_image": 13.449,
+      "n_images": 3000,
+      "device": "cuda: NVIDIA GeForce RTX 4090"
+    }
+  },
+  "fid_enabled": true,
+  "sample_indices": [
+    0,
+    2,
+    4,
+    9,
+    13,
+    16
+  ]
+}
