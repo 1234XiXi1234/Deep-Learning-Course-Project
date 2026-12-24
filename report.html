@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latent Diffusion Models (LDM) — 完整实验过程与结果展示页</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #065f46 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 40px 38px 36px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 31px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p.subtitle {
+      margin: 0 0 26px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      max-width: 900px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 16px 18px;
+      backdrop-filter: blur(8px);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #a7f3d0;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Section */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .sec-num.green { background: var(--emerald-soft); color: var(--emerald); }
+    .sec-num.amber { background: var(--amber-soft); color: var(--amber); }
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -0.015em;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .tag.blue { background: var(--primary-soft); color: var(--primary); }
+    .tag.green { background: var(--emerald-soft); color: var(--emerald); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+    .tag.rose { background: var(--rose-soft); color: var(--rose); }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16.5px;
+      color: #1e293b;
+    }
+    p { margin: 0 0 12px; color: #334155; font-size: 14.5px; }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+    .callout.green {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #064e3b;
+    }
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+      color: #78350f;
+    }
+
+    /* Cards Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .mini-card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 13px;
+      padding: 16px 18px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .mini-card p, .mini-card li {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .mini-card ul { margin: 6px 0 0; padding-left: 18px; }
+    .mini-card li { margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: center;
+      background: #ffffff;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 12.8px;
+    }
+    td:first-child, th:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight { background: #ecfdf5; font-weight: 700; }
+    tr.highlight-blue { background: #eff6ff; font-weight: 600; }
+    .best { color: var(--emerald); font-weight: 800; }
+    .bad { color: var(--rose); font-weight: 700; }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.8px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0f172a;
+    }
+
+    /* Figures */
+    figure {
+      margin: 16px 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: block;
+      margin: 0 auto;
+    }
+    figure img:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Interactive Tabs / Step Switcher */
+    .interactive-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    .interactive-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .interactive-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+    .step-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .step-card .meta {
+      font-size: 12.8px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+    .step-card img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid #cbd5e1;
+      padding-left: 20px;
+      margin: 14px 0 8px 6px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tl-item.green::before { background: var(--emerald); box-shadow: 0 0 0 2px var(--emerald); }
+    .tl-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .tl-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 96vw;
+      max-height: 94vh;
+      text-align: center;
+    }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 85vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-cap {
+      color: #e2e8f0;
+      font-size: 14px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .step-compare-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 22px; }
+      .hero h1 { font-size: 24px; }
+      section { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span> LDM 翻转课堂 · 全链路实验详报</div>
+    <div class="nav-links">
+      <a href="#sec-overview">我干了什么</a>
+      <a href="#sec-exp0">实验0: Stage1</a>
+      <a href="#sec-exp1">实验1: 像素vs潜空间</a>
+      <a href="#sec-exp2">改进1: Min-SNR-5</a>
+      <a href="#sec-exp3">改进2: DPM-Solver++</a>
+      <a href="#sec-exp4">改进3: Decoder微调</a>
+      <a href="#sec-summary">总路线 &amp; 答辩</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">✅ 全 6 项 A800 实验跑通 · gpu2 显存已归零 · 全部素材已同步 GitHub</div>
+    <h1>Latent Diffusion Models 全链路复现与三大原位改进</h1>
+    <p class="subtitle">
+      数据集：CelebA-HQ 全量 30,000 张人脸（<code>128×128</code>，固定划分 27,000 训练 / 3,000 验证）· 匹配 ~65M 参数量 U-Net · 同台 NVIDIA A800-80GB 同口径训练与测速。
+      点击页面中任意图表或人脸网格均可<strong>全屏高清放大</strong>！
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">端到端生成质量 (FID@3k ↓)</div>
+        <div class="kpi-value">30.71 → 15.85</div>
+        <div class="kpi-sub">净降 14.86 (-48.4%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">A800 训练提速 (60k 步)</div>
+        <div class="kpi-value">3.0× 更快</div>
+        <div class="kpi-sub">201 min → 67.3 min</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">纯训练峰值显存</div>
+        <div class="kpi-value">4.0× 更省</div>
+        <div class="kpi-sub">16.80 GB → 4.20 GB</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">采样推理吞吐 (A800)</div>
+        <div class="kpi-value">8.2× 更快</div>
+        <div class="kpi-sub">14.98 → 122.78 img/s</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: WHAT I DID -->
+  <section id="sec-overview">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">01</span>
+        <h2>全流程工程实录：我到底干了什么？</h2>
+      </div>
+      <span class="tag blue">环境隔离 · 8 个独立脚本 · 4 个真实避坑</span>
+    </div>
+
+    <p>
+      在接手 qqr 已交付的 CelebA-HQ <code>128×128</code> 数据集、5 款 Stage 1 实测结果以及 <code>vq-f4 / vq-f8</code> 预缓存潜变量后，我在学校 HPC <strong>A800-80GB</strong> 节点上完成了全部 Stage 2 复现与三大原位改进实验（包含替 lm 跑通的 <code>Pixel-DDPM</code> 像素对照组）。全过程按时间顺序分为 6 步：
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-title">Step 1 · 安全隔离与极简数据准备（严守服务器红线）</div>
+        <div class="tl-desc">
+          在 <code>~/fyx_work/ldm_exp/</code> 搭建完全独立的实验目录，只读复用现有 PyTorch 2.6 + Diffusers 0.35.2 环境（零 <code>pip install</code>、不碰 lm 任何目录和 Slurm 作业）。
+          因服务器解压 3 万张碎图会触碰 Lustre 配额，改为代码里直接用 <code>zipfile.ZipFile</code> 将 <code>celebahq_128.zip</code> 一步读入内存（27k 训练图仅占 1.33 GB 内存，磁盘零解压）；并剥离 Stage 1 官方权重内无用的判别器/优化器冗余键，整套远程工作区仅占 <strong>3.6 GB</strong>。
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Step 2 · 编写独立加载器与参数对齐 U-Net（Round-trip 回环验证）</div>
+        <div class="tl-desc">
+          编写 <code>stage1_vq.py</code> 独立加载 CompVis <code>vq-f4</code> / <code>vq-f8</code>，训练前用 qqr 缓存的潜变量做回环解码验证（<code>vq-f4</code> PSNR = <code>29.44 dB</code>，<code>vq-f8</code> = <code>23.08 dB</code>），确认 <code>scale_factor</code> 和通道顺序 100% 匹配。
+          编写 <code>models.py</code> 对齐三组模型参数量（Pixel <code>64.05M</code> / LDM-4 <code>64.64M</code> / LDM-8 <code>65.99M</code>），且 Attention 严格统一只放在 <code>16×16</code> 与 <code>8×8</code> 分辨率。
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Step 3 · 跑完 4 组 60,000 步扩散训练（总计约 6.5 小时 A800 计算）</div>
+        <div class="tl-desc">
+          依次单卡串行跑完：① <code>LDM-4 Vanilla</code>（68.0 min）；② <code>LDM-4 + Min-SNR-5</code>（67.3 min）；③ <code>LDM-8 (vq-f8)</code>（53.2 min）；④ <code>Pixel-DDPM</code>（201.0 min）。统一 BS=64、BF16、AdamW <code>lr=1e-4</code> + 1k warmup、EMA=0.999、每节点用同一套 InceptionV3 缓存特征算 FID。
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Step 4 · 零重训 14 组采样器基准 + 跨模型同卡测速 + 去噪轨迹</div>
+        <div class="tl-desc">
+          编写 <code>eval_samplers.py</code>，在同一个 <code>LDM-4 + Min-SNR-5</code> 权重上跑完 DDPM（10/20/50/100/250 步）、DDIM（10/20/50/100/200 步）、DPM-Solver++（10/20/50/100 步）共 14 组 FID@3k 与吞吐曲线，并生成 4 组固定种子 3×4 对比矩阵和潜空间逆向去噪轨迹图。
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Step 5 · 解码器单端领域微调（消融发现感知-失真权衡 → PatchGAN 全面反超）</div>
+        <div class="tl-desc">
+          严格冻结编码器与离散码本，只微调 <code>post_quant_conv + decoder</code>（U-Net 零重训）：先跑纯 <code>L1 + 0.15·VGG16</code>（8 轮，PSNR 暴涨 +1.93 dB 但 R-FID 升至 6.30，亲手验证感知-失真权衡）；随后补跑加入轻量 <strong>PatchGAN Hinge 判别器</strong> 的 <code>finetune_decoder_gan.py</code>（6 轮，仅 16 分钟），PSNR/SSIM/R-FID 全面超越官方权重，同批 3k 潜变量 Drop-in Gen FID 从 <strong>16.94 直降到 15.85</strong>！
+        </div>
+      </div>
+      <div class="tl-item green">
+        <div class="tl-title">Step 6 · 确认 GPU 归零 + 生成 9 张高清 PPT 图 + 脱敏推送 GitHub</div>
+        <div class="tl-desc">
+          核验 <code>gpu2</code> 回到 <code>0 MiB / 0% / 0 apps</code>，拉回所有指标与样图，在本地用 <code>plot_results.py</code> 生成 9 张无遮挡高清 PPT 图表并逐张目视审查，完成隐私脱敏检查后推送至 GitHub 仓库。
+        </div>
+      </div>
+    </div>
+
+    <h3>关键技术细节与真实避坑复盘</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>坑 1：BF16 下 VQ 码本距离精度</h4>
+        <p>混合精度下计算 ‖<i>z</i> − <i>e</i><sub><i>k</i></sub>‖² 展开项易产生舍入误差，我们在 <code>VectorQuantizer2.forward</code> 强制用 FP32 计算距离矩阵，保证码本量化索引 100% 精确。</p>
+      </div>
+      <div class="mini-card">
+        <h4>坑 2：DPM-Solver++ 多批步长越界</h4>
+        <p>Diffusers 的多阶求解器内部缓存 <code>step_index</code>，跨 batch 不重置会报 <code>IndexError</code>。将 <code>set_timesteps()</code> 移入每个 batch 内部后 14 组全量无报错跑通。</p>
+      </div>
+      <div class="mini-card">
+        <h4>坑 3：无 GAN 微调的感知-失真陷阱</h4>
+        <p>纯 L1+VGG 微调让 PSNR 飙到 31.46 dB 却拉高了 R-FID（6.30）。补上轻量 PatchGAN 后 R-FID 压低到 <strong>5.61</strong>、Drop-in Gen FID 再降 <strong>-1.10</strong>，完美呼应 LDM Sec. 3.1！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EXP 0 STAGE 1 -->
+  <section id="sec-exp0">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">实验 0</span>
+        <h2>Stage 1 感知压缩选型：5 款官方自编码器实测</h2>
+      </div>
+      <span class="tag">模块一 · qqr 交付衔接 · 3,000 张验证集</span>
+    </div>
+
+    <p>
+      LDM 的第一阶段（感知压缩）决定潜空间维度与重建画质天花板。在 <code>128×128</code> CelebA-HQ 验证集上实测 CompVis 全部 5 款主流 OpenImages 预训练自编码器：
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Stage 1 模型</th>
+            <th>类型</th>
+            <th>下采样 f</th>
+            <th>潜变量形状</th>
+            <th>总压缩比</th>
+            <th>PSNR (dB) ↑</th>
+            <th>SSIM ↑</th>
+            <th>R-FID ↓</th>
+            <th>单图耗时 (ms)</th>
+            <th>选型结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>kl-f4</code></td><td>KL-VAE</td><td>4</td><td><code>3×32×32</code></td><td>16×</td>
+            <td class="best">30.36</td><td class="best">0.9046</td><td class="best">3.61</td><td>7.60</td><td>重建上限最优</td>
+          </tr>
+          <tr class="highlight">
+            <td><code>vq-f4</code> ★</td><td>VQ-GAN (8192)</td><td>4</td><td><code>3×32×32</code></td><td>16×</td>
+            <td>29.65</td><td>0.9011</td><td>5.82</td><td>8.94</td><td>✅ 主线底座（对齐原论文，sf=0.9303）</td>
+          </tr>
+          <tr>
+            <td><code>kl-f8</code></td><td>KL-VAE</td><td>8</td><td><code>4×16×16</code></td><td>48×</td>
+            <td>25.62</td><td>0.7806</td><td>6.32</td><td>9.43</td><td>中高压缩折中</td>
+          </tr>
+          <tr class="highlight-blue">
+            <td><code>vq-f8</code></td><td>VQ-GAN (16384)</td><td>8</td><td><code>4×16×16</code></td><td>48×</td>
+            <td>23.14</td><td>0.7129</td><td>8.97</td><td>11.45</td><td>✅ 副线压缩率对比（sf=0.9736）</td>
+          </tr>
+          <tr>
+            <td><code>vq-f16</code></td><td>VQ-GAN (16384)</td><td>16</td><td><code>8×8×8</code></td><td>96×</td>
+            <td class="bad">20.66</td><td class="bad">0.5898</td><td class="bad">20.13</td><td>13.45</td><td>❌ 过度压缩，五官严重崩坏</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <figure>
+        <img src="ldm-project/stage1_eval/fig_stage1_full_compare.png" alt="Stage 1 全图对比" />
+        <figcaption>图 0-1：5 款官方 Stage 1 自编码器在 CelebA-HQ 128×128 上的全图重建对比</figcaption>
+      </figure>
+      <figure>
+        <img src="ldm-project/stage1_eval/fig_stage1_zoom_compare.png" alt="Stage 1 局部放大对比" />
+        <figcaption>图 0-2：眼/鼻/唇局部放大对比（直观可见 f=4 清晰、f=8 轻微模糊、f=16 明显畸变）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EXP 1 PIXEL VS LDM -->
+  <section id="sec-exp1">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">实验 1</span>
+        <h2>核心基准复现：Pixel-DDPM (f=1) vs LDM-4 (f=4) vs LDM-8 (f=8)</h2>
+      </div>
+      <span class="tag blue">对应论文 Fig. 6 &amp; App. Fig. 17 · 参数严格对齐 ~65M</span>
+    </div>
+
+    <p>
+      严格控制三组模型参数量在 <code>64.05M–65.99M</code>、Attention 仅部署于 <code>16×16</code> 与 <code>8×8</code>、统一训练 60,000 步（<code>BS=64, lr=1e-4, BF16, EMA=0.999</code>），在同台 A800 上验证潜空间压缩带来的训练效率、显存占用、推理速度和生成质量四重红利：
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>模型</th>
+            <th>输入张量</th>
+            <th>参数量</th>
+            <th>纯训练显存</th>
+            <th>速度 (it/s)</th>
+            <th>60k 耗时</th>
+            <th>5k FID</th>
+            <th>10k FID</th>
+            <th>20k FID</th>
+            <th>40k FID</th>
+            <th>60k FID@3k ↓</th>
+            <th>DDIM-50 吞吐</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pixel-DDPM (f=1)</strong> (lm 口径)</td>
+            <td><code>3×128×128</code></td><td>64.05M</td><td class="bad">16.80 GB</td><td>4.98</td><td class="bad">201.0 min</td>
+            <td>141.17</td><td>60.88</td><td>46.91 <em>(67m)</em></td><td>40.05</td><td class="bad">30.71</td><td>14.91 img/s</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>LDM-4 (vq-f4)</strong> 主线</td>
+            <td><code>3×32×32</code></td><td>64.64M</td><td class="best">4.20 GB</td><td class="best">14.71</td><td class="best">68.0 min</td>
+            <td>50.88</td><td>34.57</td><td>28.61 <em>(23m)</em></td><td>26.27</td><td class="best">18.03</td><td class="best">50.94 img/s</td>
+          </tr>
+          <tr class="highlight-blue">
+            <td><strong>LDM-8 (vq-f8)</strong> 副线</td>
+            <td><code>4×16×16</code></td><td>65.99M</td><td class="best">2.97 GB</td><td class="best">18.81</td><td class="best">53.2 min</td>
+            <td>44.59</td><td>33.93</td><td>28.15 <em>(18m)</em></td><td>25.40</td><td class="best">16.64</td><td class="best">68.14 img/s</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>核心结论</strong>：① 在<strong>同等 67 分钟</strong> A800 算力下，Pixel-DDPM 仅跑 20k 步（FID 高达 <code>46.91</code>），而 LDM-4 已跑完 60k 步（FID <code>18.03</code>）；即便给 Pixel-DDPM <strong>3 倍算力</strong>（201 分钟）跑完 60k 步，仍落后 LDM-4 <strong>12.68 分</strong>！
+      ② <code>LDM-8</code> 虽凭 1,024 维极小潜空间在 60k 步内拿到 <code>16.64</code> 的 FID 和 <code>2.97 GB</code> 极低显存，但从下方视觉对比可见其眼睛和牙齿受限于 <code>vq-f8</code> 解码器存在轻微畸变；而 <code>LDM-4</code> 叠加三大改进后将 FID 压到 <strong>15.85</strong>，质量与清晰度双杀！
+    </div>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp1_pixel_vs_ldm.png" alt="Pixel vs LDM 收敛曲线" />
+      <figcaption>图 1-1：左图按训练步数对比（复现论文 Fig. 6）；右图按 A800 真实训练分钟数对比（复现 App. Fig. 17，虚线标出 67 分钟等算力差距）</figcaption>
+    </figure>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="4 列视觉质量大对比" />
+      <figcaption>图 1-2：4 列 16 宫格视觉大对比 — 等算力 Pixel@20k vs 3 倍算力 Pixel@60k vs LDM-8@60k vs 最终版 LDM-4 (FID 15.85)</figcaption>
+    </figure>
+
+    <!-- INTERACTIVE STEP COMPARISON -->
+    <div class="interactive-box">
+      <div class="interactive-header">
+        <div class="interactive-title">🔍 交互对比：切换训练步数，直观对比三款模型的收敛演进</div>
+        <div class="btn-group" id="step-btns">
+          <button class="pill-btn" data-step="005000">5k 步</button>
+          <button class="pill-btn" data-step="010000">10k 步</button>
+          <button class="pill-btn" data-step="020000">20k 步</button>
+          <button class="pill-btn" data-step="040000">40k 步</button>
+          <button class="pill-btn active" data-step="060000">60k 步 (终评)</button>
+        </div>
+      </div>
+      <div class="step-compare-grid">
+        <div class="step-card">
+          <div class="meta" id="meta-pixel">Pixel-DDPM @ 60k · 201m · FID@3k = 30.71</div>
+          <img id="img-pixel" src="ldm-project/outputs/pixel_ddpm_base/samples/step_060000_grid16.png" alt="Pixel-DDPM 样图" />
+        </div>
+        <div class="step-card">
+          <div class="meta" id="meta-ldm4">LDM-4 (+Min-SNR-5) @ 60k · 67m · FID@3k = 17.69</div>
+          <img id="img-ldm4" src="ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_060000_grid16.png" alt="LDM-4 样图" />
+        </div>
+        <div class="step-card">
+          <div class="meta" id="meta-ldm8">LDM-8 (vq-f8) @ 60k · 53m · FID@3k = 16.64</div>
+          <img id="img-ldm8" src="ldm-project/outputs/ldm8_vqf8_base/samples/step_060000_grid16.png" alt="LDM-8 样图" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EXP 2 MIN-SNR-5 -->
+  <section id="sec-exp2">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num amber">改进 1</span>
+        <h2>训练端原位改进：Min-SNR-γ (γ=5) 损失加权（ICCV 2023）</h2>
+      </div>
+      <span class="tag amber">仅改 3 行代码 · 零额外参数/显存/耗时</span>
+    </div>
+
+    <div class="grid-2" style="align-items: center;">
+      <div>
+        <p>
+          原论文 Eq. (2) 对所有时间步 <i>t</i> 均赋予相同权重，导致低噪声（高 SNR）细修阶段的巨大梯度压制高噪声（低 SNR）语义构图阶段的学习。我们引入截断信噪比权重 <code>w_t = min(SNR(t), 5) / SNR(t)</code>：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>训练节点</th><th>LDM-4 Vanilla</th><th>+ Min-SNR-5</th><th>增益 (Δ)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight"><td>5k 步 (FID@1k)</td><td>50.88</td><td class="best">46.83</td><td class="best">-4.05</td></tr>
+              <tr><td>10k 步 (FID@1k)</td><td>34.57</td><td>34.95</td><td>+0.38</td></tr>
+              <tr><td>20k 步 (FID@1k)</td><td>28.61</td><td class="best">28.43</td><td class="best">-0.18</td></tr>
+              <tr><td>40k 步 (FID@1k)</td><td>26.27</td><td class="best">25.42</td><td class="best">-0.85</td></tr>
+              <tr class="highlight"><td><strong>60k 步 (FID@3k)</strong></td><td>18.03</td><td class="best">17.69</td><td class="best">-0.34</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <strong>讲点提炼</strong>：完全不改网络结构、不增显存、训练耗时反而略快（67.3 vs 68.0 min），早期 5k 步即领先 <strong>4.05 FID</strong>，40k/60k 持续稳定占优。
+        </div>
+      </div>
+      <figure>
+        <img src="ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="Min-SNR-5 收敛加速图" />
+        <figcaption>图 2-1：LDM-4 Vanilla Eq.(2) vs + Min-SNR-5 训练收敛对比曲线</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EXP 3 DPM-SOLVER++ -->
+  <section id="sec-exp3">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num green">改进 2</span>
+        <h2>采样端零重训改进：DPM-Solver++ 少步加速（NeurIPS 2022）</h2>
+      </div>
+      <span class="tag green">直击论文 Limitation #1 · 14 组步数全评测 · 零重训</span>
+    </div>
+
+    <p>
+      固定同一个 <code>LDM-4 + Min-SNR-5</code> EMA 权重，<strong>不花 1 秒重新训练</strong>，将随机 SDE（DDPM）与一阶 ODE（DDIM）升级为二阶多步指数积分器 <strong>DPM-Solver++</strong>，每组严格生成 3,000 张人脸实测 FID@3k 与 A800 吞吐：
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>采样步数 (NFE)</th>
+            <th>DDPM (FID@3k / 吞吐)</th>
+            <th>DDIM 原论文 (FID@3k / 吞吐)</th>
+            <th>DPM-Solver++ 改进 2 (FID@3k / 吞吐)</th>
+            <th>加速与质量突破</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>10 步</strong></td>
+            <td>56.03 / 161.9 img/s</td>
+            <td>33.95 / 183.0 img/s</td>
+            <td class="best">22.11 / 196.5 img/s</td>
+            <td>10 步即追平 DDIM-20（22.85）</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>20 步 ★</strong></td>
+            <td>34.09 / 109.0 img/s</td>
+            <td>22.85 / 110.7 img/s</td>
+            <td class="best">17.17 / 122.8 img/s</td>
+            <td><strong>比 DDIM-50 快 2.41× 且反超；比 Pixel 快 8.2×</strong></td>
+          </tr>
+          <tr class="highlight-blue">
+            <td><strong>50 步</strong></td>
+            <td>21.95 / 50.2 img/s</td>
+            <td>17.89 / 50.9 img/s</td>
+            <td class="best">15.97 / 58.0 img/s</td>
+            <td><strong>直接击败 DDIM-200 (4.2×) &amp; DDPM-250 (5.3×)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>100 步</strong></td>
+            <td>19.04 / 26.5 img/s</td>
+            <td>16.68 / 26.8 img/s</td>
+            <td class="best">15.81 / 30.8 img/s</td>
+            <td>零重训下最高画质</td>
+          </tr>
+          <tr>
+            <td><strong>200 / 250 步</strong></td>
+            <td><em>(250s)</em> 16.33 / 10.9 img/s</td>
+            <td><em>(200s)</em> 16.22 / 13.8 img/s</td>
+            <td>—</td>
+            <td>高步数基线参考</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png" alt="采样器速度-质量帕累托前沿" />
+      <figcaption>图 3-1：左图 FID vs 采样步数；右图速度-质量帕累托前沿（复现论文 Fig. 7，DPM-Solver++ 全面占据右下角最优前沿）</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <figure>
+        <img src="ldm-project/outputs/ppt_figures/fig_exp3_sampler_matrix_labeled.png" alt="3x4 固定种子矩阵" />
+        <figcaption>图 3-2：固定初始噪声 3×4 对比（DDPM 因随机加噪变脸；DDIM 10 步糊；DPM++ 10–20 步即锐利）</figcaption>
+      </figure>
+      <div class="interactive-box" style="margin: 16px 0; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="interactive-header">
+            <div class="interactive-title">🔍 交互切换：4 组不同随机种子的 3×4 矩阵</div>
+            <div class="btn-group" id="face-btns">
+              <button class="pill-btn active" data-face="0">Face #0</button>
+              <button class="pill-btn" data-face="1">Face #1</button>
+              <button class="pill-btn" data-face="2">Face #2</button>
+              <button class="pill-btn" data-face="3">Face #3</button>
+            </div>
+          </div>
+          <p style="font-size: 13px; margin-bottom: 10px;">
+            行序从上到下：<strong>DDPM</strong> / <strong>DDIM</strong> / <strong>DPM-Solver++</strong>；列序从左到右：<strong>10 / 20 / 50 / 100 步</strong>。点击图片可全屏放大检查眼部与发丝！
+          </p>
+        </div>
+        <img id="img-face-matrix" src="ldm-project/outputs/sampler_benchmark/matrix_3x4_face0.png" alt="3x4 矩阵" style="width: 100%; border-radius: 10px; cursor: zoom-in; border: 1px solid #e2e8f0;" />
+      </div>
+    </div>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp3_denoising_trajectory_labeled.png" alt="潜空间逆向去噪轨迹" />
+      <figcaption>图 3-3：4 组样本在潜空间从 t=1000 纯高斯噪声逐步逆向去噪至 t=0 清晰人脸的全轨迹演示</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 6: EXP 4 DECODER FINETUNE -->
+  <section id="sec-exp4">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num green">改进 3</span>
+        <h2>解码端零重训 U-Net 改进：Decoder-only 领域微调与感知-失真消融</h2>
+      </div>
+      <span class="tag green">直击论文 Limitation #2 · 仅 16 分钟 · Drop-in FID -1.10</span>
+    </div>
+
+    <p>
+      官方 <code>vq-f4</code> 是在通用自然图像 OpenImages 上训练的，迁移到 <code>128×128</code> CelebA-HQ 人脸存在域偏移。我们严格冻结 <code>encoder + quant_conv + quantize 码本</code>（确保潜空间分布 <i>p</i>(<i>z</i>) 比特级不变，<strong>Stage 2 扩散 U-Net 零重训</strong>），仅微调 <code>post_quant_conv + decoder</code>，并做了“纯重建 vs +PatchGAN”的关键消融：
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>解码器方案</th>
+            <th>损失函数与训练设置</th>
+            <th>Val PSNR (dB) ↑</th>
+            <th>Val SSIM ↑</th>
+            <th>Val R-FID ↓</th>
+            <th>Drop-in Gen FID@3k ↓ (同批 3k 潜变量, DPM++ 20s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>官方 <code>vq-f4</code></strong></td>
+            <td>OpenImages 预训练基线</td>
+            <td>29.53</td><td>0.9000</td><td>5.78</td><td>16.94</td>
+          </tr>
+          <tr>
+            <td><strong>消融 3a：纯 L1 + VGG16</strong></td>
+            <td><code>L1 + 0.15·VGG16</code> (8 ep, 21 min)</td>
+            <td class="best">31.46 (+1.93)</td><td class="best">0.9247 (+0.025)</td><td class="bad">6.30 (+0.52)</td>
+            <td><em>经典感知-失真权衡：像素指标涨但高频微平滑</em></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>最终 3b：L1 + VGG16 + PatchGAN ★</strong></td>
+            <td><code>L1 + 0.5·VGG16 + 0.05·PatchGAN Hinge</code> (6 ep, 16 min)</td>
+            <td class="best">30.53 (+1.00)</td><td class="best">0.9123 (+0.012)</td><td class="best">5.61 (-0.17)</td>
+            <td class="best">15.85 (-1.10!)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout green">
+      <strong>全场最惊艳的理论呼应</strong>：消融 3a 亲手复现了经典的 <strong>Perception–Distortion Trade-off</strong>，反向证明了原论文 Sec. 3.1 引入 PatchGAN 判别器的必要性；加入轻量 PatchGAN 后（方案 3b），三项重建指标同时反超官方权重，且<strong>热插拔替换到完全没重训的 LDM-4 上</strong>，同一批 3,000 个潜变量的生成 FID 从 <strong>16.94 直降到 15.85（净降 1.10）</strong>，甚至一举击败了 250 步 DDPM (16.33) 和 200 步 DDIM (16.22)！
+    </div>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp4_decoder_finetune.png" alt="解码器微调消融与热插拔柱状图" />
+      <figcaption>图 4-1：左图 3 方案感知-失真消融（PSNR vs R-FID）；右图零重训 U-Net 热插拔 Drop-in Gen FID 实测（16.94 → 15.85）</figcaption>
+    </figure>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp4_decoder_visual_compare.png" alt="解码器微调视觉对比" />
+      <figcaption>图 4-2：左半为验证集 GT / 官方 vq-f4 / FT-GAN 重建对比；右半为同一潜变量用原解码器 vs FT-GAN 解码生成的人脸配对对比（放大可见皮肤与牙齿/瞳孔显著更自然）</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 7: SUMMARY & QA -->
+  <section id="sec-summary">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num green">总结</span>
+        <h2>端到端累计收益路线、代码文件与答辩弹药库</h2>
+      </div>
+      <span class="tag blue">PPT 收尾页 &amp; 10 分钟 Q&amp;A 必备</span>
+    </div>
+
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp5_end_to_end_summary.png" alt="端到端累计收益路线图" />
+      <figcaption>图 5-1：从 Pixel-DDPM (30.71) 到最终版 LDM-4 (15.85) 的阶梯式累计收益总览图</figcaption>
+    </figure>
+
+    <h3>现场 10 分钟 Q&amp;A 必考三题（实证标准答案）</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>Q1：为何 LDM-8 的 60k FID (16.64) 比 LDM-4 Vanilla (18.03) 低，主线却选 f=4？</h4>
+        <p><code>vq-f8</code> 将潜变量压至 1,024 维，60k 步内全局分布更易收敛；但其自身重建 PSNR 仅 23.14 dB（R-FID 8.97），放大可见眼口伪影。<code>LDM-4</code> 叠加三大改进后将 FID 压到 <strong>15.85</strong>，清晰度与指标双双反超！</p>
+      </div>
+      <div class="mini-card">
+        <h4>Q2：为何只微调 Decoder 就能提升生成质量，且 U-Net 不用重训？</h4>
+        <p>因 <code>encoder</code>、<code>quant_conv</code> 与离散码本全部锁死，潜空间分布 <i>p</i>(<i>z</i>) 比特级不变，Stage 2 生成的潜变量落点完全兼容，仅让解码映射更贴合 CelebA-HQ 128×128 人脸分布，从而零重训 U-Net 直降 1.10 FID。</p>
+      </div>
+      <div class="mini-card">
+        <h4>Q3：3×4 矩阵里为何 DDPM 四列换了 4 张脸，DDIM 和 DPM++ 是同一张脸？</h4>
+        <p>DDPM 每步都注入新随机高斯噪声，步数不同轨迹完全分叉；DDIM 与 DPM-Solver++ 求解的是<strong>确定性概率流 ODE</strong>，固定初始噪声 <i>x<sub>T</sub></i> 唯一决定终态人脸，更直观暴露 10 步时 DDIM 发糊而 DPM++ 已锐利。</p>
+      </div>
+    </div>
+
+    <h3>全套代码与报告文档路径速查</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>文件 / 目录</th><th>用途说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>docs/05_完整实验过程与结果详报.md</code></td><td>Markdown 版完整实验工程实录、避坑复盘与全套数据表</td></tr>
+          <tr><td><code>docs/04_实验结果汇总与PPT素材索引.md</code></td><td>精简版 PPT 素材逐页对应表与 Q&amp;A 弹药库</td></tr>
+          <tr><td><code>ldm-project/outputs/ppt_figures/</code></td><td>9 张可直接拖入 PPT 的 220 DPI 高清图表</td></tr>
+          <tr><td><code>ldm-project/code_exp/stage1_vq.py</code> &amp; <code>models.py</code></td><td>CompVis VQ/KL 独立加载器 + 参数对齐的三套 65M U-Net</td></tr>
+          <tr><td><code>ldm-project/code_exp/train_diffusion.py</code></td><td>统一扩散训练与在线 FID 评测引擎（支持 Pixel/LDM-4/LDM-8 &amp; Min-SNR-γ）</td></tr>
+          <tr><td><code>ldm-project/code_exp/eval_samplers.py</code></td><td>14 组采样器对比 + 跨模型同卡测速 + 固定种子矩阵 + 去噪轨迹</td></tr>
+          <tr><td><code>ldm-project/code_exp/finetune_decoder*.py</code></td><td>Decoder-only 领域微调（纯 L1+VGG 消融版 &amp; PatchGAN 最终版）</td></tr>
+          <tr><td><code>ldm-project/code_exp/plot_results.py</code></td><td>一键复现全部 9 张高清 PPT 图表的绘图脚本</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Deep Learning Course Project · Latent Diffusion Models (CVPR 2022) · 生成于 2026-12-24 · 支持离线双击本地浏览器直接查看
+  </footer>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="放大预览" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+  // 1. Lightbox for all images
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+
+  function openLightbox(src, cap) {
+    lbImg.src = src;
+    lbCap.textContent = cap || "点击空白处或按 ESC 关闭";
+    lb.classList.add("open");
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.tagName === "IMG" && !e.target.closest(".lightbox")) {
+      const fig = e.target.closest("figure");
+      const cap = fig ? (fig.querySelector("figcaption")?.textContent || e.target.alt) : e.target.alt;
+      openLightbox(e.target.src, cap);
+    }
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  // 2. Interactive Step Evolution Switcher (Exp 1)
+  const stepData = {
+    "005000": {
+      pixel: "Pixel-DDPM @ 5k · 17m · FID@1k = 141.17",
+      ldm4:  "LDM-4 (+Min-SNR-5) @ 5k · 5.7m · FID@1k = 46.83",
+      ldm8:  "LDM-8 (vq-f8) @ 5k · 4.4m · FID@1k = 44.59"
+    },
+    "010000": {
+      pixel: "Pixel-DDPM @ 10k · 34m · FID@1k = 60.88",
+      ldm4:  "LDM-4 (+Min-SNR-5) @ 10k · 11.3m · FID@1k = 34.95",
+      ldm8:  "LDM-8 (vq-f8) @ 10k · 8.9m · FID@1k = 33.93"
+    },
+    "020000": {
+      pixel: "Pixel-DDPM @ 20k · 67m (等算力!) · FID@1k = 46.91",
+      ldm4:  "LDM-4 (+Min-SNR-5) @ 20k · 22.5m · FID@1k = 28.43",
+      ldm8:  "LDM-8 (vq-f8) @ 20k · 17.7m · FID@1k = 28.15"
+    },
+    "040000": {
+      pixel: "Pixel-DDPM @ 40k · 134m · FID@1k = 40.05",
+      ldm4:  "LDM-4 (+Min-SNR-5) @ 40k · 44.9m · FID@1k = 25.42",
+      ldm8:  "LDM-8 (vq-f8) @ 40k · 35.5m · FID@1k = 25.40"
+    },
+    "060000": {
+      pixel: "Pixel-DDPM @ 60k · 201m · FID@3k = 30.71",
+      ldm4:  "LDM-4 (+Min-SNR-5) @ 60k · 67.3m · FID@3k = 17.69",
+      ldm8:  "LDM-8 (vq-f8) @ 60k · 53.2m · FID@3k = 16.64"
+    }
+  };
+
+  document.querySelectorAll("#step-btns .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#step-btns .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const s = btn.dataset.step;
+      document.getElementById("meta-pixel").textContent = stepData[s].pixel;
+      document.getElementById("meta-ldm4").textContent = stepData[s].ldm4;
+      document.getElementById("meta-ldm8").textContent = stepData[s].ldm8;
+      document.getElementById("img-pixel").src = `ldm-project/outputs/pixel_ddpm_base/samples/step_${s}_grid16.png`;
+      document.getElementById("img-ldm4").src  = `ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_${s}_grid16.png`;
+      document.getElementById("img-ldm8").src  = `ldm-project/outputs/ldm8_vqf8_base/samples/step_${s}_grid16.png`;
+    });
+  });
+
+  // 3. Interactive 3x4 Face Matrix Switcher (Exp 3)
+  document.querySelectorAll("#face-btns .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#face-btns .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const idx = btn.dataset.face;
+      const img = document.getElementById("img-face-matrix");
+      img.src = `ldm-project/outputs/sampler_benchmark/matrix_3x4_face${idx}.png`;
+      img.alt = `固定种子 Face #${idx} — DDPM / DDIM / DPM-Solver++ (10/20/50/100 步)`;
+    });
+  });
+</script>
+</body>
+</html>
