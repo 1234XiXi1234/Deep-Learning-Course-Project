@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latent Diffusion Models · 第 3 棒：实验复现、原位改进与文生图实证</title>
+<link rel="stylesheet" href="./assets/fonts/floral_fonts.css">
+<link rel="stylesheet" href="./assets/katex/katex.min.css">
+<script defer src="./assets/katex/katex.min.js"></script>
+<script defer src="./assets/katex/auto-render.min.js"></script>
+<style>
+/* Production-verified Canva Multicolor Playful Rainbow Organic Floral Wellness Theme CSS */
+:root {
+  /* 100% Unified Canva Floral Wellness Typography (Zero Microsoft YaHei / Consolas Leaks) */
+  --font-display: "Jua", "ZCOOL KuaiLe", "LXGW Marker Gothic", "LXGW Sym", sans-serif;
+  --font-sans: "Mali", "LXGW Marker Gothic", "LXGW Sym", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", "LXGW Marker Gothic", monospace;
+
+  /* Official Canva PDF Extracted Swatches:
+     Cream #FAEFE0 | Soft White #F9F9F9 | Charcoal Ink #474242
+     Apricot #FFC580 | Butter #FDEBAC | Lilac #EDD8DE | Sky #A0CED9 | Mint #CDEAC0 | Coral #FFC09F / #FC9982 */
+  --frame-bg: #f6e4cc;
+  --paper-bg: #faefe0;
+  --ornament: #e7c9a6;
+  --ornament-accent: #f3a655;
+  --surface: #fcfbf9;
+  --surface-2: #f7ebda;
+  --surface-3: #efe0ca;
+  --border: #ead7bf;
+  --border-strong: #d8be9e;
+
+  --text-1: #474242;
+  --text-2: #5b5452;
+  --text-3: #837974;
+
+  /* Layer 1 · Rich Rainbow Pastel Semantic Accents */
+  --p1: #2f7d8f;      --p1-soft: #ebf6f8;      --p1-bd: #a0ced9;
+  --p2: #397c46;      --p2-soft: #eef8ea;      --p2-bd: #bce2ab;
+  --p3: #96526e;      --p3-soft: #faf0f4;      --p3-bd: #e5c2cd;
+  --amber: #b86914;   --amber-soft: #fff6e1;   --amber-bd: #f7cc8a;
+  --good: #2f7c48;    --good-soft: #edf8e9;    --good-bd: #b5dfa4;
+  --bad:  #b94c3b;    --bad-soft:  #fff0eb;    --bad-bd:  #f7b8a3;
+
+  --pill-blue: #3b8697;
+  --pill-teal: #498d56;
+  --pill-purple: #a5617c;
+  --pill-peach: #d47b27;
+
+  --top-p1: #8cc4d2;
+  --top-p2: #a8dc96;
+  --top-p3: #e3b7c5;
+  --top-amber: #ffc580;
+  --top-good: #9ed78c;
+  --top-bad: #fc9982;
+
+  --blob-peach: rgba(255, 192, 159, 0.42);
+  --blob-mint: rgba(205, 234, 192, 0.48);
+  --blob-sky: rgba(160, 206, 217, 0.42);
+  --blob-lilac: rgba(237, 216, 222, 0.56);
+  --blob-butter: rgba(253, 235, 172, 0.54);
+
+  --chrome-bg: #f8ebd8;
+  --math-bg: #fffcf7;
+  --code-bg: #fdfaf5;
+  --code-kw: #b85c2b;
+  --code-fn: #2f7d8f;
+  --code-str: #3b824d;
+  --code-num: #b86914;
+  --code-cm: #8c827b;
+
+  /* Layer 2 · Semantic Architecture Diagrams harmonized with Canva Rainbow Pastels */
+  --svg-bg: #fffdf9;
+  --svg-panel: #ffffff;
+  --svg-border: #e5d2bb;
+  --svg-text-1: #474242;
+  --svg-text-2: #5b5452;
+  --svg-text-3: #867d77;
+  --svg-line: #9a8d82;
+  --svg-blue-fill: #ebf6f8;   --svg-blue-stroke: #3b8697;
+  --svg-teal-fill: #eef8ea;   --svg-teal-stroke: #468853;
+  --svg-purple-fill: #faf0f4; --svg-purple-stroke: #a15c77;
+  --svg-amber-fill: #fff6e1;  --svg-amber-stroke: #c4741d;
+  --svg-green-fill: #edf8e9;  --svg-green-stroke: #39814d;
+  --svg-green-bar: #cdeac0;
+  --svg-rose-fill: #fff0eb;   --svg-rose-stroke: #c85847;
+  --svg-gray-fill: #f6eee3;   --svg-gray-stroke: #9c8f85;
+  --diag-blue-pill: #3b8697;
+  --diag-green-pill: #468853;
+  --arrow-red: #d15b48;
+  --arrow-good: #3d8a52;
+  --on-accent: #ffffff;
+
+  --hero-glow: 0 0 46px rgba(255, 197, 128, 0.56), 0 12px 28px rgba(138, 98, 56, 0.08);
+  --veil-c1: rgba(255, 197, 128, 0.24);
+  --veil-c2: rgba(253, 235, 172, 0.16);
+}
+
+[data-theme="dark"] {
+  --frame-bg: #1b1715;
+  --paper-bg: #241f1c;
+  --ornament: #5a4b3f;
+  --ornament-accent: #ffc580;
+  --surface: #2d2723;
+  --surface-2: #362f2a;
+  --surface-3: #413832;
+  --border: #4d423a;
+  --border-strong: #67584d;
+
+  --text-1: #faf1e6;
+  --text-2: #dcd1c6;
+  --text-3: #ae9f94;
+
+  --p1: #a0ced9;    --p1-soft: #243337; --p1-bd: #517d88;
+  --p2: #cdeac0;    --p2-soft: #253328; --p2-bd: #5a8254;
+  --p3: #edd8de;    --p3-soft: #35282e; --p3-bd: #825b69;
+  --amber: #ffc580; --amber-soft: #372c20; --amber-bd: #8f673c;
+  --good: #b7e4a6;  --good-soft: #243427; --good-bd: #568553;
+  --bad:  #fc9982;  --bad-soft:  #382623; --bad-bd:  #8d5347;
+
+  --pill-blue: #4c8e9e;
+  --pill-teal: #518c5d;
+  --pill-purple: #9e647c;
+  --pill-peach: #c97d32;
+
+  --top-p1: #82b8c6;
+  --top-p2: #9fd08d;
+  --top-p3: #d6afb9;
+  --top-amber: #e6ac68;
+  --top-good: #94ca82;
+  --top-bad: #e38772;
+
+  --blob-peach: rgba(255, 192, 159, 0.13);
+  --blob-mint: rgba(205, 234, 192, 0.13);
+  --blob-sky: rgba(160, 206, 217, 0.13);
+  --blob-lilac: rgba(237, 216, 222, 0.13);
+  --blob-butter: rgba(253, 235, 172, 0.12);
+
+  --chrome-bg: #201b18;
+  --math-bg: #29231f;
+  --code-bg: #1c1816;
+  --code-kw: #ffc580;
+  --code-fn: #a0ced9;
+  --code-str: #cdeac0;
+  --code-num: #fdebac;
+  --code-cm: #a3968c;
+
+  --svg-bg: #1e1a17;
+  --svg-panel: #2b2521;
+  --svg-border: #52453c;
+  --svg-text-1: #faf1e6;
+  --svg-text-2: #dcd1c6;
+  --svg-text-3: #ae9f94;
+  --svg-line: #a6988d;
+  --svg-blue-fill: #1f2e33;   --svg-blue-stroke: #a0ced9;
+  --svg-teal-fill: #203023;   --svg-teal-stroke: #cdeac0;
+  --svg-purple-fill: #32242a; --svg-purple-stroke: #edd8de;
+  --svg-amber-fill: #34291d;  --svg-amber-stroke: #ffc580;
+  --svg-green-fill: #203023;  --svg-green-stroke: #cdeac0;
+  --svg-green-bar: #446447;
+  --svg-rose-fill: #35221f;   --svg-rose-stroke: #fc9982;
+  --svg-gray-fill: #2e2824;   --svg-gray-stroke: #a4968c;
+  --diag-blue-pill: #457f8e;
+  --diag-green-pill: #4a8255;
+  --arrow-red: #fc9982;
+  --arrow-good: #b7e4a6;
+  --on-accent: #ffffff;
+
+  --hero-glow: 0 0 42px rgba(255, 197, 128, 0.24), 0 10px 28px rgba(0, 0, 0, 0.38);
+  --veil-c1: rgba(255, 197, 128, 0.14);
+  --veil-c2: rgba(160, 206, 217, 0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  background: var(--frame-bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+}
+/* Unified Canva theme font across ALL SVGs & inline <code> pills (zero system monospace/YaHei leaks) */
+svg, svg text, svg tspan { font-family: var(--font-sans); }
+code {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.94em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--p1);
+  padding: 0 6px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.code-box code { background: transparent; border: none; padding: 0; font-family: var(--font-mono); color: inherit; }
+.c-body strong, .c-list strong, td strong { font-weight: 700; color: var(--text-1); }
+/* Keep HTML <sup>/<sub> crisp & above 13.5px projection floor even inside compact pills/buttons */
+sub, sup { font-size: max(0.76em, 13.5px); line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.38em; }
+sub { bottom: -0.20em; }
+
+/* Deck Shell */
+.deck-shell { width: 100vw; height: 100vh; display: flex; flex-direction: column; background: var(--frame-bg); }
+
+/* Playful Organic Top Navigation Bar */
+.topbar {
+  height: 40px; flex-shrink: 0;
+  background: var(--chrome-bg);
+  border-bottom: 1.5px solid var(--border);
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  z-index: 40;
+}
+.tb-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.tb-brand {
+  font-family: var(--font-display);
+  font-size: 17.5px; font-weight: 400; color: var(--text-1);
+  white-space: nowrap; display: flex; align-items: center; gap: 7px;
+  letter-spacing: 0.02em;
+}
+.tb-flower {
+  width: 22px; height: 22px; object-fit: contain; display: block;
+  animation: floralSpinSlow 24s linear infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tb-brand:hover .tb-flower { animation-play-state: paused; transform: rotate(72deg) scale(1.22); }
+
+.tb-chapters { display: flex; align-items: center; gap: 5px; }
+.ch-pill {
+  font-family: var(--font-display);
+  border: 1.4px solid transparent; background: transparent;
+  color: var(--text-2); font-size: 15.5px; font-weight: 400;
+  padding: 3px 13px; border-radius: 999px; cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+  letter-spacing: 0.015em;
+}
+.ch-pill:hover { background: var(--surface); color: var(--text-1); border-color: var(--border); transform: translateY(-1.5px) scale(1.02); }
+.ch-pill.active { background: var(--surface); color: var(--text-1); border-color: var(--border-strong); box-shadow: 0 2px 8px rgba(150,110,70,0.08); }
+/* Automatic 5-color rainbow pastel cycle for any N-chapter deck */
+.ch-pill:nth-child(5n+1).active { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-bd); }
+.ch-pill:nth-child(5n+2).active { background: var(--p1-soft); color: var(--p1); border-color: var(--p1-bd); }
+.ch-pill:nth-child(5n+3).active { background: var(--p2-soft); color: var(--p2); border-color: var(--p2-bd); }
+.ch-pill:nth-child(5n+4).active { background: var(--p3-soft); color: var(--p3); border-color: var(--p3-bd); }
+.ch-pill:nth-child(5n+5).active { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-bd); }
+/* Optional explicit chapter tone overrides */
+.ch-pill[data-tone="amber"].active { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-bd); }
+.ch-pill[data-tone="sky"].active   { background: var(--p1-soft); color: var(--p1); border-color: var(--p1-bd); }
+.ch-pill[data-tone="mint"].active  { background: var(--p2-soft); color: var(--p2); border-color: var(--p2-bd); }
+.ch-pill[data-tone="lilac"].active { background: var(--p3-soft); color: var(--p3); border-color: var(--p3-bd); }
+.ch-pill[data-tone="coral"].active { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-bd); }
+
+.tb-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  font-family: var(--font-display);
+  border: 1.4px solid var(--border-strong); background: var(--surface);
+  color: var(--text-2); font-size: 15px; font-weight: 400;
+  padding: 3px 11px; border-radius: 999px; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--p1); color: var(--p1); background: var(--p1-soft); transform: translateY(-1.5px); }
+.icon-btn.on { background: var(--pill-blue); color: #fff; border-color: var(--pill-blue); }
+.page-ind {
+  font-family: var(--font-display); font-size: 15.5px; font-weight: 400;
+  color: var(--amber); padding: 2px 12px; border-radius: 999px;
+  background: var(--surface); border: 1.4px solid var(--amber-bd);
+  min-width: 74px; text-align: center;
+}
+
+.progress-track { height: 3px; background: var(--border); flex-shrink: 0; }
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #ffc580 0%, #fdebac 22%, #cdeac0 48%, #a0ced9 74%, #edd8de 100%);
+  transition: width 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frame-outer {
+  flex: 1; min-height: 0;
+  padding: 6px 9px 7px;
+  display: flex;
+  background: var(--frame-bg);
+}
+.paper-sheet {
+  flex: 1; min-height: 0;
+  background: var(--paper-bg);
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  display: flex; flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(120, 88, 56, 0.08);
+}
+
+/* ================================================================
+   RICH CANVA BOTANICAL BACKDROP LAYER (Parallax + Living Micro-Motion)
+   ================================================================ */
+.floral-backdrop {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.fb-scene {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1.018);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fb-scene.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+[data-theme="dark"] .floral-backdrop .stk {
+  opacity: 0.38 !important;
+  filter: brightness(0.86) saturate(0.86);
+}
+
+.org-blob {
+  position: absolute;
+  border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+  pointer-events: none;
+  animation: blobDrift 14s ease-in-out infinite;
+}
+.stk {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes blobDrift {
+  0%, 100% { border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%; transform: translate3d(0, 0, 0) scale(1); }
+  50%      { border-radius: 48% 52% 46% 54% / 54% 44% 56% 46%; transform: translate3d(4px, -5px, 0) scale(1.03); }
+}
+@keyframes floralSway {
+  0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
+  50%      { transform: rotate(3.0deg) translateY(-5px); }
+}
+@keyframes floralBreath {
+  0%, 100% { transform: rotate(-3.5deg) scale(0.985); }
+  50%      { transform: rotate(5.5deg) scale(1.045); }
+}
+@keyframes floralTwinkle {
+  0%, 100% { opacity: 0.68; transform: scale(0.94) rotate(-3deg); }
+  50%      { opacity: 1;    transform: scale(1.08) rotate(5deg); }
+}
+@keyframes floralFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%      { transform: translateY(-7px) rotate(1.5deg); }
+}
+@keyframes floralWiggle {
+  0%, 100% { transform: rotate(-7deg) scale(0.97); }
+  50%      { transform: rotate(8deg) scale(1.05); }
+}
+@keyframes floralSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes haloPulse {
+  0%, 100% { box-shadow: var(--hero-glow); }
+  50%      { box-shadow: 0 0 60px rgba(255, 197, 128, 0.70), 0 14px 32px rgba(138, 98, 56, 0.10); }
+}
+.anim-sway    { animation: floralSway 6.8s ease-in-out infinite; transform-origin: 20% 80%; }
+.anim-breath  { animation: floralBreath 8.6s ease-in-out infinite; }
+.anim-twinkle { animation: floralTwinkle 4.0s ease-in-out infinite; }
+.anim-float   { animation: floralFloat 6.0s ease-in-out infinite; }
+.anim-wiggle  { animation: floralWiggle 5.2s ease-in-out infinite; }
+.anim-spin    { animation: floralSpinSlow 26s linear infinite; }
+
+.floral-backdrop.nudge-next .fb-scene.active { animation: bgGlideNext 0.68s cubic-bezier(0.16, 1, 0.3, 1); }
+.floral-backdrop.nudge-prev .fb-scene.active { animation: bgGlidePrev 0.68s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes bgGlideNext {
+  0%   { transform: translate3d(20px, 0, 0) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes bgGlidePrev {
+  0%   { transform: translate3d(-20px, 0, 0) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* ================================================================
+   SILKY BOTANICAL BREEZE PAGE TRANSITION OVERLAY
+   ================================================================ */
+.transition-veil {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 30;
+  overflow: hidden;
+  opacity: 0;
+}
+.tv-mist {
+  position: absolute; inset: -10%;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, var(--veil-c1) 0%, var(--veil-c2) 48%, transparent 76%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.tv-petal {
+  position: absolute; width: 32px; height: 32px; object-fit: contain;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.transition-veil.sweep-next,
+.transition-veil.sweep-prev { opacity: 1; }
+.transition-veil.sweep-next .tv-mist {
+  animation: mistGlideNext 0.64s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.transition-veil.sweep-prev .tv-mist {
+  animation: mistGlidePrev 0.64s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.transition-veil.sweep-next .tv-petal {
+  animation: breezePetalNext 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+}
+.transition-veil.sweep-prev .tv-petal {
+  animation: breezePetalPrev 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+}
+
+@keyframes mistGlideNext {
+  0%   { opacity: 0; transform: translate3d(18%, 0, 0) scale(0.95); }
+  40%  { opacity: 0.78; transform: translate3d(0%, 0, 0) scale(1.02); }
+  100% { opacity: 0; transform: translate3d(-18%, 0, 0) scale(1.06); }
+}
+@keyframes mistGlidePrev {
+  0%   { opacity: 0; transform: translate3d(-18%, 0, 0) scale(0.95); }
+  40%  { opacity: 0.78; transform: translate3d(0%, 0, 0) scale(1.02); }
+  100% { opacity: 0; transform: translate3d(18%, 0, 0) scale(1.06); }
+}
+@keyframes breezePetalNext {
+  0%   { opacity: 0; transform: translate3d(88px, 18px, 0) rotate(-28deg) scale(0.62); }
+  35%  { opacity: 0.76; transform: translate3d(10px, -8px, 0) rotate(14deg) scale(1.02); }
+  75%  { opacity: 0.48; transform: translate3d(-66px, -4px, 0) rotate(48deg) scale(0.92); }
+  100% { opacity: 0; transform: translate3d(-128px, -22px, 0) rotate(78deg) scale(0.66); }
+}
+@keyframes breezePetalPrev {
+  0%   { opacity: 0; transform: translate3d(-88px, 18px, 0) rotate(28deg) scale(0.62); }
+  35%  { opacity: 0.76; transform: translate3d(-10px, -8px, 0) rotate(-14deg) scale(1.02); }
+  75%  { opacity: 0.48; transform: translate3d(66px, -4px, 0) rotate(-48deg) scale(0.92); }
+  100% { opacity: 0; transform: translate3d(128px, -22px, 0) rotate(-78deg) scale(0.66); }
+}
+
+/* ================================================================
+   SILKY 60FPS OVERLAPPED CROSS-GLIDE SLIDE STAGE
+   ================================================================ */
+.stage { flex: 1; position: relative; overflow: hidden; min-height: 0; z-index: 2; }
+.slide {
+  position: absolute; inset: 0;
+  padding: 11px 24px 6px;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transform: translate3d(44px, 0, 0) scale(0.992);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.50s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+.slide.prep-left  { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.992); transition: none !important; }
+.slide.prep-right { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.992); transition: none !important; }
+.slide.exit-left  {
+  opacity: 0;
+  transform: translate3d(-38px, 0, 0) scale(0.986);
+  transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+              transform 0.40s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.slide.exit-right {
+  opacity: 0;
+  transform: translate3d(38px, 0, 0) scale(0.986);
+  transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+              transform 0.40s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.slide.active {
+  opacity: 1; pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+/* True instant jump guard: suppresses slide/backdrop transitions when go(..., { instant: true }) runs */
+.stage.no-trans .slide,
+.floral-backdrop.no-trans .fb-scene {
+  transition: none !important;
+}
+
+@keyframes softSettle {
+  from { transform: translate3d(0, 7px, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.slide.just-entered .s-head { animation: softSettle 0.44s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide.just-entered .s-body { animation: softSettle 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
+
+/* Living Motion inside SVGs */
+@keyframes flowDash { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+.flow-line      { stroke-dasharray: 8 6; animation: flowDash 1.15s linear infinite; }
+.flow-line-slow { stroke-dasharray: 9 6; animation: flowDash 1.75s linear infinite; }
+.flow-paused, .flow-paused .flow-line, .flow-paused .flow-line-slow { animation-play-state: paused !important; opacity: 0.20 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.active *, .flow-line, .flow-line-slow,
+  .anim-sway, .anim-breath, .anim-twinkle, .anim-float, .anim-wiggle, .anim-spin,
+  .org-blob, .tb-flower, .floral-backdrop *, .transition-veil *, .card-sticker {
+    transition: none !important; animation: none !important;
+  }
+}
+
+/* ================================================================
+   SLIDE HEADER
+   ================================================================ */
+.s-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding-bottom: 9px; margin-bottom: 9px;
+  position: relative;
+  flex-shrink: 0;
+}
+/* Dashed rule starts AFTER the transparent zigzag so backdrop blobs/stickers remain clean underneath */
+.s-head::before {
+  content: "";
+  position: absolute; left: 184px; right: 0; bottom: 0;
+  border-bottom: 2px dashed var(--border-strong);
+  pointer-events: none;
+}
+.s-head::after {
+  content: "";
+  position: absolute; left: 2px; bottom: -6px;
+  width: 174px; height: 13px;
+  background-color: transparent;
+  background-image: url('./assets/floral/zigzag_peach.png');
+  background-position: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+/* Automatic 3-color zigzag cycle for any deck */
+section.slide:nth-of-type(3n+2) .s-head::after { background-image: url('./assets/floral/zigzag_mint.png'); }
+section.slide:nth-of-type(3n+3) .s-head::after { background-image: url('./assets/floral/zigzag_peach.png'); }
+section.slide:nth-of-type(3n+1) .s-head::after { background-image: url('./assets/floral/zigzag_lilac.png'); }
+/* Optional per-slide / per-chapter explicit zigzag override */
+section.slide[data-zigzag="mint"] .s-head::after  { background-image: url('./assets/floral/zigzag_mint.png'); }
+section.slide[data-zigzag="peach"] .s-head::after { background-image: url('./assets/floral/zigzag_peach.png'); }
+section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./assets/floral/zigzag_lilac.png'); }
+
+.s-head > div:first-child {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+}
+.s-kicker { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.sh-flower {
+  width: 24px; height: 24px; object-fit: contain; display: block; flex-shrink: 0;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.s-head:hover .sh-flower { transform: rotate(28deg) scale(1.16); }
+
+.k-badge {
+  font-family: var(--font-display);
+  padding: 4px 13px; border-radius: 999px; font-size: 15.5px; font-weight: 400;
+  white-space: nowrap; display: inline-block; letter-spacing: 0.02em;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+.k-badge:hover { transform: translateY(-1.5px) scale(1.03); }
+.kb-blue   { background: var(--p1-soft); color: var(--p1); border: 1.5px solid var(--p1-bd); }
+.kb-teal   { background: var(--p2-soft); color: var(--p2); border: 1.5px solid var(--p2-bd); }
+.kb-purple { background: var(--p3-soft); color: var(--p3); border: 1.5px solid var(--p3-bd); }
+.kb-amber  { background: var(--amber-soft); color: var(--amber); border: 1.5px solid var(--amber-bd); }
+.kb-good   { background: var(--good-soft); color: var(--good); border: 1.5px solid var(--good-bd); }
+.kb-rose   { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad-bd); }
+
+.s-title {
+  font-family: var(--font-display);
+  font-size: clamp(29.5px, 2.2vw, 34.5px);
+  font-weight: 400; line-height: 1.15; letter-spacing: 0.015em; color: var(--text-1);
+  white-space: nowrap;
+}
+.s-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* Slide Body & Grids */
+.s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-asym-l { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 12px; }
+.grid-asym-r { display: grid; grid-template-columns: 0.90fr 1.10fr; gap: 12px; }
+.flex-grow { flex: 1; min-height: 0; }
+
+/* ================================================================
+   CANVA ORGANIC CARDS WITH REUSABLE TACTILE SPRING HOVER & FLORAL STAMPS
+   ================================================================ */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1.6px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 4px 16px rgba(135, 96, 62, 0.055);
+  min-height: 0;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.24s ease,
+              border-color 0.22s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(145, 102, 62, 0.11);
+  border-color: var(--border-strong);
+}
+.card.card-lift:hover,
+.card[class*="card-tint-"]:hover {
+  transform: translateY(-4.5px) scale(1.012);
+  box-shadow: 0 13px 28px rgba(155, 110, 68, 0.15);
+}
+.card-blue:hover   { border-color: var(--p1-bd); }
+.card-teal:hover   { border-color: var(--p2-bd); }
+.card-purple:hover { border-color: var(--p3-bd); }
+.card-amber:hover  { border-color: var(--amber-bd); }
+.card-good:hover   { border-color: var(--good-bd); }
+.card-rose:hover   { border-color: var(--bad-bd); }
+
+.card-blue   { border-top: 4px solid var(--top-p1); }
+.card-teal   { border-top: 4px solid var(--top-p2); }
+.card-purple { border-top: 4px solid var(--top-p3); }
+.card-amber  { border-top: 4px solid var(--top-amber); }
+.card-good   { border-top: 4px solid var(--top-good); }
+.card-rose   { border-top: 4px solid var(--top-bad); }
+
+.card-tint-blue   { background: var(--p1-soft); border-color: var(--p1-bd); }
+.card-tint-teal   { background: var(--p2-soft); border-color: var(--p2-bd); }
+.card-tint-purple { background: var(--p3-soft); border-color: var(--p3-bd); }
+.card-tint-amber  { background: var(--amber-soft); border-color: var(--amber-bd); }
+.card-tint-good   { background: var(--good-soft); border-color: var(--good-bd); }
+.card-tint-rose   { background: var(--bad-soft); border-color: var(--bad-bd); }
+
+/* Guaranteed-safe right clearance for direct-child corner flower stamps */
+.card.has-stamp { padding-right: 44px !important; }
+.card-sticker {
+  position: absolute; top: 8px; right: 10px;
+  width: 24px; height: 24px; object-fit: contain;
+  pointer-events: none; user-select: none; z-index: 2;
+  opacity: 0.92;
+  animation: floralWiggle 5.8s ease-in-out infinite;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+.card:hover > .card-sticker {
+  animation-play-state: paused;
+  transform: rotate(28deg) scale(1.24);
+  opacity: 1;
+}
+
+/* Medallion-Topped Cards (Summary / Bookend Cards) */
+.card.has-medallion {
+  margin-top: 16px;
+  padding-top: 26px !important;
+  overflow: visible;
+}
+.card.has-medallion:hover .toc-medallion {
+  transform: translateX(-50%) rotate(24deg) scale(1.12);
+}
+
+.pipe-chip {
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  cursor: default;
+}
+.pipe-chip:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 14px rgba(145, 102, 62, 0.12);
+}
+
+.c-title {
+  font-family: var(--font-display);
+  font-size: 21.8px; font-weight: 400; color: var(--text-1); line-height: 1.24;
+  letter-spacing: 0.015em;
+  display: block;
+}
+.c-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.c-body { font-size: 18.4px; color: var(--text-2); line-height: 1.48; }
+.c-list {
+  list-style: none; display: grid; gap: 7px;
+  font-size: 18.4px; color: var(--text-2); line-height: 1.48;
+}
+.c-list li { padding-left: 21px; position: relative; }
+.c-list li::before {
+  content: "✿"; font-size: 14px; position: absolute; left: 0; top: 3px; color: var(--p1);
+}
+.c-list.teal li::before   { color: var(--p2); }
+.c-list.purple li::before { color: var(--p3); }
+.c-list.good li::before   { color: var(--good); }
+.c-list.amber li::before  { color: var(--amber); }
+.c-list.rose li::before   { color: var(--bad); }
+/* Per-item semantic bullet color overrides */
+.c-list li.b-green::before { color: var(--svg-green-stroke); }
+.c-list li.b-blue::before  { color: var(--svg-blue-stroke); }
+.c-list li.b-red::before   { color: var(--arrow-red); }
+
+/* KaTeX Math Containers & SVG ForeignObject KaTeX */
+.math-box {
+  background: var(--math-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 9px 14px;
+  text-align: center;
+  overflow-x: auto;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.math-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--amber-bd);
+  box-shadow: 0 6px 16px rgba(155, 110, 68, 0.09);
+}
+.math-box .katex-display { margin: 0.1em 0 !important; }
+.katex { font-size: 1.13em; color: var(--text-1); }
+.math-lg .katex { font-size: 1.26em; }
+
+.fo-box {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; line-height: 1.28;
+  font-family: var(--font-sans);
+  color: var(--svg-text-1);
+  pointer-events: none;
+  overflow: visible;
+}
+.fo-box .katex { font-size: 1.04em; color: inherit; }
+.fo-box .katex-display { margin: 0 !important; }
+.fo-row {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font-sans);
+  color: var(--svg-text-1);
+  pointer-events: none;
+}
+.fo-row .katex { font-size: 1.05em; color: inherit; }
+.fo-left { justify-content: flex-start; text-align: left; }
+.fo-right { justify-content: flex-end; text-align: right; }
+
+/* Interactive Controls */
+.ctrl-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.seg-btn {
+  font-family: var(--font-display);
+  border: 1.5px solid var(--border-strong); background: var(--surface);
+  color: var(--text-2); font-size: 15.5px; font-weight: 400;
+  padding: 4px 13px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+}
+.seg-btn:hover { border-color: var(--p1); color: var(--p1); background: var(--p1-soft); transform: translateY(-1.5px); }
+.seg-btn.active { background: var(--pill-blue); color: #fff; border-color: var(--pill-blue); }
+.seg-btn.teal.active { background: var(--pill-teal); border-color: var(--pill-teal); }
+.seg-btn.purple.active { background: var(--pill-purple); border-color: var(--pill-purple); }
+
+.slider-bar {
+  display: flex; align-items: center; gap: 11px;
+  background: var(--surface-2); border: 1.4px solid var(--border);
+  border-radius: 999px; padding: 6px 14px; flex-shrink: 0;
+}
+.slider-bar label { font-family: var(--font-display); font-size: 17.5px; font-weight: 400; color: var(--text-1); white-space: nowrap; }
+.slider-bar input[type="range"] { flex: 1; accent-color: var(--pill-peach); cursor: pointer; min-width: 100px; }
+.val-chip {
+  font-family: var(--font-display); font-size: 17px; font-weight: 400;
+  background: var(--surface); border: 1.4px solid var(--amber-bd);
+  color: var(--amber); padding: 2px 11px; border-radius: 999px; white-space: nowrap;
+  display: inline-flex; align-items: center;
+}
+.val-chip .katex { font-size: 1.02em; color: inherit; }
+
+.chart-frame {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 7px 9px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; cursor: zoom-in; min-height: 0;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+}
+.chart-frame:hover {
+  transform: scale(1.008);
+  border-color: var(--amber-bd);
+  box-shadow: 0 8px 20px rgba(145, 102, 62, 0.12);
+}
+.chart-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+.svg-wrap {
+  background: var(--svg-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 5px 7px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; min-height: 0;
+}
+.svg-wrap svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+.svg-node { cursor: pointer; transition: filter 0.16s ease; }
+.svg-node:hover { filter: drop-shadow(0 3px 6px rgba(160,120,80,0.22)); }
+.svg-node.sel rect, .svg-node.sel polygon { stroke-width: 3 !important; }
+
+/* Tables */
+table.s-table {
+  width: 100%; border-collapse: collapse; font-size: 17.8px;
+  background: var(--surface); border-radius: 14px; overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+table.s-table th {
+  font-family: var(--font-display);
+  background: var(--surface-2); color: var(--text-1); font-weight: 400;
+  text-align: left; padding: 8px 11px; border-bottom: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+table.s-table td {
+  padding: 7px 11px; border-bottom: 1px solid var(--border); color: var(--text-2);
+  line-height: 1.40;
+  transition: background 0.18s ease;
+}
+table.s-table tbody tr:hover td { background: var(--surface-2); }
+table.s-table tr:last-child td { border-bottom: none; }
+table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--amber-soft); color: var(--text-1); font-weight: 700; }
+.mono { font-family: var(--font-display); font-size: 17.4px; }
+
+/* Code Panel */
+.code-box {
+  background: var(--code-bg);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-size: 16.2px;
+  line-height: 1.50;
+  color: var(--text-1);
+  overflow: auto;
+  white-space: pre;
+}
+.kw  { color: var(--code-kw); font-weight: 700; }
+.fn  { color: var(--code-fn); font-weight: 700; }
+.str { color: var(--code-str); }
+.num { color: var(--code-num); font-weight: 700; }
+.cm  { color: var(--code-cm); font-style: normal; }
+
+.vbar-track {
+  display: flex; height: 18px; border-radius: 999px; overflow: hidden;
+  border: 1.2px solid var(--border-strong); background: var(--surface-2);
+}
+
+/* ================================================================
+   CANVA SIGNATURE COVER (P01)
+   ================================================================ */
+.floral-hero-card {
+  align-self: center;
+  width: min(1060px, 88%);
+  background: var(--surface);
+  border-radius: 48% 52% 50% 50% / 18% 20% 18% 20%;
+  border: 2px solid rgba(255, 197, 128, 0.45);
+  box-shadow: var(--hero-glow);
+  animation: haloPulse 5.8s ease-in-out infinite;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 11px; padding: 24px 44px 22px;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.floral-hero-card:hover { transform: translateY(-2px) scale(1.006); }
+.floral-cover-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 3.8vw, 58px); font-weight: 400;
+  color: var(--text-1); letter-spacing: 0.03em; line-height: 1.12;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px;
+}
+.rb-word { display: inline-flex; letter-spacing: 0.03em; }
+.rb-1 { color: #e89942; }
+.rb-2 { color: #d8ab34; }
+.rb-3 { color: #c78399; }
+.rb-4 { color: #5ca2b3; }
+.rb-5 { color: #67ad5f; }
+.rb-6 { color: #e08d6c; }
+[data-theme="dark"] .rb-1 { color: #ffc580; }
+[data-theme="dark"] .rb-2 { color: #fdebac; }
+[data-theme="dark"] .rb-3 { color: #edd8de; }
+[data-theme="dark"] .rb-4 { color: #a0ced9; }
+[data-theme="dark"] .rb-5 { color: #cdeac0; }
+[data-theme="dark"] .rb-6 { color: #ffc09f; }
+
+.floral-zigzag-hero {
+  width: 240px; height: 18px; object-fit: contain; display: block;
+}
+.floral-cover-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(27px, 2.2vw, 34px); font-weight: 400;
+  color: var(--p1); line-height: 1.22; letter-spacing: 0.015em;
+}
+.floral-cover-sub {
+  font-size: 19.2px; color: var(--text-2); line-height: 1.46; max-width: 900px;
+}
+
+.sg-toc-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 26px 15px 15px;
+  margin-top: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(135, 96, 62, 0.065);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+.sg-toc-card:hover {
+  transform: translateY(-6px) scale(1.016);
+  box-shadow: 0 14px 30px rgba(155, 110, 68, 0.16);
+}
+.toc-medallion {
+  position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--surface);
+  border: 2px dashed var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(135, 96, 62, 0.09);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 3;
+}
+.sg-toc-card:hover .toc-medallion { transform: translateX(-50%) rotate(24deg) scale(1.12); }
+.toc-medallion img { width: 32px; height: 32px; object-fit: contain; display: block; animation: floralWiggle 6s ease-in-out infinite; }
+.sg-toc-card:hover .toc-medallion img,
+.card.has-medallion:hover .toc-medallion img { animation-play-state: paused; }
+
+.toc-peach { background: var(--amber-soft); border-color: var(--amber-bd); }
+.toc-peach .toc-medallion { border-color: var(--amber-bd); }
+.toc-mint  { background: var(--p2-soft); border-color: var(--p2-bd); }
+.toc-mint  .toc-medallion { border-color: var(--p2-bd); }
+.toc-lilac { background: var(--p3-soft); border-color: var(--p3-bd); }
+.toc-lilac .toc-medallion { border-color: var(--p3-bd); }
+.toc-sky   { background: var(--p1-soft); border-color: var(--p1-bd); }
+.toc-sky   .toc-medallion { border-color: var(--p1-bd); }
+
+.sg-toc-num {
+  font-family: var(--font-display); font-size: 30px; font-weight: 400;
+  color: var(--text-1); line-height: 1; display: flex; justify-content: space-between; align-items: center;
+}
+.sg-toc-box {
+  border-radius: 14px; background: var(--surface);
+  border: 1.5px solid var(--border);
+  padding: 7px 12px; font-family: var(--font-display);
+  font-size: 21px; font-weight: 400; color: var(--text-1); line-height: 1.25;
+  text-align: center;
+}
+.toc-peach .sg-toc-box { color: var(--amber); border-color: var(--amber-bd); }
+.toc-mint  .sg-toc-box { color: var(--p2); border-color: var(--p2-bd); }
+.toc-lilac .sg-toc-box { color: var(--p3); border-color: var(--p3-bd); }
+.toc-sky   .sg-toc-box { color: var(--p1); border-color: var(--p1-bd); }
+
+.sg-toc-desc { font-size: 16.9px; color: var(--text-2); line-height: 1.46; }
+
+/* Delicate Organic Floral Bottom Footer */
+.floral-footer {
+  flex-shrink: 0;
+  height: 24px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 0 28px 3px;
+  user-select: none;
+  position: relative; z-index: 3;
+}
+.ff-dots {
+  flex: 1; height: 2px;
+  background-image: radial-gradient(circle, var(--ornament-accent) 1.6px, transparent 1.7px);
+  background-size: 16px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.58;
+}
+.ff-page-pill {
+  font-family: var(--font-display); font-size: 14.8px; font-weight: 400;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1.4px solid var(--amber-bd);
+  border-radius: 999px;
+  padding: 1px 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.ff-page-pill img { width: 15px; height: 15px; object-fit: contain; display: block; animation: floralSpinSlow 20s linear infinite; }
+
+/* Notes Drawer, Overview Grid, Lightbox */
+.notes-drawer {
+  position: fixed; right: 22px; bottom: 22px; width: 470px; max-height: 45vh;
+  background: var(--surface); border: 2px solid var(--amber-bd);
+  border-radius: 18px; padding: 15px 19px; box-shadow: 0 14px 36px rgba(64,46,32,0.22);
+  z-index: 90; display: none; overflow-y: auto;
+}
+.notes-drawer.open { display: block; }
+.notes-head {
+  font-family: var(--font-display);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 16px; font-weight: 400; color: var(--amber); margin-bottom: 8px;
+  padding-bottom: 6px; border-bottom: 1.5px dashed var(--border);
+}
+.notes-body { font-size: 16px; color: var(--text-2); line-height: 1.62; }
+
+.overview-modal {
+  position: fixed; inset: 0; background: rgba(34,26,21,0.86);
+  backdrop-filter: blur(6px); z-index: 120; display: none;
+  padding: 28px 42px; overflow-y: auto;
+}
+.overview-modal.open { display: block; }
+.ov-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px;
+  max-width: 1460px; margin: 16px auto 0;
+}
+.ov-item {
+  background: var(--surface); border: 1.8px solid var(--border); border-radius: 16px;
+  padding: 13px 16px; cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+}
+.ov-item:hover, .ov-item.cur { border-color: var(--amber); background: var(--amber-soft); transform: translateY(-3px) scale(1.015); }
+.ov-num { font-family: var(--font-display); font-size: 15px; font-weight: 400; color: var(--amber); margin-bottom: 3px; }
+.ov-t { font-family: var(--font-display); font-size: 17px; font-weight: 400; color: var(--text-1); line-height: 1.35; }
+
+.lightbox {
+  position: fixed; inset: 0; background: rgba(24,18,14,0.88);
+  z-index: 150; display: none; align-items: center; justify-content: center;
+  padding: 28px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lb-box { max-width: 92vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lb-box img { max-width: 90vw; max-height: 80vh; background: #fff; padding: 10px; border-radius: 16px; border: 2px solid var(--amber-bd); }
+.lb-cap { color: #faefe0; font-size: 17px; text-align: center; }
+
+/* Unified Theme Font for Interactive Token/Tag Buttons (zero Consolas leak) */
+.tok-btn {
+  border: 1.4px solid var(--border-strong); background: var(--surface);
+  color: var(--text-1); font-family: var(--font-display); font-size: 16px; font-weight: 400;
+  padding: 2px 10px; border-radius: 999px; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tok-btn:hover { border-color: var(--p1); color: var(--p1); transform: translateY(-1px); }
+.tok-btn.active { background: var(--pill-blue); border-color: var(--pill-blue); color: #fff; }
+.prompt-bar {
+  display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+  background: var(--surface-2); border: 1.2px solid var(--border);
+  border-radius: 12px; padding: 6px 10px; font-size: 16px; color: var(--text-2);
+  white-space: nowrap;
+}
+
+
+/* Part 3 lightweight layout helpers (strictly harmonized with meng-floral-theme) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  flex-shrink: 0;
+}
+.kpi-pill-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.6px solid var(--border);
+  border-radius: 16px;
+  padding: 9px 38px 9px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 3px 12px rgba(135, 96, 62, 0.05);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+.kpi-pill-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 10px 22px rgba(155, 110, 68, 0.13);
+}
+.kpi-lbl { font-size: 16px; color: var(--text-3); line-height: 1.25; }
+.kpi-val { font-family: var(--font-display); font-size: 23px; font-weight: 400; color: var(--text-1); line-height: 1.2; }
+.kpi-sub { font-size: 15.8px; color: var(--text-2); line-height: 1.25; }
+
+.step-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+.step-pane {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.step-pane-head {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-1);
+  text-align: center;
+  flex-shrink: 0;
+}
+.step-pane .chart-frame { flex: 1; min-height: 0; padding: 4px; }
+
+.attr-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 9px 40px 9px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+}
+.attr-card:hover, .attr-card.active {
+  transform: translateY(-2px);
+  border-color: var(--amber-bd);
+  background: var(--amber-soft);
+}
+.attr-card-title {
+  font-family: var(--font-display);
+  font-size: 18.2px;
+  font-weight: 400;
+  color: var(--text-1);
+}
+.attr-card-desc {
+  font-size: 16.6px;
+  color: var(--text-2);
+  line-height: 1.38;
+}
+.t-good { color: var(--good); font-weight: 700; }
+.t-bad  { color: var(--bad); font-weight: 700; }
+.t-blue { color: var(--p1); font-weight: 700; }
+.t-amb  { color: var(--amber); font-weight: 700; }
+.t-purp { color: var(--p3); font-weight: 700; }
+
+</style>
+</head>
+<body>
+<div class="deck-shell">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="tb-brand">
+        <img class="tb-flower" src="./assets/floral/flower_peach.png" alt="">
+        <span>LDM · 实验与改进</span>
+      </div>
+      <nav class="tb-chapters" id="chapter-nav">
+        <button class="ch-pill active" data-goto="1" data-tone="amber">概览</button>
+        <button class="ch-pill" data-goto="2" data-tone="sky">一、基准复现</button>
+        <button class="ch-pill" data-goto="5" data-tone="mint">二、三项改进</button>
+        <button class="ch-pill" data-goto="8" data-tone="lilac">三、文生图实证</button>
+        <button class="ch-pill" data-goto="10" data-tone="coral">总结与附录</button>
+      </nav>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" id="btn-prev" title="上一页 (←)">←</button>
+      <div class="page-ind" id="page-ind">1 / 12</div>
+      <button class="icon-btn" id="btn-next" title="下一页 (→)">→</button>
+      <button class="icon-btn" id="btn-grid" title="全页总览 (G)">总览 G</button>
+      <button class="icon-btn" id="btn-notes" title="演讲备注 (N)">备注 N</button>
+      <button class="icon-btn" id="btn-theme" title="深浅主题 (T)">深色 T</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- CANVA FLORAL WELLNESS WARM CREAM ORGANIC STAGE -->
+  <div class="frame-outer">
+    <div class="paper-sheet">
+      <!-- 4 Chapter-Aware Parallax Canva Botanical Scenes -->
+      <div class="floral-backdrop" id="floral-backdrop" aria-hidden="true">
+        <!-- Scene 1 · Cover -->
+        <div class="fb-scene active" data-scene="1">
+          <div class="org-blob" style="width:370px;height:330px;right:-90px;top:-42px;background:var(--blob-peach);"></div>
+          <div class="org-blob" style="width:320px;height:270px;left:-105px;bottom:-85px;background:var(--blob-butter);animation-delay:-5s;"></div>
+          <img class="stk anim-sway" src="./assets/floral/leaf_mint.png" alt="" style="top:-14px;left:-16px;width:242px;opacity:0.90;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:20px;right:44px;width:132px;opacity:0.95;">
+          <img class="stk anim-breath" src="./assets/floral/daisy_rainbow.png" alt="" style="bottom:-68px;left:-62px;width:276px;opacity:0.95;">
+          <img class="stk anim-breath" src="./assets/floral/daisy_rainbow.png" alt="" style="bottom:8px;right:-36px;width:176px;opacity:0.92;animation-delay:-3s;">
+          <img class="stk anim-float" src="./assets/floral/dots_mint.png" alt="" style="bottom:10px;right:132px;width:122px;opacity:0.86;">
+          <img class="stk anim-float" src="./assets/floral/tulips_pastel.png" alt="" style="bottom:-4px;left:50%;margin-left:-275px;width:550px;opacity:0.56;animation-duration:8.5s;">
+        </div>
+
+        <!-- Scene 2 · Ch1 Unconditional Benchmarks (P02-P04) -->
+        <div class="fb-scene" data-scene="2">
+          <div class="org-blob" style="width:340px;height:300px;left:-120px;top:-65px;background:var(--blob-mint);"></div>
+          <div class="org-blob" style="width:300px;height:260px;right:-110px;bottom:-80px;background:var(--blob-sky);animation-delay:-4s;"></div>
+          <img class="stk anim-sway" src="./assets/floral/leaf_mint.png" alt="" style="top:-20px;left:-24px;width:178px;opacity:0.68;">
+          <img class="stk anim-float" src="./assets/floral/hill_mint_squiggle.png" alt="" style="bottom:-24px;left:-18px;width:228px;opacity:0.70;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:14px;right:22px;width:98px;opacity:0.78;">
+          <img class="stk anim-float" src="./assets/floral/dots_orange.png" alt="" style="bottom:8px;right:14px;width:116px;opacity:0.74;">
+          <img class="stk anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="bottom:112px;right:-12px;width:48px;opacity:0.74;">
+        </div>
+
+        <!-- Scene 5 · Ch2 Three Improvements (P05-P07) -->
+        <div class="fb-scene" data-scene="5">
+          <div class="org-blob" style="width:330px;height:290px;right:-115px;top:-55px;background:var(--blob-butter);"></div>
+          <div class="org-blob" style="width:320px;height:270px;left:-115px;bottom:-80px;background:var(--blob-peach);animation-delay:-6s;"></div>
+          <img class="stk anim-breath" src="./assets/floral/flower_watercolor.png" alt="" style="top:-22px;left:-26px;width:176px;opacity:0.66;">
+          <img class="stk anim-sway" src="./assets/floral/flower_tall_botanical.png" alt="" style="bottom:-14px;left:-12px;width:142px;opacity:0.70;">
+          <img class="stk anim-float" src="./assets/floral/dots_sky.png" alt="" style="top:14px;right:14px;width:118px;opacity:0.76;">
+          <img class="stk anim-float" src="./assets/floral/cloud_scallop_peach.png" alt="" style="bottom:-18px;left:50%;margin-left:-120px;width:240px;opacity:0.44;">
+          <img class="stk anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="bottom:20px;right:16px;width:52px;opacity:0.76;">
+        </div>
+
+        <!-- Scene 8 · Ch3 T2I & Closing / Appendix (P08-P12) -->
+        <div class="fb-scene" data-scene="8">
+          <div class="org-blob" style="width:340px;height:290px;left:-115px;top:-55px;background:var(--blob-lilac);"></div>
+          <div class="org-blob" style="width:320px;height:280px;right:-110px;bottom:-75px;background:var(--blob-mint);animation-delay:-3s;"></div>
+          <img class="stk anim-float" src="./assets/floral/dots_mint.png" alt="" style="top:10px;left:12px;width:112px;opacity:0.74;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:12px;right:20px;width:100px;opacity:0.80;">
+          <img class="stk anim-breath" src="./assets/floral/daisy_rainbow.png" alt="" style="bottom:-54px;left:-52px;width:196px;opacity:0.76;">
+          <img class="stk anim-sway" src="./assets/floral/botanical_coral.png" alt="" style="bottom:-12px;right:-12px;width:166px;opacity:0.74;">
+          <img class="stk anim-float" src="./assets/floral/tulips_pastel.png" alt="" style="bottom:-8px;left:50%;margin-left:-210px;width:420px;opacity:0.40;animation-duration:9s;">
+        </div>
+      </div>
+
+      <!-- Silky Botanical Breeze Page-to-Page Transition Overlay -->
+      <div class="transition-veil" id="transition-veil" aria-hidden="true">
+        <div class="tv-mist"></div>
+        <img class="tv-petal" src="./assets/floral/flower_peach.png" alt="" style="top:8%;left:32%;--d:0ms;width:28px;height:28px;">
+        <img class="tv-petal" src="./assets/floral/flower_mint.png" alt="" style="top:82%;left:42%;--d:50ms;width:26px;height:26px;">
+        <img class="tv-petal" src="./assets/floral/flower_lilac.png" alt="" style="top:14%;left:64%;--d:90ms;width:30px;height:30px;">
+        <img class="tv-petal" src="./assets/floral/flower_sky.png" alt="" style="top:78%;left:70%;--d:125ms;width:26px;height:26px;">
+      </div>
+
+      <!-- SLIDES STAGE -->
+      <main class="stage" id="stage">
+
+        <!-- ================================================================ -->
+        <!-- P01 · 第 3 棒封面与汇报路线                                        -->
+        <!-- ================================================================ -->
+        <section class="slide active" data-slide="1" data-chapter="1" data-zigzag="peach" data-title="第 3 棒封面与实验路线"
+          data-notes="【建议时长 0.8 min】接过前两棒的理论框架与第一阶段选型，我负责第 3 棒压轴实验部分（约 12 分钟），围绕三条清晰主线展开：第一，在同口径 A800 上验证像素扩散与潜空间扩散的真实差距，回应 FID 与人眼分歧以及第 2 棒留下的 KL-f4 vs VQ-f4 悬念；第二，针对原论文第 5 节指出的采样慢和解码上限两大局限，从训练、采样、解码三个正交环节做原位改进与无混淆因果消融；第三，落地跨模态文生图实验，用词级注意力热力图直观验证 Fig. 3 的 Cross-Attention 机制。">
+          <div class="s-body" style="justify-content:center;gap:24px;padding:6px 14px 12px;">
+            <div class="floral-hero-card">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <span class="k-badge kb-amber">深度学习翻转课堂 · 第 3 棒实证压轴</span>
+                <span class="k-badge kb-teal">CelebA-HQ 128×128 (27k / 3k) · NVIDIA A800 同口径</span>
+                <span class="k-badge kb-purple">主讲：付钰茜</span>
+              </div>
+
+              <h1 class="floral-cover-h1">
+                <span class="rb-word" aria-label="Latent Diffusion"><span class="rb-1">L</span><span class="rb-2">a</span><span class="rb-3">t</span><span class="rb-4">e</span><span class="rb-5">n</span><span class="rb-6">t</span><span style="width:12px;"></span><span class="rb-4">D</span><span class="rb-1">i</span><span class="rb-5">f</span><span class="rb-2">f</span><span class="rb-3">u</span><span class="rb-4">s</span><span class="rb-6">i</span><span class="rb-5">o</span><span class="rb-1">n</span></span>
+                <span>复现、改进与文生图</span>
+              </h1>
+
+              <img class="floral-zigzag-hero" src="./assets/floral/zigzag_peach.png" alt="">
+
+              <div class="floral-cover-h2">从无条件基准到三项原位优化，再到交叉注意力文本生成</div>
+              <p class="floral-cover-sub">回收前两棒全部伏笔，以严格控制变量与无混淆消融检验每一项设计的真实收益与边界</p>
+            </div>
+
+            <div class="grid-3" style="gap:18px;">
+              <div class="sg-toc-card toc-sky" onclick="goSlide(2)">
+                <div class="toc-medallion"><img src="./assets/floral/flower_sky.png" alt=""></div>
+                <div class="sg-toc-num"><span>01</span><span class="k-badge kb-blue">P02 – P04</span></div>
+                <div class="sg-toc-box">无条件基准与选型验证</div>
+                <div class="sg-toc-desc">对比 Pixel-DDPM 与 LDM-4 / LDM-8，剖析 FID 与人眼分歧，揭晓 KL-f4 与 VQ-f4 反转真相。</div>
+              </div>
+              <div class="sg-toc-card toc-mint" onclick="goSlide(5)">
+                <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
+                <div class="sg-toc-num"><span>02</span><span class="k-badge kb-teal">P05 – P07</span></div>
+                <div class="sg-toc-box">全链路三项原位改进</div>
+                <div class="sg-toc-desc">训练端 Min-SNR-5、采样端 DPM-Solver++、解码端微调与无混淆因果消融，FID 降至 14.11。</div>
+              </div>
+              <div class="sg-toc-card toc-lilac" onclick="goSlide(8)">
+                <div class="toc-medallion"><img src="./assets/floral/flower_lilac.png" alt=""></div>
+                <div class="sg-toc-num"><span>03</span><span class="k-badge kb-purple">P08 – P10</span></div>
+                <div class="sg-toc-box">文生图实证与总结</div>
+                <div class="sg-toc-desc">训练 CLIP 交叉注意力 Text-to-Face，展示 CFG 权衡与词级热力图，梳理前沿演进并开启问答。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P02 · 空间压缩基准：Pixel-DDPM vs LDM-4 vs LDM-8                   -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="2" data-chapter="2" data-zigzag="mint" data-title="空间压缩基准：Pixel vs LDM-4/8"
+          data-notes="【建议时长 1.6 min】先看无条件扩散基准复现。严格按照第 1 棒约定的公平协议：三组模型参数量都锁在 64M–66M，自注意力统一只在 16×16 和 8×8 开启，全部在同台 A800 跑满 60k 步。看表格与双轴曲线：在相同 67 分钟墙钟算力下，Pixel-DDPM 只训到 20k 步、FID 仍高达 46.91，而 LDM-4 已跑完 60k 步、FID 降到 18.03；即便给像素版 3 倍时间（201 分钟）跑完 60k 步，仍落后 LDM-4 12.68 分，同时 LDM-4 纯训练显存从 16.80 GB 降到 4.20 GB（省 4 倍），DDIM-50 吞吐提速 3.4 倍。这里大家会立刻注意到一个现象：LDM-8 的 60k FID 甚至只有 16.64，看起来比 LDM-4 还低，下一页我们马上拆解这个反直觉现象。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">一、基准复现 · 1/3</span></div>
+              <h2 class="s-title">空间压缩基准：Pixel-DDPM vs LDM-4 vs LDM-8</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p2view="curve">① 收敛双曲线</button>
+              <button class="seg-btn teal" data-p2view="faces">② 视觉四列图</button>
+              <button class="seg-btn purple" data-p2view="steps">③ 步数演进</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:9px;">
+            <table class="s-table" style="flex-shrink:0;font-size:17px;">
+              <thead>
+                <tr>
+                  <th>模型（匹配 ~65M U-Net）</th>
+                  <th>输入形状</th>
+                  <th>参数量</th>
+                  <th>纯训练显存</th>
+                  <th>训练速度</th>
+                  <th>60k 耗时</th>
+                  <th>20k FID@1k</th>
+                  <th>60k FID@3k ↓</th>
+                  <th>DDIM-50 吞吐</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pixel-DDPM</strong> ($f=1$)</td>
+                  <td><code>3×128×128</code></td>
+                  <td>64.05M</td>
+                  <td class="t-bad">16.80 GB</td>
+                  <td>4.98 it/s</td>
+                  <td class="t-bad">201.0 min</td>
+                  <td>46.91 (67m)</td>
+                  <td class="t-bad">30.71</td>
+                  <td>14.91 img/s</td>
+                </tr>
+                <tr class="hi">
+                  <td><strong>LDM-4</strong> (<code>vq-f4</code> 主线)</td>
+                  <td><code>3×32×32</code></td>
+                  <td>64.64M</td>
+                  <td class="t-good">4.20 GB</td>
+                  <td class="t-good">14.71 it/s</td>
+                  <td class="t-good">68.0 min</td>
+                  <td>28.61 (23m)</td>
+                  <td class="t-good">18.03</td>
+                  <td class="t-good">50.94 img/s</td>
+                </tr>
+                <tr>
+                  <td><strong>LDM-8</strong> (<code>vq-f8</code> 副线)</td>
+                  <td><code>4×16×16</code></td>
+                  <td>65.99M</td>
+                  <td class="t-blue">2.97 GB</td>
+                  <td class="t-blue">18.81 it/s</td>
+                  <td class="t-blue">53.2 min</td>
+                  <td>28.15 (18m)</td>
+                  <td class="t-blue">16.64</td>
+                  <td class="t-blue">68.14 img/s</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- View 1: Dual Curves -->
+            <div id="p2-pane-curve" class="card card-blue flex-grow" style="gap:7px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">训练步数轴（复现 Fig. 6）与 A800 墙钟时间轴（复现 App. Fig. 17）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_pixel_vs_ldm.png" alt="Pixel-DDPM vs LDM-4 vs LDM-8 双轴收敛曲线">
+              </div>
+              <div class="card card-tint-blue has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>核心发现：</strong>相同 <strong>67 min</strong> 算力下，LDM-4（18.03）较 Pixel-DDPM（46.91）领先近 <strong>29 分</strong>；显存降 <strong>4.0×</strong>、训练提速 <strong>3.0×</strong>、采样提速 <strong>3.4×</strong>。
+                </div>
+              </div>
+            </div>
+
+            <!-- View 2: 4-Col Faces -->
+            <div id="p2-pane-faces" class="card card-teal flex-grow" style="display:none;gap:7px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">128×128 CelebA-HQ 四列生成样图横向对比</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="Pixel@20k vs Pixel@60k vs LDM-8 vs 改进后 LDM-4 视觉对比">
+              </div>
+              <div class="card card-tint-teal has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>视觉直觉：</strong>等算力 Pixel@20k 五官明显扭曲；LDM-8 构图快但眼唇略糊；最右叠加改进后的 LDM-4 清晰度与指标全面领先。
+                </div>
+              </div>
+            </div>
+
+            <!-- View 3: Step Evolution -->
+            <div id="p2-pane-steps" class="card card-purple flex-grow" style="display:none;gap:7px;padding:10px 14px;">
+              <div class="c-title-row">
+                <div class="c-title" style="font-size:20px;">同节点生成样本演进对比</div>
+                <div class="ctrl-row" id="p2-step-btns">
+                  <button class="seg-btn" data-st="005000">5k 步</button>
+                  <button class="seg-btn" data-st="010000">10k 步</button>
+                  <button class="seg-btn" data-st="020000">20k 步</button>
+                  <button class="seg-btn" data-st="040000">40k 步</button>
+                  <button class="seg-btn active" data-st="060000">60k 步</button>
+                </div>
+              </div>
+              <div class="step-grid-3">
+                <div class="step-pane">
+                  <div class="step-pane-head" id="p2-m-pix">Pixel-DDPM @ 60k · 201m · FID 30.71</div>
+                  <div class="chart-frame"><img id="p2-i-pix" src="../../ldm-project/outputs/pixel_ddpm_base/samples/step_060000_grid16.png" alt="Pixel-DDPM 样图"></div>
+                </div>
+                <div class="step-pane">
+                  <div class="step-pane-head" id="p2-m-l4">LDM-4 (+Min-SNR-5) @ 60k · 67m · FID 17.69</div>
+                  <div class="chart-frame"><img id="p2-i-l4" src="../../ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_060000_grid16.png" alt="LDM-4 样图"></div>
+                </div>
+                <div class="step-pane">
+                  <div class="step-pane-head" id="p2-m-l8">LDM-8 (vq-f8) @ 60k · 53m · FID 16.64</div>
+                  <div class="chart-frame"><img id="p2-i-l8" src="../../ldm-project/outputs/ldm8_vqf8_base/samples/step_060000_grid16.png" alt="LDM-8 样图"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P03 · 延伸思考：FID 指标与人类主观视觉的分歧                         -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="3" data-chapter="2" data-zigzag="peach" data-title="延伸思考：FID 与人类视觉的分歧"
+          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们自己盯样图发现了两个很有意思的反差：第一，LDM-8 的 DDIM-50 FID 是 16.58，比基础 LDM-4 的 18.29 还低，但放大细看眼睛和牙齿，LDM-8 明显更糊；第二，Pixel-DDPM 挑几张正脸看观感似乎还行，FID 却高达 30.71。为什么机器算的 FID 会和人眼打架？我们拆出两条根因：一是考官域偏移——算 FID 用的 InceptionV3 是在 ImageNet 1000 类日常物体上训的，不是人脸专家，对光影色温分布敏感，对瞳孔对齐与牙齿细节相对迟钝；二是统计维度差异——FID 衡量的是一整批 3,000 张图的全局分布覆盖面（包含多样性 Recall），LDM-8 潜空间小、Recall 达 0.512 拉低了 FID，而像素版 Precision 仅 0.608、整体崩坏样本拉远了分布。进一步验证：把 LDM-8 也换成 DPM-Solver++ 后，它受限于 vq-f8 重建下限直接卡死在 16.51，而 LDM-4 叠加改进后全线降到 14.63 乃至 14.11，实现指标与人眼观感双赢。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">一、基准复现 · 2/3</span></div>
+              <h2 class="s-title">延伸思考：FID 指标与人类主观视觉为何产生分歧</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p3view="rigor">① 3 种子审计与 LDM-8 瓶颈</button>
+              <button class="seg-btn teal" data-p3view="visual">② 四列人脸细节目视对比</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:10px;">
+            <div class="grid-3" style="flex-shrink:0;">
+              <div class="card card-amber card-lift has-stamp" style="padding:10px 42px 10px 14px;gap:4px;">
+                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                <div class="c-title" style="font-size:20px;color:var(--amber);">① 考官域偏移（InceptionV3）</div>
+                <div class="c-body" style="font-size:17px;">FID 基于 ImageNet 通用分类网络 <code>pool3</code> 2048 维特征，对全局构图与色调敏感，对人脸瞳孔、牙齿等细微失真相对迟钝。</div>
+              </div>
+              <div class="card card-rose card-lift has-stamp" style="padding:10px 42px 10px 14px;gap:4px;">
+                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-1.5s;">
+                <div class="c-title" style="font-size:20px;color:var(--bad);">② 分布多样性 vs 单图锐度</div>
+                <div class="c-body" style="font-size:17px;">LDM-8 因潜空间仅 1,024 维、多样性 Recall 达 <strong>0.512</strong> 拉低了 FID，却受 <code>vq-f8</code> 限制（PSNR 23.1 dB）导致眼口局部发糊。</div>
+              </div>
+              <div class="card card-teal card-lift has-stamp" style="padding:10px 42px 10px 14px;gap:4px;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
+                <div class="c-title" style="font-size:20px;color:var(--p2);">③ 五维评测体系交叉印证</div>
+                <div class="c-body" style="font-size:17px;">单一 FID 存在盲区，因此我们联合 <strong>FID + KID + Precision + Recall + 目视检查</strong>，且实测像素版 Precision 仅 <strong>0.608</strong> 拖累全局分布。</div>
+              </div>
+            </div>
+
+            <div id="p3-pane-rigor" class="card card-blue flex-grow" style="gap:7px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">3 种子统计审计（Seeds 42/123/819）与同口径 DPM-Solver++ 反超实证</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp7_rigor_and_ftgan_shift.png" alt="3 种子统计审计与 LDM-8 vs LDM-4 同口径 DPM++ 对比">
+              </div>
+              <div class="card card-tint-good has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>实证结论：</strong>同口径换用 DPM-Solver++ 后，LDM-8 触及 <code>vq-f8</code> 解码地板卡死在 <strong>16.51</strong>；LDM-4 叠加改进全线降至 <strong>14.63 / 14.11</strong>，画质与指标双优。
+                </div>
+              </div>
+            </div>
+
+            <div id="p3-pane-visual" class="card card-teal flex-grow" style="display:none;gap:7px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">四列样本人眼细节对比：观察瞳孔高光、牙齿轮廓与皮肤质感</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="四列人脸视觉质量对比">
+              </div>
+              <div class="card card-tint-amber has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>观察要点：</strong>Pixel@60k 仍有局部噪点与畸变拉高 FID（30.71）；LDM-8 局部五官存在轻微涂抹；LDM-4 主线兼具高锐度与低 FID。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P04 · 回收第 2 棒悬念：KL-f4 vs VQ-f4 反转真相（Table 8）            -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="4" data-chapter="2" data-zigzag="lilac" data-title="KL-f4 vs VQ-f4 反转真相（Table 8）"
+          data-notes="【建议时长 1.3 min】这一页正式回收第 2 棒邱千柔留下的悬念：既然第一阶段实测里，kl-f4 的重建 R-FID（3.61）明显优于 vq-f4（5.82），为什么原论文和我们主线都选择 vq-f4？我们专门用完全相同的 64.64M U-Net 和 60k 步补做了 KL-f4 与 VQ-f4 的控制变量对照。结果出现了清晰的排名反转：一阶段落后的 VQ-f4，进入第二阶段扩散后在 DDIM-50 以及 DPM-Solver++ 20/50/100 步全部指标上全面反超 KL-f4（例如 DPM-50s 为 15.95 vs 17.39）。原因在于 VQ 的离散码本把潜空间规整在一个紧致、有界的流形里，扩散模型做分数估计更容易；而 KL 连续高斯后验存在重尾与方差波动，第二阶段建模难度更高。这也直接复现并印证了原论文 Table 8 的结论。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">一、基准复现 · 3/3</span></div>
+              <h2 class="s-title">回收第 2 棒悬念：KL-f4 vs VQ-f4 阶段反转真相</h2>
+            </div>
+            <div class="s-head-right">
+              <span class="k-badge kb-purple">复现原论文 Table 8 · 64.6M 严格对照</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.12fr 0.88fr;">
+              <!-- Left: Native Floral-Themed SVG Bar Chart -->
+              <div class="card card-purple" style="gap:8px;padding:11px 15px;">
+                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                <div class="c-title" style="font-size:20.5px;padding-right:34px;">Stage 1 领先 vs Stage 2 全面反超（FID@3k ↓）</div>
+                <div class="svg-wrap" style="flex:1;min-height:0;padding:6px;">
+                  <svg viewBox="0 0 740 430" aria-label="KL-f4 vs VQ-f4 Stage 1 与 Stage 2 对比柱状图">
+                    <!-- Legend -->
+                    <rect x="372" y="10" width="166" height="32" rx="8" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="1.6"/>
+                    <text x="455" y="31" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-purple-stroke)">KL-f4 (连续高斯)</text>
+                    <rect x="550" y="10" width="174" height="32" rx="8" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="1.6"/>
+                    <text x="637" y="31" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-blue-stroke)">VQ-f4 (离散码本)</text>
+
+                    <!-- Y Grid (0..25 -> y=365..65, scale = 12px per unit) -->
+                    <g stroke="var(--svg-border)" stroke-width="1">
+                      <line x1="62" y1="365" x2="722" y2="365" stroke="var(--svg-text-2)" stroke-width="1.8"/>
+                      <line x1="62" y1="305" x2="722" y2="305" stroke-dasharray="4 4"/>
+                      <line x1="62" y1="245" x2="722" y2="245" stroke-dasharray="4 4"/>
+                      <line x1="62" y1="185" x2="722" y2="185" stroke-dasharray="4 4"/>
+                      <line x1="62" y1="125" x2="722" y2="125" stroke-dasharray="4 4"/>
+                      <line x1="62" y1="65"  x2="722" y2="65"  stroke-dasharray="4 4"/>
+                    </g>
+                    <line x1="62" y1="55" x2="62" y2="365" stroke="var(--svg-text-2)" stroke-width="1.8"/>
+
+                    <!-- Y Labels -->
+                    <g font-size="15.5" fill="var(--svg-text-3)" font-family="var(--font-display)" text-anchor="end">
+                      <text x="52" y="370">0</text>
+                      <text x="52" y="310">5</text>
+                      <text x="52" y="250">10</text>
+                      <text x="52" y="190">15</text>
+                      <text x="52" y="130">20</text>
+                      <text x="52" y="70">25</text>
+                    </g>
+
+                    <!-- Divider between Stage 1 and Stage 2 -->
+                    <line x1="204" y1="56" x2="204" y2="365" stroke="var(--svg-amber-stroke)" stroke-width="2" stroke-dasharray="6 5"/>
+                    <rect x="74" y="62" width="118" height="28" rx="7" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="1.3"/>
+                    <text x="133" y="81" text-anchor="middle" font-size="15" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">Stage 1: KL 胜</text>
+                    <rect x="218" y="62" width="232" height="28" rx="7" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="1.3"/>
+                    <text x="334" y="81" text-anchor="middle" font-size="15" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">Stage 2: VQ-f4 全线反超</text>
+
+                    <!-- Group 1: Stage 1 R-FID (3.61 vs 5.82) -->
+                    <rect x="86" y="321.7" width="42" height="43.3" rx="5" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
+                    <text x="107" y="314" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">3.61</text>
+                    <rect x="134" y="295.2" width="42" height="69.8" rx="5" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                    <text x="155" y="287" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">5.82</text>
+                    <text x="131" y="392" text-anchor="middle" font-size="16" font-family="var(--font-display)" fill="var(--svg-text-1)">Stage 1</text>
+                    <text x="131" y="413" text-anchor="middle" font-size="15" fill="var(--svg-text-3)">重建 R-FID</text>
+
+                    <!-- Group 2: DDIM-50 (19.48 vs 17.84) -->
+                    <rect x="228" y="131.2" width="42" height="233.8" rx="5" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
+                    <text x="249" y="123" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">19.48</text>
+                    <rect x="276" y="150.9" width="42" height="214.1" rx="5" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                    <text x="297" y="143" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">17.84</text>
+                    <text x="273" y="392" text-anchor="middle" font-size="16" font-family="var(--font-display)" fill="var(--svg-text-1)">DDIM-50</text>
+                    <text x="273" y="413" text-anchor="middle" font-size="15" fill="var(--svg-text-3)">60k 终评</text>
+
+                    <!-- Group 3: DPM++ 20s (18.99 vs 17.15) -->
+                    <rect x="358" y="137.1" width="42" height="227.9" rx="5" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
+                    <text x="379" y="129" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">18.99</text>
+                    <rect x="406" y="159.2" width="42" height="205.8" rx="5" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                    <text x="427" y="151" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">17.15</text>
+                    <text x="403" y="392" text-anchor="middle" font-size="16" font-family="var(--font-display)" fill="var(--svg-text-1)">DPM++ 20s</text>
+                    <text x="403" y="413" text-anchor="middle" font-size="15" fill="var(--svg-text-3)">少步采样</text>
+
+                    <!-- Group 4: DPM++ 50s (17.39 vs 15.95) -->
+                    <rect x="488" y="156.3" width="42" height="208.7" rx="5" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
+                    <text x="509" y="148" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">17.39</text>
+                    <rect x="536" y="173.6" width="42" height="191.4" rx="5" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                    <text x="557" y="165" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">15.95</text>
+                    <text x="533" y="392" text-anchor="middle" font-size="16" font-family="var(--font-display)" fill="var(--svg-text-1)">DPM++ 50s</text>
+                    <text x="533" y="413" text-anchor="middle" font-size="15" fill="var(--svg-text-3)">高阶求解</text>
+
+                    <!-- Group 5: DPM++ 100s (18.18 vs 15.83) -->
+                    <rect x="618" y="146.8" width="42" height="218.2" rx="5" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
+                    <text x="639" y="139" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">18.18</text>
+                    <rect x="666" y="175.0" width="42" height="190.0" rx="5" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                    <text x="687" y="167" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">15.83</text>
+                    <text x="663" y="392" text-anchor="middle" font-size="16" font-family="var(--font-display)" fill="var(--svg-text-1)">DPM++ 100s</text>
+                    <text x="663" y="413" text-anchor="middle" font-size="15" fill="var(--svg-text-3)">收敛极限</text>
+                  </svg>
+                </div>
+                <div class="card card-tint-purple has-stamp" style="padding:8px 44px 8px 13px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                  <div class="c-body" style="font-size:17px;">
+                    <strong>结论：</strong>相同 64.64M U-Net 与 60k 步下，<code>vq-f4</code> 在全部第二阶段评测中领先 <code>kl-f4</code> <strong>1.44 – 2.35 FID</strong>，直接印证原论文 Table 8。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Mechanism + Real Sample Grids -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-blue card-lift" style="gap:7px;flex-shrink:0;padding:11px 15px;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么会出现第一、二阶段排名反转？</div>
+                  <ul class="c-list" style="font-size:17.2px;gap:6px;">
+                    <li><strong>VQ-f4（离散码本）：</strong>8,192 个码字将潜空间规整为紧致有界流形，降低第二阶段扩散 U-Net 拟合难度。</li>
+                    <li><strong>KL-f4（连续高斯）：</strong>虽在第一阶段重建上限更高，但连续分布重尾更宽（<code>sf=0.1656</code>），生成时偶发局部伪影。</li>
+                    <li><strong>主线拍板：</strong>锁定 <code>vq-f4</code> 为无条件与文生图的统一潜空间底座。</li>
+                  </ul>
+                </div>
+
+                <div class="card card-teal flex-grow" style="gap:7px;padding:10px 14px;">
+                  <div class="c-title" style="font-size:19.5px;">同 60k 步生成样本对比（KL-f4 vs VQ-f4）</div>
+                  <div class="grid-2 flex-grow" style="gap:10px;">
+                    <div class="step-pane" style="padding:6px 8px;">
+                      <div class="step-pane-head" style="color:var(--p3);">KL-f4 · DPM++ 20s (FID 18.99)</div>
+                      <div class="chart-frame"><img src="../../ldm-project/outputs/ov_job5_ldm4_klf4/samples/final_dpm20_official_grid16.png" alt="KL-f4 60k 步生成 16 宫格"></div>
+                    </div>
+                    <div class="step-pane" style="padding:6px 8px;">
+                      <div class="step-pane-head" style="color:var(--p1);">VQ-f4 · 60k 步 (FID 17.69)</div>
+                      <div class="chart-frame"><img src="../../ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_060000_grid16.png" alt="VQ-f4 60k 步生成 16 宫格"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P05 · 改进一（训练端）：Min-SNR-γ 损失加权                         -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="5" data-chapter="5" data-zigzag="mint" data-title="改进一：Min-SNR-5 训练损失加权"
+          data-notes="【建议时长 1.5 min】接下来进入全链路三项原位改进，严格紧扣原论文第 5 节的局限与第 1 棒埋下的伏笔。第一项改进在训练端，直接呼应第 1 棒 P04 讲过的信噪比 SNR(t)。原论文 Eq. (2) 对 1000 个时间步一视同仁全给权重 1，但低噪声步（高 SNR）梯度偏大，会干扰高噪声步（低 SNR）学习全局脸型构图。我们引入 ICCV 2023 的 Min-SNR-5 加权，只改了 3 行代码，把高信噪比时间步的权重截断在 5/SNR(t)。结果非常干脆：零额外参数、零额外显存、训练时间反而略快（67.3 vs 68.0 分钟），在早期 5k 步就大幅领先 4.05 FID，40k 步领先 0.85，并且在 60k 终评的全部 3 颗随机种子（42、123、819）上全部稳定胜出，Precision 和 Recall 同步提升。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">二、三项改进 · 1/3</span></div>
+              <h2 class="s-title">改进一（训练端）：Min-SNR-$\gamma$ 时间步损失加权</h2>
+            </div>
+            <div class="s-head-right">
+              <span class="k-badge kb-amber">呼应第 1 棒 SNR(t) · 仅改 3 行代码 · 零额外开销</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:0.96fr 1.04fr;">
+              <!-- Left: Formula + 3-Line Code + Table -->
+              <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
+                <div class="card card-amber card-lift" style="gap:7px;padding:11px 15px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title" style="font-size:20px;padding-right:34px;">缓解跨时间步梯度冲突（ICCV 2023）</div>
+                  <div class="c-body" style="font-size:17px;">
+                    原论文 Eq. (2) 等权求和易使低噪细修步梯度压制高噪构图步；对 $\mathrm{SNR}(t)=\bar{\alpha}_t/(1-\bar{\alpha}_t)$ 截断加权（$\gamma=5$）：
+                  </div>
+                  <div class="math-box" style="padding:7px 10px;">
+                    $$w_t = \frac{\min(\mathrm{SNR}(t),\, 5)}{\mathrm{SNR}(t)}, \qquad \mathcal{L}_{\text{Min-SNR}} = \mathbb{E}\!\left[w_t \|\epsilon - \epsilon_\theta(z_t, t)\|_2^2\right]$$
+                  </div>
+                  <div class="code-box" style="padding:8px 12px;font-size:15.5px;line-height:1.42;"><span class="cm"># 仅增 3 行代码，零参数与显存开销</span>
+snr = alphas_cumprod[t] / (<span class="num">1.0</span> - alphas_cumprod[t])
+w_t = torch.<span class="fn">clamp</span>(snr, max=<span class="num">5.0</span>) / snr
+loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
+                </div>
+
+                <div class="card card-teal flex-grow" style="gap:6px;padding:10px 14px;">
+                  <div class="c-title" style="font-size:19.5px;">关键节点与 3 种子终评对照（DDIM-50）</div>
+                  <table class="s-table" style="font-size:16.8px;">
+                    <thead>
+                      <tr><th>评测节点</th><th>LDM-4 (Eq. 2)</th><th>+ Min-SNR-5</th><th>增益 ($\Delta$)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="hi"><td><strong>5k 步 (FID@1k)</strong></td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
+                      <tr><td>40k 步 (FID@1k)</td><td>26.27</td><td class="t-good">25.42</td><td class="t-good">-0.85</td></tr>
+                      <tr class="hi"><td><strong>60k 单评 (FID@3k)</strong></td><td>18.03</td><td class="t-good">17.69</td><td class="t-good">-0.34</td></tr>
+                      <tr><td><strong>60k 三种子均值</strong></td><td>18.29 ± 0.15</td><td class="t-good">17.96 ± 0.22</td><td class="t-good">3/3 种子胜出</td></tr>
+                      <tr><td>KID×10<sup>3</sup> / P / R</td><td>8.59 / 0.723 / 0.413</td><td class="t-good">8.15 / 0.728 / 0.422</td><td class="t-good">全指标占优</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Right: Convergence Curve -->
+              <div class="card card-blue" style="gap:8px;padding:11px 15px;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title" style="font-size:20.5px;padding-right:34px;">训练收敛加速曲线（完全一致超参与种子）</div>
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="LDM-4 vs +Min-SNR-5 训练收敛曲线">
+                </div>
+                <div class="card card-tint-amber has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                  <div class="c-body" style="font-size:17px;">
+                    <strong>结论：</strong>训练耗时 <strong>67.3 min</strong>（零开销），前期构图明显提速，后续均复用此权重。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P06 · 改进二（采样端 · 零重训）：DPM-Solver++ 少步加速               -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="6" data-chapter="5" data-zigzag="peach" data-title="改进二：DPM-Solver++ 少步加速"
+          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒 P05 介绍的 ODE 采样思想。我们直接加载刚才训好的同一个 LDM-4 + Min-SNR-5 权重，不花一秒钟重训，把采样器换成 NeurIPS 2022 的二阶多步指数积分器 DPM-Solver++，完整实测了 DDPM、DDIM 和 DPM-Solver++ 共 14 组步数配置。结果看帕累托图：DPM-Solver++ 20 步就能达到 17.17 的 FID、吞吐高达 122.8 张每秒（大批量可达 162.7 张每秒），比原论文常用的 DDIM-50 快 2.4 倍且画质更优，比像素版 DDIM-50 快 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。切换到固定种子 3×4 矩阵还能直观验证第 1 棒讲过的 SDE 与 ODE 区别：DDPM 每步重新注入随机噪声，四列长成四张不同的脸；DDIM 与 DPM-Solver++ 走确定性 ODE，四列稳定收敛到同一张脸，而且 10 步时 DDIM 还发糊，DPM-Solver++ 已经锐利清晰。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">二、三项改进 · 2/3</span></div>
+              <h2 class="s-title">改进二（采样端 · 零重训）：DPM-Solver++ 少步加速</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p6view="pareto">① 速度–质量帕累托</button>
+              <button class="seg-btn teal" data-p6view="matrix">② 固定种子 3×4 矩阵</button>
+              <button class="seg-btn purple" data-p6view="traj">③ 潜空间去噪轨迹</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:9px;">
+            <!-- Mode 1: Pareto + Summary Table -->
+            <div id="p6-pane-pareto" style="display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;">
+              <table class="s-table" style="flex-shrink:0;font-size:17px;">
+                <thead>
+                  <tr>
+                    <th>采样步数 (NFE)</th>
+                    <th>DDPM (FID@3k / 吞吐)</th>
+                    <th>DDIM 原论文 (FID@3k / 吞吐)</th>
+                    <th>DPM-Solver++ (FID@3k / 吞吐)</th>
+                    <th>加速与质量突破</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>10 步</strong></td>
+                    <td>56.03 / 161.9 img/s</td>
+                    <td>33.95 / 183.0 img/s</td>
+                    <td class="t-good">22.11 / 196.5 img/s</td>
+                    <td>10 步即追平 DDIM-20（22.85）</td>
+                  </tr>
+                  <tr class="hi">
+                    <td><strong>20 步 ✿</strong></td>
+                    <td>34.09 / 109.0 img/s</td>
+                    <td>22.85 / 110.7 img/s</td>
+                    <td class="t-good">17.17 / 122.8 img/s</td>
+                    <td><strong>比 DDIM-50 快 2.41× 且更优；比 Pixel 快 8.2×</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>50 步</strong></td>
+                    <td>21.95 / 50.2 img/s</td>
+                    <td>17.89 / 50.9 img/s</td>
+                    <td class="t-good">15.97 / 58.0 img/s</td>
+                    <td><strong>超越 DDIM-200（16.22）与 DDPM-250（16.33）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>100 步</strong></td>
+                    <td>19.04 / 26.5 img/s</td>
+                    <td>16.68 / 26.8 img/s</td>
+                    <td class="t-blue">15.81 / 30.8 img/s</td>
+                    <td>纯替换采样器下最优（14 组全表见附录 Q2）</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="card card-teal flex-grow" style="gap:6px;padding:9px 14px;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                <div class="c-title" style="font-size:19.5px;padding-right:34px;">14 组步数实测帕累托前沿（对应原论文 Fig. 7 · 同权重零重训）</div>
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png" alt="DDPM vs DDIM vs DPM-Solver++ 速度-质量帕累托前沿">
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Fixed-Seed 3x4 Matrix -->
+            <div id="p6-pane-matrix" class="grid-asym-l flex-grow" style="display:none;grid-template-columns:1.05fr 0.95fr;">
+              <div class="card card-blue" style="gap:8px;padding:10px 14px;">
+                <div class="c-title-row">
+                  <div class="c-title" style="font-size:20px;">固定初始噪声 3×4 对比矩阵</div>
+                  <div class="ctrl-row" id="p6-face-btns">
+                    <button class="seg-btn active" data-face="labeled">带标注总图</button>
+                    <button class="seg-btn" data-face="1">Face #1</button>
+                    <button class="seg-btn" data-face="2">Face #2</button>
+                    <button class="seg-btn" data-face="3">Face #3</button>
+                  </div>
+                </div>
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img id="p6-mat-img" src="../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_matrix_labeled.png" alt="固定种子 3x4 采样器对比矩阵">
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-amber card-lift" style="gap:8px;padding:12px 16px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">半线性 ODE 指数积分原理（NeurIPS 2022）</div>
+                  <ul class="c-list amber" style="font-size:17.6px;gap:7px;">
+                    <li><strong>DDIM 局限：</strong>等效于概率流 ODE 的一阶欧拉离散，步数减至 10 步时截断误差急剧增大，画面明显发灰模糊。</li>
+                    <li><strong>DPM-Solver++ 优势：</strong>解析精确积分反向 ODE 中的线性漂移项，仅对神经网络非线性项做二阶多步逼近，10–20 步即收敛锐利。</li>
+                  </ul>
+                </div>
+
+                <div class="card card-purple card-lift flex-grow" style="gap:8px;padding:12px 16px;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么 DDPM 四列“换了 4 张脸”？</div>
+                  <ul class="c-list purple" style="font-size:17.6px;gap:7px;">
+                    <li><strong>随机 SDE（DDPM）：</strong>每步逆向采样额外注入高斯噪声 $\sigma_t\epsilon$，步数不同导致随机轨迹分叉，终端人物完全改变。</li>
+                    <li><strong>确定性 ODE（DDIM / DPM++）：</strong>初始噪声 $z_T$ 唯一决定终态人脸，横向直接对齐同一人物的清晰度收敛速度。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 3: Denoising Trajectory -->
+            <div id="p6-pane-traj" class="card card-purple flex-grow" style="display:none;gap:8px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+              <div class="c-title" style="font-size:20.5px;padding-right:34px;">潜空间逆向去噪全轨迹（LDM-4 + vq-f4 解码器，DDIM-50）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_denoising_trajectory_labeled.png" alt="潜空间逆向去噪轨迹">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P07 · 改进三（解码端）：Decoder-only 微调与无混淆因果消融             -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="7" data-chapter="5" data-zigzag="lilac" data-title="改进三：解码器微调与无混淆消融"
+          data-notes="【建议时长 2.0 min】第三项改进在解码端，直击原论文第 5 节的第二个局限——第一阶段解码器重建能力构成画质天花板。官方 vq-f4 是在通用自然图 OpenImages 上训的，迁移到 128×128 人脸时存在域偏移。我们的关键巧思是：把 Encoder 和 8192 离散码本全部锁死不动，只微调 Decoder。因为潜空间分布 p(z) 一个字节都没变，前面训好的扩散 U-Net 零重训，新解码器直接热插拔即可生效。更值得分享的是我们自己做的一次严谨排错：最初我们对比 L1+0.15·VGG（PSNR 涨到 31.46 但 R-FID 退化到 6.30）和 L1+0.50·VGG+PatchGAN（Gen FID 降到 15.85），后来我们自己反思——这两组同时改了 VGG 权重和是否加 GAN，存在变量混淆！于是我们专门补跑了严格统一 0.50·VGG 加 Cosine 和 EMA 的无混淆 3 路对照。结果挖出了全场最有价值的因果结论：提高 VGG 感知权重是压低扩散生成 FID 的头号推手，无 GAN 对照版将无条件 DPM-50s 一举刷到全项目最低 14.11（Precision 0.745、Recall 0.500，精准对齐原论文 Table 1 的 0.72/0.49）；而加入 12 轮 PatchGAN 则让真实人脸重建 R-FID 平滑单调收敛至全场最低 5.38。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">二、三项改进 · 3/3</span></div>
+              <h2 class="s-title">改进三（解码端）：Decoder-only 微调与无混淆消融</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p7view="ablation">① 无混淆因果消融</button>
+              <button class="seg-btn teal" data-p7view="visual">② 同潜变量视觉配对</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:9px;">
+            <div class="grid-asym-r" style="grid-template-columns:0.84fr 1.16fr;flex-shrink:0;">
+              <div class="card card-teal card-lift" style="gap:5px;padding:10px 14px;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                <div class="c-title" style="font-size:19.5px;padding-right:34px;">冻结编码器与码本 · 损失分工</div>
+                <ul class="c-list teal" style="font-size:16.8px;gap:5px;">
+                  <li><strong>零重训原理：</strong>锁死 <code>Encoder + Codebook</code>，$p(z)$ 不变，仅微调解码器即插即用。</li>
+                  <li><strong>三类考官：</strong><code>L1</code> 保像素色号、<code>VGG</code> 保结构纹理、<code>PatchGAN</code> 强化高频细节。</li>
+                  <li><strong>因果排查：</strong>发现初版同时改动两项后，补做统一 <code>0.50·VGG</code> 无混淆对照。</li>
+                </ul>
+              </div>
+
+              <table class="s-table" style="font-size:16.6px;">
+                <thead>
+                  <tr>
+                    <th>解码器方案（同 3k 扩散潜变量）</th>
+                    <th>Val PSNR ↑</th>
+                    <th>Val R-FID ↓</th>
+                    <th>DPM-20s ↓</th>
+                    <th>DPM-50s ↓ (P / R)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>官方 <code>vq-f4</code> (OpenImages)</td>
+                    <td>29.53</td>
+                    <td>5.78</td>
+                    <td>16.94</td>
+                    <td>15.76 (0.718 / 0.468)</td>
+                  </tr>
+                  <tr>
+                    <td>初版低感知 (<code>L1 + 0.15·VGG</code>)</td>
+                    <td>31.46</td>
+                    <td class="t-bad">6.30 (退化)</td>
+                    <td>—</td>
+                    <td>L1 偏重导致高频平滑</td>
+                  </tr>
+                  <tr class="hi">
+                    <td><strong>无混淆 No-GAN (<code>L1 + 0.50·VGG</code>)</strong></td>
+                    <td class="t-good">31.15</td>
+                    <td>5.62</td>
+                    <td class="t-good">15.51 (-1.43)</td>
+                    <td class="t-good">14.11 (0.745 / 0.500)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>稳健 FT-GAN+ (<code>+0.05·GAN</code>, 12ep)</strong></td>
+                    <td>30.34</td>
+                    <td class="t-blue">5.38 (-0.40)</td>
+                    <td>15.99 (-0.95)</td>
+                    <td>14.96 (0.711 / 0.476)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- View 1: Unconfounded Ablation -->
+            <div id="p7-pane-ablation" class="card card-purple flex-grow" style="gap:6px;padding:9px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+              <div class="c-title" style="font-size:19.5px;padding-right:34px;">主动消除变量混淆后的 3 路严格对照（统一 0.50·VGG + Cosine + EMA）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp8_decoder_ablation_v2.png" alt="无混淆解码器微调因果消融图">
+              </div>
+              <div class="card card-tint-blue has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17px;">
+                  <strong>因果解耦发现：</strong>高权重 <code>0.50·VGG</code> 温和滤除扩散潜变量微量残差，达成全场最低生成 FID <strong>14.11</strong>（对齐 Table 1 <code>0.72/0.49</code>）；<code>PatchGAN</code> 使真实重建 R-FID 平滑降至最低 <strong>5.38</strong>。
+                </div>
+              </div>
+            </div>
+
+            <!-- View 2: Visual Comparison -->
+            <div id="p7-pane-visual" class="card card-teal flex-grow" style="display:none;gap:6px;padding:9px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+              <div class="c-title" style="font-size:19.5px;padding-right:34px;">验证集重建对比（左）与完全相同扩散潜变量的解码配对对比（右）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp4_decoder_visual_compare.png" alt="解码器微调重建与同潜变量生成视觉对比">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P08 · 文生图实战（Sec. 4.3.1）：CLIP Cross-Attention 与 CFG 引导     -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="8" data-chapter="8" data-zigzag="mint" data-title="文生图实战：CLIP 交叉注意力与 CFG"
+          data-notes="【建议时长 1.6 min】只做无条件生成的话，第 1 棒 Fig. 3 右侧最标志性的 Cross-Attention Q/K/V 条件机制还没有真正在实验里跑起来。所以我们用 CelebA-HQ 对应的 30,000 条英文属性描述和冻结的 CLIP ViT-B/32 文本编码器，在 vq-f4 潜空间里从零训练了一套 87.76M 参数的 Text-to-Face LDM-4（内嵌 11 层多头交叉注意力，10% 概率置空文本支持 CFG，纯训练显存仅 5.21 GB）。看 CFG 引导系数扫描：随着 s 从 1.0 增大到 7.5，文本对齐度 CLIP Score 一路攀升，但 FID 呈现教科书式的 U 形曲线——在 s=2.0 到达黄金甜点，FID 降至 14.20、甚至反超无条件基线，CLIP 达 26.81 超过真实图文参考 25.81；s 过大后画面过饱和失真。此外我们还测了 FT-GAN 解码器在不同 CFG 下的边界：域内 s=2.0 时继续提分（-0.42），而高引导 s=5.0 潜变量外推偏移后反而微升（+0.98），诚实刻画了领域微调的适用范围。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">三、文生图实证 · 1/2</span></div>
+              <h2 class="s-title">文生图实战（Sec. 4.3.1）：CLIP 交叉注意力与 CFG 引导</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p8view="curve">① CFG U 形曲线</button>
+              <button class="seg-btn teal" data-p8view="cfgvis">② 固定种子 CFG 演化</button>
+              <button class="seg-btn purple" data-p8view="wall">③ 8×4 自定义属性墙</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:9px;">
+            <!-- Mode 1: Config + Table + Curve -->
+            <div id="p8-pane-curve" style="display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;">
+              <div class="grid-asym-r" style="grid-template-columns:0.86fr 1.14fr;flex-shrink:0;">
+                <div class="card card-blue card-lift" style="gap:5px;padding:10px 14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title" style="font-size:19.5px;padding-right:34px;">模型与训练设定（呼应 Fig. 3）</div>
+                  <ul class="c-list" style="font-size:16.8px;gap:4px;">
+                    <li><strong>骨干架构：</strong>87.76M <code>UNet2DConditionModel</code>，内嵌 <strong>11 层</strong>交叉注意力。</li>
+                    <li><strong>文本编码：</strong>冻结 <code>CLIP ViT-B/32</code> + 30k CelebA-HQ 对齐英文描述。</li>
+                    <li><strong>训练开销：</strong>40k 步 · Min-SNR-5 · 10% CFG 丢弃 · 显存仅 <strong>5.21 GB</strong>。</li>
+                  </ul>
+                </div>
+
+                <table class="s-table" style="font-size:16.6px;">
+                  <thead>
+                    <tr>
+                      <th>CFG 强度 $s$</th>
+                      <th>Val FID@3k ↓</th>
+                      <th>CLIP Score ↑ (真图 25.81)</th>
+                      <th>解码器边界 (Orig → FT-GAN)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>s = 1.0</code></td><td>14.47</td><td>25.37</td><td>无条件引导，文本响应偏弱</td></tr>
+                    <tr class="hi"><td><strong><code>s = 2.0</code> ✿</strong></td><td class="t-good">14.20</td><td class="t-good">26.81</td><td class="t-good">14.61 → 14.19 (-0.42 域内增益)</td></tr>
+                    <tr><td><code>s = 3.0</code></td><td>16.20</td><td>27.44</td><td>16.17 → 16.18 (基本持平)</td></tr>
+                    <tr><td><code>s = 5.0</code></td><td>21.45</td><td>28.08</td><td class="t-bad">20.40 → 21.38 (+0.98 外推边界)</td></tr>
+                    <tr><td><code>s = 7.5</code></td><td class="t-bad">27.70</td><td>28.36</td><td>高引导过饱和，多样性收窄</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card card-purple flex-grow" style="gap:6px;padding:9px 14px;">
+                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                <div class="c-title" style="font-size:19.5px;padding-right:34px;">Val 3,000 条真实描述上的 CFG 分布质量与文本对齐权衡（DPM++ 25 步）</div>
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp6_t2i_cfg_curve.png" alt="Text-to-Face CFG 强度扫描曲线">
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Fixed-Seed CFG Visual -->
+            <div id="p8-pane-cfgvis" class="grid-asym-l flex-grow" style="display:none;grid-template-columns:1.15fr 0.85fr;">
+              <div class="card card-blue" style="gap:8px;padding:10px 14px;">
+                <div class="c-title" style="font-size:20px;">固定初始噪声下 CFG $s=1.0 \to 7.5$ 渐进效果</div>
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp6_t2i_cfg_visual.png" alt="固定种子 CFG 视觉演进矩阵">
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-amber card-lift" style="gap:7px;padding:12px 16px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title" style="font-size:20px;padding-right:34px;">视觉变化三阶段规律</div>
+                  <ul class="c-list amber" style="font-size:17.5px;gap:7px;">
+                    <li><strong>$s=1.0$（无放大）：</strong>人脸自然，但“红唇 / 墨镜 / 黑帽”等细粒度词条偶有遗漏。</li>
+                    <li><strong>$s=2.0\sim 3.0$（甜点区）：</strong>所有目标属性精准浮现，肤色光照保持自然摄影质感。</li>
+                    <li><strong>$s=5.0\sim 7.5$（过外推）：</strong>对比度与色彩饱和度过冲，潜变量偏离真实人脸流形。</li>
+                  </ul>
+                </div>
+                <div class="card card-tint-purple card-lift has-stamp flex-grow" style="padding:12px 44px 12px 16px;gap:6px;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title" style="font-size:19.5px;color:var(--p3);">解码器领域微调的 OOD 边界</div>
+                  <div class="c-body" style="font-size:17.2px;">
+                    当 $s=2.0$ 时生成潜变量贴近真实人脸流形，<code>FT-GAN</code> 继续改善 FID（<code>14.61 → 14.19</code>）；而 $s=5.0$ 时 CFG 强外推使潜变量走出训练分布，说明领域微调并非万能，必须与合理引导强度配合。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 3: 8x4 Custom Prompt Showcase -->
+            <div id="p8-pane-wall" class="grid-asym-r flex-grow" style="display:none;grid-template-columns:0.86fr 1.14fr;">
+              <div class="card card-purple" style="gap:6px;padding:10px 14px;">
+                <div class="c-title" style="font-size:19.5px;">8 组自定义组合描述 × 4 种子</div>
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp6_t2i_custom_prompts.png" alt="8 组自定义文本提示生成人脸墙">
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-teal card-lift" style="gap:7px;padding:12px 16px;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">组合属性可控性实测（平均 CLIP = 30.12）</div>
+                  <ul class="c-list teal" style="font-size:17.5px;gap:6px;">
+                    <li><strong>多属性并发响应：</strong>“金发 + 微笑 + 红唇”“黑色墨镜 + 深色西装”“浓密胡须 + 眼镜”均能稳定同时呈现。</li>
+                    <li><strong>随机种子多样性：</strong>同一描述下 4 颗种子自动变化年龄、发型、光照与背景，没有陷入模板记忆。</li>
+                    <li><strong>风格与配饰泛化：</strong>白底棚拍、红毯耳环、黑帽夹克等组合词均能被 CLIP 编码器正确解析并注入。</li>
+                  </ul>
+                </div>
+                <div class="card card-tint-amber has-stamp" style="padding:10px 44px 10px 16px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-body" style="font-size:17.2px;">
+                    <strong>承上启下：</strong>模型是如何知道“帽子画在头顶、胡须画在下巴、红唇画在嘴部”的？下一页我们直接打开 U-Net 内部的 Cross-Attention 权重矩阵。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P09 · Cross-Attention (Q, K, V) 词级空间热力图实证                   -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="9" data-chapter="8" data-zigzag="peach" data-title="Cross-Attention Q/K/V 词级热力图"
+          data-notes="【建议时长 1.6 min】这一页是我最喜欢的机理实证图。我们直接挂钩到 Text-to-Face LDM-4 内部的 80 层 16×16 交叉注意力层，把图像潜特征作为 Query，把 CLIP 文本词元作为 Key 和 Value。提取原始注意力后我们发现所有词都有轻微的脸部中心偏置，于是采用 DAAM 思路除以全部内容词的平均注意力图做相对归一化。归一化后的空间热力图非常震撼：第一行 blonde 高亮整片金发、glasses 紧扣镜框轮廓；第二行 beard 精准锁在下巴胡须、sunglasses 锁在双眼墨镜、suit 落在下方西装领口；第三行 hat 牢牢盖在头顶黑帽区域；第四行 lipstick 像画笔一样严丝合缝点亮嘴唇。这组真实实验图把论文 Fig. 3 里的 Q/K/V 跨模态路由彻底可视化了。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">三、文生图实证 · 2/2</span></div>
+              <h2 class="s-title">Cross-Attention (Q, K, V) 词级空间热力图实证</h2>
+            </div>
+            <div class="s-head-right">
+              <span class="k-badge kb-purple">80 层 16×16 真实注意力提取 · DAAM 相对均值归一化</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.02fr 0.98fr;">
+              <!-- Left: Huge Square Heatmap Matrix -->
+              <div class="card card-amber" style="gap:6px;padding:10px 12px;">
+                <div class="chart-frame" style="flex:1;min-height:0;padding:5px;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp6_t2i_cross_attn_heatmaps.png" alt="Cross-Attention Q/K/V 词级空间热力图">
+                </div>
+              </div>
+
+              <!-- Right: Formula + DAAM + 4 Row Highlights -->
+              <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
+                <div class="card card-purple card-lift" style="gap:6px;padding:10px 14px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title" style="font-size:19.8px;padding-right:34px;">空间 Query 查询文本 Key / Value 机制</div>
+                  <div class="math-box" style="padding:6px 10px;">
+                    $$\mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d}}\right) V, \qquad A_{\text{rel}}(w) = \frac{A(w)}{\bar{A}_{\text{content}}}$$
+                  </div>
+                  <div class="c-body" style="font-size:16.8px;">
+                    图像潜特征作 $Q$、CLIP 词元作 $K,V$；除以全部内容词均值 $\bar{A}_{\text{content}}$ 消除中心偏置，凸显单字专属空间响应。
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr;gap:7px;flex:1;min-height:0;align-content:start;" id="p9-attr-list">
+                  <div class="attr-card active" data-row="1">
+                    <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
+                    <div class="attr-card-title" style="color:var(--p1);">Row 1 · “Blonde woman, glasses, smiling”</div>
+                    <div class="attr-card-desc"><code>blonde</code> 沿两侧发丝点亮；<code>glasses</code> 贴合镜框；<code>smiling</code> 聚焦嘴角与苹果肌。</div>
+                  </div>
+                  <div class="attr-card" data-row="2">
+                    <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                    <div class="attr-card-title" style="color:var(--amber);">Row 2 · “Bearded man, sunglasses, black suit”</div>
+                    <div class="attr-card-desc"><code>beard</code> 锁死下巴胡须；<code>sunglasses</code> 覆盖眼部；<code>suit</code> 精准下沉至衣领肩部。</div>
+                  </div>
+                  <div class="attr-card" data-row="3">
+                    <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                    <div class="attr-card-title" style="color:var(--p2);">Row 3 · “Young man, black hat, smiling”</div>
+                    <div class="attr-card-desc"><code>hat</code> 紧扣头顶与宽大帽檐；<code>man</code> 与 <code>smiling</code> 清晰分离至面部与唇部区域。</div>
+                  </div>
+                  <div class="attr-card" data-row="4">
+                    <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="" style="width:20px;height:20px;">
+                    <div class="attr-card-title" style="color:var(--p3);">Row 4 · “Woman, red hair, red lipstick, smiling”</div>
+                    <div class="attr-card-desc"><code>red</code> 同步激活红发边缘；<code>lipstick</code> 高度集中于双唇轮廓，空间定位一目了然。</div>
+                  </div>
+                </div>
+                <div class="card card-tint-good has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                  <div class="c-body" style="font-size:17px;">
+                    <strong>机理验证：</strong>文本词元经 <code>Q / K, V</code> 精确路由至对应局部像素，而非全局平均混合。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P10 · 端到端总路线、前沿演进与开启 Q&A                              -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="10" data-chapter="10" data-zigzag="lilac" data-title="端到端总结、前沿演进与 Q&A"
+          data-notes="【建议时长 1.5 min】最后用一页收束全组 30 分钟汇报。上方阶梯图与核心指标完整串联了我们的端到端收益：在参数严格对齐 ~65M 的前提下，从像素版 Pixel-DDPM（30.71）迁入潜空间 LDM-4（18.03），再叠加训练端 Min-SNR-5、采样端 DPM-Solver++ 与解码端无混淆微调，无条件生成 FID 一路降至 14.11（相对下降 54.1%），Precision/Recall 达到 0.745/0.500 对齐原论文 Table 1，训练提速 3 倍、显存省 4 倍、采样提速 8.2 倍以上；文生图拓展同样验证了 CLIP Cross-Attention 词级精准路由（FID 14.20）。往前沿看，LDM 确立的「感知压缩 + 潜空间扩散」范式直接催生了 SDXL，并进一步演进为以 Transformer 替换 U-Net、以流匹配替换 DDPM 的 DiT、SD3、FLUX 与视频模型 Sora。我们的汇报到此结束，欢迎老师和同学提问，附录中还准备了潜空间 SLERP/SDEdit 演示与 14 组采样器完整细表随时备查！">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-rose">总结 · 端到端成果与演进</span></div>
+              <h2 class="s-title">全链路总收益、前沿演进与开启 Q&amp;A</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn" onclick="goSlide(11)">附录 Q1 · SLERP &amp; 编辑</button>
+              <button class="seg-btn teal" onclick="goSlide(12)">附录 Q2 · 全量指标细表</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:9px;">
+            <!-- Top Row: Roadmap Chart + 4 KPI Cards -->
+            <div class="grid-asym-l" style="grid-template-columns:1.32fr 0.68fr;flex:1.06;min-height:0;">
+              <div class="card card-good" style="gap:5px;padding:9px 12px;">
+                <div class="chart-frame" style="flex:1;min-height:0;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp5_end_to_end_summary.png" alt="Pixel-DDPM 到最终版 LDM-4 端到端累计收益图">
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;min-height:0;">
+                <div class="kpi-pill-card" style="border-top:4px solid var(--top-good);background:var(--good-soft);">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                  <div class="kpi-lbl">无条件最优 FID@3k</div>
+                  <div class="kpi-val" style="color:var(--good);">30.71 → 14.11</div>
+                  <div class="kpi-sub">净降 54.1% · P=0.745 R=0.500</div>
+                </div>
+                <div class="kpi-pill-card" style="border-top:4px solid var(--top-p1);background:var(--p1-soft);">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
+                  <div class="kpi-lbl">训练与显存效率</div>
+                  <div class="kpi-val" style="color:var(--p1);">3.0× 快 · 4.0× 省</div>
+                  <div class="kpi-sub">201→67m · 16.8→4.2 GB</div>
+                </div>
+                <div class="kpi-pill-card" style="border-top:4px solid var(--top-amber);background:var(--amber-soft);">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                  <div class="kpi-lbl">零重训采样吞吐</div>
+                  <div class="kpi-val" style="color:var(--amber);">8.2× – 10.8×</div>
+                  <div class="kpi-sub">15 → 123–163 img/s</div>
+                </div>
+                <div class="kpi-pill-card" style="border-top:4px solid var(--top-p3);background:var(--p3-soft);">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="" style="width:20px;height:20px;">
+                  <div class="kpi-lbl">文生图 (CFG 2.0)</div>
+                  <div class="kpi-val" style="color:var(--p3);">FID 14.20</div>
+                  <div class="kpi-sub">CLIP 26.81 · 词级热图精准</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Row: 3 Medallion Bookend Cards -->
+            <div class="grid-3" style="flex:0.90;min-height:0;gap:12px;">
+              <div class="card card-blue card-lift has-medallion" style="gap:6px;padding:22px 15px 10px;">
+                <div class="toc-medallion" style="border-color:var(--p1-bd);"><img src="./assets/floral/flower_sky.png" alt=""></div>
+                <div class="c-title" style="font-size:19.6px;text-align:center;">基准复现与选型印证</div>
+                <ul class="c-list" style="font-size:16.6px;gap:4px;">
+                  <li>严格对齐 65M 参数，复现 Fig. 6/17 算力红利。</li>
+                  <li>辨析 FID 与人眼分歧，证实 Table 8 阶段反转。</li>
+                </ul>
+                <div class="card card-tint-blue" style="padding:6px 11px;margin-top:auto;">
+                  <div class="c-body" style="font-size:16.5px;"><strong>带走一句：</strong><code>vq-f4</code> 兼顾画质上限与潜流形规整。</div>
+                </div>
+              </div>
+              <div class="card card-teal card-lift has-medallion" style="gap:6px;padding:22px 15px 10px;">
+                <div class="toc-medallion" style="border-color:var(--p2-bd);"><img src="./assets/floral/flower_mint.png" alt=""></div>
+                <div class="c-title" style="font-size:19.6px;text-align:center;">原位改进与因果排查</div>
+                <ul class="c-list teal" style="font-size:16.6px;gap:4px;">
+                  <li>训练 / 采样 / 解码三端协同，兼顾速度与锐度。</li>
+                  <li>主动消除混淆，拆分感知权重与 GAN 适用边界。</li>
+                </ul>
+                <div class="card card-tint-teal" style="padding:6px 11px;margin-top:auto;">
+                  <div class="c-body" style="font-size:16.5px;"><strong>带走一句：</strong><code>0.50·VGG</code> 创 <strong>14.11</strong>，<code>FT-GAN+</code> 创 <strong>5.38</strong>。</div>
+                </div>
+              </div>
+              <div class="card card-purple card-lift has-medallion" style="gap:6px;padding:22px 15px 10px;">
+                <div class="toc-medallion" style="border-color:var(--p3-bd);"><img src="./assets/floral/flower_lilac.png" alt=""></div>
+                <div class="c-title" style="font-size:19.6px;text-align:center;">文生图与前沿演进</div>
+                <ul class="c-list purple" style="font-size:16.6px;gap:4px;">
+                  <li>CLIP 交叉注意力词级热图精准定位五官配饰。</li>
+                  <li><strong>LDM → SDXL → DiT / SD3 / FLUX / Sora</strong>。</li>
+                </ul>
+                <div class="card card-tint-purple" style="padding:6px 11px;margin-top:auto;">
+                  <div class="c-body" style="font-size:16.5px;"><strong>带走一句：</strong>潜空间扩散范式延续至今，骨干升级至 DiT。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Closing Q&A Banner -->
+            <div class="card card-tint-amber" style="padding:10px 20px;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0;">
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <div style="font-family:var(--font-display);font-size:17px;color:var(--amber);">THANK YOU · 全组三棒汇报完毕</div>
+                <div style="font-family:var(--font-display);font-size:22.5px;color:var(--text-1);line-height:1.22;">欢迎老师与各位同学提问交流（10 分钟 Q&amp;A 讨论环节）</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                <img src="./assets/floral/daisy_rainbow.png" alt="" class="anim-spin" style="width:36px;height:36px;object-fit:contain;">
+                <span class="k-badge kb-amber" style="font-size:17.5px;padding:6px 15px;">进入 Q&amp;A</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P11 · [附录 Q1] 潜空间几何演示：ODE SLERP 与零样本 SDEdit           -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="11" data-chapter="10" data-zigzag="mint" data-title="附录 Q1：潜空间 SLERP 与零样本编辑"
+          data-notes="【Q&A 备查页】若老师或同学追问「LDM 潜空间本身是否平滑连续」或「文生图模型能否直接改真图」，直接切到此页展示两项零训练演示：第一，像素空间线性插值会产生双眼镜重影，而我们在 LDM-4 初始噪声球面做 SLERP 经确定性 ODE 逆向解码，3 组跨眼镜、表情与性别的配对均呈现平滑自然的语义变形；第二，直接复用 Text-to-Face LDM-4（零编辑样本训练），对真实人脸加噪至不同强度 t0 再按文本去噪，直观呈现身份忠实度与文本可编辑性的连续权衡。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">附录 · Q1/2</span></div>
+              <h2 class="s-title">潜空间几何连续性：ODE SLERP 与零样本 SDEdit 编辑</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p11view="slerp">① 像素混合 vs 潜空间 SLERP</button>
+              <button class="seg-btn purple" data-p11view="sdedit">② 零样本 SDEdit 文本编辑</button>
+            </div>
+          </div>
+
+          <div class="s-body" style="gap:9px;">
+            <div id="p11-pane-slerp" class="card card-blue flex-grow" style="gap:8px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">像素线性混合重影（顶行）vs 潜空间确定性 ODE 球面插值（下三行）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp7_latent_slerp.png" alt="像素线性混合与潜空间 ODE SLERP 人脸插值对比">
+              </div>
+              <div class="card card-tint-blue has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>几何直觉：</strong>像素空间加权只做透明叠影；潜空间球面插值（SLERP）沿数据流形行走，眼镜、发型、神态与性别均平滑过渡。
+                </div>
+              </div>
+            </div>
+
+            <div id="p11-pane-sdedit" class="card card-purple flex-grow" style="display:none;gap:8px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">复用文生图 LDM-4 实现零样本 SDEdit 编辑（无需任何编辑对训练）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp7_sdedit_editing.png" alt="零样本 SDEdit 强度旋钮与文本编辑演示">
+              </div>
+              <div class="card card-tint-purple has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>编辑权衡：</strong>加噪比例 $t_0$ 越小越保留原人脸身份，$t_0$ 越大越服从新文本属性；$t_0=0.60$ 可直接完成戴墨镜、金发、胡须与黑帽编辑。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P12 · [附录 Q2] 全量 14 组采样器与 3 种子统计审计细表                -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="12" data-chapter="10" data-zigzag="peach" data-title="附录 Q2：全量采样器与 3 种子细表"
+          data-notes="【Q&A 备查页】答辩时若被问到任意一组采样步数、3 颗随机种子的方差、KID、Precision/Recall 或解码器跨采样器平移幅度，直接打开本页核对全部精确数值。左表完整列出 14 组采样器与 FT-GAN 平移量；右表给出 4 套主模型的 3 种子均值±标准差及与原论文 Table 1 的对齐关系。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">附录 · Q2/2</span></div>
+              <h2 class="s-title">全量 14 组采样器、3 种子统计与解码器平移细表</h2>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.06fr 0.94fr;">
+              <!-- Left: 14-Config Sampler + FT-GAN Shift Table -->
+              <div class="card card-blue" style="gap:8px;padding:11px 14px;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title" style="font-size:19.8px;padding-right:34px;">LDM-4 (+Min-SNR-5) 采样器全量评测（3,000 样本）</div>
+                <table class="s-table" style="font-size:16.5px;">
+                  <thead>
+                    <tr>
+                      <th>步数</th>
+                      <th>DDPM</th>
+                      <th>DDIM</th>
+                      <th>DPM++ 原解码</th>
+                      <th>+ FT-GAN 平移</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>10 步</td><td>56.03</td><td>33.95</td><td>22.11</td><td class="t-good">20.43 (-1.67)</td></tr>
+                    <tr class="hi"><td><strong>20 步</strong></td><td>34.09</td><td>22.85</td><td>17.15</td><td class="t-good">16.00 (-1.15)</td></tr>
+                    <tr class="hi"><td><strong>50 步</strong></td><td>21.95</td><td>17.84</td><td>15.95</td><td class="t-good">14.75 (-1.21)</td></tr>
+                    <tr><td><strong>100 步</strong></td><td>19.04</td><td>16.68</td><td>15.83</td><td class="t-good">14.63 (-1.20)</td></tr>
+                    <tr><td>200/250</td><td>16.33 (250s)</td><td>16.22 (200s)</td><td>—</td><td>—</td></tr>
+                  </tbody>
+                </table>
+                <div class="c-title" style="font-size:19px;margin-top:4px;">文生图配对解码器 OOD 边界检查（DPM++ 25 步）</div>
+                <table class="s-table" style="font-size:16.2px;">
+                  <thead>
+                    <tr><th>CFG $s$</th><th>原解码 FID / CLIP</th><th>FT-GAN FID / CLIP</th><th>FID 差值</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hi"><td><strong>2.0</strong></td><td>14.61 / 27.29</td><td class="t-good">14.19 / 26.81</td><td class="t-good">-0.42</td></tr>
+                    <tr><td>3.0</td><td>16.17 / 27.88</td><td>16.18 / 27.44</td><td>+0.02</td></tr>
+                    <tr><td>5.0</td><td>20.40 / 28.44</td><td class="t-bad">21.38 / 28.07</td><td class="t-bad">+0.98</td></tr>
+                  </tbody>
+                </table>
+                <div class="card card-tint-good has-stamp" style="padding:7px 44px 7px 13px;margin-top:auto;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                  <div class="c-body" style="font-size:16.6px;">
+                    <strong>一致增益：</strong>无条件 DDIM-50 亦从 <code>17.84 → 16.14 (-1.70)</code>；无混淆 <code>0.50·VGG</code> 在 DPM-50s 达 <strong>14.11</strong>（KID 4.03）。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: 3-Seed Audit + LDM Table 1 Reference -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-amber" style="gap:7px;padding:11px 14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title" style="font-size:19.8px;padding-right:34px;">3 种子 DDIM-50 统计审计（Seeds 42, 123, 819）</div>
+                  <table class="s-table" style="font-size:16.5px;">
+                    <thead>
+                      <tr><th>模型</th><th>FID@3k 均值±标差</th><th>KID×10<sup>3</sup></th><th>P / R</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Pixel-DDPM</td><td>33.20 ± 0.18</td><td>20.77</td><td>0.608 / 0.438</td></tr>
+                      <tr><td>LDM-4</td><td>18.29 ± 0.15</td><td>8.59</td><td>0.723 / 0.413</td></tr>
+                      <tr class="hi"><td><strong>LDM-4 + Min-SNR</strong></td><td class="t-good">17.96 ± 0.22</td><td class="t-good">8.15</td><td class="t-good">0.728 / 0.422</td></tr>
+                      <tr><td>LDM-8 (vq-f8)</td><td>16.58 ± 0.15</td><td>5.97</td><td>0.716 / 0.512</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="card card-purple flex-grow" style="gap:7px;padding:11px 14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title" style="font-size:19.5px;padding-right:34px;">与原论文 CelebA-HQ 指标口径对照</div>
+                  <ul class="c-list purple" style="font-size:16.8px;gap:5px;">
+                    <li><strong>原论文 Table 1 (256<sup>2</sup>, 274M, 50k 样本)：</strong>Precision <code>0.72</code> · Recall <code>0.49</code>。</li>
+                    <li><strong>本组最终版 (128<sup>2</sup>, 64.6M, 3k 样本)：</strong>Precision <strong><code>0.745</code></strong> · Recall <strong><code>0.500</code></strong>（DPM-50s + <code>0.50·VGG</code>，FID <strong>14.11</strong>）。</li>
+                    <li><strong>口径声明：</strong>本组 <code>Pixel-DDPM</code> 3 种子审计为 BF16 权重重载评测（33.20），训练终评 FP32 EMA 为 30.71。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Organic Floral Dotted Hairline & Scalloped Page Pill -->
+      <div class="floral-footer" aria-hidden="true">
+        <div class="ff-dots"></div>
+        <div class="ff-page-pill">
+          <img src="./assets/floral/flower_peach.png" alt="">
+          <span id="sg-page-num">1</span>
+        </div>
+        <div class="ff-dots"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPEAKER NOTES DRAWER (N) -->
+<aside class="notes-drawer" id="notes-drawer" aria-label="演讲备注">
+  <div class="notes-head">
+    <span id="notes-title">演讲备注 · P01</span>
+    <button class="icon-btn" id="btn-notes-close">关闭</button>
+  </div>
+  <div class="notes-body" id="notes-body"></div>
+</aside>
+
+<!-- OVERVIEW MODAL (G) -->
+<div class="overview-modal" id="overview-modal" role="dialog" aria-label="全页总览">
+  <div style="max-width:1460px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+    <div style="font-family:var(--font-display);font-size:24px;color:#faefe0;">全页总览（10 页正文 + 2 页附录 · 按 Esc 关闭）</div>
+    <button class="icon-btn" id="btn-grid-close">关闭 Esc</button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图表放大查看">
+  <div class="lb-box">
+    <img id="lb-img" src="" alt="图表放大预览">
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ==============================================================
+     0. KATEX HELPER
+     ============================================================== */
+  function renderInlineMath(el) {
+    if (el && typeof window.renderMathInElement === 'function') {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    }
+  }
+
+  /* ==============================================================
+     1. SHELL NAVIGATION CONTRACT (#N Hash, 0ms .no-trans Instant Jump)
+     ============================================================== */
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('section.slide'));
+  const total = slides.length;
+  const chPills = Array.from(document.querySelectorAll('#chapter-nav .ch-pill'));
+  const pageInd = document.getElementById('page-ind');
+  const sgPageNum = document.getElementById('sg-page-num');
+  const progressFill = document.getElementById('progress-fill');
+  const floralBackdrop = document.getElementById('floral-backdrop');
+  const transitionVeil = document.getElementById('transition-veil');
+  const btnTheme = document.getElementById('btn-theme');
+  const btnNotes = document.getElementById('btn-notes');
+  const btnGrid = document.getElementById('btn-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const ovModal = document.getElementById('overview-modal');
+  const ovGrid = document.getElementById('ov-grid');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+
+  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VEIL_TONES = {
+    amber: ['rgba(255,197,128,0.24)', 'rgba(253,235,172,0.16)'],
+    sky:   ['rgba(160,206,217,0.26)', 'rgba(205,234,192,0.14)'],
+    mint:  ['rgba(205,234,192,0.26)', 'rgba(160,206,217,0.14)'],
+    lilac: ['rgba(237,216,222,0.30)', 'rgba(205,234,192,0.14)'],
+    coral: ['rgba(255,192,159,0.26)', 'rgba(253,235,172,0.16)']
+  };
+  const VEIL_CYCLE = [VEIL_TONES.amber, VEIL_TONES.sky, VEIL_TONES.mint, VEIL_TONES.lilac, VEIL_TONES.coral];
+
+  let curIdx = 0;
+  let initialized = false;
+  let veilTimer = null;
+  let settleTimer = null;
+  const exitTimers = new Map();
+
+  if (ovGrid) {
+    ovGrid.innerHTML = slides.map((s, i) => {
+      const title = s.dataset.title || `第 ${i + 1} 页`;
+      return `<div class="ov-item" data-idx="${i}"><div class="ov-num">P${String(i + 1).padStart(2, '0')}</div><div class="ov-t">${title}</div></div>`;
+    }).join('');
+    ovGrid.addEventListener('click', (e) => {
+      const item = e.target.closest('.ov-item');
+      if (!item) return;
+      toggleOverview(false);
+      go(Number(item.dataset.idx));
+    });
+  }
+
+  function resolveChapterIndex(slideEl) {
+    const chVal = String(slideEl.dataset.chapter || '1');
+    let idx = chPills.findIndex(p => String(p.dataset.goto) === chVal);
+    if (idx >= 0) return idx;
+    const sNum = Number(slideEl.dataset.slide || (slides.indexOf(slideEl) + 1));
+    for (let i = chPills.length - 1; i >= 0; i--) {
+      if (Number(chPills[i].dataset.goto || 1) <= sNum) return i;
+    }
+    return 0;
+  }
+
+  function getVeilTint(chIdx) {
+    const pill = chPills[chIdx];
+    const tone = pill && pill.dataset.tone;
+    if (tone && VEIL_TONES[tone]) return VEIL_TONES[tone];
+    return VEIL_CYCLE[chIdx % VEIL_CYCLE.length];
+  }
+
+  function syncFloralBackdrop(activeCh, chIdx, slideIdx) {
+    if (!floralBackdrop) return;
+    const scenes = Array.from(floralBackdrop.querySelectorAll('.fb-scene'));
+    if (!scenes.length) return;
+    const exactIdx = scenes.findIndex(sc => String(sc.dataset.scene) === String(activeCh));
+    let pickIdx;
+    if (exactIdx >= 0) {
+      pickIdx = exactIdx;
+    } else if (slideIdx === 0 || scenes.length === 1) {
+      pickIdx = 0;
+    } else {
+      const innerCount = scenes.length - 1;
+      pickIdx = 1 + (Math.max(0, chIdx - 1) % innerCount);
+    }
+    scenes.forEach((sc, i) => sc.classList.toggle('active', i === pickIdx));
+  }
+
+  function triggerFloralBreeze(isNext, chIdx) {
+    if (!transitionVeil || !floralBackdrop || prefersReduced()) return;
+    const [c1, c2] = getVeilTint(chIdx);
+    transitionVeil.style.setProperty('--veil-c1', c1);
+    transitionVeil.style.setProperty('--veil-c2', c2);
+    transitionVeil.classList.remove('sweep-next', 'sweep-prev');
+    floralBackdrop.classList.remove('nudge-next', 'nudge-prev');
+    requestAnimationFrame(() => {
+      transitionVeil.classList.add(isNext ? 'sweep-next' : 'sweep-prev');
+      floralBackdrop.classList.add(isNext ? 'nudge-next' : 'nudge-prev');
+    });
+    if (veilTimer) clearTimeout(veilTimer);
+    veilTimer = setTimeout(() => {
+      transitionVeil.classList.remove('sweep-next', 'sweep-prev');
+      floralBackdrop.classList.remove('nudge-next', 'nudge-prev');
+    }, 780);
+  }
+
+  function go(idx, opts) {
+    if (!total) return;
+    const target = Math.max(0, Math.min(total - 1, Number(idx) || 0));
+    const prev = curIdx;
+    const instant = !!(opts && opts.instant) || !initialized || prefersReduced();
+    const targetEl = slides[target];
+    const activeCh = targetEl.dataset.chapter || String(target + 1);
+    const chIdx = resolveChapterIndex(targetEl);
+
+    if (target !== prev) {
+      const isNext = target > prev;
+      if (!instant) {
+        const outSlide = slides[prev];
+        const inSlide = targetEl;
+        if (exitTimers.has(outSlide)) clearTimeout(exitTimers.get(outSlide));
+        if (exitTimers.has(inSlide)) { clearTimeout(exitTimers.get(inSlide)); exitTimers.delete(inSlide); }
+
+        outSlide.classList.remove('active', 'just-entered', 'prep-left', 'prep-right', 'exit-left', 'exit-right');
+        outSlide.classList.add(isNext ? 'exit-left' : 'exit-right');
+        exitTimers.set(outSlide, setTimeout(() => {
+          outSlide.classList.remove('exit-left', 'exit-right');
+          exitTimers.delete(outSlide);
+        }, 440));
+
+        inSlide.classList.remove('exit-left', 'exit-right', 'just-entered', 'prep-left', 'prep-right', 'active');
+        inSlide.classList.add(isNext ? 'prep-right' : 'prep-left');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            inSlide.classList.remove('prep-right', 'prep-left');
+            inSlide.classList.add('active', 'just-entered');
+          });
+        });
+        if (settleTimer) clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => inSlide.classList.remove('just-entered'), 600);
+        syncFloralBackdrop(activeCh, chIdx, target);
+        triggerFloralBreeze(isNext, chIdx);
+      } else {
+        if (stage) stage.classList.add('no-trans');
+        if (floralBackdrop) floralBackdrop.classList.add('no-trans');
+        slides.forEach((s, i) => {
+          if (exitTimers.has(s)) { clearTimeout(exitTimers.get(s)); exitTimers.delete(s); }
+          s.classList.remove('exit-left', 'exit-right', 'prep-left', 'prep-right', 'just-entered');
+          s.classList.toggle('active', i === target);
+        });
+        syncFloralBackdrop(activeCh, chIdx, target);
+        if (stage) void stage.offsetHeight;
+        if (stage) stage.classList.remove('no-trans');
+        if (floralBackdrop) floralBackdrop.classList.remove('no-trans');
+      }
+    } else {
+      if (instant && stage) stage.classList.add('no-trans');
+      slides.forEach((s, i) => s.classList.toggle('active', i === target));
+      syncFloralBackdrop(activeCh, chIdx, target);
+      if (instant && stage) { void stage.offsetHeight; stage.classList.remove('no-trans'); }
+    }
+
+    curIdx = target;
+    initialized = true;
+
+    if (pageInd) pageInd.textContent = `${target + 1} / ${total}`;
+    if (sgPageNum) sgPageNum.textContent = String(target + 1);
+    if (progressFill) progressFill.style.width = `${((target + 1) / total) * 100}%`;
+    chPills.forEach((p, i) => p.classList.toggle('active', i === chIdx));
+    if (ovGrid) {
+      ovGrid.querySelectorAll('.ov-item').forEach((it, i) => it.classList.toggle('cur', i === target));
+    }
+    if (notesTitle) notesTitle.textContent = `P${String(target + 1).padStart(2, '0')} · ${targetEl.dataset.title || '演讲备注'}`;
+    if (notesBody) notesBody.textContent = targetEl.dataset.notes || '本页暂无额外备注。';
+
+    const wantHash = `#${target + 1}`;
+    if (location.hash !== wantHash) {
+      try { history.replaceState(null, '', wantHash); } catch (_) {}
+    }
+  }
+
+  function goSlide(n, opts) { go(Number(n) - 1, opts); }
+
+  function toggleTheme(force) {
+    const html = document.documentElement;
+    const next = force || (html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    html.setAttribute('data-theme', next);
+    if (btnTheme) btnTheme.textContent = next === 'dark' ? '浅色 T' : '深色 T';
+  }
+
+  function toggleNotes(force) {
+    if (!notesDrawer) return;
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    if (btnNotes) btnNotes.classList.toggle('on', open);
+  }
+
+  function toggleOverview(force) {
+    if (!ovModal) return;
+    const open = typeof force === 'boolean' ? force : !ovModal.classList.contains('open');
+    ovModal.classList.toggle('open', open);
+    if (btnGrid) btnGrid.classList.toggle('on', open);
+  }
+
+  function openLightbox(src, cap) {
+    if (!lightbox || !lbImg) return;
+    lbImg.src = src;
+    if (lbCap) lbCap.textContent = cap || '';
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox() {
+    if (lightbox) lightbox.classList.remove('open');
+  }
+
+  document.getElementById('btn-prev')?.addEventListener('click', () => go(curIdx - 1));
+  document.getElementById('btn-next')?.addEventListener('click', () => go(curIdx + 1));
+  btnTheme?.addEventListener('click', () => toggleTheme());
+  btnNotes?.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-notes-close')?.addEventListener('click', () => toggleNotes(false));
+  btnGrid?.addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-grid-close')?.addEventListener('click', () => toggleOverview(false));
+  lightbox?.addEventListener('click', closeLightbox);
+  chPills.forEach(p => p.addEventListener('click', () => goSlide(Number(p.dataset.goto || 1))));
+
+  document.querySelectorAll('.chart-frame img').forEach(im => {
+    im.parentElement.addEventListener('click', () => openLightbox(im.src, im.alt || ''));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') { closeLightbox(); toggleOverview(false); toggleNotes(false); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(curIdx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(curIdx - 1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(total - 1); }
+    else if (e.key === 't' || e.key === 'T') { toggleTheme(); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  function syncFromHash(instant) {
+    const m = location.hash.match(/^#(\d+)$/);
+    const n = m ? Number(m[1]) : 1;
+    goSlide(n, { instant });
+  }
+  window.addEventListener('hashchange', () => syncFromHash(true));
+
+  /* ==============================================================
+     2. PER-SLIDE INTERACTIVE SWITCHERS
+     ============================================================== */
+  function bindTabGroup(attr, paneMap) {
+    const btns = Array.from(document.querySelectorAll(`[${attr}]`));
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute(attr);
+        btns.forEach(b => b.classList.toggle('active', b === btn));
+        Object.entries(paneMap).forEach(([k, id]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (k === val) {
+            el.style.display = el.classList.contains('grid-asym-l') || el.classList.contains('grid-asym-r') ? 'grid' : 'flex';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  bindTabGroup('data-p2view', { curve: 'p2-pane-curve', faces: 'p2-pane-faces', steps: 'p2-pane-steps' });
+  bindTabGroup('data-p3view', { rigor: 'p3-pane-rigor', visual: 'p3-pane-visual' });
+  bindTabGroup('data-p6view', { pareto: 'p6-pane-pareto', matrix: 'p6-pane-matrix', traj: 'p6-pane-traj' });
+  bindTabGroup('data-p7view', { ablation: 'p7-pane-ablation', visual: 'p7-pane-visual' });
+  bindTabGroup('data-p8view', { curve: 'p8-pane-curve', cfgvis: 'p8-pane-cfgvis', wall: 'p8-pane-wall' });
+  bindTabGroup('data-p11view', { slerp: 'p11-pane-slerp', sdedit: 'p11-pane-sdedit' });
+
+  // P02 Step Evolution Switcher
+  const stepMeta = {
+    '005000': ['Pixel-DDPM @ 5k · 17m · FID 141.17', 'LDM-4 (+Min-SNR-5) @ 5k · 5.7m · FID 46.83', 'LDM-8 (vq-f8) @ 5k · 4.4m · FID 44.59'],
+    '010000': ['Pixel-DDPM @ 10k · 34m · FID 60.88', 'LDM-4 (+Min-SNR-5) @ 10k · 11.3m · FID 34.95', 'LDM-8 (vq-f8) @ 10k · 8.9m · FID 33.93'],
+    '020000': ['Pixel-DDPM @ 20k · 67m · FID 46.91', 'LDM-4 (+Min-SNR-5) @ 20k · 22.5m · FID 28.43', 'LDM-8 (vq-f8) @ 20k · 17.7m · FID 28.15'],
+    '040000': ['Pixel-DDPM @ 40k · 134m · FID 40.05', 'LDM-4 (+Min-SNR-5) @ 40k · 44.9m · FID 25.42', 'LDM-8 (vq-f8) @ 40k · 35.5m · FID 25.40'],
+    '060000': ['Pixel-DDPM @ 60k · 201m · FID 30.71', 'LDM-4 (+Min-SNR-5) @ 60k · 67m · FID 17.69', 'LDM-8 (vq-f8) @ 60k · 53m · FID 16.64']
+  };
+  document.querySelectorAll('#p2-step-btns .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#p2-step-btns .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = btn.dataset.st;
+      const m = stepMeta[s];
+      document.getElementById('p2-m-pix').textContent = m[0];
+      document.getElementById('p2-m-l4').textContent = m[1];
+      document.getElementById('p2-m-l8').textContent = m[2];
+      document.getElementById('p2-i-pix').src = `../../ldm-project/outputs/pixel_ddpm_base/samples/step_${s}_grid16.png`;
+      document.getElementById('p2-i-l4').src  = `../../ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_${s}_grid16.png`;
+      document.getElementById('p2-i-l8').src  = `../../ldm-project/outputs/ldm8_vqf8_base/samples/step_${s}_grid16.png`;
+    });
+  });
+
+  // P06 3x4 Matrix Face Switcher
+  document.querySelectorAll('#p6-face-btns .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#p6-face-btns .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.face;
+      const im = document.getElementById('p6-mat-img');
+      if (f === 'labeled') {
+        im.src = '../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_matrix_labeled.png';
+        im.alt = '固定种子 3x4 采样器对比矩阵';
+      } else {
+        im.src = `../../ldm-project/outputs/sampler_benchmark/matrix_3x4_face${f}.png`;
+        im.alt = `固定种子 Face #${f}（行：DDPM/DDIM/DPM++，列：10/20/50/100 步）`;
+      }
+    });
+  });
+
+  // P09 Attribute Card Focus Highlight
+  document.querySelectorAll('#p9-attr-list .attr-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('#p9-attr-list .attr-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+
+  window.go = go;
+  window.goSlide = goSlide;
+  window.toggleTheme = toggleTheme;
+  window.openLightbox = openLightbox;
+
+  window.addEventListener('load', () => {
+    renderInlineMath(document.body);
+    syncFromHash(true);
+  });
+  syncFromHash(true);
+})();
+</script>
+</body>
+</html>

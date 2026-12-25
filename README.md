@@ -40,7 +40,7 @@
 | :---: | :---: | :--- | :--- | :---: |
 | **第 1 棒** | **lm（李萌）** | 复现 **像素空间对照组 `Pixel-DDPM (LDM-1)`**（64.05M 参数、60k 步、3 种子统计审计与同卡吞吐实测） | **~10 min（8 页正文 + 4 页 Q&A 附录）**<br>开场分工与核心问题、Diffusion 原理（配 A800 去噪轨迹 / SNR / DDIM）、LDM 动机与全景架构（$\mathcal{E}/\mathcal{D}$ 留作黑盒交棒）、公平对照协议与防 OOM 线 | ✅ **实验与初版 HTML 已上传**<br>[查看第 1 棒 HTML](slides/lm_part1/LDM_Part1_lm.html) |
 | **第 2 棒** | **qqr（邱千柔）** | ① `128×128` CelebA-HQ 预处理/固定划分/`dataset.py`<br>② 5 款官方 Stage 1 重建指标（PSNR/SSIM/R-FID）与局部放大图<br>③ 标定 `scale_factor`、预缓存潜变量与共用 `eval_metrics.py` | **~7 min（建议 5–6 页正文）**<br>承接 $\mathcal{E}/\mathcal{D}$ 黑盒：1 页讲清 VAE 架构与 `LPIPS + PatchGAN` 必要性、KL vs VQ 差异、5 款实测选型与 `scale_factor`，抛 `kl-f4 vs vq-f4` 悬念给第 3 棒 | ✅ **实验全部完成**<br>⏳ HTML 制作中 |
-| **第 3 棒** | **fyx（付钰茜）** | ① 复现 `LDM-4 / LDM-8 / KL-f4` 与 `Pixel-DDPM` 全面对比<br>② **Min-SNR-5**、**DPM-Solver++** 14 组采样评测、**无混淆 Decoder-FT** 因果消融<br>③ **Sec. 4.3.1 Text-to-Face (`Q/K/V`)**、**SLERP & SDEdit**、**Sec. 4.4 4×SR**、**Sec. 4.5 Inpainting**、**156.9k Scaling** 与 20 张高清图表 | **~12–13 min（建议 9–11 页正文）**<br>揭晓 Stage 2 对比与 Table 8 反转真相、全链路三大原位改进（重点讲无混淆因果消融 `14.11` & `5.38`）、文生图/超分/补全高光与 156.9k 过拟合诚实复盘 | ✅ **全 12 项实验与 20 张出图完成**<br>⏳ HTML 制作中 |
+| **第 3 棒** | **fyx（付钰茜）** | ① 复现 `LDM-4 / LDM-8 / KL-f4` 与 `Pixel-DDPM` 全面对比<br>② **Min-SNR-5**、**DPM-Solver++** 14 组采样评测、**无混淆 Decoder-FT** 因果消融<br>③ **Sec. 4.3.1 Text-to-Face (`Q/K/V`)**、**SLERP & SDEdit**、**Sec. 4.4 4×SR**、**Sec. 4.5 Inpainting**、**156.9k Scaling** 与 20 张高清图表 | **~12–13 min（10 页正文 + 2 页附录）**<br>无条件基准对比、FID 与人类视觉分歧思考、Table 8 反转真相、三项原位改进与无混淆因果消融、CLIP 文生图 `Q/K/V` 词级热力图与总结 | ✅ **实验与第 3 棒 HTML 已上传**<br>[查看第 3 棒 HTML](slides/fyx_part3/LDM_Part3_fyx.html) |
 
 ---
 
@@ -49,6 +49,7 @@
 - 🧭 **[新版汇报分工、串联逻辑与 HTML 协作规范（2026-12-25 定案 · 三方智能体必读）](docs/06_新版汇报分工与HTML协作规范.md)**
 - 🎨 **[统一 HTML 主题 Skill（`meng-floral-theme`，含 19 张 Canva 贴图、离线字体与自动子集化/探针脚本）](slides/skills/meng-floral-theme/SKILL.md)**
 - 🎞️ **[第 1 棒（lm）展示 HTML 初版（克隆后双击直接浏览，`T` 切深浅主题、`G` 总览、`N` 备注）](slides/lm_part1/LDM_Part1_lm.html)**
+- 🎞️ **[第 3 棒（fyx）展示 HTML（10 页正文 + 2 页附录，统一 `meng-floral-theme` 离线套件）](slides/fyx_part3/LDM_Part3_fyx.html)**
 - 🌐 **[交互式可视化实验展示网页（克隆/下载后双击直接用浏览器打开）](report.html)**
 - 📖 **[完整实验过程、工程实录与结果详报（Markdown 全文）](docs/05_完整实验过程与结果详报.md)**
 - 🏆 **[实验结果总览与 20 张高清图表逐页索引（含 6 题答辩 Q&A 弹药库）](docs/04_实验结果汇总与PPT素材索引.md)**
