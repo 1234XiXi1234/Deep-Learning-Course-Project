@@ -48,6 +48,7 @@
 
 - 🧭 **[新版汇报分工、串联逻辑与 HTML 协作规范（2026-12-25 定案 · 三方智能体必读）](docs/06_新版汇报分工与HTML协作规范.md)**
 - 🔬 **[`kl-f4` vs `vq-f4` Stage 1 / Stage 2 反转归因分析与 A800 因果解耦实验方案（三方智能体直接可执行）](docs/07_KL与VQ潜空间反转归因分析与A800因果实验方案.md)**
+- 🧪 **[Stage 2 KL/VQ 反转快速机理诊断（2026-12-25，纯推理；A 几何 / B decoder 鲁棒性 / C 生成 latent）](docs/08_Stage2机理快速诊断结果_20261225.md)**
 - 🎨 **[统一 HTML 主题 Skill（`meng-floral-theme`，含 19 张 Canva 贴图、离线字体与自动子集化/探针脚本）](slides/skills/meng-floral-theme/SKILL.md)**
 - 🎞️ **[第 1 棒（lm）展示 HTML v2（9 页正文 + 1 页扩展 + 页内 U-Net 弹窗，`T` 切深浅主题、`G` 总览、`N` 备注）](slides/lm_part1/LDM_Part1_lm.html)**
 - 🎞️ **[第 3 棒（fyx）展示 HTML（10 页正文 + 2 页附录，统一 `meng-floral-theme` 离线套件）](slides/fyx_part3/LDM_Part3_fyx.html)**

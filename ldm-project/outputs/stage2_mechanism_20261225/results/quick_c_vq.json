@@ -1,0 +1,21 @@
+{
+  "protocol": {
+    "n": 1000,
+    "sampler": "DPM-Solver++",
+    "steps": 50,
+    "seed": 42,
+    "ckpt_step": 60000
+  },
+  "vq": {
+    "real_quant_mse_scaled": 0.005356506444513798,
+    "gen_quant_mse_scaled": 0.005238805371026198,
+    "gen_over_real_mse": 0.9780265225652531,
+    "real_quant_rel_mse": 0.005341241601854563,
+    "gen_quant_rel_mse": 0.005310427001174112,
+    "gen_over_real_rel": 0.9942308169190941
+  },
+  "nn": {
+    "kl_gen_to_real_ratio": 0.9904,
+    "vq_gen_to_real_ratio": 0.989
+  }
+}

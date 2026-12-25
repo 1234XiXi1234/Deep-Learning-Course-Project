@@ -1,0 +1,53 @@
+{
+  "experiment": "stage2_mechanism_20261225 (KL-f4 vs VQ-f4)",
+  "protocol": {
+    "data": "CelebA-HQ val 3,000 images, 128x128",
+    "latent_scale": {
+      "kl-f4": 0.16563967506963154,
+      "vq-f4": 0.9303169058757875
+    },
+    "geometry_n": 3000,
+    "robustness_n": 256,
+    "robustness_sigmas": [0.0, 0.05, 0.1, 0.25, 0.5, 1.0],
+    "robustness_seeds": [42, 123, 819],
+    "c_n": 1000,
+    "c_sampler": "DPM-Solver++",
+    "c_steps": 50,
+    "c_seed": 42,
+    "kl_ckpt": "ldm4_klf4_60k_ema.pt (internal step=40000, fid_3k=18.6738)",
+    "vq_ckpt": "ldm4_vqf4_minsnr5_60k_ema.pt (internal step=60000, fid=17.6917)"
+  },
+  "geometry_scaled": {
+    "kl-f4": {
+      "effective_rank": 102.06,
+      "excess_kurtosis": 1.006,
+      "per_channel_std": [1.258, 1.017, 0.482],
+      "lag1_spatial_autocorr": 0.761
+    },
+    "vq-f4-h": {
+      "effective_rank": 684.82,
+      "excess_kurtosis": -0.129,
+      "per_channel_std": [0.778, 0.965, 1.173],
+      "lag1_spatial_autocorr": 0.349,
+      "quant_residual_rel_mse": 0.005341
+    },
+    "vq-f4-q": {
+      "effective_rank": 684.13,
+      "excess_kurtosis": -0.164,
+      "per_channel_std": [0.774, 0.961, 1.169],
+      "lag1_spatial_autocorr": 0.350
+    }
+  },
+  "decoder_noise_psnr_db": {
+    "kl-f4": {"0.00": 30.36, "0.10": 28.01, "0.25": 22.90, "0.50": 17.26, "1.00": 12.72},
+    "vq-f4-quant": {"0.00": 29.64, "0.10": 28.97, "0.25": 26.36, "0.50": 21.49, "1.00": 14.66},
+    "vq-f4-no-quant": {"0.00": 29.83, "0.10": 29.12, "0.25": 26.35, "0.50": 21.28, "1.00": 14.07}
+  },
+  "generated_latent": {
+    "vq_quant_rel_mse_real": 0.005341,
+    "vq_quant_rel_mse_generated": 0.005310,
+    "vq_gen_over_real_quant": 0.994,
+    "nn_ratio_kl": 0.9904,
+    "nn_ratio_vq": 0.9890
+  }
+}

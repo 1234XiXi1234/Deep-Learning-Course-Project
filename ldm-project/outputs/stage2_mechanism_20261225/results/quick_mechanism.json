@@ -1,0 +1,226 @@
+{
+  "protocol": {
+    "data": "CelebA-HQ val, 3000 images, 128x128",
+    "latent": "KL: posterior mean; VQ: pre-quantization and quantized latents",
+    "scale": {
+      "kl-f4": 0.16563967506963154,
+      "vq-f4": 0.9303169058757875
+    },
+    "geometry_split": "first 3000 val images",
+    "robustness_split": "first 256 val images",
+    "noise": "Gaussian in globally-scaled latent space",
+    "sigmas": [
+      0.0,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "seeds": [
+      42,
+      123,
+      819
+    ],
+    "device": "cuda: NVIDIA GeForce RTX 3090",
+    "torch": "2.1.2+cu118"
+  },
+  "geometry": {
+    "kl-f4": {
+      "z": {
+        "variant": "z",
+        "n_images": 3000,
+        "latent_dim": 3072,
+        "mean": 0.11302484900387728,
+        "std": 0.9963815654492479,
+        "per_channel_std": [
+          1.2577462196350098,
+          1.0169354677200317,
+          0.48168230056762695
+        ],
+        "excess_kurtosis": 1.0059779071205588,
+        "effective_rank": 102.05549706410096,
+        "top1_variance_ratio": 0.23651940003497743,
+        "top64_variance_ratio": 0.7273841325622645,
+        "lag1_spatial_autocorr": 0.7605953888369967
+      }
+    },
+    "vq-f4": {
+      "h": {
+        "variant": "h_pre_quant",
+        "n_images": 3000,
+        "latent_dim": 3072,
+        "mean": 0.05491751295572375,
+        "std": 0.9999213704888614,
+        "per_channel_std": [
+          0.7781243920326233,
+          0.9652031064033508,
+          1.1731011867523193
+        ],
+        "excess_kurtosis": -0.12941989936798182,
+        "effective_rank": 684.8206962266231,
+        "top1_variance_ratio": 0.07484376445626853,
+        "top64_variance_ratio": 0.36935266981873105,
+        "lag1_spatial_autocorr": 0.3492753368877395,
+        "quant_residual_mse": 0.005356506444513798,
+        "quant_residual_rel_mse": 0.005341241601854563,
+        "quant_residual_mean_abs": 0.05681614205241203
+      },
+      "q": {
+        "variant": "q_post_quant",
+        "n_images": 3000,
+        "latent_dim": 3072,
+        "mean": 0.055509013001990244,
+        "std": 0.995540667085694,
+        "per_channel_std": [
+          0.774136483669281,
+          0.9606139063835144,
+          1.168770670890808
+        ],
+        "excess_kurtosis": -0.16408116171382048,
+        "effective_rank": 684.1308061494752,
+        "top1_variance_ratio": 0.07514366893753623,
+        "top64_variance_ratio": 0.3695996576846205,
+        "lag1_spatial_autocorr": 0.3501732355487729
+      }
+    }
+  },
+  "robustness": {
+    "kl-f4": {
+      "kl": [
+        {
+          "sigma": 0.0,
+          "psnr": 30.357925415039062,
+          "psnr_std_seed": 0.0,
+          "ssim": 0.9035063982009888,
+          "ssim_std_seed": 0.0
+        },
+        {
+          "sigma": 0.05,
+          "psnr": 29.614267349243164,
+          "psnr_std_seed": 0.0031331613723495693,
+          "ssim": 0.8894000848134359,
+          "ssim_std_seed": 5.241912139389281e-05
+        },
+        {
+          "sigma": 0.1,
+          "psnr": 28.006155014038086,
+          "psnr_std_seed": 0.0034392963741644677,
+          "ssim": 0.8542299270629883,
+          "ssim_std_seed": 5.686245624250725e-05
+        },
+        {
+          "sigma": 0.25,
+          "psnr": 22.90469233194987,
+          "psnr_std_seed": 0.007488353780576255,
+          "ssim": 0.670384148756663,
+          "ssim_std_seed": 0.0001412695748152687
+        },
+        {
+          "sigma": 0.5,
+          "psnr": 17.259558359781902,
+          "psnr_std_seed": 0.011572437330093013,
+          "ssim": 0.38033730785051983,
+          "ssim_std_seed": 0.000470945398994427
+        },
+        {
+          "sigma": 1.0,
+          "psnr": 12.720442454020182,
+          "psnr_std_seed": 0.00820818438314598,
+          "ssim": 0.18434379001458487,
+          "ssim_std_seed": 0.00023551591139651893
+        }
+      ]
+    },
+    "vq-f4": {
+      "quant": [
+        {
+          "sigma": 0.0,
+          "psnr": 29.644441604614258,
+          "psnr_std_seed": 0.0,
+          "ssim": 0.9010595679283142,
+          "ssim_std_seed": 0.0
+        },
+        {
+          "sigma": 0.05,
+          "psnr": 29.467220306396484,
+          "psnr_std_seed": 0.010336355805770234,
+          "ssim": 0.898313840230306,
+          "ssim_std_seed": 0.00011263393202961149
+        },
+        {
+          "sigma": 0.1,
+          "psnr": 28.97249921162923,
+          "psnr_std_seed": 0.00505446771905232,
+          "ssim": 0.8902138074239095,
+          "ssim_std_seed": 0.00017068757193266221
+        },
+        {
+          "sigma": 0.25,
+          "psnr": 26.356651306152344,
+          "psnr_std_seed": 0.03182320081446619,
+          "ssim": 0.8345316449801127,
+          "ssim_std_seed": 0.00050381067624889
+        },
+        {
+          "sigma": 0.5,
+          "psnr": 21.49087969462077,
+          "psnr_std_seed": 0.02865591810619481,
+          "ssim": 0.6603738069534302,
+          "ssim_std_seed": 0.0008574516466649097
+        },
+        {
+          "sigma": 1.0,
+          "psnr": 14.662188529968262,
+          "psnr_std_seed": 0.03383170519222783,
+          "ssim": 0.31440632541974384,
+          "ssim_std_seed": 0.0013459004200109194
+        }
+      ],
+      "no_quant": [
+        {
+          "sigma": 0.0,
+          "psnr": 29.834054946899414,
+          "psnr_std_seed": 0.0,
+          "ssim": 0.9050882458686829,
+          "ssim_std_seed": 0.0
+        },
+        {
+          "sigma": 0.05,
+          "psnr": 29.64545186360677,
+          "psnr_std_seed": 0.008250341745572477,
+          "ssim": 0.9023157954216003,
+          "ssim_std_seed": 0.00011277300652399467
+        },
+        {
+          "sigma": 0.1,
+          "psnr": 29.116924285888672,
+          "psnr_std_seed": 0.014204037690519,
+          "ssim": 0.8940579891204834,
+          "ssim_std_seed": 0.00020114652224589326
+        },
+        {
+          "sigma": 0.25,
+          "psnr": 26.346179962158203,
+          "psnr_std_seed": 0.027123272961183935,
+          "ssim": 0.8362964391708374,
+          "ssim_std_seed": 0.0005022982401668615
+        },
+        {
+          "sigma": 0.5,
+          "psnr": 21.277008692423504,
+          "psnr_std_seed": 0.03504826543936893,
+          "ssim": 0.6550511121749878,
+          "ssim_std_seed": 0.0011370038690757937
+        },
+        {
+          "sigma": 1.0,
+          "psnr": 14.070869127909342,
+          "psnr_std_seed": 0.03205970565381011,
+          "ssim": 0.2933287521203359,
+          "ssim_std_seed": 0.0011795098808712369
+        }
+      ]
+    }
+  }
+}
