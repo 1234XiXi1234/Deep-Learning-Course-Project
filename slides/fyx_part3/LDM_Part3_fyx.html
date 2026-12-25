@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latent Diffusion Models · 第 3 棒：实验复现、原位改进与文生图实证</title>
+<title>Latent Diffusion Models · 第 3 棒：实验复现、三项改进与文生图实证</title>
 <link rel="stylesheet" href="./assets/fonts/floral_fonts.css">
 <link rel="stylesheet" href="./assets/katex/katex.min.css">
 <script defer src="./assets/katex/katex.min.js"></script>
@@ -1209,12 +1209,12 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P01 · 第 3 棒封面与汇报路线                                        -->
         <!-- ================================================================ -->
         <section class="slide active" data-slide="1" data-chapter="1" data-zigzag="peach" data-title="第 3 棒封面与实验路线"
-          data-notes="【建议时长 0.8 min】接过前两棒的理论框架与第一阶段选型，我负责第 3 棒压轴实验部分（约 12 分钟），围绕三条清晰主线展开：第一，在同口径 A800 上验证像素扩散与潜空间扩散的真实差距，回应 FID 与人眼分歧以及第 2 棒留下的 KL-f4 vs VQ-f4 悬念；第二，针对原论文第 5 节指出的采样慢和解码上限两大局限，从训练、采样、解码三个正交环节做原位改进与无混淆因果消融；第三，落地跨模态文生图实验，用词级注意力热力图直观验证 Fig. 3 的 Cross-Attention 机制。">
+          data-notes="【建议时长 0.8 min】接过前两棒的理论框架与第一阶段选型，我负责第 3 棒压轴实验部分（约 12 分钟），围绕三条清晰主线展开：第一，在统一 A800 实验条件下验证像素扩散与潜空间扩散的真实差距，分析 FID 与人眼视觉的分歧，并揭晓第 2 棒留下的 KL-f4 与 VQ-f4 悬念；第二，针对原论文第 5 节指出的采样慢和解码上限两大局限，从训练、采样、解码三个独立环节做针对性改进与控制变量消融；第三，完成文生图实战，用词级注意力热力图直观验证论文 Fig. 3 的 Cross-Attention 机制。">
           <div class="s-body" style="justify-content:center;gap:24px;padding:6px 14px 12px;">
             <div class="floral-hero-card">
               <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
                 <span class="k-badge kb-amber">深度学习翻转课堂 · 第 3 棒实证压轴</span>
-                <span class="k-badge kb-teal">CelebA-HQ 128×128 (27k / 3k) · NVIDIA A800 同口径</span>
+                <span class="k-badge kb-teal">CelebA-HQ 128×128 (27k / 3k) · NVIDIA A800 统一实验条件</span>
                 <span class="k-badge kb-purple">主讲：付钰茜</span>
               </div>
 
@@ -1225,8 +1225,8 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
 
               <img class="floral-zigzag-hero" src="./assets/floral/zigzag_peach.png" alt="">
 
-              <div class="floral-cover-h2">从无条件基准到三项原位优化，再到交叉注意力文本生成</div>
-              <p class="floral-cover-sub">回收前两棒全部伏笔，以严格控制变量与无混淆消融检验每一项设计的真实收益与边界</p>
+              <div class="floral-cover-h2">从无条件基准到三项针对性改进，再到交叉注意力文本生成</div>
+              <p class="floral-cover-sub">回应前两棒留下的核心问题，通过严格控制变量实验，检验每一项设计的真实收益与适用边界</p>
             </div>
 
             <div class="grid-3" style="gap:18px;">
@@ -1234,19 +1234,19 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                 <div class="toc-medallion"><img src="./assets/floral/flower_sky.png" alt=""></div>
                 <div class="sg-toc-num"><span>01</span><span class="k-badge kb-blue">P02 – P04</span></div>
                 <div class="sg-toc-box">无条件基准与选型验证</div>
-                <div class="sg-toc-desc">对比 Pixel-DDPM 与 LDM-4 / LDM-8，剖析 FID 与人眼分歧，揭晓 KL-f4 与 VQ-f4 反转真相。</div>
+                <div class="sg-toc-desc">对比 Pixel-DDPM 与 LDM-4 / LDM-8，剖析 FID 与人眼分歧，揭晓 KL-f4 与 VQ-f4 阶段反转原因。</div>
               </div>
               <div class="sg-toc-card toc-mint" onclick="goSlide(5)">
                 <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
                 <div class="sg-toc-num"><span>02</span><span class="k-badge kb-teal">P05 – P07</span></div>
-                <div class="sg-toc-box">全链路三项原位改进</div>
-                <div class="sg-toc-desc">训练端 Min-SNR-5、采样端 DPM-Solver++、解码端微调与无混淆因果消融，FID 降至 14.11。</div>
+                <div class="sg-toc-box">全链路三项针对性改进</div>
+                <div class="sg-toc-desc">训练端 Min-SNR-5、采样端 DPM-Solver++、解码端微调与控制变量消融，FID 降至 14.11。</div>
               </div>
               <div class="sg-toc-card toc-lilac" onclick="goSlide(8)">
                 <div class="toc-medallion"><img src="./assets/floral/flower_lilac.png" alt=""></div>
                 <div class="sg-toc-num"><span>03</span><span class="k-badge kb-purple">P08 – P10</span></div>
                 <div class="sg-toc-box">文生图实证与总结</div>
-                <div class="sg-toc-desc">训练 CLIP 交叉注意力 Text-to-Face，展示 CFG 权衡与词级热力图，梳理前沿演进并开启问答。</div>
+                <div class="sg-toc-desc">训练 CLIP 交叉注意力 Text-to-Face，展示 CFG 引导权衡与词级热力图，梳理前沿演进并开启问答。</div>
               </div>
             </div>
           </div>
@@ -1256,7 +1256,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P02 · 空间压缩基准：Pixel-DDPM vs LDM-4 vs LDM-8                   -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="2" data-chapter="2" data-zigzag="mint" data-title="空间压缩基准：Pixel vs LDM-4/8"
-          data-notes="【建议时长 1.6 min】先看无条件扩散基准复现。严格按照第 1 棒约定的公平协议：三组模型参数量都锁在 64M–66M，自注意力统一只在 16×16 和 8×8 开启，全部在同台 A800 跑满 60k 步。看表格与双轴曲线：在相同 67 分钟墙钟算力下，Pixel-DDPM 只训到 20k 步、FID 仍高达 46.91，而 LDM-4 已跑完 60k 步、FID 降到 18.03；即便给像素版 3 倍时间（201 分钟）跑完 60k 步，仍落后 LDM-4 12.68 分，同时 LDM-4 纯训练显存从 16.80 GB 降到 4.20 GB（省 4 倍），DDIM-50 吞吐提速 3.4 倍。这里大家会立刻注意到一个现象：LDM-8 的 60k FID 甚至只有 16.64，看起来比 LDM-4 还低，下一页我们马上拆解这个反直觉现象。">
+          data-notes="【建议时长 1.6 min】先看无条件扩散基准复现。严格按照第 1 棒约定的公平协议：三组模型参数量都锁定在 64M–66M，自注意力统一只在 16×16 和 8×8 分辨率开启，全部在同一台 A800 上跑满 60k 步。看表格中的 60k 步 FID@3k 终评：LDM-4 达到 18.03、LDM-8 达到 16.64，大幅领先像素扩散 Pixel-DDPM 的 30.71。与此同时，LDM-4 的实际训练时间从 201.0 分钟降到 68.0 分钟（提速 3.0 倍），纯训练显存从 16.80 GB 降到 4.20 GB（节省 4.0 倍），DDIM-50 采样吞吐从 14.91 提升到 50.94 张每秒（提速 3.4 倍）。再看右图按实际训练时间绘制的收敛曲线：在同等约 68 分钟训练时间下，LDM-4 已经跑完 60k 步收敛到 18.03，而像素版才刚跑到 20k 步，领先优势非常悬殊。大家可能立刻会问：为什么 LDM-8 的 60k FID 只有 16.64，看起来比 LDM-4 还低？下一页我们直接看生成的真图来拆解。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">一、基准复现 · 1/3</span></div>
@@ -1270,7 +1270,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
           </div>
 
           <div class="s-body" style="gap:9px;">
-            <table class="s-table" style="flex-shrink:0;font-size:17px;">
+            <table class="s-table" style="flex-shrink:0;font-size:17.2px;">
               <thead>
                 <tr>
                   <th>模型（匹配 ~65M U-Net）</th>
@@ -1278,8 +1278,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                   <th>参数量</th>
                   <th>纯训练显存</th>
                   <th>训练速度</th>
-                  <th>60k 耗时</th>
-                  <th>20k FID@1k</th>
+                  <th>60k 实际耗时</th>
                   <th>60k FID@3k ↓</th>
                   <th>DDIM-50 吞吐</th>
                 </tr>
@@ -1292,7 +1291,6 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                   <td class="t-bad">16.80 GB</td>
                   <td>4.98 it/s</td>
                   <td class="t-bad">201.0 min</td>
-                  <td>46.91 (67m)</td>
                   <td class="t-bad">30.71</td>
                   <td>14.91 img/s</td>
                 </tr>
@@ -1303,7 +1301,6 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                   <td class="t-good">4.20 GB</td>
                   <td class="t-good">14.71 it/s</td>
                   <td class="t-good">68.0 min</td>
-                  <td>28.61 (23m)</td>
                   <td class="t-good">18.03</td>
                   <td class="t-good">50.94 img/s</td>
                 </tr>
@@ -1314,7 +1311,6 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                   <td class="t-blue">2.97 GB</td>
                   <td class="t-blue">18.81 it/s</td>
                   <td class="t-blue">53.2 min</td>
-                  <td>28.15 (18m)</td>
                   <td class="t-blue">16.64</td>
                   <td class="t-blue">68.14 img/s</td>
                 </tr>
@@ -1324,14 +1320,14 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
             <!-- View 1: Dual Curves -->
             <div id="p2-pane-curve" class="card card-blue flex-grow" style="gap:7px;padding:10px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">训练步数轴（复现 Fig. 6）与 A800 墙钟时间轴（复现 App. Fig. 17）</div>
+              <div class="c-title" style="font-size:20px;padding-right:34px;">训练步数轴（复现 Fig. 6）与 A800 实际训练时间（分钟，复现 App. Fig. 17）</div>
               <div class="chart-frame" style="flex:1;min-height:0;">
                 <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_pixel_vs_ldm.png" alt="Pixel-DDPM vs LDM-4 vs LDM-8 双轴收敛曲线">
               </div>
               <div class="card card-tint-blue has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17.2px;">
-                  <strong>核心发现：</strong>相同 <strong>67 min</strong> 算力下，LDM-4（18.03）较 Pixel-DDPM（46.91）领先近 <strong>29 分</strong>；显存降 <strong>4.0×</strong>、训练提速 <strong>3.0×</strong>、采样提速 <strong>3.4×</strong>。
+                  <strong>核心发现：</strong>60k 终评 <code>FID@3k</code> 下，LDM-4（<strong>18.03</strong>）大幅领先 Pixel-DDPM（<strong>30.71</strong>），且训练提速 <strong>3.0×</strong>（201 → 68 min）、显存省 <strong>4.0×</strong>（16.80 → 4.20 GB）、采样提速 <strong>3.4×</strong>（14.9 → 50.9 img/s）；右图显示同等训练时间下优势更加悬殊。
                 </div>
               </div>
             </div>
@@ -1346,7 +1342,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
               <div class="card card-tint-teal has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17.2px;">
-                  <strong>视觉直觉：</strong>等算力 Pixel@20k 五官明显扭曲；LDM-8 构图快但眼唇略糊；最右叠加改进后的 LDM-4 清晰度与指标全面领先。
+                  <strong>视觉直觉：</strong>同等训练时间（67 min）下的 Pixel@20k 五官明显畸变；LDM-8 构图快但眼唇略糊；最右叠加三项改进后的 LDM-4 清晰度与指标全面领先。
                 </div>
               </div>
             </div>
@@ -1365,15 +1361,15 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
               </div>
               <div class="step-grid-3">
                 <div class="step-pane">
-                  <div class="step-pane-head" id="p2-m-pix">Pixel-DDPM @ 60k · 201m · FID 30.71</div>
+                  <div class="step-pane-head" id="p2-m-pix">Pixel-DDPM @ 60k · 201 min · FID@3k 30.71</div>
                   <div class="chart-frame"><img id="p2-i-pix" src="../../ldm-project/outputs/pixel_ddpm_base/samples/step_060000_grid16.png" alt="Pixel-DDPM 样图"></div>
                 </div>
                 <div class="step-pane">
-                  <div class="step-pane-head" id="p2-m-l4">LDM-4 (+Min-SNR-5) @ 60k · 67m · FID 17.69</div>
+                  <div class="step-pane-head" id="p2-m-l4">LDM-4 (+Min-SNR-5) @ 60k · 67 min · FID@3k 17.69</div>
                   <div class="chart-frame"><img id="p2-i-l4" src="../../ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_060000_grid16.png" alt="LDM-4 样图"></div>
                 </div>
                 <div class="step-pane">
-                  <div class="step-pane-head" id="p2-m-l8">LDM-8 (vq-f8) @ 60k · 53m · FID 16.64</div>
+                  <div class="step-pane-head" id="p2-m-l8">LDM-8 (vq-f8) @ 60k · 53 min · FID@3k 16.64</div>
                   <div class="chart-frame"><img id="p2-i-l8" src="../../ldm-project/outputs/ldm8_vqf8_base/samples/step_060000_grid16.png" alt="LDM-8 样图"></div>
                 </div>
               </div>
@@ -1385,95 +1381,82 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P03 · 延伸思考：FID 指标与人类主观视觉的分歧                         -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="3" data-chapter="2" data-zigzag="peach" data-title="延伸思考：FID 与人类视觉的分歧"
-          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们自己盯样图发现了两个很有意思的反差：第一，LDM-8 的 DDIM-50 FID 是 16.58，比基础 LDM-4 的 18.29 还低，但放大细看眼睛和牙齿，LDM-8 明显更糊；第二，Pixel-DDPM 挑几张正脸看观感似乎还行，FID 却高达 30.71。为什么机器算的 FID 会和人眼打架？我们拆出两条根因：一是考官域偏移——算 FID 用的 InceptionV3 是在 ImageNet 1000 类日常物体上训的，不是人脸专家，对光影色温分布敏感，对瞳孔对齐与牙齿细节相对迟钝；二是统计维度差异——FID 衡量的是一整批 3,000 张图的全局分布覆盖面（包含多样性 Recall），LDM-8 潜空间小、Recall 达 0.512 拉低了 FID，而像素版 Precision 仅 0.608、整体崩坏样本拉远了分布。进一步验证：把 LDM-8 也换成 DPM-Solver++ 后，它受限于 vq-f8 重建下限直接卡死在 16.51，而 LDM-4 叠加改进后全线降到 14.63 乃至 14.11，实现指标与人眼观感双赢。">
+          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们先直接看上面这组生成的真图，马上会发现两个很有意思的反差：第一，LDM-8 的 60k FID 是 16.64，看起来比基础 LDM-4 的 18.03 还低，但放大细看眼睛、嘴唇和牙齿，LDM-8 明显偏糊；第二，Pixel-DDPM 挑几张正脸看观感似乎还行，整体 FID 却高达 30.71。为什么机器算的 FID 会和人眼产生分歧？下面三张卡片拆解了原因：第一，算 FID 用的 InceptionV3 是在通用物体数据集 ImageNet 上训练的，并不是人脸专家，对整体色温与构图敏感，但对瞳孔对齐、牙齿等局部人脸微瑕疵相对迟钝；第二，FID 看的是整批 3,000 张图的整体分布与多样性，LDM-8 潜空间更小、生成多样性 Recall 达 0.512 拉低了 FID，但 8 倍压缩造成局部发糊，而 Pixel-DDPM 整批图里畸变样本较多、Precision 仅 0.608，拉差了整体分数；第三，因此不能只看单一 FID，后续评测我们会联合考察 FID、Precision（单图逼真度）、Recall（多样性）和人眼细节共同把关——就像最右列预览所示，在后面三项针对性改进之后，LDM-4 将在画质和指标上全面超越 LDM-8。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">一、基准复现 · 2/3</span></div>
               <h2 class="s-title">延伸思考：FID 指标与人类主观视觉为何产生分歧</h2>
             </div>
             <div class="s-head-right">
-              <button class="seg-btn active" data-p3view="rigor">① 3 种子审计与 LDM-8 瓶颈</button>
-              <button class="seg-btn teal" data-p3view="visual">② 四列人脸细节目视对比</button>
+              <span class="k-badge kb-amber">先看生成细节 · 再拆指标盲区</span>
             </div>
           </div>
 
           <div class="s-body" style="gap:10px;">
-            <div class="grid-3" style="flex-shrink:0;">
-              <div class="card card-amber card-lift has-stamp" style="padding:10px 42px 10px 14px;gap:4px;">
-                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                <div class="c-title" style="font-size:20px;color:var(--amber);">① 考官域偏移（InceptionV3）</div>
-                <div class="c-body" style="font-size:17px;">FID 基于 ImageNet 通用分类网络 <code>pool3</code> 2048 维特征，对全局构图与色调敏感，对人脸瞳孔、牙齿等细微失真相对迟钝。</div>
-              </div>
-              <div class="card card-rose card-lift has-stamp" style="padding:10px 42px 10px 14px;gap:4px;">
-                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-1.5s;">
-                <div class="c-title" style="font-size:20px;color:var(--bad);">② 分布多样性 vs 单图锐度</div>
-                <div class="c-body" style="font-size:17px;">LDM-8 因潜空间仅 1,024 维、多样性 Recall 达 <strong>0.512</strong> 拉低了 FID，却受 <code>vq-f8</code> 限制（PSNR 23.1 dB）导致眼口局部发糊。</div>
-              </div>
-              <div class="card card-teal card-lift has-stamp" style="padding:10px 42px 10px 14px;gap:4px;">
-                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
-                <div class="c-title" style="font-size:20px;color:var(--p2);">③ 五维评测体系交叉印证</div>
-                <div class="c-body" style="font-size:17px;">单一 FID 存在盲区，因此我们联合 <strong>FID + KID + Precision + Recall + 目视检查</strong>，且实测像素版 Precision 仅 <strong>0.608</strong> 拖累全局分布。</div>
-              </div>
-            </div>
-
-            <div id="p3-pane-rigor" class="card card-blue flex-grow" style="gap:7px;padding:10px 14px;">
+            <!-- Top Hero Visual (~62% height): 4-Column Face Comparison -->
+            <div class="card card-blue flex-grow" style="gap:6px;padding:10px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">3 种子统计审计（Seeds 42/123/819）与同口径 DPM-Solver++ 反超实证</div>
-              <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp7_rigor_and_ftgan_shift.png" alt="3 种子统计审计与 LDM-8 vs LDM-4 同口径 DPM++ 对比">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">先看生成真图：四列 128×128 CelebA-HQ 人脸细节横向对比</div>
+              <div class="chart-frame" style="flex:1;min-height:0;padding:4px 6px;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="四列 128×128 人脸生成细节对比">
               </div>
-              <div class="card card-tint-good has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
-                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
-                <div class="c-body" style="font-size:17.2px;">
-                  <strong>实证结论：</strong>同口径换用 DPM-Solver++ 后，LDM-8 触及 <code>vq-f8</code> 解码地板卡死在 <strong>16.51</strong>；LDM-4 叠加改进全线降至 <strong>14.63 / 14.11</strong>，画质与指标双优。
+              <div class="card card-tint-amber has-stamp" style="padding:6px 44px 6px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17px;">
+                  <strong>目视反差：</strong>LDM-8 虽有更低 60k FID（<strong>16.64</strong> vs 基础 LDM-4 <strong>18.03</strong>），但眼唇细节明显偏糊；Pixel@60k 虽有几张正脸尚可，整体 FID 却达 <strong>30.71</strong>。
                 </div>
               </div>
             </div>
 
-            <div id="p3-pane-visual" class="card card-teal flex-grow" style="display:none;gap:7px;padding:10px 14px;">
-              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">四列样本人眼细节对比：观察瞳孔高光、牙齿轮廓与皮肤质感</div>
-              <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="四列人脸视觉质量对比">
+            <!-- Bottom 3 Plain-Language Explanation Cards (snug height, zero hollow belly) -->
+            <div class="grid-3" style="flex-shrink:0;">
+              <div class="card card-amber card-lift has-stamp" style="padding:13px 42px 13px 16px;gap:6px;">
+                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                <div class="c-title" style="font-size:19.6px;color:var(--amber);">① 评测网络不是人脸专家（InceptionV3）</div>
+                <div class="c-body" style="font-size:17.4px;line-height:1.48;">FID 基于在通用物体数据集 ImageNet 上训练的 <code>InceptionV3</code> 提取特征，对整体色温与构图敏感，但对瞳孔对齐、牙齿等局部人脸微瑕疵相对迟钝。</div>
               </div>
-              <div class="card card-tint-amber has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
-                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
-                <div class="c-body" style="font-size:17.2px;">
-                  <strong>观察要点：</strong>Pixel@60k 仍有局部噪点与畸变拉高 FID（30.71）；LDM-8 局部五官存在轻微涂抹；LDM-4 主线兼具高锐度与低 FID。
-                </div>
+              <div class="card card-rose card-lift has-stamp" style="padding:13px 42px 13px 16px;gap:6px;">
+                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-1.5s;">
+                <div class="c-title" style="font-size:19.6px;color:var(--bad);">② FID 看整批图的分布与多样性</div>
+                <div class="c-body" style="font-size:17.4px;line-height:1.48;">LDM-8 潜空间更小、生成多样性（Recall <strong>0.512</strong>）高，因此拉低了 FID，但 8 倍压缩造成局部发糊；Pixel-DDPM 虽有个别正脸不错，但整批 3,000 张里畸变样本多（Precision 仅 <strong>0.608</strong>），拉差了整体分数。</div>
+              </div>
+              <div class="card card-teal card-lift has-stamp" style="padding:13px 42px 13px 16px;gap:6px;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
+                <div class="c-title" style="font-size:19.6px;color:var(--p2);">③ 多维指标 + 人眼共同把关</div>
+                <div class="c-body" style="font-size:17.4px;line-height:1.48;">不能只看单一 FID，因此后续评测联合考察 <strong>FID、Precision（单图逼真度）、Recall（多样性）与人眼细节</strong>；且在后面的三项改进后，LDM-4 将在画质和指标上全面超越 LDM-8。</div>
               </div>
             </div>
           </div>
         </section>
 
         <!-- ================================================================ -->
-        <!-- P04 · 回收第 2 棒悬念：KL-f4 vs VQ-f4 反转真相（Table 8）            -->
+        <!-- P04 · 回收第 2 棒悬念：KL-f4 vs VQ-f4 反转真相（Sec. 4 & Table 8）   -->
         <!-- ================================================================ -->
-        <section class="slide" data-slide="4" data-chapter="2" data-zigzag="lilac" data-title="KL-f4 vs VQ-f4 反转真相（Table 8）"
-          data-notes="【建议时长 1.3 min】这一页正式回收第 2 棒邱千柔留下的悬念：既然第一阶段实测里，kl-f4 的重建 R-FID（3.61）明显优于 vq-f4（5.82），为什么原论文和我们主线都选择 vq-f4？我们专门用完全相同的 64.64M U-Net 和 60k 步补做了 KL-f4 与 VQ-f4 的控制变量对照。结果出现了清晰的排名反转：一阶段落后的 VQ-f4，进入第二阶段扩散后在 DDIM-50 以及 DPM-Solver++ 20/50/100 步全部指标上全面反超 KL-f4（例如 DPM-50s 为 15.95 vs 17.39）。原因在于 VQ 的离散码本把潜空间规整在一个紧致、有界的流形里，扩散模型做分数估计更容易；而 KL 连续高斯后验存在重尾与方差波动，第二阶段建模难度更高。这也直接复现并印证了原论文 Table 8 的结论。">
+        <section class="slide" data-slide="4" data-chapter="2" data-zigzag="lilac" data-title="KL-f4 vs VQ-f4 反转真相（Sec. 4 & Table 8）"
+          data-notes="【建议时长 1.3 min】这一页正式回应第 2 棒留下的悬念：既然第一阶段实测里，kl-f4 的重建 R-FID（3.61）明显优于 vq-f4（5.82），为什么原论文和我们主线依然选择 vq-f4？我们用完全相同的 64.64M U-Net 和 60k 步补做了 KL-f4 与 VQ-f4 的控制变量对照，结果出现了清晰的排名反转：一阶段落后的 VQ-f4，进入第二阶段扩散后在 DDIM-50 以及多组步数评测中全面领先 KL-f4（1.44 到 2.35 个 FID）。这并不是说 KL-VAE 不好，而是因为两阶段目标不同：Stage 1 考的是“压缩后再还原真图”，Stage 2 考的是“从纯噪声凭空生成新图”。我们实测发现，kl-f4 原始潜变量的数值波动幅度很大（标准差 6.04，方差 36.4），而 vq-f4 天然接近标准正态尺度（标准差 1.08），而且解码器入口自带码本查表，能帮扩散去噪留下的微小误差纠偏。因此在同等 64.64M U-Net 与 60k 步条件下，VQ-f4 + LDM 整体生成表现更稳定、全面领先 KL-f4，直接印证了原论文 Sec. 4 与 Table 8 报告的现象。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">一、基准复现 · 3/3</span></div>
-              <h2 class="s-title">回收第 2 棒悬念：KL-f4 vs VQ-f4 阶段反转真相</h2>
+              <h2 class="s-title">回应第 2 棒悬念：KL-f4 vs VQ-f4 阶段反转原因</h2>
             </div>
             <div class="s-head-right">
-              <span class="k-badge kb-purple">复现原论文 Table 8 · 64.6M 严格对照</span>
+              <span class="k-badge kb-purple">印证原论文 Sec. 4 &amp; Table 8 · 64.6M 严格对照</span>
             </div>
           </div>
 
           <div class="s-body">
-            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.12fr 0.88fr;">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.10fr 0.90fr;">
               <!-- Left: Native Floral-Themed SVG Bar Chart -->
               <div class="card card-purple" style="gap:8px;padding:11px 15px;">
                 <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-                <div class="c-title" style="font-size:20.5px;padding-right:34px;">Stage 1 领先 vs Stage 2 全面反超（FID@3k ↓）</div>
+                <div class="c-title" style="font-size:20.5px;padding-right:34px;">Stage 1 重建领先 vs Stage 2 生成反超（FID@3k ↓）</div>
                 <div class="svg-wrap" style="flex:1;min-height:0;padding:6px;">
                   <svg viewBox="0 0 740 430" aria-label="KL-f4 vs VQ-f4 Stage 1 与 Stage 2 对比柱状图">
                     <!-- Legend -->
                     <rect x="372" y="10" width="166" height="32" rx="8" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="1.6"/>
-                    <text x="455" y="31" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-purple-stroke)">KL-f4 (连续高斯)</text>
+                    <text x="455" y="31" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-purple-stroke)">KL-f4 (连续潜空间)</text>
                     <rect x="550" y="10" width="174" height="32" rx="8" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="1.6"/>
-                    <text x="637" y="31" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-blue-stroke)">VQ-f4 (离散码本)</text>
+                    <text x="637" y="31" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-blue-stroke)">VQ-f4 (码本量化)</text>
 
                     <!-- Y Grid (0..25 -> y=365..65, scale = 12px per unit) -->
                     <g stroke="var(--svg-border)" stroke-width="1">
@@ -1547,20 +1530,20 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                 <div class="card card-tint-purple has-stamp" style="padding:8px 44px 8px 13px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
                   <div class="c-body" style="font-size:17px;">
-                    <strong>结论：</strong>相同 64.64M U-Net 与 60k 步下，<code>vq-f4</code> 在全部第二阶段评测中领先 <code>kl-f4</code> <strong>1.44 – 2.35 FID</strong>，直接印证原论文 Table 8。
+                    <strong>结论：</strong>同等 64.64M U-Net 与 60k 步条件下，<code>VQ-f4 + LDM</code> 全面领先 <code>KL-f4</code> <strong>1.44 – 2.35 FID</strong>，印证原论文 <strong>Sec. 4 &amp; Table 8</strong> 报告的现象。
                   </div>
                 </div>
               </div>
 
               <!-- Right: Mechanism + Real Sample Grids -->
               <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
-                <div class="card card-blue card-lift" style="gap:7px;flex-shrink:0;padding:11px 15px;">
+                <div class="card card-blue card-lift" style="gap:6px;flex-shrink:0;padding:10px 15px;">
                   <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么会出现第一、二阶段排名反转？</div>
-                  <ul class="c-list" style="font-size:17.2px;gap:6px;">
-                    <li><strong>VQ-f4（离散码本）：</strong>8,192 个码字将潜空间规整为紧致有界流形，降低第二阶段扩散 U-Net 拟合难度。</li>
-                    <li><strong>KL-f4（连续高斯）：</strong>虽在第一阶段重建上限更高，但连续分布重尾更宽（<code>sf=0.1656</code>），生成时偶发局部伪影。</li>
-                    <li><strong>主线拍板：</strong>锁定 <code>vq-f4</code> 为无条件与文生图的统一潜空间底座。</li>
+                  <div class="c-title" style="font-size:20px;padding-right:34px;">为什么第一、二阶段排名会反转？</div>
+                  <ul class="c-list" style="font-size:16.8px;gap:5px;">
+                    <li><strong>两阶段目标不同：</strong>Stage 1 考“压缩后再还原真图”，Stage 2 考“从纯噪声凭空生成新图”，并非 KL-VAE 不好。</li>
+                    <li><strong>尺度与纠偏差异：</strong>实测 <code>kl-f4</code> 潜变量波动幅度很大（标准差 <strong>6.04</strong>，方差 <strong>36.4</strong>）；<code>vq-f4</code> 天然接近标准正态尺度（标准差 <strong>1.08</strong>），且解码器入口自带码本查表可帮扩散去噪微小误差纠偏。</li>
+                    <li><strong>主线拍板：</strong>同等算力下 <code>VQ-f4 + LDM</code> 生成更稳，锁定为后续统一底座。</li>
                   </ul>
                 </div>
 
@@ -1586,7 +1569,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P05 · 改进一（训练端）：Min-SNR-γ 损失加权                         -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="5" data-chapter="5" data-zigzag="mint" data-title="改进一：Min-SNR-5 训练损失加权"
-          data-notes="【建议时长 1.5 min】接下来进入全链路三项原位改进，严格紧扣原论文第 5 节的局限与第 1 棒埋下的伏笔。第一项改进在训练端，直接呼应第 1 棒 P04 讲过的信噪比 SNR(t)。原论文 Eq. (2) 对 1000 个时间步一视同仁全给权重 1，但低噪声步（高 SNR）梯度偏大，会干扰高噪声步（低 SNR）学习全局脸型构图。我们引入 ICCV 2023 的 Min-SNR-5 加权，只改了 3 行代码，把高信噪比时间步的权重截断在 5/SNR(t)。结果非常干脆：零额外参数、零额外显存、训练时间反而略快（67.3 vs 68.0 分钟），在早期 5k 步就大幅领先 4.05 FID，40k 步领先 0.85，并且在 60k 终评的全部 3 颗随机种子（42、123、819）上全部稳定胜出，Precision 和 Recall 同步提升。">
+          data-notes="【建议时长 1.5 min】接下来进入全链路三项针对性改进，紧扣原论文第 5 节的局限与第 1 棒埋下的伏笔。第一项改进在训练端，直接呼应第 1 棒 P04 讲过的信噪比 SNR(t)。原论文 Eq. (2) 对 1000 个时间步一视同仁全给权重 1，但低噪声步（高 SNR）梯度偏大，会干扰高噪声步（低 SNR）学习全局脸型构图。我们引入 ICCV 2023 的 Min-SNR-5 加权，只改了 3 行代码，把高信噪比时间步的权重截断在 5/SNR(t)。结果非常干脆：零额外参数、零额外显存、实际训练时间还略快（67.3 vs 68.0 分钟），前期 5k 步大幅领先 4.05 FID，中期 40k 步领先 0.85，并且在 60k 终评的全部 3 组随机种子（42、123、819）上稳定胜出，Precision 和 Recall 同步提升。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">二、三项改进 · 1/3</span></div>
@@ -1605,7 +1588,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title" style="font-size:20px;padding-right:34px;">缓解跨时间步梯度冲突（ICCV 2023）</div>
                   <div class="c-body" style="font-size:17px;">
-                    原论文 Eq. (2) 等权求和易使低噪细修步梯度压制高噪构图步；对 $\mathrm{SNR}(t)=\bar{\alpha}_t/(1-\bar{\alpha}_t)$ 截断加权（$\gamma=5$）：
+                    原论文 Eq. (2) 等权求和易使低噪细修步梯度压制高噪构图步；按信噪比 $\mathrm{SNR}(t)=\bar{\alpha}_t/(1-\bar{\alpha}_t)$ 截断加权（$\gamma=5$）：
                   </div>
                   <div class="math-box" style="padding:7px 10px;">
                     $$w_t = \frac{\min(\mathrm{SNR}(t),\, 5)}{\mathrm{SNR}(t)}, \qquad \mathcal{L}_{\text{Min-SNR}} = \mathbb{E}\!\left[w_t \|\epsilon - \epsilon_\theta(z_t, t)\|_2^2\right]$$
@@ -1617,16 +1600,16 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 </div>
 
                 <div class="card card-teal flex-grow" style="gap:6px;padding:10px 14px;">
-                  <div class="c-title" style="font-size:19.5px;">关键节点与 3 种子终评对照（DDIM-50）</div>
+                  <div class="c-title" style="font-size:19.5px;">关键节点与 3 组种子终评对照（DDIM-50）</div>
                   <table class="s-table" style="font-size:16.8px;">
                     <thead>
                       <tr><th>评测节点</th><th>LDM-4 (Eq. 2)</th><th>+ Min-SNR-5</th><th>增益 ($\Delta$)</th></tr>
                     </thead>
                     <tbody>
-                      <tr class="hi"><td><strong>5k 步 (FID@1k)</strong></td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
-                      <tr><td>40k 步 (FID@1k)</td><td>26.27</td><td class="t-good">25.42</td><td class="t-good">-0.85</td></tr>
-                      <tr class="hi"><td><strong>60k 单评 (FID@3k)</strong></td><td>18.03</td><td class="t-good">17.69</td><td class="t-good">-0.34</td></tr>
-                      <tr><td><strong>60k 三种子均值</strong></td><td>18.29 ± 0.15</td><td class="t-good">17.96 ± 0.22</td><td class="t-good">3/3 种子胜出</td></tr>
+                      <tr class="hi"><td><strong>5k 步（前期收敛）</strong></td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
+                      <tr><td>40k 步（中期收敛）</td><td>26.27</td><td class="t-good">25.42</td><td class="t-good">-0.85</td></tr>
+                      <tr class="hi"><td><strong>60k 终评 (FID@3k)</strong></td><td>18.03</td><td class="t-good">17.69</td><td class="t-good">-0.34</td></tr>
+                      <tr><td><strong>60k 三组种子均值</strong></td><td>18.29 ± 0.15</td><td class="t-good">17.96 ± 0.22</td><td class="t-good">3/3 种子胜出</td></tr>
                       <tr><td>KID×10<sup>3</sup> / P / R</td><td>8.59 / 0.723 / 0.413</td><td class="t-good">8.15 / 0.728 / 0.422</td><td class="t-good">全指标占优</td></tr>
                     </tbody>
                   </table>
@@ -1636,14 +1619,14 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               <!-- Right: Convergence Curve -->
               <div class="card card-blue" style="gap:8px;padding:11px 15px;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                <div class="c-title" style="font-size:20.5px;padding-right:34px;">训练收敛加速曲线（完全一致超参与种子）</div>
+                <div class="c-title" style="font-size:20.5px;padding-right:34px;">训练收敛加速曲线（完全一致的超参与随机种子）</div>
                 <div class="chart-frame" style="flex:1;min-height:0;">
                   <img src="../../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="LDM-4 vs +Min-SNR-5 训练收敛曲线">
                 </div>
                 <div class="card card-tint-amber has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
                   <div class="c-body" style="font-size:17px;">
-                    <strong>结论：</strong>训练耗时 <strong>67.3 min</strong>（零开销），前期构图明显提速，后续均复用此权重。
+                    <strong>结论：</strong>实际训练耗时 <strong>67.3 min</strong>（零开销），前期构图明显提速，后续均复用此权重。
                   </div>
                 </div>
               </div>
@@ -1655,21 +1638,21 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         <!-- P06 · 改进二（采样端 · 零重训）：DPM-Solver++ 少步加速               -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="6" data-chapter="5" data-zigzag="peach" data-title="改进二：DPM-Solver++ 少步加速"
-          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒 P05 介绍的 ODE 采样思想。我们直接加载刚才训好的同一个 LDM-4 + Min-SNR-5 权重，不花一秒钟重训，把采样器换成 NeurIPS 2022 的二阶多步指数积分器 DPM-Solver++，完整实测了 DDPM、DDIM 和 DPM-Solver++ 共 14 组步数配置。结果看帕累托图：DPM-Solver++ 20 步就能达到 17.17 的 FID、吞吐高达 122.8 张每秒（大批量可达 162.7 张每秒），比原论文常用的 DDIM-50 快 2.4 倍且画质更优，比像素版 DDIM-50 快 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。切换到固定种子 3×4 矩阵还能直观验证第 1 棒讲过的 SDE 与 ODE 区别：DDPM 每步重新注入随机噪声，四列长成四张不同的脸；DDIM 与 DPM-Solver++ 走确定性 ODE，四列稳定收敛到同一张脸，而且 10 步时 DDIM 还发糊，DPM-Solver++ 已经锐利清晰。">
+          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒 P05 介绍的确定性采样思想。我们直接加载刚才训好的同一个 LDM-4 + Min-SNR-5 权重，不花一秒钟重训，把采样器换成 NeurIPS 2022 的高阶快速求解器 DPM-Solver++，完整实测了 DDPM、DDIM 和 DPM-Solver++ 共 14 组步数配置。看下方的速度与画质平衡曲线：DPM-Solver++ 20 步就能达到 17.17 的 FID、吞吐高达 122.8 张每秒（大批量可达 162.7 张每秒），比原论文常用的 DDIM-50 快 2.4 倍且画质更优，比像素版 DDIM-50 快 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。切换到固定种子 3×4 矩阵还能直观看到随机采样与确定性采样的区别：DDPM 每步重新注入随机噪声，四列长成四张不同的脸；DDIM 与 DPM-Solver++ 走确定性路径，四列稳定收敛到同一张脸，而且 10 步时 DDIM 还发糊，DPM-Solver++ 已经锐利清晰。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">二、三项改进 · 2/3</span></div>
               <h2 class="s-title">改进二（采样端 · 零重训）：DPM-Solver++ 少步加速</h2>
             </div>
             <div class="s-head-right">
-              <button class="seg-btn active" data-p6view="pareto">① 速度–质量帕累托</button>
+              <button class="seg-btn active" data-p6view="pareto">① 速度与画质平衡曲线</button>
               <button class="seg-btn teal" data-p6view="matrix">② 固定种子 3×4 矩阵</button>
               <button class="seg-btn purple" data-p6view="traj">③ 潜空间去噪轨迹</button>
             </div>
           </div>
 
           <div class="s-body" style="gap:9px;">
-            <!-- Mode 1: Pareto + Summary Table -->
+            <!-- Mode 1: Speed-Quality Balance Curve + Summary Table -->
             <div id="p6-pane-pareto" style="display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;">
               <table class="s-table" style="flex-shrink:0;font-size:17px;">
                 <thead>
@@ -1715,9 +1698,9 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
 
               <div class="card card-teal flex-grow" style="gap:6px;padding:9px 14px;">
                 <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-                <div class="c-title" style="font-size:19.5px;padding-right:34px;">14 组步数实测帕累托前沿（对应原论文 Fig. 7 · 同权重零重训）</div>
+                <div class="c-title" style="font-size:19.5px;padding-right:34px;">14 组步数实测速度与画质平衡曲线（对应原论文 Fig. 7 · 同权重零重训）</div>
                 <div class="chart-frame" style="flex:1;min-height:0;">
-                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png" alt="DDPM vs DDIM vs DPM-Solver++ 速度-质量帕累托前沿">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png" alt="DDPM vs DDIM vs DPM-Solver++ 速度与画质平衡曲线">
                 </div>
               </div>
             </div>
@@ -1742,10 +1725,10 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
                 <div class="card card-amber card-lift" style="gap:8px;padding:12px 16px;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">半线性 ODE 指数积分原理（NeurIPS 2022）</div>
+                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么 DPM-Solver++ 少步也能很清晰？（NeurIPS 2022）</div>
                   <ul class="c-list amber" style="font-size:17.6px;gap:7px;">
-                    <li><strong>DDIM 局限：</strong>等效于概率流 ODE 的一阶欧拉离散，步数减至 10 步时截断误差急剧增大，画面明显发灰模糊。</li>
-                    <li><strong>DPM-Solver++ 优势：</strong>解析精确积分反向 ODE 中的线性漂移项，仅对神经网络非线性项做二阶多步逼近，10–20 步即收敛锐利。</li>
+                    <li><strong>DDIM 局限：</strong>相当于用一阶折线近似去噪轨迹，步数减至 10 步时步长误差迅速放大，画面明显发灰模糊。</li>
+                    <li><strong>DPM-Solver++ 优势：</strong>将扩散方程中已知的线性项精确解析求解，仅对神经网络预测项做二阶多步近似，10–20 步即收敛锐利。</li>
                   </ul>
                 </div>
 
@@ -1753,8 +1736,8 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
                   <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么 DDPM 四列“换了 4 张脸”？</div>
                   <ul class="c-list purple" style="font-size:17.6px;gap:7px;">
-                    <li><strong>随机 SDE（DDPM）：</strong>每步逆向采样额外注入高斯噪声 $\sigma_t\epsilon$，步数不同导致随机轨迹分叉，终端人物完全改变。</li>
-                    <li><strong>确定性 ODE（DDIM / DPM++）：</strong>初始噪声 $z_T$ 唯一决定终态人脸，横向直接对齐同一人物的清晰度收敛速度。</li>
+                    <li><strong>随机采样（DDPM）：</strong>每步逆向去噪都额外注入高斯噪声 $\sigma_t\epsilon$，步数不同导致随机轨迹分叉，最终人物完全改变。</li>
+                    <li><strong>确定性采样（DDIM / DPM++）：</strong>初始噪声 $z_T$ 唯一决定终态人脸，横向直接对齐同一人物的清晰度收敛速度。</li>
                   </ul>
                 </div>
               </div>
@@ -1772,30 +1755,30 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         </section>
 
         <!-- ================================================================ -->
-        <!-- P07 · 改进三（解码端）：Decoder-only 微调与无混淆因果消融             -->
+        <!-- P07 · 改进三（解码端）：只微调解码器与控制变量消融                   -->
         <!-- ================================================================ -->
-        <section class="slide" data-slide="7" data-chapter="5" data-zigzag="lilac" data-title="改进三：解码器微调与无混淆消融"
-          data-notes="【建议时长 2.0 min】第三项改进在解码端，直击原论文第 5 节的第二个局限——第一阶段解码器重建能力构成画质天花板。官方 vq-f4 是在通用自然图 OpenImages 上训的，迁移到 128×128 人脸时存在域偏移。我们的关键巧思是：把 Encoder 和 8192 离散码本全部锁死不动，只微调 Decoder。因为潜空间分布 p(z) 一个字节都没变，前面训好的扩散 U-Net 零重训，新解码器直接热插拔即可生效。更值得分享的是我们自己做的一次严谨排错：最初我们对比 L1+0.15·VGG（PSNR 涨到 31.46 但 R-FID 退化到 6.30）和 L1+0.50·VGG+PatchGAN（Gen FID 降到 15.85），后来我们自己反思——这两组同时改了 VGG 权重和是否加 GAN，存在变量混淆！于是我们专门补跑了严格统一 0.50·VGG 加 Cosine 和 EMA 的无混淆 3 路对照。结果挖出了全场最有价值的因果结论：提高 VGG 感知权重是压低扩散生成 FID 的头号推手，无 GAN 对照版将无条件 DPM-50s 一举刷到全项目最低 14.11（Precision 0.745、Recall 0.500，精准对齐原论文 Table 1 的 0.72/0.49）；而加入 12 轮 PatchGAN 则让真实人脸重建 R-FID 平滑单调收敛至全场最低 5.38。">
+        <section class="slide" data-slide="7" data-chapter="5" data-zigzag="lilac" data-title="改进三：解码器微调与控制变量消融"
+          data-notes="【建议时长 2.0 min】第三项改进在解码端，直击原论文第 5 节的第二个局限——第一阶段解码器的重建能力决定了画质上限。官方 vq-f4 是在通用自然图 OpenImages 上训练的，迁移到 128×128 人脸数据时存在风格偏差。我们的核心设计是：把 Encoder 和 8192 码本全部冻结，只微调 Decoder。因为潜空间分布 p(z) 完全没变，前面训好的扩散 U-Net 零重训，新解码器直接替换就能生效。更值得分享的是一次严谨的控制变量排查：最初我们对比 L1+0.15·VGG（PSNR 涨到 31.46 但 R-FID 退化到 6.30）和 L1+0.50·VGG+PatchGAN，后来反思这两组同时改了 VGG 权重和是否加 PatchGAN，没法判断究竟是谁起作用！于是我们专门补跑了固定同样 0.50·VGG 权重、单独对比加不加 PatchGAN 的 3 路控制变量消融。结果得到了非常清晰的结论：提高 VGG16 感知损失权重是压低生成 FID 的头号推手，不加 GAN 的 0.50·VGG 版本将无条件 DPM-50s 一举刷到全项目最低 14.11（Precision 0.745、Recall 0.500，精准对齐原论文 Table 1 的 0.72/0.49）；而加入 12 轮 PatchGAN 则让真实人脸重建 R-FID 平滑降至全场最低 5.38。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">二、三项改进 · 3/3</span></div>
-              <h2 class="s-title">改进三（解码端）：Decoder-only 微调与无混淆消融</h2>
+              <h2 class="s-title">改进三（解码端）：只微调解码器与控制变量消融</h2>
             </div>
             <div class="s-head-right">
-              <button class="seg-btn active" data-p7view="ablation">① 无混淆因果消融</button>
+              <button class="seg-btn active" data-p7view="ablation">① 控制变量消融</button>
               <button class="seg-btn teal" data-p7view="visual">② 同潜变量视觉配对</button>
             </div>
           </div>
 
           <div class="s-body" style="gap:9px;">
-            <div class="grid-asym-r" style="grid-template-columns:0.84fr 1.16fr;flex-shrink:0;">
+            <div class="grid-asym-r" style="grid-template-columns:0.82fr 1.18fr;flex-shrink:0;">
               <div class="card card-teal card-lift" style="gap:5px;padding:10px 14px;">
                 <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-                <div class="c-title" style="font-size:19.5px;padding-right:34px;">冻结编码器与码本 · 损失分工</div>
+                <div class="c-title" style="font-size:19.5px;padding-right:34px;">冻结编码器与码本 · 三项损失分工</div>
                 <ul class="c-list teal" style="font-size:16.8px;gap:5px;">
-                  <li><strong>零重训原理：</strong>锁死 <code>Encoder + Codebook</code>，$p(z)$ 不变，仅微调解码器即插即用。</li>
-                  <li><strong>三类考官：</strong><code>L1</code> 保像素色号、<code>VGG</code> 保结构纹理、<code>PatchGAN</code> 强化高频细节。</li>
-                  <li><strong>因果排查：</strong>发现初版同时改动两项后，补做统一 <code>0.50·VGG</code> 无混淆对照。</li>
+                  <li><strong>直接替换（零重训 U-Net）：</strong>锁死 <code>Encoder + Codebook</code>，$p(z)$ 不变，仅微调解码器即可替换生效。</li>
+                  <li><strong>损失分工：</strong><code>L1</code> 保像素颜色、<code>VGG16 感知损失</code> 保五官纹理、<code>PatchGAN</code> 强化高频细节。</li>
+                  <li><strong>控制变量消融：</strong>固定同样 <code>0.50·VGG</code> 权重，单独对比加不加 <code>PatchGAN</code>。</li>
                 </ul>
               </div>
 
@@ -1825,14 +1808,14 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                     <td>L1 偏重导致高频平滑</td>
                   </tr>
                   <tr class="hi">
-                    <td><strong>无混淆 No-GAN (<code>L1 + 0.50·VGG</code>)</strong></td>
+                    <td><strong>控制变量 No-GAN (<code>L1 + 0.50·VGG</code>)</strong></td>
                     <td class="t-good">31.15</td>
                     <td>5.62</td>
                     <td class="t-good">15.51 (-1.43)</td>
                     <td class="t-good">14.11 (0.745 / 0.500)</td>
                   </tr>
                   <tr>
-                    <td><strong>稳健 FT-GAN+ (<code>+0.05·GAN</code>, 12ep)</strong></td>
+                    <td><strong>控制变量 FT-GAN+ (<code>+0.05·GAN</code>)</strong></td>
                     <td>30.34</td>
                     <td class="t-blue">5.38 (-0.40)</td>
                     <td>15.99 (-0.95)</td>
@@ -1842,17 +1825,17 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               </table>
             </div>
 
-            <!-- View 1: Unconfounded Ablation -->
+            <!-- View 1: Controlled Ablation -->
             <div id="p7-pane-ablation" class="card card-purple flex-grow" style="gap:6px;padding:9px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-              <div class="c-title" style="font-size:19.5px;padding-right:34px;">主动消除变量混淆后的 3 路严格对照（统一 0.50·VGG + Cosine + EMA）</div>
+              <div class="c-title" style="font-size:19.5px;padding-right:34px;">控制变量消融：固定同样 0.50·VGG 权重（+ Cosine + EMA），单独对比加不加 PatchGAN</div>
               <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp8_decoder_ablation_v2.png" alt="无混淆解码器微调因果消融图">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp8_decoder_ablation_v2.png" alt="解码器微调控制变量消融对比图">
               </div>
               <div class="card card-tint-blue has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17px;">
-                  <strong>因果解耦发现：</strong>高权重 <code>0.50·VGG</code> 温和滤除扩散潜变量微量残差，达成全场最低生成 FID <strong>14.11</strong>（对齐 Table 1 <code>0.72/0.49</code>）；<code>PatchGAN</code> 使真实重建 R-FID 平滑降至最低 <strong>5.38</strong>。
+                  <strong>控制变量结论：</strong>提高 <code>VGG16 感知损失</code>（<code>0.50·VGG</code>）温和滤除扩散残差，达成最低生成 FID <strong>14.11</strong>（对齐 Table 1）；叠加 <code>PatchGAN</code> 使重建 R-FID 降至最低 <strong>5.38</strong>。
                 </div>
               </div>
             </div>
@@ -1872,7 +1855,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         <!-- P08 · 文生图实战（Sec. 4.3.1）：CLIP Cross-Attention 与 CFG 引导     -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="8" data-chapter="8" data-zigzag="mint" data-title="文生图实战：CLIP 交叉注意力与 CFG"
-          data-notes="【建议时长 1.6 min】只做无条件生成的话，第 1 棒 Fig. 3 右侧最标志性的 Cross-Attention Q/K/V 条件机制还没有真正在实验里跑起来。所以我们用 CelebA-HQ 对应的 30,000 条英文属性描述和冻结的 CLIP ViT-B/32 文本编码器，在 vq-f4 潜空间里从零训练了一套 87.76M 参数的 Text-to-Face LDM-4（内嵌 11 层多头交叉注意力，10% 概率置空文本支持 CFG，纯训练显存仅 5.21 GB）。看 CFG 引导系数扫描：随着 s 从 1.0 增大到 7.5，文本对齐度 CLIP Score 一路攀升，但 FID 呈现教科书式的 U 形曲线——在 s=2.0 到达黄金甜点，FID 降至 14.20、甚至反超无条件基线，CLIP 达 26.81 超过真实图文参考 25.81；s 过大后画面过饱和失真。此外我们还测了 FT-GAN 解码器在不同 CFG 下的边界：域内 s=2.0 时继续提分（-0.42），而高引导 s=5.0 潜变量外推偏移后反而微升（+0.98），诚实刻画了领域微调的适用范围。">
+          data-notes="【建议时长 1.6 min】只做无条件生成的话，第 1 棒 Fig. 3 右侧最标志性的 Cross-Attention (Q, K, V) 条件机制还没有真正在实验里跑起来。所以我们用 CelebA-HQ 对应的 30,000 条英文属性描述和冻结的 CLIP ViT-B/32 文本编码器，在 vq-f4 潜空间里从零训练了一套 87.76M 参数的 Text-to-Face LDM-4（内嵌 11 层多头交叉注意力，10% 概率置空文本支持 CFG，纯训练显存仅 5.21 GB）。看 CFG 引导系数扫描：随着 s 从 1.0 增大到 7.5，文本对齐度 CLIP Score 一路攀升，但 FID 呈现教科书式的 U 形曲线——在 s=2.0 到达黄金甜点，FID 降至 14.20、甚至反超无条件基线，CLIP 达 26.81 超过真实图文参考 25.81；s 过大后过度放大导致色彩过饱和失真。此外我们还测试了 FT-GAN 微调解码器在不同引导强度下的边界：正常范围 s=2.0 时继续提分（-0.42），而高引导强度 s=5.0 下潜变量偏离正常人脸分布后反而微升（+0.98），诚实刻画了领域微调的适用边界。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">三、文生图实证 · 1/2</span></div>
@@ -1905,15 +1888,15 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                       <th>CFG 强度 $s$</th>
                       <th>Val FID@3k ↓</th>
                       <th>CLIP Score ↑ (真图 25.81)</th>
-                      <th>解码器边界 (Orig → FT-GAN)</th>
+                      <th>微调解码器对比 (原解码 → FT-GAN)</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr><td><code>s = 1.0</code></td><td>14.47</td><td>25.37</td><td>无条件引导，文本响应偏弱</td></tr>
-                    <tr class="hi"><td><strong><code>s = 2.0</code> ✿</strong></td><td class="t-good">14.20</td><td class="t-good">26.81</td><td class="t-good">14.61 → 14.19 (-0.42 域内增益)</td></tr>
+                    <tr class="hi"><td><strong><code>s = 2.0</code> ✿</strong></td><td class="t-good">14.20</td><td class="t-good">26.81</td><td class="t-good">14.61 → 14.19 (-0.42 正常范围增益)</td></tr>
                     <tr><td><code>s = 3.0</code></td><td>16.20</td><td>27.44</td><td>16.17 → 16.18 (基本持平)</td></tr>
-                    <tr><td><code>s = 5.0</code></td><td>21.45</td><td>28.08</td><td class="t-bad">20.40 → 21.38 (+0.98 外推边界)</td></tr>
-                    <tr><td><code>s = 7.5</code></td><td class="t-bad">27.70</td><td>28.36</td><td>高引导过饱和，多样性收窄</td></tr>
+                    <tr><td><code>s = 5.0</code></td><td>21.45</td><td>28.08</td><td class="t-bad">20.40 → 21.38 (+0.98 高引导失真边界)</td></tr>
+                    <tr><td><code>s = 7.5</code></td><td class="t-bad">27.70</td><td>28.36</td><td>过度放大导致色彩过饱和、多样性收窄</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1940,16 +1923,16 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title" style="font-size:20px;padding-right:34px;">视觉变化三阶段规律</div>
                   <ul class="c-list amber" style="font-size:17.5px;gap:7px;">
-                    <li><strong>$s=1.0$（无放大）：</strong>人脸自然，但“红唇 / 墨镜 / 黑帽”等细粒度词条偶有遗漏。</li>
+                    <li><strong>$s=1.0$（无放大）：</strong>人脸自然，但“红唇 / 墨镜 / 黑帽”等细节属性偶有遗漏。</li>
                     <li><strong>$s=2.0\sim 3.0$（甜点区）：</strong>所有目标属性精准浮现，肤色光照保持自然摄影质感。</li>
-                    <li><strong>$s=5.0\sim 7.5$（过外推）：</strong>对比度与色彩饱和度过冲，潜变量偏离真实人脸流形。</li>
+                    <li><strong>$s=5.0\sim 7.5$（引导过强）：</strong>过度放大导致色彩过饱和与对比度失真，潜变量偏离正常人脸分布。</li>
                   </ul>
                 </div>
                 <div class="card card-tint-purple card-lift has-stamp flex-grow" style="padding:12px 44px 12px 16px;gap:6px;">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-                  <div class="c-title" style="font-size:19.5px;color:var(--p3);">解码器领域微调的 OOD 边界</div>
+                  <div class="c-title" style="font-size:19.5px;color:var(--p3);">高引导强度下的失真边界</div>
                   <div class="c-body" style="font-size:17.2px;">
-                    当 $s=2.0$ 时生成潜变量贴近真实人脸流形，<code>FT-GAN</code> 继续改善 FID（<code>14.61 → 14.19</code>）；而 $s=5.0$ 时 CFG 强外推使潜变量走出训练分布，说明领域微调并非万能，必须与合理引导强度配合。
+                    当 $s=2.0$ 时生成的潜变量贴近真实人脸分布，<code>FT-GAN</code> 继续改善 FID（<code>14.61 → 14.19</code>）；而 $s=5.0$ 时过强 CFG 使潜变量偏离训练分布，说明领域微调并非万能，必须与合理引导强度配合。
                   </div>
                 </div>
               </div>
@@ -1988,14 +1971,14 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         <!-- P09 · Cross-Attention (Q, K, V) 词级空间热力图实证                   -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="9" data-chapter="8" data-zigzag="peach" data-title="Cross-Attention Q/K/V 词级热力图"
-          data-notes="【建议时长 1.6 min】这一页是我最喜欢的机理实证图。我们直接挂钩到 Text-to-Face LDM-4 内部的 80 层 16×16 交叉注意力层，把图像潜特征作为 Query，把 CLIP 文本词元作为 Key 和 Value。提取原始注意力后我们发现所有词都有轻微的脸部中心偏置，于是采用 DAAM 思路除以全部内容词的平均注意力图做相对归一化。归一化后的空间热力图非常震撼：第一行 blonde 高亮整片金发、glasses 紧扣镜框轮廓；第二行 beard 精准锁在下巴胡须、sunglasses 锁在双眼墨镜、suit 落在下方西装领口；第三行 hat 牢牢盖在头顶黑帽区域；第四行 lipstick 像画笔一样严丝合缝点亮嘴唇。这组真实实验图把论文 Fig. 3 里的 Q/K/V 跨模态路由彻底可视化了。">
+          data-notes="【建议时长 1.6 min】这一页是我最喜欢的机理实证图。我们直接挂钩到 Text-to-Face LDM-4 内部的 80 层 16×16 交叉注意力层，把图像潜特征作为 Query，把 CLIP 文本词元作为 Key 和 Value。提取原始注意力后我们发现所有词都有轻微的人脸中心偏置，于是采用相对平均注意力归一化——用每个词的注意力图除以全部内容词的平均注意力图，消除人脸中心偏置。归一化后的空间热力图非常震撼：第一行 blonde 高亮整片金发、glasses 紧扣镜框轮廓；第二行 beard 精准锁在下巴胡须、sunglasses 锁在双眼墨镜、suit 落在下方西装领口；第三行 hat 牢牢盖在头顶黑帽区域；第四行 lipstick 像画笔一样严丝合缝点亮嘴唇。这组真实实验图把论文 Fig. 3 里的 Cross-Attention (Q, K, V) 文本词与图像区域对应定位机制直观呈现了出来。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">三、文生图实证 · 2/2</span></div>
               <h2 class="s-title">Cross-Attention (Q, K, V) 词级空间热力图实证</h2>
             </div>
             <div class="s-head-right">
-              <span class="k-badge kb-purple">80 层 16×16 真实注意力提取 · DAAM 相对均值归一化</span>
+              <span class="k-badge kb-purple">80 层 16×16 注意力提取 · 相对平均注意力归一化</span>
             </div>
           </div>
 
@@ -2008,7 +1991,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 </div>
               </div>
 
-              <!-- Right: Formula + DAAM + 4 Row Highlights -->
+              <!-- Right: Formula + Relative Mean Normalization + 4 Row Highlights -->
               <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
                 <div class="card card-purple card-lift" style="gap:6px;padding:10px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
@@ -2017,7 +2000,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                     $$\mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d}}\right) V, \qquad A_{\text{rel}}(w) = \frac{A(w)}{\bar{A}_{\text{content}}}$$
                   </div>
                   <div class="c-body" style="font-size:16.8px;">
-                    图像潜特征作 $Q$、CLIP 词元作 $K,V$；除以全部内容词均值 $\bar{A}_{\text{content}}$ 消除中心偏置，凸显单字专属空间响应。
+                    图像潜特征作 $Q$、CLIP 文本词作 $K,V$；用<strong>相对平均注意力归一化</strong>（除以全部内容词均值 $\bar{A}_{\text{content}}$）消除人脸中心偏置，凸显每个词专属的空间响应。
                   </div>
                 </div>
 
@@ -2046,7 +2029,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 <div class="card card-tint-good has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
                   <div class="c-body" style="font-size:17px;">
-                    <strong>机理验证：</strong>文本词元经 <code>Q / K, V</code> 精确路由至对应局部像素，而非全局平均混合。
+                    <strong>机理验证：</strong><code>Cross-Attention (Q, K, V)</code> 实现文本词与图像区域的对应定位，而非全局混合。
                   </div>
                 </div>
               </div>
@@ -2058,7 +2041,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         <!-- P10 · 端到端总路线、前沿演进与开启 Q&A                              -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="10" data-chapter="10" data-zigzag="lilac" data-title="端到端总结、前沿演进与 Q&A"
-          data-notes="【建议时长 1.5 min】最后用一页收束全组 30 分钟汇报。上方阶梯图与核心指标完整串联了我们的端到端收益：在参数严格对齐 ~65M 的前提下，从像素版 Pixel-DDPM（30.71）迁入潜空间 LDM-4（18.03），再叠加训练端 Min-SNR-5、采样端 DPM-Solver++ 与解码端无混淆微调，无条件生成 FID 一路降至 14.11（相对下降 54.1%），Precision/Recall 达到 0.745/0.500 对齐原论文 Table 1，训练提速 3 倍、显存省 4 倍、采样提速 8.2 倍以上；文生图拓展同样验证了 CLIP Cross-Attention 词级精准路由（FID 14.20）。往前沿看，LDM 确立的「感知压缩 + 潜空间扩散」范式直接催生了 SDXL，并进一步演进为以 Transformer 替换 U-Net、以流匹配替换 DDPM 的 DiT、SD3、FLUX 与视频模型 Sora。我们的汇报到此结束，欢迎老师和同学提问，附录中还准备了潜空间 SLERP/SDEdit 演示与 14 组采样器完整细表随时备查！">
+          data-notes="【建议时长 1.5 min】最后用一页收束全组 30 分钟汇报。上方阶梯图与核心指标完整串联了我们的端到端收益：在参数严格对齐 ~65M 的前提下，从像素版 Pixel-DDPM（30.71）迁入潜空间 LDM-4（18.03），再叠加训练端 Min-SNR-5、采样端 DPM-Solver++ 与解码端控制变量微调，无条件生成 FID 一路降至 14.11（相对下降 54.1%），Precision/Recall 达到 0.745/0.500 对齐原论文 Table 1，训练提速 3 倍、显存省 4 倍、采样提速 8.2 倍以上；文生图拓展同样验证了 CLIP Cross-Attention 的文本词与图像区域对应定位（FID 14.20）。往前沿看，LDM 确立的「感知压缩 + 潜空间扩散」范式直接催生了 SDXL，并进一步演进为以 Transformer 替换 U-Net、以流匹配替换 DDPM 的 DiT、SD3、FLUX 与视频模型 Sora。我们的汇报到此结束，欢迎老师和同学提问，附录中还准备了潜空间 SLERP/SDEdit 演示与全量采样器、3 组随机种子稳定性对比图随时备查！">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-rose">总结 · 端到端成果与演进</span></div>
@@ -2066,7 +2049,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
             </div>
             <div class="s-head-right">
               <button class="seg-btn" onclick="goSlide(11)">附录 Q1 · SLERP &amp; 编辑</button>
-              <button class="seg-btn teal" onclick="goSlide(12)">附录 Q2 · 全量指标细表</button>
+              <button class="seg-btn teal" onclick="goSlide(12)">附录 Q2 · 全量指标与稳定性</button>
             </div>
           </div>
 
@@ -2112,19 +2095,19 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 <div class="toc-medallion" style="border-color:var(--p1-bd);"><img src="./assets/floral/flower_sky.png" alt=""></div>
                 <div class="c-title" style="font-size:19.6px;text-align:center;">基准复现与选型印证</div>
                 <ul class="c-list" style="font-size:16.6px;gap:4px;">
-                  <li>严格对齐 65M 参数，复现 Fig. 6/17 算力红利。</li>
-                  <li>辨析 FID 与人眼分歧，证实 Table 8 阶段反转。</li>
+                  <li>严格对齐 65M 参数，复现 Fig. 6/17 效率红利。</li>
+                  <li>辨析 FID 与人眼分歧，证实 Sec. 4 &amp; Table 8 反转。</li>
                 </ul>
                 <div class="card card-tint-blue" style="padding:6px 11px;margin-top:auto;">
-                  <div class="c-body" style="font-size:16.5px;"><strong>带走一句：</strong><code>vq-f4</code> 兼顾画质上限与潜流形规整。</div>
+                  <div class="c-body" style="font-size:16.5px;"><strong>带走一句：</strong><code>vq-f4</code> 兼顾画质上限与潜空间分布规整。</div>
                 </div>
               </div>
               <div class="card card-teal card-lift has-medallion" style="gap:6px;padding:22px 15px 10px;">
                 <div class="toc-medallion" style="border-color:var(--p2-bd);"><img src="./assets/floral/flower_mint.png" alt=""></div>
-                <div class="c-title" style="font-size:19.6px;text-align:center;">原位改进与因果排查</div>
+                <div class="c-title" style="font-size:19.6px;text-align:center;">三项针对性改进与消融</div>
                 <ul class="c-list teal" style="font-size:16.6px;gap:4px;">
                   <li>训练 / 采样 / 解码三端协同，兼顾速度与锐度。</li>
-                  <li>主动消除混淆，拆分感知权重与 GAN 适用边界。</li>
+                  <li>控制变量消融，厘清感知权重与 GAN 的各自贡献。</li>
                 </ul>
                 <div class="card card-tint-teal" style="padding:6px 11px;margin-top:auto;">
                   <div class="c-body" style="font-size:16.5px;"><strong>带走一句：</strong><code>0.50·VGG</code> 创 <strong>14.11</strong>，<code>FT-GAN+</code> 创 <strong>5.38</strong>。</div>
@@ -2134,7 +2117,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 <div class="toc-medallion" style="border-color:var(--p3-bd);"><img src="./assets/floral/flower_lilac.png" alt=""></div>
                 <div class="c-title" style="font-size:19.6px;text-align:center;">文生图与前沿演进</div>
                 <ul class="c-list purple" style="font-size:16.6px;gap:4px;">
-                  <li>CLIP 交叉注意力词级热图精准定位五官配饰。</li>
+                  <li>CLIP 交叉注意力热图精准定位文本词对应区域。</li>
                   <li><strong>LDM → SDXL → DiT / SD3 / FLUX / Sora</strong>。</li>
                 </ul>
                 <div class="card card-tint-purple" style="padding:6px 11px;margin-top:auto;">
@@ -2183,7 +2166,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               <div class="card card-tint-blue has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17.2px;">
-                  <strong>几何直觉：</strong>像素空间加权只做透明叠影；潜空间球面插值（SLERP）沿数据流形行走，眼镜、发型、神态与性别均平滑过渡。
+                  <strong>几何直觉：</strong>像素空间加权只做透明叠影；潜空间球面插值（SLERP）在连续的潜空间分布上平滑过渡，眼镜、发型、神态与性别均自然渐变。
                 </div>
               </div>
             </div>
@@ -2205,19 +2188,24 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         </section>
 
         <!-- ================================================================ -->
-        <!-- P12 · [附录 Q2] 全量 14 组采样器与 3 种子统计审计细表                -->
+        <!-- P12 · [附录 Q2] 全量 14 组采样器与 3 组随机种子稳定性检验           -->
         <!-- ================================================================ -->
-        <section class="slide" data-slide="12" data-chapter="10" data-zigzag="peach" data-title="附录 Q2：全量采样器与 3 种子细表"
-          data-notes="【Q&A 备查页】答辩时若被问到任意一组采样步数、3 颗随机种子的方差、KID、Precision/Recall 或解码器跨采样器平移幅度，直接打开本页核对全部精确数值。左表完整列出 14 组采样器与 FT-GAN 平移量；右表给出 4 套主模型的 3 种子均值±标准差及与原论文 Table 1 的对齐关系。">
+        <section class="slide" data-slide="12" data-chapter="10" data-zigzag="peach" data-title="附录 Q2：全量采样器与 3 种子稳定性"
+          data-notes="【Q&A 备查页】答辩时若被问到任意一组采样步数、3 组随机种子的方差、KID、Precision/Recall，或者追问“把 LDM-8 也换成 DPM-Solver++ 会不会比 LDM-4 更好”，直接打开本页核对。标签一给出 14 组采样器与 3 组随机种子稳定性检验细表以及高引导强度下的失真边界；点击右上角标签二可切换查看 3 组随机种子误差棒图与 LDM-8 同一采样器对比图——可见 LDM-8 在 DPM-Solver++ 下受限于 vq-f8 解码上限停在 16.51，而改进后 LDM-4 降至 14.63 乃至 14.11。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">附录 · Q2/2</span></div>
-              <h2 class="s-title">全量 14 组采样器、3 种子统计与解码器平移细表</h2>
+              <h2 class="s-title">全量采样器与 3 组种子稳定性备查</h2>
+            </div>
+            <div class="s-head-right">
+              <button class="seg-btn active" data-p12view="tables">① 全量采样器与 3 种子细表</button>
+              <button class="seg-btn teal" data-p12view="chart">② 3 种子稳定性与 LDM-8 同采样器对比图</button>
             </div>
           </div>
 
           <div class="s-body">
-            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.06fr 0.94fr;">
+            <!-- Tab 1: Full Sampler & 3-Seed Tables (Default Active) -->
+            <div id="p12-pane-tables" class="grid-asym-l flex-grow" style="grid-template-columns:1.06fr 0.94fr;">
               <!-- Left: 14-Config Sampler + FT-GAN Shift Table -->
               <div class="card card-blue" style="gap:8px;padding:11px 14px;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
@@ -2229,7 +2217,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                       <th>DDPM</th>
                       <th>DDIM</th>
                       <th>DPM++ 原解码</th>
-                      <th>+ FT-GAN 平移</th>
+                      <th>+ FT-GAN 替换</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2240,7 +2228,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                     <tr><td>200/250</td><td>16.33 (250s)</td><td>16.22 (200s)</td><td>—</td><td>—</td></tr>
                   </tbody>
                 </table>
-                <div class="c-title" style="font-size:19px;margin-top:4px;">文生图配对解码器 OOD 边界检查（DPM++ 25 步）</div>
+                <div class="c-title" style="font-size:19px;margin-top:4px;">文生图配对解码器：高引导强度下的失真边界（DPM++ 25 步）</div>
                 <table class="s-table" style="font-size:16.2px;">
                   <thead>
                     <tr><th>CFG $s$</th><th>原解码 FID / CLIP</th><th>FT-GAN FID / CLIP</th><th>FID 差值</th></tr>
@@ -2254,16 +2242,16 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 <div class="card card-tint-good has-stamp" style="padding:7px 44px 7px 13px;margin-top:auto;">
                   <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
                   <div class="c-body" style="font-size:16.6px;">
-                    <strong>一致增益：</strong>无条件 DDIM-50 亦从 <code>17.84 → 16.14 (-1.70)</code>；无混淆 <code>0.50·VGG</code> 在 DPM-50s 达 <strong>14.11</strong>（KID 4.03）。
+                    <strong>一致增益：</strong>无条件 DDIM-50 亦从 <code>17.84 → 16.14 (-1.70)</code>；控制变量 <code>0.50·VGG</code> 在 DPM-50s 达 <strong>14.11</strong>（KID 4.03）。
                   </div>
                 </div>
               </div>
 
-              <!-- Right: 3-Seed Audit + LDM Table 1 Reference -->
+              <!-- Right: 3-Seed Stability + LDM Table 1 Reference -->
               <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
                 <div class="card card-amber" style="gap:7px;padding:11px 14px;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-title" style="font-size:19.8px;padding-right:34px;">3 种子 DDIM-50 统计审计（Seeds 42, 123, 819）</div>
+                  <div class="c-title" style="font-size:19.8px;padding-right:34px;">3 组随机种子稳定性检验（DDIM-50 · Seeds 42, 123, 819）</div>
                   <table class="s-table" style="font-size:16.5px;">
                     <thead>
                       <tr><th>模型</th><th>FID@3k 均值±标差</th><th>KID×10<sup>3</sup></th><th>P / R</th></tr>
@@ -2279,12 +2267,28 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
 
                 <div class="card card-purple flex-grow" style="gap:7px;padding:11px 14px;">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-                  <div class="c-title" style="font-size:19.5px;padding-right:34px;">与原论文 CelebA-HQ 指标口径对照</div>
-                  <ul class="c-list purple" style="font-size:16.8px;gap:5px;">
+                  <div class="c-title" style="font-size:19.5px;padding-right:34px;">与原论文 CelebA-HQ 评测标准对照</div>
+                  <ul class="c-list purple" style="font-size:16.8px;gap:6px;">
                     <li><strong>原论文 Table 1 (256<sup>2</sup>, 274M, 50k 样本)：</strong>Precision <code>0.72</code> · Recall <code>0.49</code>。</li>
                     <li><strong>本组最终版 (128<sup>2</sup>, 64.6M, 3k 样本)：</strong>Precision <strong><code>0.745</code></strong> · Recall <strong><code>0.500</code></strong>（DPM-50s + <code>0.50·VGG</code>，FID <strong>14.11</strong>）。</li>
-                    <li><strong>口径声明：</strong>本组 <code>Pixel-DDPM</code> 3 种子审计为 BF16 权重重载评测（33.20），训练终评 FP32 EMA 为 30.71。</li>
+                    <li><strong>评测说明：</strong>本组 <code>Pixel-DDPM</code> 3 组种子稳定性测试为 BF16 权重重载评测（33.20），训练终评 FP32 EMA 为 30.71。</li>
+                    <li><strong>同采样器对比图：</strong>点击右上角标签二，可查看 3 组种子误差棒与 LDM-8 同采样器（DPM-Solver++）对比图。</li>
                   </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: 3-Seed Stability & Same-Sampler LDM-8 vs LDM-4 Chart -->
+            <div id="p12-pane-chart" class="card card-blue flex-grow" style="display:none;gap:7px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+              <div class="c-title" style="font-size:20px;padding-right:34px;">3 组随机种子稳定性检验（Seeds 42/123/819）与同一采样器（DPM-Solver++）对比</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp7_rigor_and_ftgan_shift.png" alt="3 组随机种子稳定性检验与 LDM-8 vs LDM-4 同一采样器 DPM-Solver++ 对比图">
+              </div>
+              <div class="card card-tint-good has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                <div class="c-body" style="font-size:17.2px;">
+                  <strong>Q&amp;A 备查结论：</strong>左图验证 3 组种子方差极小（标准差 ≤ 0.22），<code>Min-SNR-5</code> 全部胜出；右图显示同一 <code>DPM-Solver++</code> 采样器下，LDM-8 受限于 <code>vq-f8</code> 解码上限停在 <strong>16.51</strong>，而改进后 LDM-4 降至 <strong>14.63 / 14.11</strong>，画质与指标全面反超。
                 </div>
               </div>
             </div>
@@ -2625,19 +2629,19 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
   }
 
   bindTabGroup('data-p2view', { curve: 'p2-pane-curve', faces: 'p2-pane-faces', steps: 'p2-pane-steps' });
-  bindTabGroup('data-p3view', { rigor: 'p3-pane-rigor', visual: 'p3-pane-visual' });
   bindTabGroup('data-p6view', { pareto: 'p6-pane-pareto', matrix: 'p6-pane-matrix', traj: 'p6-pane-traj' });
   bindTabGroup('data-p7view', { ablation: 'p7-pane-ablation', visual: 'p7-pane-visual' });
   bindTabGroup('data-p8view', { curve: 'p8-pane-curve', cfgvis: 'p8-pane-cfgvis', wall: 'p8-pane-wall' });
   bindTabGroup('data-p11view', { slerp: 'p11-pane-slerp', sdedit: 'p11-pane-sdedit' });
+  bindTabGroup('data-p12view', { tables: 'p12-pane-tables', chart: 'p12-pane-chart' });
 
   // P02 Step Evolution Switcher
   const stepMeta = {
-    '005000': ['Pixel-DDPM @ 5k · 17m · FID 141.17', 'LDM-4 (+Min-SNR-5) @ 5k · 5.7m · FID 46.83', 'LDM-8 (vq-f8) @ 5k · 4.4m · FID 44.59'],
-    '010000': ['Pixel-DDPM @ 10k · 34m · FID 60.88', 'LDM-4 (+Min-SNR-5) @ 10k · 11.3m · FID 34.95', 'LDM-8 (vq-f8) @ 10k · 8.9m · FID 33.93'],
-    '020000': ['Pixel-DDPM @ 20k · 67m · FID 46.91', 'LDM-4 (+Min-SNR-5) @ 20k · 22.5m · FID 28.43', 'LDM-8 (vq-f8) @ 20k · 17.7m · FID 28.15'],
-    '040000': ['Pixel-DDPM @ 40k · 134m · FID 40.05', 'LDM-4 (+Min-SNR-5) @ 40k · 44.9m · FID 25.42', 'LDM-8 (vq-f8) @ 40k · 35.5m · FID 25.40'],
-    '060000': ['Pixel-DDPM @ 60k · 201m · FID 30.71', 'LDM-4 (+Min-SNR-5) @ 60k · 67m · FID 17.69', 'LDM-8 (vq-f8) @ 60k · 53m · FID 16.64']
+    '005000': ['Pixel-DDPM @ 5k · 17 min', 'LDM-4 (+Min-SNR-5) @ 5k · 5.7 min', 'LDM-8 (vq-f8) @ 5k · 4.4 min'],
+    '010000': ['Pixel-DDPM @ 10k · 34 min', 'LDM-4 (+Min-SNR-5) @ 10k · 11.3 min', 'LDM-8 (vq-f8) @ 10k · 8.9 min'],
+    '020000': ['Pixel-DDPM @ 20k · 67 min', 'LDM-4 (+Min-SNR-5) @ 20k · 22.5 min', 'LDM-8 (vq-f8) @ 20k · 17.7 min'],
+    '040000': ['Pixel-DDPM @ 40k · 134 min', 'LDM-4 (+Min-SNR-5) @ 40k · 44.9 min', 'LDM-8 (vq-f8) @ 40k · 35.5 min'],
+    '060000': ['Pixel-DDPM @ 60k · 201 min · FID@3k 30.71', 'LDM-4 (+Min-SNR-5) @ 60k · 67 min · FID@3k 17.69', 'LDM-8 (vq-f8) @ 60k · 53 min · FID@3k 16.64']
   };
   document.querySelectorAll('#p2-step-btns .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
