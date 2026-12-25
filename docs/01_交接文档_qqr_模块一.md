@@ -1,9 +1,11 @@
-# 翻转课堂交接文档：qqr（模块一 · 背景痛点 + 全组数据/评测基建 + Stage 1 选型实验）
+# 翻转课堂交接文档：qqr（第 2 棒 · Stage 1 原理拆解与实测选型 + 数据/评测基建）
 
-> **课程**：《神经网络与深度学习》翻转课堂（占 20% 成绩，40 分钟 PPT + 10 分钟 Q&A，全员参与）  
+> **⚠️ 2026-12-25 汇报顺序更新**：三人已一致同意改为 **单向三棒 HTML 汇报：`lm（第 1 棒）→ qqr（第 2 棒）→ fyx（第 3 棒）`**，总时长控在约 30 分钟 + 10 分钟 Q&A，全组统一采用主题 Skill [`slides/skills/meng-floral-theme/`](../slides/skills/meng-floral-theme/SKILL.md)。请务必配合 **[06_新版汇报分工与HTML协作规范.md](06_新版汇报分工与HTML协作规范.md)** 与第 1 棒初版样板 **[`slides/lm_part1/LDM_Part1_lm.html`](../slides/lm_part1/LDM_Part1_lm.html)** 制作你的第 2 棒 HTML！  
+> **实测底座口径同步**：最终实测主线锁定 **`vq-f4`**（`scale_factor=0.9303`）+ 副线 **`vq-f8`**（`scale_factor=0.9736`），`kl-f4` 为 Stage 1 重建最优并在实验 11（Table 8）中验证了 Stage 2 反转。  
+> **课程**：《神经网络与深度学习》翻转课堂（占 20% 成绩，约 30 分钟 HTML 汇报 + 10 分钟 Q&A，全员参与）  
 > **选定论文**：*High-Resolution Image Synthesis with Latent Diffusion Models*（CVPR 2022，[中英对照正文 PDF](../paper/16-Latent_Diffusion_Models_%E4%B8%AD%E8%8B%B1%E5%AF%B9%E7%85%A7%E6%AD%A3%E6%96%87.pdf)）  
 > **统一实验设定**：数据集 **CelebA-HQ 全量（30,000 张）**，分辨率 **`128×128`**，归一化 **`[-1, 1]`**，共享 **RTX 4090 / A800**  
-> **你的定位**：**全组第一棒主讲 + 数据/潜变量/评测基建负责人 + Stage 1 底座选型实验负责人**（**完全不需要学过 Diffusion！**）
+> **你的定位**：**全组第 2 棒主讲（拆解 Stage 1 压缩黑盒）+ 数据/潜变量/评测基建负责人 + Stage 1 底座选型实验负责人**（实验已全部完成 ✅）
 
 ---
 
@@ -75,12 +77,14 @@ ldm-project/
 
 ---
 
-## 四、你在 40 分钟 PPT 中负责的部分（第 1 棒，约 11–12 分钟）
+## 四、你在约 30 分钟 HTML 汇报中负责的部分（第 2 棒，约 7 分钟，建议 5–6 页正文）
 
-1. **开场与痛点引入（3 min）**：从 GAN、VAE、自回归到像素扩散模型的演变，点出像素级 Diffusion “高维反复迭代、算力爆炸”的核心痛点。
-2. **核心思想（2 min）**：结合论文 **Fig. 2**，讲清“感知压缩（去掉不可见高频细节）vs 语义压缩（学习结构与语义）”的两阶段解耦理念。
-3. **Stage 1 方法详解（3–4 min）**：讲解自编码器结构、下采样率 $f$、LPIPS 感知损失 + PatchGAN 对抗损失为何能避免模糊、以及 KL-reg 与 VQ-reg 的区别（结合论文 **Fig. 1**）。
-4. **你的 Stage 1 实测选型展示（3 min）**：展示你在 `128×128` CelebA-HQ 上测出的 **5 款官方自编码器指标表 + 局部放大对比图**，说明团队为何最终选定 `f=4` 底座及 `scale_factor` 标定逻辑，自然交棒给 **lm** 讲解 Stage 2 扩散模型原理。
+> 完整衔接话术与 `meng-floral-theme` 制作步骤见 **[06_新版汇报分工与HTML协作规范.md](06_新版汇报分工与HTML协作规范.md)**。背景引入与 Fig. 2 / Fig. 3 全景已由第 1 棒 lm 讲完并把 $\mathcal{E}/\mathcal{D}$ 刻意留作黑盒，你直接开盒精讲，不重复铺垫：
+
+1. **承接第 1 棒 $\mathcal{E}/\mathcal{D}$ 黑盒：Stage 1 VAE 架构（1 页，~1.5 min）**：直观展示编码器 $\mathcal{E}$ 与解码器 $\mathcal{D}$ 的输入输出维度变化（`128×128×3 → 32×32×3 / 16×16×4`）及下采样倍率 $f$。
+2. **Stage 1 损失设计与 KL vs VQ 正则化（1–2 页，~2 min）**：讲透为什么不能只用 MSE/L1 损失（容易模糊），必须叠加 **LPIPS 感知损失 + PatchGAN 局部对抗损失**，并简述 KL-reg 与 VQ-reg 两种潜空间正则化区别（配论文 Fig. 1）。
+3. **本组 5 款官方 Stage 1 实测选型展示（2 页，~2.5 min）**：展示你在 `128×128` CelebA-HQ 上测出的 **5 款模型指标表（`kl-f4 / vq-f4 / kl-f8 / vq-f8 / vq-f16`）+ 眼睛/发丝局部放大对比图**（直接相对路径引用 `../../ldm-project/stage1_eval/fig_stage1_zoom_compare.png` 与 `fig_stage1_full_compare.png`），突出 `vq-f16` 过度压缩失真反例。
+4. **`scale_factor` 标定与交棒第 3 棒（1 页，~1 min）**：交代 `vq-f4 (sf=0.9303)` / `vq-f8 (sf=0.9736)` 潜空间单位方差缩放与预缓存管线，顺势抛出悬念——**“明明 `kl-f4` 的 Stage 1 重建 R-FID（`3.61`）优于 `vq-f4`（`5.82`），为什么团队主线依然锁定 `vq-f4`？”**——自然交棒给 **fyx（第 3 棒）** 用 Stage 2 实测揭晓答案。
 
 ---
 

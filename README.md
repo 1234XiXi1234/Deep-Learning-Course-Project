@@ -2,9 +2,9 @@
 
 > **课程**：《神经网络与深度学习》翻转课堂项目（占比 20%）  
 > **选定论文**：*High-Resolution Image Synthesis with Latent Diffusion Models*（CVPR 2022，Rombach et al.，Stable Diffusion 奠基之作）  
-> **团队成员**：**qqr**（模块一） · **lm**（模块二） · **fyx**（模块三）  
+> **团队成员与汇报顺序（2026-12-25 定案）**：**第 1 棒 lm（李萌）** → **第 2 棒 qqr（邱千柔）** → **第 3 棒 fyx（付钰茜）**  
 > **共享算力**：RTX 4090 (24GB) + 学校 HPC NVIDIA A800 (80GB)  
-> **汇报形式**：**40 分钟全员 PPT 报告**（论文前置与方法 + 全套复现与改进实证）+ **10 分钟现场提问讨论**
+> **汇报形式**：**约 30 分钟全员单文件 HTML 网页幻灯片汇报**（统一 Canva 手绘花卉粉彩主题 `meng-floral-theme`）+ **10 分钟现场提问讨论**
 
 ---
 
@@ -34,22 +34,27 @@
 
 ## 二、团队分工与项目进度看板
 
-| 成员 | 模块与定位 | 核心代码与实验职责 | 40 分钟 PPT 分工 | 当前状态 |
-| :--- | :--- | :--- | :--- | :---: |
-| **qqr** | **模块一**：背景 + 基建 + Stage 1 选型 | ① `128×128` CelebA-HQ 预处理/固定划分/`dataset.py`<br>② 5 款官方 Stage 1 重建指标（PSNR/SSIM/R-FID）与局部放大图<br>③ 标定 `scale_factor`、预缓存潜变量与共用 `eval_metrics.py` | **第 1 棒（11–12 min）**<br>痛点引入、感知 vs 语义压缩（Fig. 2）、Stage 1 原理与 5 款实测选型 | ✅ **全部完成** |
-| **lm** | **模块二**：Diffusion 核心理论 + 像素对照组 | 复现 **像素空间对照组 `Pixel-DDPM (LDM-1)`**（64.05M 参数、60k 步、3 种子统计审计与同卡吞吐实测） | **第 2 棒（14–15 min）**<br>DDPM/DDIM/CFG 前置速通、LDM 潜空间扩散（Sec. 3.2）、Cross-Attention / Concat 条件机制（Sec. 3.3） | ✅ **实验已完成**<br>⏳ PPT 制作中 |
-| **fyx** | **模块三**：LDM 全套复现 + 改进 + 拓展 + 统筹 | ① 复现 `LDM-4 / LDM-8 / KL-f4` 与 `Pixel-DDPM` 全面对比<br>② **Min-SNR-5**、**DPM-Solver++** 14 组采样评测、**无混淆 Decoder-FT** 因果消融<br>③ **Sec. 4.3.1 Text-to-Face (`Q/K/V`)**、**SLERP & SDEdit**、**Sec. 4.4 4×SR**、**Sec. 4.5 Inpainting**、**156.9k Scaling** 与 20 张高清 PPT 图表 | **第 3 棒（13–14 min）**<br>原论文 Sec. 4 核心实验与全组实证精讲、三大改进 + 无混淆消融、文生图/超分/补全高光展示、局限与前沿演进 | ✅ **全 12 项实验与 20 张出图完成**<br>⏳ PPT 制作中 |
+> 🧭 **新版汇报顺序、衔接伏笔与 HTML 统一主题规范（三方智能体必读）**：详见 **[docs/06_新版汇报分工与HTML协作规范.md](docs/06_新版汇报分工与HTML协作规范.md)**
+
+| 棒次 | 成员 | 实验与代码职责 | ~30 分钟 HTML 汇报分工（单向三棒） | 当前状态 |
+| :---: | :---: | :--- | :--- | :---: |
+| **第 1 棒** | **lm（李萌）** | 复现 **像素空间对照组 `Pixel-DDPM (LDM-1)`**（64.05M 参数、60k 步、3 种子统计审计与同卡吞吐实测） | **~10 min（8 页正文 + 4 页 Q&A 附录）**<br>开场分工与核心问题、Diffusion 原理（配 A800 去噪轨迹 / SNR / DDIM）、LDM 动机与全景架构（$\mathcal{E}/\mathcal{D}$ 留作黑盒交棒）、公平对照协议与防 OOM 线 | ✅ **实验与初版 HTML 已上传**<br>[查看第 1 棒 HTML](slides/lm_part1/LDM_Part1_lm.html) |
+| **第 2 棒** | **qqr（邱千柔）** | ① `128×128` CelebA-HQ 预处理/固定划分/`dataset.py`<br>② 5 款官方 Stage 1 重建指标（PSNR/SSIM/R-FID）与局部放大图<br>③ 标定 `scale_factor`、预缓存潜变量与共用 `eval_metrics.py` | **~7 min（建议 5–6 页正文）**<br>承接 $\mathcal{E}/\mathcal{D}$ 黑盒：1 页讲清 VAE 架构与 `LPIPS + PatchGAN` 必要性、KL vs VQ 差异、5 款实测选型与 `scale_factor`，抛 `kl-f4 vs vq-f4` 悬念给第 3 棒 | ✅ **实验全部完成**<br>⏳ HTML 制作中 |
+| **第 3 棒** | **fyx（付钰茜）** | ① 复现 `LDM-4 / LDM-8 / KL-f4` 与 `Pixel-DDPM` 全面对比<br>② **Min-SNR-5**、**DPM-Solver++** 14 组采样评测、**无混淆 Decoder-FT** 因果消融<br>③ **Sec. 4.3.1 Text-to-Face (`Q/K/V`)**、**SLERP & SDEdit**、**Sec. 4.4 4×SR**、**Sec. 4.5 Inpainting**、**156.9k Scaling** 与 20 张高清图表 | **~12–13 min（建议 9–11 页正文）**<br>揭晓 Stage 2 对比与 Table 8 反转真相、全链路三大原位改进（重点讲无混淆因果消融 `14.11` & `5.38`）、文生图/超分/补全高光与 156.9k 过拟合诚实复盘 | ✅ **全 12 项实验与 20 张出图完成**<br>⏳ HTML 制作中 |
 
 ---
 
-## 三、文档与 PPT 素材导航
+## 三、文档、HTML 幻灯片与主题 Skill 导航
 
+- 🧭 **[新版汇报分工、串联逻辑与 HTML 协作规范（2026-12-25 定案 · 三方智能体必读）](docs/06_新版汇报分工与HTML协作规范.md)**
+- 🎨 **[统一 HTML 主题 Skill（`meng-floral-theme`，含 19 张 Canva 贴图、离线字体与自动子集化/探针脚本）](slides/skills/meng-floral-theme/SKILL.md)**
+- 🎞️ **[第 1 棒（lm）展示 HTML 初版（克隆后双击直接浏览，`T` 切深浅主题、`G` 总览、`N` 备注）](slides/lm_part1/LDM_Part1_lm.html)**
 - 🌐 **[交互式可视化实验展示网页（克隆/下载后双击直接用浏览器打开）](report.html)**
 - 📖 **[完整实验过程、工程实录与结果详报（Markdown 全文）](docs/05_完整实验过程与结果详报.md)**
-- 🏆 **[实验结果总览与 20 张 PPT 图表逐页索引（含 6 题答辩 Q&A 弹药库）](docs/04_实验结果汇总与PPT素材索引.md)**
-- 📊 **[高清 PPT 图表目录（共 20 张 220 DPI，直接拖入 PPT）](ldm-project/outputs/ppt_figures/)**
-- 📘 **[项目总计划与实验规范（含 40 分钟 PPT 时间轴）](docs/00_项目计划与实验规范.md)**
-- 📄 **[交接文档 — qqr（模块一）](docs/01_交接文档_qqr_模块一.md)** · **[交接文档 — lm（模块二）](docs/02_交接文档_lm_模块二.md)** · **[行动指南 — fyx（模块三）](docs/03_行动指南_fyx_模块三.md)**
+- 🏆 **[实验结果总览与 20 张高清图表逐页索引（含 6 题答辩 Q&A 弹药库）](docs/04_实验结果汇总与PPT素材索引.md)**
+- 📊 **[高清图表目录（共 20 张 220 DPI，HTML 直接相对路径引用）](ldm-project/outputs/ppt_figures/)**
+- 📘 **[项目总计划与实验规范（已同步新版三棒顺序）](docs/00_项目计划与实验规范.md)**
+- 📄 **[交接文档 — lm（第 1 棒）](docs/02_交接文档_lm_模块二.md)** · **[交接文档 — qqr（第 2 棒）](docs/01_交接文档_qqr_模块一.md)** · **[行动指南 — fyx（第 3 棒）](docs/03_行动指南_fyx_模块三.md)**
 - 📑 **[原论文正文 1:1 中英对照 PDF（第 1–9 页，不含附录）](paper/16-Latent_Diffusion_Models_中英对照正文.pdf)**
 - 🗂️ **[数据集下载与预处理说明](ldm-project/README.md)**
 
