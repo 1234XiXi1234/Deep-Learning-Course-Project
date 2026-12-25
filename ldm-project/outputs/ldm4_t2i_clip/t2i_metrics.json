@@ -1,0 +1,104 @@
+{
+  "run_name": "ldm4_t2i_clip",
+  "arch": "UNet2DConditionModel (CrossAttn Q/K/V at 16x16 & 8x8)",
+  "text_encoder": "openai/clip-vit-base-patch32 (frozen)",
+  "decoder_tag": "ft_gan_vqf4",
+  "n_params": 87763203,
+  "cross_attn_layers": 11,
+  "ckpt_step": 40000,
+  "scale_factor": 0.9303169058757875,
+  "real_val_clip_score": 25.8144,
+  "train_milestones_fid1k_cfg3": [
+    {
+      "step": 10000,
+      "fid_1k": 25.396,
+      "clip_score": 26.875,
+      "wall_min": 19.4
+    },
+    {
+      "step": 20000,
+      "fid_1k": 23.441,
+      "clip_score": 27.152,
+      "wall_min": 38.7
+    },
+    {
+      "step": 40000,
+      "fid_1k": 22.961,
+      "clip_score": 27.292,
+      "wall_min": 77.5
+    }
+  ],
+  "cfg_sweep": [
+    {
+      "cfg_scale": 1.0,
+      "n_samples": 3000,
+      "dpm_steps": 25,
+      "fid": 14.468,
+      "clip_score": 25.3688,
+      "throughput_img_s": 65.47
+    },
+    {
+      "cfg_scale": 2.0,
+      "n_samples": 3000,
+      "dpm_steps": 25,
+      "fid": 14.1995,
+      "clip_score": 26.807,
+      "throughput_img_s": 40.297
+    },
+    {
+      "cfg_scale": 3.0,
+      "n_samples": 3000,
+      "dpm_steps": 25,
+      "fid": 16.2019,
+      "clip_score": 27.4381,
+      "throughput_img_s": 40.687
+    },
+    {
+      "cfg_scale": 5.0,
+      "n_samples": 3000,
+      "dpm_steps": 25,
+      "fid": 21.4502,
+      "clip_score": 28.0747,
+      "throughput_img_s": 40.722
+    },
+    {
+      "cfg_scale": 7.5,
+      "n_samples": 3000,
+      "dpm_steps": 25,
+      "fid": 27.7005,
+      "clip_score": 28.3587,
+      "throughput_img_s": 40.78
+    }
+  ],
+  "best_fid": 14.1995,
+  "best_cfg_scale": 2.0,
+  "custom_prompts": {
+    "cfg_scale": 4.0,
+    "clip_score": 30.124,
+    "prompts": [
+      "A smiling young woman with blonde hair and red lipstick in a portrait.",
+      "A young man wearing black sunglasses and a dark suit in a portrait.",
+      "A man with a thick beard and glasses smiling at the camera in a portrait.",
+      "A woman with curly red hair smiling against a white background in a portrait.",
+      "A young man wearing a black hat and a dark jacket in a portrait.",
+      "A woman with black hair wearing glasses in a studio portrait.",
+      "A smiling older man with a mustache wearing a white shirt and a suit in a portrait.",
+      "A glamorous woman with blonde wavy hair and earrings smiling on a red carpet."
+    ]
+  },
+  "cfg_ablation_visual": {
+    "prompts": [
+      "A smiling young woman with blonde hair and red lipstick in a portrait.",
+      "A young man wearing black sunglasses and a dark suit in a portrait.",
+      "A man with a thick beard and glasses smiling at the camera in a portrait.",
+      "A young man wearing a black hat and a dark jacket in a portrait."
+    ],
+    "scales": [
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      7.5
+    ]
+  }
+}

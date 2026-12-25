@@ -1,0 +1,30 @@
+{
+  "run_name": "ov_job6_ldm4_scaling180k",
+  "task": "scaling_warmstart",
+  "base_checkpoint": "ldm4_vqf4_minsnr5/best_ema.pt (60k steps)",
+  "n_params": 64640771,
+  "hflip_aug": true,
+  "effective_train_faces": 54000,
+  "ema_decay": 0.9995,
+  "lr_schedule": "cosine (1e-4 -> 1e-5)",
+  "step_offset": 60000,
+  "final_global_step": 156854,
+  "new_steps_trained": 96854,
+  "train_wall_min": 110.2,
+  "avg_it_s": 14.65,
+  "pure_train_vram_gb": 4.17,
+  "ft_decoder_used": "vqf4_decoder_ftgan_plus_best.pt",
+  "stop_reason": "clean soft deadline at global step 156854 (completed DDIM-50 + DPM++ 10s/20s/50s before 09:45 cutoff)",
+  "eval_ddim50_trajectory": [
+    {"global_step": 60000, "fid_3k": 17.6917, "kid_x1e3_mean": 8.1531, "precision": 0.7276, "recall": 0.4224, "note": "warm-start baseline (60k)"},
+    {"global_step": 90000, "fid_3k": 16.798, "kid_x1e3_mean": 7.029, "precision": 0.732, "recall": 0.436, "note": "best DDIM-50 checkpoint"},
+    {"global_step": 120000, "fid_3k": 17.226, "kid_x1e3_mean": 7.439, "precision": 0.716, "recall": 0.447, "note": "mild late-stage overfitting onset"},
+    {"global_step": 150000, "fid_3k": 17.496, "kid_x1e3_mean": 7.858, "precision": 0.704, "recall": 0.447, "note": ""},
+    {"global_step": 156854, "fid_3k": 17.434, "kid_x1e3_mean": 7.803, "precision": 0.701, "recall": 0.457, "note": "final soft-deadline eval"}
+  ],
+  "final_dpm_eval_at_156854": [
+    {"steps": 10, "orig_fid_3k": 21.015, "ftgan_plus_fid_3k": 19.989, "delta": -1.026, "ftgan_precision": 0.725, "ftgan_recall": 0.398},
+    {"steps": 20, "orig_fid_3k": 16.410, "ftgan_plus_fid_3k": 15.615, "delta": -0.795, "ftgan_precision": 0.726, "ftgan_recall": 0.464},
+    {"steps": 50, "orig_fid_3k": 15.267, "ftgan_plus_fid_3k": 14.587, "delta": -0.680, "ftgan_precision": 0.733, "ftgan_recall": 0.490}
+  ]
+}

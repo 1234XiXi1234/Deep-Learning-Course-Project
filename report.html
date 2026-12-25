@@ -492,13 +492,18 @@
   <div class="topbar-inner">
     <div class="brand"><span class="dot"></span> LDM 翻转课堂 · 全链路实验详报</div>
     <div class="nav-links">
-      <a href="#sec-overview">我干了什么</a>
-      <a href="#sec-exp0">实验0: Stage1</a>
-      <a href="#sec-exp1">实验1: 像素vs潜空间</a>
-      <a href="#sec-exp2">改进1: Min-SNR-5</a>
-      <a href="#sec-exp3">改进2: DPM-Solver++</a>
-      <a href="#sec-exp4">改进3: Decoder微调</a>
-      <a href="#sec-summary">总路线 &amp; 答辩</a>
+      <a href="#sec-overview">工程总览</a>
+      <a href="#sec-exp0">Stage1</a>
+      <a href="#sec-exp1">像素vs潜空间</a>
+      <a href="#sec-exp2">Min-SNR</a>
+      <a href="#sec-exp3">DPM++</a>
+      <a href="#sec-exp4">Decoder消融</a>
+      <a href="#sec-exp6">文生图Q/K/V</a>
+      <a href="#sec-exp7">审计/SLERP/编辑</a>
+      <a href="#sec-exp9">4×超分</a>
+      <a href="#sec-exp10">人脸补全</a>
+      <a href="#sec-exp11">KLvsVQ/缩放</a>
+      <a href="#sec-summary">总路线&amp;答辩</a>
     </div>
   </div>
 </nav>
@@ -507,32 +512,31 @@
 
   <!-- HERO -->
   <header class="hero">
-    <div class="hero-badge">✅ 全 6 项 A800 实验跑通 · gpu2 显存已归零 · 全部素材已同步 GitHub</div>
-    <h1>Latent Diffusion Models 全链路复现与三大原位改进</h1>
+    <div class="hero-badge">✅ 全 12 项实验 &amp; 夜间 7 阶段队列 100% 跑通 · gpu2 显存已归零 · 20 张高清 PPT 图同步 GitHub</div>
+    <h1>Latent Diffusion Models 全链路复现、原位改进与全任务拓展</h1>
     <p class="subtitle">
-      数据集：CelebA-HQ 全量 30,000 张人脸（<code>128×128</code>，固定划分 27,000 训练 / 3,000 验证）· 匹配 ~65M 参数量 U-Net · 同台 NVIDIA A800-80GB 同口径训练与测速。
-      点击页面中任意图表或人脸网格均可<strong>全屏高清放大</strong>！
+      完整覆盖 LDM (CVPR 2022) <strong>Sec. 4.1–4.5 全核心板块</strong>：CelebA-HQ 全量 30,000 张人脸（<code>128×128</code>，固定 27k/3k 划分 + 30k 对齐文本）· 无条件生成 · Cross-Attention 文生图 · Spatial Concat 4×超分 &amp; 人脸补全 · 无混淆因果消融 · 3 种子统计审计 · Table 8 复现与 156.9k 缩放。点击页面中任意图表或人脸网格均可<strong>全屏高清放大</strong>！
     </p>
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">端到端生成质量 (FID@3k ↓)</div>
-        <div class="kpi-value">30.71 → 15.85</div>
-        <div class="kpi-sub">净降 14.86 (-48.4%)</div>
+        <div class="kpi-label">无条件生成最高纪录 (FID@3k ↓)</div>
+        <div class="kpi-value">30.71 → 14.11</div>
+        <div class="kpi-sub">净降 16.60 (-54.1%) · P=0.745 / R=0.500</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">A800 训练提速 (60k 步)</div>
-        <div class="kpi-value">3.0× 更快</div>
-        <div class="kpi-sub">201 min → 67.3 min</div>
+        <div class="kpi-label">Sec. 4.3.1 文生图 Q/K/V (CFG 2.0)</div>
+        <div class="kpi-value">FID 14.20</div>
+        <div class="kpi-sub">CLIP 26.81 (真图参考 25.81) · 精准词热图</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">纯训练峰值显存</div>
-        <div class="kpi-value">4.0× 更省</div>
-        <div class="kpi-sub">16.80 GB → 4.20 GB</div>
+        <div class="kpi-label">Sec. 4.4 4×超分 &amp; Sec. 4.5 补全</div>
+        <div class="kpi-value">FID 10.10 / 2.35</div>
+        <div class="kpi-sub">SR P=0.974 · 大掩码补全压制 RePaint -6.12</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">采样推理吞吐 (A800)</div>
-        <div class="kpi-value">8.2× 更快</div>
-        <div class="kpi-sub">14.98 → 122.78 img/s</div>
+        <div class="kpi-label">训练/显存/采样效率飞跃 (A800)</div>
+        <div class="kpi-value">3× 训 · 4× 省 · 8× 采</div>
+        <div class="kpi-sub">显存 16.8→4.2 GB · 采样 15→123–163 img/s</div>
       </div>
     </div>
   </header>
@@ -585,9 +589,9 @@
         </div>
       </div>
       <div class="tl-item green">
-        <div class="tl-title">Step 6 · 确认 GPU 归零 + 生成 9 张高清 PPT 图 + 脱敏推送 GitHub</div>
+        <div class="tl-title">Step 6 · Sec. 4.3.1 跨模态文生图 + 夜间 7 阶段全自动队列（09:43 完美收官，gpu2 归零）</div>
         <div class="tl-desc">
-          核验 <code>gpu2</code> 回到 <code>0 MiB / 0% / 0 apps</code>，拉回所有指标与样图，在本地用 <code>plot_results.py</code> 生成 9 张无遮挡高清 PPT 图表并逐张目视审查，完成隐私脱敏检查后推送至 GitHub 仓库。
+          训练 <code>87.76M</code> 带 11 层 CLIP Cross-Attention (<code>Q, K, V</code>) 的 Text-to-Face LDM-4（<code>CFG s=2.0</code> 达 <strong>FID 14.20</strong>），并由 4 名专家子代理联合设计夜间双模队列（Job 0–Job 6），一夜全自动完成：<strong>3 种子统计审计 &amp; SLERP/SDEdit 演示 → 无混淆 Decoder-FT 消融（Gen FID 14.11 / R-FID 5.38）→ Sec. 4.4 4×超分（FID 10.10）→ Sec. 4.5 人脸补全（FID 2.35/7.19）→ Table 8 (KL-f4 vs VQ-f4) 复现 → 156.9k 长步数缩放</strong>，最终远程仅占 <strong>3.1 GB</strong>，<code>gpu2</code> 归零 <code>0 MiB / 0%</code>，本地产出 <strong>20 张</strong> 220 DPI 高清 PPT 成品图！
         </div>
       </div>
     </div>
@@ -973,6 +977,205 @@
       <img src="ldm-project/outputs/ppt_figures/fig_exp4_decoder_visual_compare.png" alt="解码器微调视觉对比" />
       <figcaption>图 4-2：左半为验证集 GT / 官方 vq-f4 / FT-GAN 重建对比；右半为同一潜变量用原解码器 vs FT-GAN 解码生成的人脸配对对比（放大可见皮肤与牙齿/瞳孔显著更自然）</figcaption>
     </figure>
+
+    <h3>🔬 夜间深度升级（Job 2）：无混淆 3 路因果消融——彻底解耦 VGG 权重与 PatchGAN！</h3>
+    <p>
+      我们在复盘初版实验时主动发现了一个关键变量混淆：初版 3a 用了 <code>0.15·VGG</code>，而初版 3b 同时把 VGG 权重提到了 <code>0.50</code> 并加入了 <code>PatchGAN</code>！为此我们在夜间 Job 2 专门补做了<strong>100% 严格控制变量（统一 <code>0.50·VGG16</code> + Cosine LR + EMA 0.999 + 完全相同的 3,000 个扩散潜变量）</strong>的无混淆对照实验，挖出了全项目最震撼的科学发现：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>无混淆对照方案</th>
+            <th>损失函数 &amp; 策略</th>
+            <th>Val PSNR ↑</th>
+            <th>Val SSIM ↑</th>
+            <th>Val R-FID ↓ (真实图)</th>
+            <th>Drop-in Gen FID (DPM-20s)</th>
+            <th>Drop-in Gen FID (DPM-50s)</th>
+            <th>Gen KID / P / R (50s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>官方 <code>vq-f4</code></strong></td>
+            <td>OpenImages 基线</td><td>29.53</td><td>0.9000</td><td>5.785</td><td>16.941</td><td>15.756</td><td>5.72 / 0.718 / 0.468</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>No-GAN 对照 (<code>0.50·VGG</code>) ★</strong></td>
+            <td><code>L1 + 0.50·VGG16</code> (6 ep, Cosine+EMA)</td>
+            <td class="best">31.15 (ep6: 31.30)</td><td class="best">0.9202 (0.9220)</td><td>5.622 (-0.16)</td>
+            <td class="best">15.509 (-1.43)</td><td class="best">14.107 (-1.65!)</td><td class="best">4.03 / 0.745 / 0.500</td>
+          </tr>
+          <tr class="highlight-blue">
+            <td><strong>稳健 FT-GAN+ (12 ep) ★</strong></td>
+            <td><code>L1 + 0.50·VGG + 0.05·GAN</code> (12 ep, Cosine+EMA)</td>
+            <td>30.34</td><td>0.9081</td><td class="best">5.383 (-0.40!)</td>
+            <td>15.992 (-0.95)</td><td>14.964 (-0.79)</td><td>5.06 / 0.711 / 0.476</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>因果解耦结论（答辩绝杀亮点）</strong>：① <strong>提高感知损失权重 (0.15 → 0.50) + Cosine/EMA</strong> 是压低扩散生成 FID 的头号功臣，一举将无条件 <code>LDM-4</code> 的 DPM-50s 刷到全场最低 <strong>14.11（Precision=0.745, Recall=0.500，对齐原论文 Table 1）</strong>——因为强感知无对抗解码器能温和滤除扩散潜变量的微量去噪残差；② <strong>12 轮 Cosine+EMA PatchGAN</strong> 则让真实图像重建 R-FID 平滑单调收敛至全场最低 <strong>5.383（-0.40）</strong>，且在 Sec. 4.4 4×超分上零样本迁移全指标提分！
+    </div>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp8_decoder_ablation_v2.png" alt="无混淆解码器微调因果消融图" />
+      <figcaption>图 4-3：左图为 12 轮 Cosine+EMA 平滑单调收敛曲线（Val R-FID 降至 5.38）；右图为严格同 0.50·VGG 下的无混淆 3 路对比（No-GAN 生成 FID 创纪录 14.11）</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 7: EXP 6 TEXT-TO-FACE (SEC 4.3.1) -->
+  <section id="sec-exp6">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num blue">Sec. 4.3.1</span>
+        <h2>跨模态文生图：Text-to-Face LDM-4（CLIP Cross-Attention Q/K/V + CFG）</h2>
+      </div>
+      <span class="tag blue">87.76M U-Net · 11 层 Cross-Attn · CFG s=2.0 达 FID 14.20</span>
+    </div>
+    <p>
+      为彻底点亮原论文架构图 Fig. 3 中最核心的 <strong>Cross-Attention (Q, K, V)</strong> 机制，我们利用 30,000 条对齐 CelebA-HQ 英文属性描述与冻结 <code>CLIP ViT-B/32</code> 文本编码器，从零训练 <code>UNet2DConditionModel</code>（40k 步、10% CFG 无条件丢弃、Min-SNR-5、纯训练显存 5.21 GB），并提取 80 层 <code>16×16</code> 跨模态注意力权重做词级可视化！
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>CFG 引导系数 s</th><th>Val 3k FID@3k ↓</th><th>Val 3k CLIP Score ↑ (真图参考 25.81)</th><th>配对解码器检查 (Orig → FT-GAN)</th><th>现象解读</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>s = 1.0</code> (无引导)</td><td>14.47</td><td>25.37</td><td>—</td><td>文本忠实度偏弱</td></tr>
+          <tr class="highlight"><td><strong><code>s = 2.0</code> ★ (黄金甜点)</strong></td><td class="best">14.20</td><td class="best">26.81</td><td class="best">14.61 → 14.19 (-0.42)</td><td><strong>超越无条件基线，画质与文本平衡最优！</strong></td></tr>
+          <tr><td><code>s = 3.0</code></td><td>16.20</td><td>27.44</td><td>16.17 → 16.18 (+0.02)</td><td>语义更强，多样性微降</td></tr>
+          <tr><td><code>s = 5.0</code></td><td>21.45</td><td>28.08</td><td class="bad">20.40 → 21.38 (+0.98)</td><td>高 CFG 潜变量 OOD 外推，揭示 FT-GAN 边界</td></tr>
+          <tr><td><code>s = 7.5</code></td><td class="bad">27.70</td><td>28.36</td><td>—</td><td>典型过高 CFG 过饱和失真</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp6_t2i_cfg_curve.png" alt="T2I CFG 曲线" />
+      <figcaption>图 6-1：教科书级 U 形 CFG 权衡曲线（s=2.0 处 FID 达到 14.20 最优点，CLIP 稳定高于真实参考值 25.81）</figcaption>
+    </figure>
+    <div class="grid-2">
+      <figure>
+        <img src="ldm-project/outputs/ppt_figures/fig_exp6_t2i_cross_attn_heatmaps.png" alt="Cross-Attention Q/K/V 词级热力图" />
+        <figcaption>图 6-2：Cross-Attention (Q, K, V) DAAM 归一化热力图 — blonde/beard/sunglasses/suit/hat/red/lipstick 精准点亮对应像素！</figcaption>
+      </figure>
+      <figure>
+        <img src="ldm-project/outputs/ppt_figures/fig_exp6_t2i_cfg_visual.png" alt="固定种子 CFG 视觉矩阵" />
+        <figcaption>图 6-3：固定初始噪声下 CFG s=1.0 → 7.5 视觉演进（直观展现属性增强与高 CFG 过饱和过程）</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp6_t2i_custom_prompts.png" alt="8x4 自定义属性展示墙" />
+      <figcaption>图 6-4：8 组自定义组合提示 × 4 颗随机种子生成墙（平均 CLIP = 30.12，金发红唇、墨镜西装、浓须眼镜、黑帽等全部精准听话）</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 8: EXP 7 RIGOR AUDIT + SLERP + SDEDIT -->
+  <section id="sec-exp7">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num amber">严谨审计 &amp; 演示</span>
+        <h2>3 种子统计审计、同口径 LDM-8 击穿、潜空间 SLERP 与零样本 SDEdit</h2>
+      </div>
+      <span class="tag amber">Job 1 · 3 种子 Mean±Std · KID/P/R · 零训练编辑</span>
+    </div>
+    <p>
+      为彻底堵死答辩中可能遇到的“随机方差”与“为何主线不选 LDM-8”质疑，我们补充了 <code>seeds = 42, 123, 819</code> 的 3 种子全套 <strong>FID / KID / Precision / Recall</strong> 统计审计与同口径 <code>LDM-8</code> DPM-Solver++ 测试，并制作了两套极富视觉冲击力的零训练潜空间演示：
+    </p>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp7_rigor_and_ftgan_shift.png" alt="3 种子严谨审计与 FT-GAN 全采样器平移" />
+      <figcaption>图 7-1：左图 3 种子审计（Min-SNR-5 在 3/3 种子全部击败 Vanilla）；右图同口径 DPM++ 证明 LDM-8 卡死在 16.51，而 LDM-4+FT-GAN 全线压低至 14.63（P=0.747, R=0.496）</figcaption>
+    </figure>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp7_latent_slerp.png" alt="像素线性混合 vs 潜空间 ODE SLERP" />
+      <figcaption>图 7-2：潜空间几何直观对比 — 顶行像素线性混合出现明显双眼镜鬼影，下方 3 组 Latent ODE SLERP 实现跨眼镜/表情/性别的丝滑变形</figcaption>
+    </figure>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp7_sdedit_editing.png" alt="Zero-Shot SDEdit 编辑演示" />
+      <figcaption>图 7-3：复用实验 6 文生图权重实现 Zero-Shot SDEdit 编辑（左：噪声强度 t₀=0.25→0.85 忠实度↔可编辑性旋钮；右：单图一键戴墨镜/金发/胡须/黑帽）</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 9: EXP 9 SEC 4.4 4X SR -->
+  <section id="sec-exp9">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num green">Sec. 4.4</span>
+        <h2>空间拼接条件生成（一）：4× 潜空间超分辨率 (32×32 → 128×128)</h2>
+      </div>
+      <span class="tag green">Spatial Concat (in_ch=6) · FID 93.4 → 10.10 · P=0.974</span>
+    </div>
+    <p>
+      严格复现原论文 Sec. 3.3 &amp; 4.4 空间拼接条件机制：将低分图像编码 <code>z_lr</code> 沿通道拼接至噪声潜变量 <code>z_t</code>（64.64M U-Net、60k 步、4.20 GB 显存），对照 Bicubic 与 8k 步 L1 回归基线，并测试将无条件微调的 <code>FT-GAN+</code> 解码器零样本迁移至超分任务：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>4× 超分方案</th><th>Val PSNR (dB) ↑</th><th>Val SSIM ↑</th><th>Val FID@3k ↓</th><th>KID×10³ ↓</th><th>Precision ↑</th><th>Recall ↑</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bicubic 4× (插值基线)</td><td>25.45</td><td>0.7637</td><td class="bad">93.38</td><td>109.74</td><td>0.079</td><td>0.052</td></tr>
+          <tr><td>L1-Regression UNet (8k 步)</td><td class="best">27.88</td><td class="best">0.8408</td><td>33.91</td><td>30.31</td><td>0.661</td><td>0.533</td></tr>
+          <tr class="highlight-blue"><td><strong>LDM-SR (官方 vq-f4)</strong></td><td>25.86</td><td>0.7843</td><td class="best">10.58</td><td>4.27</td><td>0.970</td><td>0.945</td></tr>
+          <tr class="highlight"><td><strong>LDM-SR + FT-GAN+ (零样本迁移) ★</strong></td><td><strong>26.21 (+0.35)</strong></td><td><strong>0.7912</strong></td><td class="best">10.10 (-0.48!)</td><td class="best">3.89</td><td class="best">0.974</td><td class="best">0.951</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp9_sr4x_showcase.png" alt="Sec 4.4 4x 超分全景对比" />
+      <figcaption>图 9-1：教科书级感知-失真权衡实景 — L1-Reg 虽然 PSNR 最高 (27.88) 但眼唇发糊 (FID 33.9)，LDM-SR 还原出媲美 GT 的睫毛瞳孔 (FID 10.10, P=0.974)</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 10: EXP 10 SEC 4.5 INPAINTING -->
+  <section id="sec-exp10">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num green">Sec. 4.5</span>
+        <h2>空间拼接条件生成（二）：潜空间人脸补全 Inpainting (in_ch=7)</h2>
+      </div>
+      <span class="tag green">大掩码 FID 13.32 → 7.19 (-6.12) · 50% 半脸零接缝多解</span>
+    </div>
+    <p>
+      将噪声潜变量 <code>z_t (3ch)</code> + 掩码图编码 <code>z_masked (3ch)</code> + 掩码图 <code>m (1ch)</code> 拼接输入 64.65M U-Net（50k 步、4.55 GB 显存），在 3,000 张验证集上分小掩码 (10–30%) 与大掩码 (35–50%) 全面碾压零训练 <strong>Zero-Shot RePaint</strong> 基线：
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>评测子集 &amp; 方法</th><th>Val PSNR ↑</th><th>Val SSIM ↑</th><th>Val FID@3k ↓</th><th>KID×10³ ↓</th><th>Precision ↑</th><th>Recall ↑</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>小掩码 (10–30%) · Zero-Shot RePaint</td><td>23.40</td><td>0.8793</td><td>4.59</td><td>1.32</td><td>0.985</td><td>0.994</td></tr>
+          <tr class="highlight"><td><strong>小掩码 (10–30%) · 训练版 LDM-Inpaint ★</strong></td><td class="best">26.76 (+3.36 dB)</td><td class="best">0.9092</td><td class="best">2.35 (-2.24!)</td><td class="best">-0.06</td><td class="best">0.999</td><td class="best">0.998</td></tr>
+          <tr><td>大掩码 (35–50%) · Zero-Shot RePaint</td><td>14.82</td><td>0.6430</td><td class="bad">13.32</td><td>6.49</td><td>0.822</td><td>0.815</td></tr>
+          <tr class="highlight"><td><strong>大掩码 (35–50%) · 训练版 LDM-Inpaint ★</strong></td><td class="best">17.73 (+2.90 dB)</td><td class="best">0.7091</td><td class="best">7.19 (-6.12!)</td><td class="best">1.28</td><td class="best">0.941</td><td class="best">0.904</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp10_inpaint_showcase.png" alt="Sec 4.5 人脸补全全景对比" />
+      <figcaption>图 10-1：RePaint 在半脸/中心块/斜条处出现明显贴图断层，而训练版 LDM-Inpaint 彻底消除接缝，单张缺损脸可生成 4 种发丝与神态完全自洽的补全！</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 11: EXP 11 KL-F4 VS VQ-F4 & SCALING -->
+  <section id="sec-exp11">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num blue">Table 8 &amp; Scaling</span>
+        <h2>Stage 1 正则反转验证（KL-f4 vs VQ-f4）与长步数缩放 (60k → 156.9k)</h2>
+      </div>
+      <span class="tag blue">Job 5 &amp; Job 6 · 精准复现论文 Table 8 · 探索过拟合拐点</span>
+    </div>
+    <div class="callout">
+      <strong>两大深度实证</strong>：① <strong>完美复现 LDM CVPR 2022 Table 8</strong>：同架构 64.64M U-Net 跑满 60k 步后，尽管 <code>kl-f4</code> 在 Stage 1 重建遥遥领先（R-FID <code>3.61 vs 5.82</code>），但 Stage 2 全线落后于 <code>vq-f4</code>（DDIM-50 <code>19.48 vs 17.84</code>，DPM-50s <code>17.39 vs 15.95</code>），实证了 VQ 离散码本对扩散潜流形的强规整作用；
+      ② <strong>长步数缩放 (60k → 156.9k, HFlip 54k)</strong>：DDIM-50 在 90k 步到达最优 <code>16.80</code> 后在 27k 小数据集上出现轻度过拟合回调（<code>17.43</code>），而高阶 DPM-50s 进一步将原解码压至 <code>15.27</code>、叠加 FT-GAN+ 达 <strong>14.59</strong>！
+    </div>
+    <figure>
+      <img src="ldm-project/outputs/ppt_figures/fig_exp11_klf4_vs_vqf4_and_scaling.png" alt="KL-f4 vs VQ-f4 消融与长步数缩放分析" />
+      <figcaption>图 11-1：左图清晰揭示 KL-f4 与 VQ-f4 的 Stage 1 / Stage 2 排名反转（验证 Table 8）；右图展示 60k→156.9k 缩放曲线与 90k 拐点</figcaption>
+    </figure>
   </section>
 
   <!-- SECTION 7: SUMMARY & QA -->
@@ -990,44 +1193,56 @@
       <figcaption>图 5-1：从 Pixel-DDPM (30.71) 到最终版 LDM-4 (15.85) 的阶梯式累计收益总览图</figcaption>
     </figure>
 
-    <h3>现场 10 分钟 Q&amp;A 必考三题（实证标准答案）</h3>
+    <h3>现场 10 分钟 Q&amp;A 必考六题（全套实证标准答案）</h3>
     <div class="grid-3">
       <div class="mini-card">
-        <h4>Q1：为何 LDM-8 的 60k FID (16.64) 比 LDM-4 Vanilla (18.03) 低，主线却选 f=4？</h4>
-        <p><code>vq-f8</code> 将潜变量压至 1,024 维，60k 步内全局分布更易收敛；但其自身重建 PSNR 仅 23.14 dB（R-FID 8.97），放大可见眼口伪影。<code>LDM-4</code> 叠加三大改进后将 FID 压到 <strong>15.85</strong>，清晰度与指标双双反超！</p>
+        <h4>Q1：Stage 1 里 kl-f4 (R-FID 3.61) 远胜 vq-f4 (5.82)，为何主线选 vq-f4？</h4>
+        <p>实验 11（图 11-1）严格控制 64.6M U-Net 跑了 60k 步 <code>KL-f4 vs VQ-f4</code> 对照：结果发生全面反转，<code>vq-f4</code> 在全部 Stage 2 采样器上完胜（DPM-50s <strong>15.95 vs 17.39</strong>），完美证实原论文 Table 8——VQ 离散码本把潜流形约束在更易建模的有界空间！</p>
       </div>
       <div class="mini-card">
-        <h4>Q2：为何只微调 Decoder 就能提升生成质量，且 U-Net 不用重训？</h4>
-        <p>因 <code>encoder</code>、<code>quant_conv</code> 与离散码本全部锁死，潜空间分布 <i>p</i>(<i>z</i>) 比特级不变，Stage 2 生成的潜变量落点完全兼容，仅让解码映射更贴合 CelebA-HQ 128×128 人脸分布，从而零重训 U-Net 直降 1.10 FID。</p>
+        <h4>Q2：为何 LDM-8 的 DDIM-50 (16.58) 低于 LDM-4 Vanilla (18.29)？</h4>
+        <p><code>vq-f8</code> 仅 1,024 维，早期收敛快；但同口径换 <code>DPM++</code> 后 LDM-8 死死卡在 <strong>16.51</strong> 解码地板上（PSNR 仅 23.14 dB），而 LDM-4 叠加改进全线击穿至 <strong>14.11（P=0.745, R=0.500）</strong>且五官锐度肉眼完胜！</p>
       </div>
       <div class="mini-card">
-        <h4>Q3：3×4 矩阵里为何 DDPM 四列换了 4 张脸，DDIM 和 DPM++ 是同一张脸？</h4>
-        <p>DDPM 每步都注入新随机高斯噪声，步数不同轨迹完全分叉；DDIM 与 DPM-Solver++ 求解的是<strong>确定性概率流 ODE</strong>，固定初始噪声 <i>x<sub>T</sub></i> 唯一决定终态人脸，更直观暴露 10 步时 DDIM 发糊而 DPM++ 已锐利。</p>
+        <h4>Q3：改进 3 到底是提高 VGG 权重还是加 PatchGAN 起了作用？</h4>
+        <p>我们主动消除变量混淆并补做了统一 <code>0.50·VGG</code> 对照（图 4-3）：<strong>提高感知权重</strong>是压低生成 FID 至 <strong>14.11</strong> 的第一驱动力（温和滤除扩散潜变量残差），而 <strong>Cosine+EMA PatchGAN</strong> 将真实重建 R-FID 刷至全场最低 <strong>5.38</strong> 并在 4×超分上零样本提分！</p>
+      </div>
+      <div class="mini-card">
+        <h4>Q4：如何实证论文 Fig. 3 里的两种条件注入机制？</h4>
+        <p>我们完整实证了两种机制：① <strong>Cross-Attention (Q, K, V)</strong> 驱动文生图（CFG 2.0 达 FID <strong>14.20</strong>，DAAM 热力图精准高亮发色/眼镜/胡须/帽子/红唇）；② <strong>Spatial Concat</strong> 驱动 4×超分（FID <strong>10.10</strong>）与 50% 半脸零接缝补全（FID <strong>2.35/7.19</strong>）。</p>
+      </div>
+      <div class="mini-card">
+        <h4>Q5：4× 超分里 L1-Reg 的 PSNR (27.88) 比 LDM-SR (26.21) 高，为何选后者？</h4>
+        <p>经典 <strong>Perception–Distortion Trade-off</strong>！L1 回归输出条件均值导致像素误差小但睫毛发丝发糊（FID 高达 33.91）；LDM-SR 采样逼真高频纹理，视觉媲美 GT 真图，FID 骤降至 <strong>10.10（P=0.974, R=0.951）</strong>！</p>
+      </div>
+      <div class="mini-card">
+        <h4>Q6：3×4 矩阵里为何 DDPM 四列换了 4 张脸，DDIM/DPM++ 是同一张脸？</h4>
+        <p>DDPM 每步注入新随机噪声导致轨迹分叉；DDIM 与 DPM-Solver++ 求解<strong>确定性概率流 ODE</strong>，固定初始噪声 <i>x<sub>T</sub></i> 唯一决定终态人脸，更直观对比出 10 步时 DDIM 发糊而 DPM++ 已锐利！</p>
       </div>
     </div>
 
-    <h3>全套代码与报告文档路径速查</h3>
+    <h3>全套代码、数据与 20 张 PPT 图表路径速查</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr><th>文件 / 目录</th><th>用途说明</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>docs/05_完整实验过程与结果详报.md</code></td><td>Markdown 版完整实验工程实录、避坑复盘与全套数据表</td></tr>
-          <tr><td><code>docs/04_实验结果汇总与PPT素材索引.md</code></td><td>精简版 PPT 素材逐页对应表与 Q&amp;A 弹药库</td></tr>
-          <tr><td><code>ldm-project/outputs/ppt_figures/</code></td><td>9 张可直接拖入 PPT 的 220 DPI 高清图表</td></tr>
+          <tr><td><code>docs/05_完整实验过程与结果详报.md</code></td><td>Markdown 版完整 12 项实验工程实录、6 大避坑复盘与全套数据表</td></tr>
+          <tr><td><code>docs/04_实验结果汇总与PPT素材索引.md</code></td><td>精简版 20 张 PPT 素材逐页对应表与 6 题答辩弹药库</td></tr>
+          <tr><td><code>ldm-project/outputs/ppt_figures/</code></td><td><strong>20 张</strong>可直接拖入 PPT 的 220 DPI 论文级高清图表</td></tr>
           <tr><td><code>ldm-project/code_exp/stage1_vq.py</code> &amp; <code>models.py</code></td><td>CompVis VQ/KL 独立加载器 + 参数对齐的三套 65M U-Net</td></tr>
-          <tr><td><code>ldm-project/code_exp/train_diffusion.py</code></td><td>统一扩散训练与在线 FID 评测引擎（支持 Pixel/LDM-4/LDM-8 &amp; Min-SNR-γ）</td></tr>
-          <tr><td><code>ldm-project/code_exp/eval_samplers.py</code></td><td>14 组采样器对比 + 跨模型同卡测速 + 固定种子矩阵 + 去噪轨迹</td></tr>
-          <tr><td><code>ldm-project/code_exp/finetune_decoder*.py</code></td><td>Decoder-only 领域微调（纯 L1+VGG 消融版 &amp; PatchGAN 最终版）</td></tr>
-          <tr><td><code>ldm-project/code_exp/plot_results.py</code></td><td>一键复现全部 9 张高清 PPT 图表的绘图脚本</td></tr>
+          <tr><td><code>ldm-project/code_exp/train_diffusion.py</code> &amp; <code>eval_samplers.py</code></td><td>统一扩散训练引擎（支持 Min-SNR-γ）与 14 组采样器对比基准</td></tr>
+          <tr><td><code>ldm-project/code_exp/train_t2i.py</code> &amp; <code>eval_t2i_from_ckpt.py</code></td><td>Sec. 4.3.1 Text-to-Face CLIP Cross-Attention 训练、CFG 扫描与 80 层热图提取</td></tr>
+          <tr><td><code>ldm-project/code_exp/ov_job1..5_*.py</code> &amp; <code>run_overnight_queue.sh</code></td><td>夜间 7 阶段全自动拓展脚本（严谨审计/SLERP/SDEdit/无混淆消融/SR4×/补全/KL-f4/156.9k）</td></tr>
+          <tr><td><code>ldm-project/code_exp/plot_results.py</code></td><td>一键复现全部 20 张高清 PPT 图表的绘图脚本</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <footer>
-    Deep Learning Course Project · Latent Diffusion Models (CVPR 2022) · 生成于 2026-12-24 · 支持离线双击本地浏览器直接查看
+    Deep Learning Course Project · Latent Diffusion Models (CVPR 2022) · 终极完整版更新于 2026-12-25 · 支持离线双击本地浏览器直接查看
   </footer>
 </div>
 

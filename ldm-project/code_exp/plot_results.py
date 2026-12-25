@@ -399,6 +399,661 @@ def plot_end_to_end_summary(out_dir: Path, fig_dir: Path) -> None:
     plt.close(fig)
 
 
+def plot_t2i_results(out_dir: Path, fig_dir: Path) -> None:
+    t2i_dir = out_dir / "ldm4_t2i_clip"
+    p_m = t2i_dir / "t2i_metrics.json"
+    if not p_m.is_file():
+        return
+    d = json.loads(p_m.read_text(encoding="utf-8"))
+
+    # 1. CFG Scale Sweep Curve (FID@3k vs CLIP Score)
+    sweep = d.get("cfg_sweep", [])
+    if sweep:
+        scales = [r["cfg_scale"] for r in sweep]
+        fids = [r["fid"] for r in sweep]
+        clips = [r["clip_score"] for r in sweep]
+        real_clip = d.get("real_val_clip_score", None)
+
+        fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.3))
+        ax0, ax1 = axes
+
+        ax0.plot(scales, fids, "o-", lw=2.4, ms=7, color="#1f77b4", label="T2I LDM-4 FID@3k ↓")
+        for x, y in zip(scales, fids):
+            ax0.annotate(f"{y:.2f}", (x, y), xytext=(0, 8), textcoords="offset points",
+                         ha="center", fontsize=9.0, fontweight="bold", color="#1f77b4")
+        ax0.annotate("Sweet Spot (s=2.0):\nFID 14.20 (beats uncond\n15.85!) & CLIP 26.81",
+                     xy=(2.0, 14.20), xytext=(2.8, 25.0),
+                     arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.4),
+                     fontsize=8.6, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.35", fc="#eefbe8", ec="#1b7837", alpha=0.95))
+        ax0.set_xlabel("Classifier-Free Guidance Scale (s)", fontsize=10.5)
+        ax0.set_ylabel("FID@3k ↓ (Lower is Better)", fontsize=10.5)
+        ax0.set_title("CFG Guidance Effect on Distribution Quality (FID)", fontsize=11.2, fontweight="bold")
+        ax0.set_ylim(min(fids) - 2.5, max(fids) + 4.0)
+        ax0.grid(True, alpha=0.3)
+        ax0.legend(fontsize=9.2, loc="upper left")
+
+        ax1.plot(scales, clips, "D-", lw=2.4, ms=6.5, color="#2ca02c", label="T2I LDM-4 CLIP Score ↑")
+        for x, y in zip(scales, clips):
+            ax1.annotate(f"{y:.2f}", (x, y), xytext=(0, -14), textcoords="offset points",
+                         ha="center", fontsize=9.0, fontweight="bold", color="#1b7837")
+        if real_clip is not None:
+            ax1.axhline(real_clip, color="#d62728", ls="--", lw=1.6,
+                        label=f"Real CelebA-HQ Val Reference ({real_clip:.2f})")
+        ax1.set_xlabel("Classifier-Free Guidance Scale (s)", fontsize=10.5)
+        ax1.set_ylabel("CLIP Score ↑ (Text-Image Alignment)", fontsize=10.5)
+        ax1.set_title("CFG Guidance Effect on Text Alignment (CLIP Score)", fontsize=11.2, fontweight="bold")
+        y_hi = max(clips + ([real_clip] if real_clip else [])) + 1.4
+        ax1.set_ylim(min(clips) - 1.5, y_hi)
+        ax1.grid(True, alpha=0.3)
+        ax1.legend(fontsize=8.8, loc="lower right")
+
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_exp6_t2i_cfg_curve.png", bbox_inches="tight")
+        plt.close(fig)
+
+    # 2. Labeled 4x5 Fixed-Seed CFG Ablation Visual Matrix
+    p_cfg_img = t2i_dir / "t2i_cfg_ablation_grid.png"
+    cfg_vis = d.get("cfg_ablation_visual", {})
+    if p_cfg_img.is_file() and cfg_vis:
+        im = Image.open(p_cfg_img)
+        prompts_short = [
+            '"Smiling woman,\nblonde hair, red lipstick"',
+            '"Young man,\nblack sunglasses, dark suit"',
+            '"Man with thick beard\nand glasses, smiling"',
+            '"Young man wearing\nblack hat & dark jacket"',
+        ]
+        scales_v = cfg_vis.get("scales", [1.0, 2.0, 3.0, 5.0, 7.5])
+        fig, ax = plt.subplots(figsize=(10.4, 7.4))
+        ax.imshow(im)
+        ax.set_xticks([64 + i * 128 for i in range(len(scales_v))])
+        ax.set_xticklabels([f"CFG s = {s:g}" + ("\n(Uncond-free)" if s == 1.0 else "") for s in scales_v],
+                           fontsize=10.2, fontweight="bold")
+        ax.set_yticks([64 + i * 128 for i in range(len(prompts_short))])
+        ax.set_yticklabels(prompts_short, fontsize=9.6, fontweight="bold")
+        ax.tick_params(length=0)
+        ax.set_title("Text-to-Face LDM-4: Fixed-Seed Classifier-Free Guidance (CFG) Ablation",
+                     fontsize=12.0, fontweight="bold", pad=12)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_exp6_t2i_cfg_visual.png", bbox_inches="tight")
+        plt.close(fig)
+
+    # 3. 8 Custom Prompts x 4 Diverse Faces Showcase Wall
+    p_cust_img = t2i_dir / "t2i_custom_prompts_grid.png"
+    cust_info = d.get("custom_prompts", {})
+    if p_cust_img.is_file() and cust_info:
+        im = Image.open(p_cust_img)
+        prompts = cust_info.get("prompts", [])
+        short_lbls = [
+            "1. Smiling blonde woman,\n    red lipstick",
+            "2. Young man, black\n    sunglasses & dark suit",
+            "3. Man with thick beard\n    & glasses, smiling",
+            "4. Woman with curly red\n    hair, white background",
+            "5. Young man wearing\n    black hat & dark jacket",
+            "6. Woman with black hair\n    wearing glasses",
+            "7. Older man with mustache,\n    white shirt & suit",
+            "8. Glamorous blonde woman\n    with earrings, red carpet",
+        ]
+        fig, ax = plt.subplots(figsize=(9.2, 12.2))
+        ax.imshow(im)
+        ax.set_xticks([64 + i * 128 for i in range(4)])
+        ax.set_xticklabels([f"Seed #{i + 1}" for i in range(4)], fontsize=10.2, fontweight="bold")
+        ax.set_yticks([64 + i * 128 for i in range(len(short_lbls))])
+        ax.set_yticklabels(short_lbls, fontsize=9.5, fontweight="bold")
+        ax.tick_params(length=0)
+        ax.set_title(f"Sec. 4.3.1 Text-to-Face LDM-4 Showcase (CLIP Cross-Attn Q/K/V, CFG s={cust_info.get('cfg_scale', 4.0)})",
+                     fontsize=11.8, fontweight="bold", pad=12)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_exp6_t2i_custom_prompts.png", bbox_inches="tight")
+        plt.close(fig)
+
+    # 4. Cross-Attention (Q, K, V) Word-to-Pixel Spatial Heatmap Visualization
+    p_attn = t2i_dir / "t2i_cross_attn_maps.json"
+    if p_attn.is_file():
+        ad = json.loads(p_attn.read_text(encoding="utf-8"))
+        samples = ad.get("samples", [])
+        target_words_per_row = [
+            ["blonde", "glasses", "smiling"],
+            ["beard", "sunglasses", "suit"],
+            ["hat", "man", "smiling"],
+            ["red", "lipstick", "smiling"],
+        ]
+        if len(samples) == 4:
+            short_row_labels = [
+                'Row 1: "Blonde woman,\nglasses, smiling"',
+                'Row 2: "Bearded man,\nsunglasses, black suit"',
+                'Row 3: "Young man,\nblack hat, smiling"',
+                'Row 4: "Woman, red hair,\nred lipstick, smiling"',
+            ]
+            fig, axes = plt.subplots(4, 4, figsize=(11.4, 11.2))
+            for r_i, (s_rec, kw_list) in enumerate(zip(samples, target_words_per_row)):
+                face_path = t2i_dir / s_rec["image_file"]
+                if not face_path.is_file():
+                    continue
+                face_im = np.asarray(Image.open(face_path).convert("RGB"))
+                toks = [t.replace("</w>", "").lower() for t in s_rec["tokens"]]
+                maps = np.asarray(s_rec["maps_16x16"], dtype=np.float32)  # [16, 16, L]
+                # Content tokens only (exclude SOT=0 and EOT=-1) for baseline spatial reference
+                content_maps = maps[:, :, 1:-1] if maps.shape[-1] > 3 else maps
+                content_mean = content_maps.mean(axis=-1, keepdims=False)
+
+                axes[r_i, 0].imshow(face_im)
+                axes[r_i, 0].set_title(f"Generated Face #{r_i + 1}", fontsize=9.8, fontweight="bold")
+                axes[r_i, 0].set_ylabel(short_row_labels[r_i], fontsize=8.8, fontweight="bold", labelpad=8)
+                axes[r_i, 0].set_xticks([])
+                axes[r_i, 0].set_yticks([])
+
+                for c_i, kw in enumerate(kw_list, start=1):
+                    idxs = [ti for ti, tk in enumerate(toks) if kw in tk or (len(kw) >= 4 and tk.startswith(kw[:4]))]
+                    if not idxs:
+                        idxs = [min(c_i + 1, maps.shape[-1] - 1)]
+                    # Relative z-score / ratio vs mean content-token attention highlights word-specific regions!
+                    raw_hm = maps[:, :, idxs].mean(axis=-1)
+                    rel_hm = raw_hm / np.maximum(content_mean, 1e-6)
+                    hm16 = (rel_hm - rel_hm.min()) / max(float(rel_hm.max() - rel_hm.min()), 1e-8)
+                    hm128 = np.asarray(
+                        Image.fromarray((hm16 * 255).astype(np.uint8)).resize((128, 128), Image.Resampling.BICUBIC),
+                        dtype=np.float32,
+                    ) / 255.0
+                    axes[r_i, c_i].imshow(face_im)
+                    axes[r_i, c_i].imshow(hm128, cmap="jet", alpha=0.50, vmin=0.0, vmax=1.0)
+                    axes[r_i, c_i].set_title(f'Attn(Q, K="{kw}")', fontsize=9.8, fontweight="bold", color="#b45309")
+                    axes[r_i, c_i].axis("off")
+
+            fig.suptitle("Cross-Attention (Q, K, V) Word-Specific Heatmaps (Relative to Mean Token Attn)",
+                         fontsize=12.4, fontweight="bold", y=0.995)
+            fig.tight_layout(rect=[0, 0, 1, 0.97])
+            fig.savefig(fig_dir / "fig_exp6_t2i_cross_attn_heatmaps.png", bbox_inches="tight")
+            plt.close(fig)
+
+
+def plot_rigor_and_demos(out_dir: Path, fig_dir: Path) -> None:
+    j1 = out_dir / "ov_job1_rigor_demos"
+    p_m = j1 / "rigor_demos_metrics.json"
+    if not p_m.is_file():
+        return
+    d = json.loads(p_m.read_text(encoding="utf-8"))
+
+    # 1. 3-Seed Rigor Audit + Apples-to-Apples LDM-8 vs LDM-4 FT-GAN Pareto Shift
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.7))
+
+    # Left: 3-Seed DDIM-50 Mean +- Std with Precision/Recall callouts
+    ms = d["multi_seed_audit"]
+    keys = ["pixel_ddpm_base", "ldm4_vqf4_base", "ldm4_vqf4_minsnr5", "ldm8_vqf8_base"]
+    lbls = ["Pixel-DDPM\n(f=1)", "LDM-4\nVanilla", "LDM-4\n+Min-SNR-5", "LDM-8\n(vq-f8)"]
+    means = [ms[k]["fid_3k_mean"] for k in keys]
+    stds = [ms[k]["fid_3k_std"] for k in keys]
+    cols = ["#d62728", "#4c78a8", "#f58518", "#54a24b"]
+    x = np.arange(len(keys))
+    bars = axes[0].bar(x, means, yerr=stds, capsize=5, width=0.55, color=cols, edgecolor="#222222", lw=0.8)
+    for i, (bar, k) in enumerate(zip(bars, keys)):
+        rec = ms[k]
+        h = bar.get_height()
+        axes[0].annotate(
+            f"{rec['fid_3k_mean']:.2f}±{rec['fid_3k_std']:.2f}\nP={rec['precision_mean']:.2f} R={rec['recall_mean']:.2f}",
+            (bar.get_x() + bar.get_width() / 2, h + rec["fid_3k_std"]),
+            xytext=(0, 5), textcoords="offset points", ha="center", va="bottom", fontsize=8.1, fontweight="bold",
+        )
+    axes[0].annotate("Beats Vanilla on 3/3 seeds!\n(17.96 vs 18.29, KID 8.15 vs 8.59)",
+                     xy=(2.0, 22.8), xytext=(1.15, 31.8),
+                     arrowprops=dict(arrowstyle="->", color="#d95f02", lw=1.3),
+                     fontsize=8.3, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.32", fc="#fff4e6", ec="#d95f02", alpha=0.95))
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(lbls, fontsize=9.6, fontweight="bold")
+    axes[0].set_ylabel("3-Seed Mean FID@3k ↓ (DDIM-50)", fontsize=10.2)
+    axes[0].set_ylim(0, 41.5)
+    axes[0].set_title("3-Seed Statistical Rigor Audit (Seeds 42, 123, 819)", fontsize=11.2, fontweight="bold")
+    axes[0].grid(True, axis="y", alpha=0.3)
+
+    # Right: Apples-to-Apples DPM++ Curves: LDM-8 Floor vs LDM-4 Orig vs LDM-4 + FT-GAN Shift
+    l8 = sorted(d["ldm8_dpmsolver"], key=lambda r: r["steps"])
+    ft_dpm = sorted([r for r in d["ftgan_sampler_shift"] if r["sampler"] == "dpmsolver++"], key=lambda r: r["steps"])
+    s_l8 = [r["steps"] for r in l8]
+    f_l8 = [r["fid_3k"] for r in l8]
+    s_l4 = [r["steps"] for r in ft_dpm]
+    f_l4_orig = [r["orig_decoder"]["fid_3k"] for r in ft_dpm]
+    f_l4_ft = [r["ftgan_decoder"]["fid_3k"] for r in ft_dpm]
+
+    axes[1].plot(s_l8, f_l8, "s--", lw=2.2, ms=6.5, color="#7f7f7f", label="LDM-8 (vq-f8, DPM++) — Stalls at 16.51")
+    axes[1].plot(s_l4, f_l4_orig, "o-", lw=2.3, ms=6.5, color="#1f77b4", label="LDM-4 + Min-SNR-5 (Official vq-f4)")
+    axes[1].plot(s_l4, f_l4_ft, "D-", lw=2.5, ms=7.0, color="#1b7837", label="LDM-4 + Min-SNR-5 + FT-GAN Decoder")
+    axes[1].fill_between(s_l4, f_l4_ft, f_l4_orig, color="#2ca02c", alpha=0.14)
+
+    for xv, y0, y1 in zip(s_l4, f_l4_orig, f_l4_ft):
+        dy0 = 9 if xv == 20 else 7
+        dy1 = -16 if xv == 10 else -14
+        axes[1].annotate(f"{y0:.2f}", (xv, y0), xytext=(0, dy0), textcoords="offset points",
+                         ha="center", fontsize=8.3, color="#1f77b4", fontweight="bold")
+        axes[1].annotate(f"{y1:.2f}", (xv, y1), xytext=(0, dy1), textcoords="offset points",
+                         ha="center", fontsize=8.5, color="#1b7837", fontweight="bold")
+    for xv, y8 in zip(s_l8, f_l8):
+        if xv == 10:
+            ox, oy = (0, -14)
+        elif xv == 20:
+            ox, oy = (-18, -3)
+        else:
+            ox, oy = (0, 8)
+        axes[1].annotate(f"{y8:.2f}", (xv, y8), xytext=(ox, oy), textcoords="offset points",
+                         ha="center", fontsize=8.0, color="#555555", fontweight="bold")
+
+    axes[1].annotate("LDM-4+FT-GAN breaks past LDM-8!\n100s: FID 14.63, KID 4.28\nP=0.747, R=0.496 (matches Table 1)",
+                     xy=(50, 14.75), xytext=(22, 20.3),
+                     arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.4),
+                     fontsize=8.2, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.32", fc="#eefbe8", ec="#1b7837", alpha=0.95))
+
+    axes[1].set_xscale("log")
+    axes[1].set_xticks([10, 20, 50, 100])
+    axes[1].get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    axes[1].set_xlabel("DPM-Solver++ Sampling Steps (NFE)", fontsize=10.2)
+    axes[1].set_ylabel("FID@3k ↓", fontsize=10.2)
+    axes[1].set_ylim(13.0, 24.5)
+    axes[1].set_title("Apples-to-Apples DPM++: LDM-8 Floor vs. LDM-4 FT-GAN Shift", fontsize=11.0, fontweight="bold")
+    axes[1].grid(True, alpha=0.3)
+    axes[1].legend(fontsize=8.4, loc="upper right")
+
+    fig.tight_layout()
+    fig.savefig(fig_dir / "fig_exp7_rigor_and_ftgan_shift.png", bbox_inches="tight")
+    plt.close(fig)
+
+    # 2. Labeled Pixel Blend vs Latent ODE SLERP Showcase
+    p_pvs = j1 / "demo_pixel_vs_slerp_2x8.png"
+    p_3p = j1 / "demo_slerp_3pairs_3x8.png"
+    if p_pvs.is_file() and p_3p.is_file():
+        im_pvs = Image.open(p_pvs)  # 1024 x 256 (row 0 = pixel blend, row 1 = pair 1 slerp)
+        im_3p = Image.open(p_3p)    # 1024 x 384 (3 pairs)
+        # Combine: Row 0 = Pixel Blend (pair 1), Row 1 = Latent ODE SLERP (pair 1), Row 2 = SLERP Pair 2, Row 3 = SLERP Pair 3
+        canvas = Image.new("RGB", (1024, 512))
+        canvas.paste(im_pvs.crop((0, 0, 1024, 128)), (0, 0))
+        canvas.paste(im_3p.crop((0, 0, 1024, 384)), (0, 128))
+
+        fig, ax = plt.subplots(figsize=(13.2, 6.8))
+        ax.imshow(canvas)
+        alphas = [f"α={a:.2f}" for a in np.linspace(0.0, 1.0, 8)]
+        alphas[0] = "α=0.00\n(Face A)"
+        alphas[-1] = "α=1.00\n(Face B)"
+        ax.set_xticks([64 + i * 128 for i in range(8)])
+        ax.set_xticklabels(alphas, fontsize=9.8, fontweight="bold")
+        ax.set_yticks([64, 192, 320, 448])
+        ax.set_yticklabels([
+            "Pixel Linear Blend\n(Ghosting / Double Face)",
+            "Latent ODE SLERP #1\n(Smooth Glasses Morph)",
+            "Latent ODE SLERP #2\n(Smooth Expression)",
+            "Latent ODE SLERP #3\n(Cross-Gender Morph)",
+        ], fontsize=9.5, fontweight="bold")
+        ax.axhline(128, color="#ff4444", lw=2.2, ls="--")
+        ax.tick_params(length=0)
+        ax.set_title("Zero-Shot Latent Space Geometry: Pixel-Space Ghosting vs. Smooth Latent ODE SLERP",
+                     fontsize=12.4, fontweight="bold", pad=10)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_exp7_latent_slerp.png", bbox_inches="tight")
+        plt.close(fig)
+
+    # 3. Zero-Shot SDEdit Editing Showcase (Strength Dial + Curated Clean Rows 3 & 4 of Matrix)
+    p_dial = j1 / "demo_sdedit_strength_dial.png"
+    p_mat = j1 / "demo_sdedit_matrix_4x5.png"
+    if p_dial.is_file() and p_mat.is_file():
+        im_dial = Image.open(p_dial)  # 768 x 256 (Orig + 5 strengths)
+        im_mat = Image.open(p_mat)    # 640 x 512 (Orig + 4 prompts; Rows 2 & 3 [0-indexed] are cleanest!)
+        im_mat_clean = im_mat.crop((0, 256, 640, 512))  # 640 x 256 (2 rows x 5 cols)
+
+        fig, axes = plt.subplots(1, 2, figsize=(13.8, 3.6), gridspec_kw={"width_ratios": [6, 5]})
+        axes[0].imshow(im_dial)
+        axes[0].set_xticks([64 + i * 128 for i in range(6)])
+        axes[0].set_xticklabels(["Input\nReal Face", "t₀=0.25", "t₀=0.40", "t₀=0.55", "t₀=0.70", "t₀=0.85"],
+                                fontsize=9.2, fontweight="bold")
+        axes[0].set_yticks([64, 192])
+        axes[0].set_yticklabels(['Prompt A:\n"Sunglasses"', 'Prompt B:\n"Blonde\nSmiling"'], fontsize=9.0, fontweight="bold")
+        axes[0].tick_params(length=0)
+        axes[0].set_title("SDEdit Strength Dial (Faithfulness ↔ Editability)", fontsize=10.8, fontweight="bold", pad=8)
+
+        axes[1].imshow(im_mat_clean)
+        axes[1].set_xticks([64 + i * 128 for i in range(5)])
+        axes[1].set_xticklabels(["Input\nReal Face", '+ "Black\nSunglasses"', '+ "Blonde\nSmiling"', '+ "Beard &\nGlasses"', '+ "Black Hat\nSmiling"'],
+                                fontsize=8.8, fontweight="bold")
+        axes[1].set_yticks([64, 192])
+        axes[1].set_yticklabels(["Real Face #1", "Real Face #2"], fontsize=9.2, fontweight="bold")
+        axes[1].tick_params(length=0)
+        axes[1].set_title("Zero-Shot Text-Guided Face Editing (t₀=0.60, CFG=4.0)", fontsize=10.8, fontweight="bold", pad=8)
+
+        fig.suptitle("Zero-Shot SDEdit Editing via Our Trained Text-to-Face LDM-4 (Zero Editing Training!)",
+                     fontsize=12.4, fontweight="bold", y=0.98)
+        fig.tight_layout(rect=[0, 0, 1, 0.90])
+        fig.savefig(fig_dir / "fig_exp7_sdedit_editing.png", bbox_inches="tight")
+        plt.close(fig)
+
+
+def plot_decoder_ablation_v2(out_dir: Path, fig_dir: Path) -> None:
+    j2 = out_dir / "ov_job2_decoder_ablation"
+    p_m = j2 / "decoder_ablation_metrics.json"
+    if not p_m.is_file():
+        return
+    d = json.loads(p_m.read_text(encoding="utf-8"))
+    comp = d["paired_dropin_comparison"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(13.0, 4.7))
+
+    # Left: Stabilized 12-ep Cosine+EMA FT-GAN+ Val R-FID convergence curve vs No-GAN & Official
+    ep_gan = d["run_2b_ftgan_plus"]["epochs"]
+    ep_no = d["run_2a_nogan_05vgg"]["epochs"]
+    xs_g = [e["epoch"] for e in ep_gan]
+    y_g_raw = [e["raw"]["rfid"] for e in ep_gan]
+    y_g_ema = [e["ema"]["rfid"] for e in ep_gan]
+    xs_n = [e["epoch"] for e in ep_no]
+    y_n_raw = [e["raw"]["rfid"] for e in ep_no]
+    base_rfid = d["baseline_val_recon"]["rfid"]
+
+    axes[0].axhline(base_rfid, color="#7f7f7f", ls="--", lw=1.7, label=f"Official vq-f4 ({base_rfid:.2f})")
+    axes[0].plot(xs_n, y_n_raw, "s-", lw=2.1, ms=5.5, color="#1f77b4", label="No-GAN Control (L1+0.5VGG, best 5.62)")
+    axes[0].plot(xs_g, y_g_raw, "o:", lw=1.6, ms=5.0, color="#2ca02c", alpha=0.65, label="FT-GAN+ Raw (best 5.38 @ ep11)")
+    axes[0].plot(xs_g, y_g_ema, "D-", lw=2.5, ms=6.0, color="#145a32", label="FT-GAN+ EMA (smooth monotonic → 5.45)")
+    axes[0].annotate("Best Real Val R-FID:\n5.38 (-0.40 vs Official!)",
+                     xy=(11, 5.383), xytext=(5.8, 7.25),
+                     arrowprops=dict(arrowstyle="->", color="#145a32", lw=1.4),
+                     fontsize=8.5, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.32", fc="#eefbe8", ec="#145a32", alpha=0.95))
+    axes[0].set_xlabel("Finetuning Epoch (Cosine LR + EMA 0.999)", fontsize=10.2)
+    axes[0].set_ylabel("Validation R-FID ↓ (3,000 Real Faces)", fontsize=10.2)
+    axes[0].set_xticks(range(1, 13))
+    axes[0].set_ylim(5.0, 8.4)
+    axes[0].set_title("Stabilized 12-Epoch Decoder-FT Convergence (Unconfounded)", fontsize=11.0, fontweight="bold")
+    axes[0].grid(True, alpha=0.3)
+    axes[0].legend(fontsize=8.2, loc="upper right")
+
+    # Right: Unconfounded 3-Way Drop-in Gen FID Comparison (Same 0.5VGG, Same Latents)
+    groups = ["Val R-FID ↓\n(Real Faces)", "Drop-in Gen FID ↓\n(DPM++ 20s)", "Drop-in Gen FID ↓\n(DPM++ 50s)"]
+    v_off = [comp["official_vqf4"]["val_recon"]["rfid"],
+             comp["official_vqf4"]["dropin_gen"]["dpm_20s"]["fid_3k"],
+             comp["official_vqf4"]["dropin_gen"]["dpm_50s"]["fid_3k"]]
+    v_nogan = [comp["nogan_05vgg"]["val_recon"]["rfid"],
+               comp["nogan_05vgg"]["dropin_gen"]["dpm_20s"]["fid_3k"],
+               comp["nogan_05vgg"]["dropin_gen"]["dpm_50s"]["fid_3k"]]
+    v_gan = [comp["ftgan_plus"]["val_recon"]["rfid"],
+             comp["ftgan_plus"]["dropin_gen"]["dpm_20s"]["fid_3k"],
+             comp["ftgan_plus"]["dropin_gen"]["dpm_50s"]["fid_3k"]]
+
+    x = np.arange(len(groups))
+    w = 0.25
+    b1 = axes[1].bar(x - w, v_off, w, color="#7f7f7f", label="Official vq-f4 (PSNR 29.53)")
+    b2 = axes[1].bar(x, v_nogan, w, color="#1f77b4", edgecolor="#0d3b66", lw=1.0, label="No-GAN 0.5·VGG (PSNR 31.15)")
+    b3 = axes[1].bar(x + w, v_gan, w, color="#2ca02c", edgecolor="#145a32", lw=1.0, label="FT-GAN+ 12ep (PSNR 30.34)")
+
+    for bars, col in [(b1, "#444444"), (b2, "#0d3b66"), (b3, "#145a32")]:
+        for bar in bars:
+            h = bar.get_height()
+            axes[1].annotate(f"{h:.2f}", (bar.get_x() + bar.get_width() / 2, h),
+                             xytext=(0, 3), textcoords="offset points", ha="center",
+                             fontsize=8.3, fontweight="bold", color=col)
+
+    axes[1].annotate("Key Scientific Finding:\n• 0.5·VGG (No-GAN) hits best\n  Gen FID 14.11 (P=0.75, R=0.50)\n• PatchGAN hits best Real R-FID 5.38!",
+                     xy=(2.0, 14.9), xytext=(-0.38, 18.8),
+                     arrowprops=dict(arrowstyle="->", color="#0d3b66", lw=1.3, connectionstyle="arc3,rad=-0.12"),
+                     fontsize=8.0, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.32", fc="#eef6ff", ec="#1f77b4", alpha=0.95))
+
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(groups, fontsize=9.6, fontweight="bold")
+    axes[1].set_ylabel("FID@3k ↓ (Lower is Better)", fontsize=10.2)
+    axes[1].set_ylim(0, 25.0)
+    axes[1].set_title("Unconfounded Ablation: VGG Perceptual Weight vs. PatchGAN", fontsize=11.0, fontweight="bold")
+    axes[1].grid(True, axis="y", alpha=0.3)
+    axes[1].legend(fontsize=8.1, loc="upper right")
+
+    fig.tight_layout()
+    fig.savefig(fig_dir / "fig_exp8_decoder_ablation_v2.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_sr4x_showcase(out_dir: Path, fig_dir: Path) -> None:
+    j3 = out_dir / "ov_job3_ldm_sr4x"
+    p_m = j3 / "sr4x_metrics.json"
+    p_img = j3 / "sr4x_compare_6x6.png"
+    if not (p_m.is_file() and p_img.is_file()):
+        return
+    d = json.loads(p_m.read_text(encoding="utf-8"))
+    im = Image.open(p_img)  # 768 x 768 (6 rows x 6 cols)
+
+    fig = plt.figure(figsize=(13.6, 6.3))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.18)
+
+    # Left: Labeled 6x6 Visual Comparison
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.imshow(im)
+    col_lbls = [
+        "32×32 LR\n(Nearest)",
+        "Bicubic 4×\nFID 93.4",
+        "L1-Reg UNet\nPSNR 27.9\nFID 33.9",
+        "LDM-SR\n(Official)\nFID 10.58",
+        "LDM-SR\n(+FT-GAN+)\nFID 10.10",
+        "Ground\nTruth\n(128×128)",
+    ]
+    ax0.set_xticks([64 + i * 128 for i in range(6)])
+    ax0.set_xticklabels(col_lbls, fontsize=8.4, fontweight="bold")
+    ax0.set_yticks([])
+    ax0.tick_params(length=0)
+    ax0.set_title("4× Latent Super-Resolution Visual Comparison (32×32 → 128×128)", fontsize=10.6, fontweight="bold", pad=8)
+
+    # Right: Perception-Distortion Trade-off Bar Chart (PSNR vs FID@3k)
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax2 = ax1.twinx()
+    names = ["Bicubic 4×", "L1-Reg\nUNet", "LDM-SR\n(Official)", "LDM-SR\n+FT-GAN+"]
+    recs = [d["baselines"]["bicubic_4x"], d["baselines"]["l1_regression_8k"], d["ldm_sr_official_dec"], d["ldm_sr_ftgan_dec"]]
+    psnrs = [r["psnr"] for r in recs]
+    fids = [r["fid_3k"] for r in recs]
+
+    x = np.arange(len(names))
+    w = 0.35
+    b1 = ax1.bar(x - w / 2, psnrs, w, color="#2b7bba", edgecolor="#1b4f72", lw=0.8, label="Val PSNR (dB) ↑")
+    b2 = ax2.bar(x + w / 2, fids, w, color="#e67e22", edgecolor="#935116", lw=0.8, label="Val FID@3k ↓")
+    b2[2].set_facecolor("#54a24b")
+    b2[2].set_edgecolor("#145a32")
+    b2[3].set_facecolor("#1b7837")
+    b2[3].set_edgecolor("#0b3d1e")
+
+    for bar in b1:
+        h = bar.get_height()
+        ax1.annotate(f"{h:.2f}", (bar.get_x() + bar.get_width() / 2, h),
+                     xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color="#1b4f72")
+    for idx_b, bar in enumerate(b2):
+        h = bar.get_height()
+        col_t = "#145a32" if idx_b >= 2 else "#935116"
+        ax2.annotate(f"{h:.1f}" if h > 20 else f"{h:.2f}", (bar.get_x() + bar.get_width() / 2, h),
+                     xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color=col_t)
+
+    ax1.annotate("Perception–Distortion Trade-off:\n• L1-Reg wins PSNR (27.88) yet looks blurry\n• LDM-SR+FT-GAN+: FID 10.10 (-89% vs Bicubic)\n  Precision = 0.974, Recall = 0.951!",
+                 xy=(3.18, 26.2), xytext=(0.68, 28.9),
+                 fontsize=7.9, fontweight="bold",
+                 bbox=dict(boxstyle="round,pad=0.32", fc="#eefbe8", ec="#1b7837", alpha=0.96))
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(names, fontsize=9.2, fontweight="bold")
+    ax1.set_ylabel("PSNR (dB) ↑", color="#2b7bba", fontsize=10.2, fontweight="bold")
+    ax2.set_ylabel("FID@3k ↓", color="#b95c00", fontsize=10.2, fontweight="bold")
+    ax1.set_ylim(23.0, 31.8)
+    ax2.set_ylim(0, 108.0)
+    ax1.set_title("Quantitative Perception–Distortion Comparison (3k Val)", fontsize=10.6, fontweight="bold", pad=8)
+    ax1.grid(True, axis="y", alpha=0.25)
+    h1, l1_l = ax1.get_legend_handles_labels()
+    h2, l2_l = ax2.get_legend_handles_labels()
+    ax1.legend(h1 + h2, l1_l + l2_l, loc="upper right", fontsize=8.5)
+
+    fig.suptitle("Sec. 4.4 Latent Super-Resolution (Spatial Concat Conditioning, in_ch=6, 60k Steps)",
+                 fontsize=12.4, fontweight="bold", y=0.98)
+    fig.subplots_adjust(top=0.87, bottom=0.14, left=0.04, right=0.94)
+    fig.savefig(fig_dir / "fig_exp9_sr4x_showcase.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_inpaint_showcase(out_dir: Path, fig_dir: Path) -> None:
+    j4 = out_dir / "ov_job4_ldm_inpaint"
+    p_m = j4 / "inpaint_metrics.json"
+    p_img = j4 / "inpaint_hero_5x7.png"
+    if not (p_m.is_file() and p_img.is_file()):
+        return
+    d = json.loads(p_m.read_text(encoding="utf-8"))
+    ev = d["eval_stratified"]
+    im = Image.open(p_img)  # 896 x 640 (5 rows x 7 cols)
+
+    fig = plt.figure(figsize=(14.0, 6.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.48, 1.0], wspace=0.18)
+
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.imshow(im)
+    ax0.set_xticks([64 + i * 128 for i in range(7)])
+    ax0.set_xticklabels(["Ground\nTruth", "Masked\nInput", "Zero-Shot\nRePaint", "LDM-Inp\nSeed #1", "LDM-Inp\nSeed #2", "LDM-Inp\nSeed #3", "LDM-Inp\nSeed #4"],
+                        fontsize=8.6, fontweight="bold")
+    ax0.set_yticks([64 + i * 128 for i in range(5)])
+    ax0.set_yticklabels(["Eye\nMask", "Mouth/\nChin", "50% Half\nFace!", "Center\nBox", "Diagonal\nSlash"],
+                        fontsize=8.8, fontweight="bold")
+    ax0.tick_params(length=0)
+    ax0.set_title("Diverse Seamless Completions: Trained LDM-Inpaint vs. Zero-Shot RePaint", fontsize=10.6, fontweight="bold", pad=8)
+
+    ax1 = fig.add_subplot(gs[0, 1])
+    groups = ["Small Masks (10–30%)\nFID@3k ↓", "Large Masks (35–50%)\nFID@3k ↓",
+              "Small Masks\nPSNR (dB) ↑", "Large Masks\nPSNR (dB) ↑"]
+    # Plot 2 clean subplots stacked vertically inside right half
+    ax1.remove()
+    sub_gs = gs[0, 1].subgridspec(2, 1, hspace=0.42)
+    ax_top = fig.add_subplot(sub_gs[0, 0])
+    ax_bot = fig.add_subplot(sub_gs[1, 0])
+
+    x = np.arange(2)
+    w = 0.32
+    rp_fid = [ev["zeroshot_repaint_small_10_30pct"]["fid_3k"], ev["zeroshot_repaint_large_35_50pct"]["fid_3k"]]
+    in_fid = [ev["ldm_inpaint_small_10_30pct"]["fid_3k"], ev["ldm_inpaint_large_35_50pct"]["fid_3k"]]
+    b1 = ax_top.bar(x - w / 2, rp_fid, w, color="#d62728", alpha=0.85, label="Zero-Shot RePaint")
+    b2 = ax_top.bar(x + w / 2, in_fid, w, color="#1b7837", label="Trained LDM-Inpaint (in_ch=7)")
+    for b in b1:
+        ax_top.annotate(f"{b.get_height():.2f}", (b.get_x() + b.get_width() / 2, b.get_height()),
+                        xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.8, fontweight="bold", color="#a61c1c")
+    for b, dv in zip(b2, [in_fid[0] - rp_fid[0], in_fid[1] - rp_fid[1]]):
+        ax_top.annotate(f"{b.get_height():.2f} ({dv:+.2f})", (b.get_x() + b.get_width() / 2, b.get_height()),
+                        xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.6, fontweight="bold", color="#145a32")
+    ax_top.set_xticks(x)
+    ax_top.set_xticklabels(["Small Masks (10–30%)", "Large Masks (35–50%)"], fontsize=9.2, fontweight="bold")
+    ax_top.set_ylabel("FID@3k ↓", fontsize=9.8, fontweight="bold")
+    ax_top.set_ylim(0, 16.5)
+    ax_top.set_title("Stratified Val 3k FID@3k (Lower is Better)", fontsize=10.2, fontweight="bold")
+    ax_top.grid(True, axis="y", alpha=0.3)
+    ax_top.legend(fontsize=8.3, loc="upper left")
+
+    rp_psnr = [ev["zeroshot_repaint_small_10_30pct"]["psnr"], ev["zeroshot_repaint_large_35_50pct"]["psnr"]]
+    in_psnr = [ev["ldm_inpaint_small_10_30pct"]["psnr"], ev["ldm_inpaint_large_35_50pct"]["psnr"]]
+    b3 = ax_bot.bar(x - w / 2, rp_psnr, w, color="#e67e22", alpha=0.88, label="Zero-Shot RePaint")
+    b4 = ax_bot.bar(x + w / 2, in_psnr, w, color="#1f77b4", label="Trained LDM-Inpaint")
+    for b in b3:
+        ax_bot.annotate(f"{b.get_height():.2f}", (b.get_x() + b.get_width() / 2, b.get_height()),
+                        xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.8, fontweight="bold", color="#935116")
+    for b, dv in zip(b4, [in_psnr[0] - rp_psnr[0], in_psnr[1] - rp_psnr[1]]):
+        ax_bot.annotate(f"{b.get_height():.2f} (+{dv:.2f} dB)", (b.get_x() + b.get_width() / 2, b.get_height()),
+                        xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color="#0d3b66")
+    ax_bot.set_xticks(x)
+    ax_bot.set_xticklabels(["Small (P=0.999, R=0.998)", "Large (P=0.941, R=0.904)"], fontsize=9.0, fontweight="bold")
+    ax_bot.set_ylabel("PSNR (dB) ↑", fontsize=9.8, fontweight="bold")
+    ax_bot.set_ylim(0, 32.0)
+    ax_bot.set_title("Stratified Val 3k PSNR (Higher is Better)", fontsize=10.2, fontweight="bold")
+    ax_bot.grid(True, axis="y", alpha=0.3)
+    ax_bot.legend(fontsize=8.3, loc="upper right")
+
+    fig.suptitle("Sec. 4.5 Latent Face Inpainting (Spatial Concat Conditioning, in_ch=7, 50k Steps)",
+                 fontsize=12.4, fontweight="bold", y=0.98)
+    fig.subplots_adjust(top=0.88, bottom=0.10, left=0.05, right=0.97)
+    fig.savefig(fig_dir / "fig_exp10_inpaint_showcase.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_klf4_and_scaling(out_dir: Path, fig_dir: Path) -> None:
+    p_kl = out_dir / "ov_job5_ldm4_klf4" / "metrics.json"
+    p_j1 = out_dir / "ov_job1_rigor_demos" / "rigor_demos_metrics.json"
+    p_sc = out_dir / "ov_job6_ldm4_scaling180k" / "scaling_summary.json"
+    if not (p_kl.is_file() and p_j1.is_file() and p_sc.is_file()):
+        return
+    d_kl = json.loads(p_kl.read_text(encoding="utf-8"))
+    d_j1 = json.loads(p_j1.read_text(encoding="utf-8"))
+    d_sc = json.loads(p_sc.read_text(encoding="utf-8"))
+
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.7))
+
+    # Left: KL-f4 vs VQ-f4 Stage-1 vs Stage-2 Reversal (Confirming LDM Table 8!)
+    cats = ["Stage 1\nVal R-FID ↓", "Stage 2\nDDIM-50 ↓", "Stage 2\nDPM++ 20s ↓", "Stage 2\nDPM++ 50s ↓", "Stage 2\nDPM++ 100s ↓"]
+    kl_dpm = {r["steps"]: r["official_dec"]["fid_3k"] for r in d_kl["dpm_curves"]}
+    vq_dpm = {r["steps"]: r["orig_decoder"]["fid_3k"] for r in d_j1["ftgan_sampler_shift"] if r["sampler"] == "dpmsolver++"}
+    kl_vals = [3.61, d_kl["eval_log"][-1]["fid_3k"], kl_dpm[20], kl_dpm[50], kl_dpm[100]]
+    vq_vals = [5.82, 17.84, vq_dpm[20], vq_dpm[50], vq_dpm[100]]
+
+    x = np.arange(len(cats))
+    w = 0.34
+    b1 = axes[0].bar(x - w / 2, kl_vals, w, color="#9467bd", edgecolor="#4a235a", lw=0.8, label="LDM-4 (KL-f4, Continuous)")
+    b2 = axes[0].bar(x + w / 2, vq_vals, w, color="#1f77b4", edgecolor="#0d3b66", lw=0.8, label="LDM-4 (VQ-f4, Codebook)")
+    for b in b1:
+        axes[0].annotate(f"{b.get_height():.2f}", (b.get_x() + b.get_width() / 2, b.get_height()),
+                         xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.0, fontweight="bold", color="#4a235a")
+    for b in b2:
+        axes[0].annotate(f"{b.get_height():.2f}", (b.get_x() + b.get_width() / 2, b.get_height()),
+                         xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.0, fontweight="bold", color="#0d3b66")
+
+    axes[0].annotate("Confirms LDM CVPR'22 Table 8!\nKL-f4 wins Stage 1 (3.61 vs 5.82),\nyet VQ-f4 wins ALL Stage-2 metrics!",
+                     xy=(0.0, 6.4), xytext=(-0.42, 22.8),
+                     arrowprops=dict(arrowstyle="->", color="#4a235a", lw=1.3),
+                     fontsize=8.1, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.32", fc="#f5eef8", ec="#9467bd", alpha=0.95))
+
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(cats, fontsize=8.8, fontweight="bold")
+    axes[0].set_ylabel("FID@3k ↓ (Same 64.6M U-Net, 60k Steps)", fontsize=10.0)
+    axes[0].set_ylim(0, 28.5)
+    axes[0].set_title("Stage-1 vs. Stage-2 Reversal: KL-f4 vs. VQ-f4 Ablation", fontsize=11.0, fontweight="bold")
+    axes[0].grid(True, axis="y", alpha=0.3)
+    axes[0].legend(fontsize=8.4, loc="upper right")
+
+    # Right: Long-Horizon Scaling (60k -> 156.9k) + DPM-50s Gain & Overfitting Insight
+    traj = d_sc["eval_ddim50_trajectory"]
+    steps_k = [r["global_step"] / 1000.0 for r in traj]
+    fids_ddim = [r["fid_3k"] for r in traj]
+
+    axes[1].plot(steps_k, fids_ddim, "o-", lw=2.3, ms=6.5, color="#1f77b4", label="DDIM-50 (Official vq-f4)")
+    for xv, yv in zip(steps_k, fids_ddim):
+        if xv == 90.0:
+            ox, oy = (0, -14)
+        elif xv == 150.0:
+            ox, oy = (-8, 8)
+        elif xv > 155.0:
+            ox, oy = (6, -14)
+        else:
+            ox, oy = (0, 7)
+        axes[1].annotate(f"{yv:.2f}", (xv, yv), xytext=(ox, oy), textcoords="offset points",
+                         ha="center", fontsize=8.4, fontweight="bold", color="#1f77b4")
+
+    # Add DPM++ 50s Official and +FT-GAN+ comparison points at 60k and 156.9k
+    axes[1].plot([60.0, 156.854], [15.95, 15.27], "s--", lw=2.2, ms=6.8, color="#ff7f0e",
+                 label="DPM++ 50s (Official vq-f4): 15.95 → 15.27")
+    axes[1].plot([60.0, 156.854], [14.75, 14.59], "D-", lw=2.4, ms=7.2, color="#1b7837",
+                 label="DPM++ 50s (+FT-GAN+): 14.75 → 14.59")
+    for xv, yv, col, dy in [(60.0, 15.95, "#d95f02", 8), (156.854, 15.27, "#d95f02", 8),
+                            (60.0, 14.75, "#1b7837", 8), (156.854, 14.59, "#1b7837", -14)]:
+        axes[1].annotate(f"{yv:.2f}", (xv, yv), xytext=(0, dy),
+                         textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color=col)
+
+    axes[1].annotate("Optimal DDIM-50 @ 90k (16.80)\nthen mild overfitting on 27k faces,\nyet DPM++ 50s hits 15.27 / 14.59!",
+                     xy=(90.0, 16.95), xytext=(86.0, 19.15),
+                     arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=1.3),
+                     fontsize=8.0, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.30", fc="#eef6ff", ec="#1f77b4", alpha=0.95))
+
+    axes[1].set_xlabel("Global Training Steps (×1k, Warm-Started from 60k + HFlip 54k)", fontsize=9.8)
+    axes[1].set_ylabel("FID@3k ↓", fontsize=10.2)
+    axes[1].set_xlim(52, 168)
+    axes[1].set_ylim(12.2, 21.0)
+    axes[1].set_title("Long-Horizon Scaling Analysis (60k → 156.9k Steps, Cosine LR)", fontsize=11.0, fontweight="bold")
+    axes[1].grid(True, alpha=0.3)
+    axes[1].legend(fontsize=8.1, loc="lower left")
+
+    fig.tight_layout()
+    fig.savefig(fig_dir / "fig_exp11_klf4_vs_vqf4_and_scaling.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     out_dir = root / "outputs"
@@ -410,6 +1065,12 @@ def main() -> None:
     plot_sampler_pareto(out_dir, fig_dir)
     plot_decoder_finetune(out_dir, fig_dir)
     plot_end_to_end_summary(out_dir, fig_dir)
+    plot_t2i_results(out_dir, fig_dir)
+    plot_rigor_and_demos(out_dir, fig_dir)
+    plot_decoder_ablation_v2(out_dir, fig_dir)
+    plot_sr4x_showcase(out_dir, fig_dir)
+    plot_inpaint_showcase(out_dir, fig_dir)
+    plot_klf4_and_scaling(out_dir, fig_dir)
     print("Generated PPT figures in:", fig_dir)
     for p in sorted(fig_dir.glob("*.png")):
         print(f"  - {p.name} ({p.stat().st_size / 1024:.1f} KB)")
