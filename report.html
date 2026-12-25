@@ -573,7 +573,7 @@
       <div class="tl-item">
         <div class="tl-title">Step 3 · 跑完 4 组 60,000 步扩散训练（总计约 6.5 小时 A800 计算）</div>
         <div class="tl-desc">
-          依次单卡串行跑完：① <code>LDM-4 Vanilla</code>（68.0 min）；② <code>LDM-4 + Min-SNR-5</code>（67.3 min）；③ <code>LDM-8 (vq-f8)</code>（53.2 min）；④ <code>Pixel-DDPM</code>（201.0 min）。统一 BS=64、BF16、AdamW <code>lr=1e-4</code> + 1k warmup、EMA=0.999、每节点用同一套 InceptionV3 缓存特征算 FID。
+          依次单卡串行跑完：① <code>LDM-4</code>（68.0 min）；② <code>LDM-4 + Min-SNR-5</code>（67.3 min）；③ <code>LDM-8 (vq-f8)</code>（53.2 min）；④ <code>Pixel-DDPM</code>（201.0 min）。统一 BS=64、BF16、AdamW <code>lr=1e-4</code> + 1k warmup、EMA=0.999、每节点用同一套 InceptionV3 缓存特征算 FID。
         </div>
       </div>
       <div class="tl-item">
@@ -794,7 +794,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>训练节点</th><th>LDM-4 Vanilla</th><th>+ Min-SNR-5</th><th>增益 (Δ)</th></tr>
+              <tr><th>训练节点</th><th>LDM-4</th><th>+ Min-SNR-5</th><th>增益 (Δ)</th></tr>
             </thead>
             <tbody>
               <tr class="highlight"><td>5k 步 (FID@1k)</td><td>50.88</td><td class="best">46.83</td><td class="best">-4.05</td></tr>
@@ -811,7 +811,7 @@
       </div>
       <figure>
         <img src="ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="Min-SNR-5 收敛加速图" />
-        <figcaption>图 2-1：LDM-4 Vanilla Eq.(2) vs + Min-SNR-5 训练收敛对比曲线</figcaption>
+        <figcaption>图 2-1：LDM-4 (Eq. 2) vs + Min-SNR-5 训练收敛对比曲线</figcaption>
       </figure>
     </div>
   </section>
@@ -1085,7 +1085,7 @@
     </p>
     <figure>
       <img src="ldm-project/outputs/ppt_figures/fig_exp7_rigor_and_ftgan_shift.png" alt="3 种子严谨审计与 FT-GAN 全采样器平移" />
-      <figcaption>图 7-1：左图 3 种子审计（Min-SNR-5 在 3/3 种子全部击败 Vanilla）；右图同口径 DPM++ 证明 LDM-8 卡死在 16.51，而 LDM-4+FT-GAN 全线压低至 14.63（P=0.747, R=0.496）</figcaption>
+      <figcaption>图 7-1：左图 3 种子审计（Min-SNR-5 在 3/3 种子全部击败 LDM-4）；右图同口径 DPM++ 证明 LDM-8 卡死在 16.51，而 LDM-4+FT-GAN 全线压低至 14.63（P=0.747, R=0.496）</figcaption>
     </figure>
     <figure>
       <img src="ldm-project/outputs/ppt_figures/fig_exp7_latent_slerp.png" alt="像素线性混合 vs 潜空间 ODE SLERP" />
@@ -1200,7 +1200,7 @@
         <p>实验 11（图 11-1）严格控制 64.6M U-Net 跑了 60k 步 <code>KL-f4 vs VQ-f4</code> 对照：结果发生全面反转，<code>vq-f4</code> 在全部 Stage 2 采样器上完胜（DPM-50s <strong>15.95 vs 17.39</strong>），完美证实原论文 Table 8——VQ 离散码本把潜流形约束在更易建模的有界空间！</p>
       </div>
       <div class="mini-card">
-        <h4>Q2：为何 LDM-8 的 DDIM-50 (16.58) 低于 LDM-4 Vanilla (18.29)？</h4>
+        <h4>Q2：为何 LDM-8 的 DDIM-50 (16.58) 低于 LDM-4 (18.29)？</h4>
         <p><code>vq-f8</code> 仅 1,024 维，早期收敛快；但同口径换 <code>DPM++</code> 后 LDM-8 死死卡在 <strong>16.51</strong> 解码地板上（PSNR 仅 23.14 dB），而 LDM-4 叠加改进全线击穿至 <strong>14.11（P=0.745, R=0.500）</strong>且五官锐度肉眼完胜！</p>
       </div>
       <div class="mini-card">

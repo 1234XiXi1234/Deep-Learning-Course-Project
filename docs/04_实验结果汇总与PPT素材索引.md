@@ -14,8 +14,8 @@
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Pixel-DDPM (`f=1`)** *(lm 口径)* | Sec. 4.1 基线 | 64.05M | 16.80 GB | 201.0 min (60k) | DDIM-50 | 14.98 | `30.71` *(3-seed: `33.20±0.18`)* | 同 67m 算力仅跑 20k 步 (`46.91`) |
 | **LDM-8 (`vq-f8`)** *(副线)* | Sec. 4.1 压缩权衡 | 65.99M | **2.97 GB** | **53.2 min** (60k) | DPM++ 20s | **206.7** | `16.51` *(3-seed DDIM: `16.58±0.15`)* | 极省显存，但受 `vq-f8` 底座限制停在 `16.51` |
-| **LDM-4 Vanilla (`vq-f4`)** *(主线)* | Sec. 4.1–4.2 | 64.64M | **4.20 GB** | **68.0 min** (60k) | DDIM-50 | 50.39 | `18.03` *(3-seed: `18.29±0.15`)* | **3.0× 提速、4.0× 省显存、FID -12.68** |
-| **+ 改进 1：Min-SNR-5** *(训练端)* | 训练加速 | 64.64M | 4.20 GB | 67.3 min (60k) | DDIM-50 | 50.59 | `17.69` *(3-seed: `17.96±0.22`)* | **5k 步快 -4.05；3/3 种子稳定击败 Vanilla** |
+| **LDM-4 (`vq-f4`)** *(主线)* | Sec. 4.1–4.2 | 64.64M | **4.20 GB** | **68.0 min** (60k) | DDIM-50 | 50.39 | `18.03` *(3-seed: `18.29±0.15`)* | **3.0× 提速、4.0× 省显存、FID -12.68** |
+| **+ 改进 1：Min-SNR-5** *(训练端)* | 训练加速 | 64.64M | 4.20 GB | 67.3 min (60k) | DDIM-50 | 50.59 | `17.69` *(3-seed: `17.96±0.22`)* | **5k 步快 -4.05；3/3 种子稳定击败 LDM-4** |
 | **+ 改进 2：DPM-Solver++** *(采样端)* | Sec. 5 Lim. #1 | 64.64M | — | +0 min (零重训) | DPM++ 20s / 50s | **122.8–162.7** | `16.94` *(20s)* / `15.76` *(50s)* | **20s 比 DDIM-50 快 2.4× 且质量更优** |
 | **+ 改进 3：无混淆 Decoder-FT** *(解码端)* | Sec. 5 Lim. #2 | 64.64M | — | +17m / +35m (零重训 UNet) | DPM++ 50s + **No-GAN 0.5VGG** / **FT-GAN+** | 65.8 | **`14.11`** *(KID `4.03`, **P=0.745, R=0.500**)* / `14.96` *(R-FID **`5.38`**)* | **无条件生成最高纪录！匹配原论文 Table 1 (`0.72/0.49`)** |
 | **Text-to-Face LDM-4** *(CLIP Q/K/V)* | **Sec. 4.3.1** | 87.76M | 5.21 GB | 59.0 min (40k) | DPM++ 25s, **CFG `s=2.0`** | — | **`FID 14.20`**, **CLIP `26.81`** *(真图参考 `25.81`)* | **跨模态 Cross-Attention `Q/K/V` 词级精准热力图！** |
@@ -50,7 +50,7 @@
 | 模型 | 输入形状 | 参数量 | 纯训练显存 | 60k 耗时 | 20k FID@1k | 60k 单次 FID@3k | **3 种子 DDIM-50 均值±标准差** | **KID×10³ ↓** | **Precision ↑** | **Recall ↑** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Pixel-DDPM (`f=1`)** | `3×128×128` | 64.05M | 16.80 GB | 201.0 min | 46.91 *(67m)* | 30.71 | `33.20 ± 0.18` *(BF16 重载)* | 20.77 | 0.608 | 0.438 |
-| **LDM-4 Vanilla (`vq-f4`)** | `3×32×32` | 64.64M | **4.20 GB** | **68.0 min** | 28.61 *(23m)* | 18.03 | `18.29 ± 0.15` | 8.59 | 0.723 | 0.413 |
+| **LDM-4 (`vq-f4`)** | `3×32×32` | 64.64M | **4.20 GB** | **68.0 min** | 28.61 *(23m)* | 18.03 | `18.29 ± 0.15` | 8.59 | 0.723 | 0.413 |
 | **LDM-4 + Min-SNR-5** | `3×32×32` | 64.64M | **4.20 GB** | **67.3 min** | 28.43 *(22.5m)* | **17.69** | **`17.96 ± 0.22`** *(3/3 胜)* | **8.15** | **0.728** | **0.422** |
 | **LDM-8 (`vq-f8`)** | `4×16×16` | 65.99M | **2.97 GB** | **53.2 min** | 28.15 *(18m)* | 16.64 | `16.58 ± 0.15` | 5.97 | 0.716 | 0.512 |
 
@@ -158,7 +158,7 @@
 | 1 | [`fig_exp1_pixel_vs_ldm.png`](../ldm-project/outputs/ppt_figures/fig_exp1_pixel_vs_ldm.png) | **核心双曲线**：FID vs 步数 (Fig. 6) & FID vs A800 分钟 (App. Fig. 17) | 基准复现主战果页 |
 | 2 | [`fig_exp1_faces_compare.png`](../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png) | **4 列人脸对比**：Pixel@20k vs Pixel@60k vs LDM-8@60k vs 最终版 LDM-4 | 视觉对比页 |
 | 3 | [`fig_exp3_denoising_trajectory_labeled.png`](../ldm-project/outputs/ppt_figures/fig_exp3_denoising_trajectory_labeled.png) | **潜空间去噪全轨迹**（$t=1000 \to 0$） | 扩散逆过程演示页 |
-| 4 | [`fig_exp2_minsnr_convergence.png`](../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png) | **改进 1 曲线**：Vanilla vs +Min-SNR-5（标注 5k `-4.05`） | 改进 1（训练端） |
+| 4 | [`fig_exp2_minsnr_convergence.png`](../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png) | **改进 1 曲线**：LDM-4 vs +Min-SNR-5（标注 5k `-4.05`） | 改进 1（训练端） |
 | 5 | [`fig_exp3_sampler_pareto.png`](../ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png) | **改进 2 双图**：FID vs NFE & 吞吐-质量帕累托前沿 (Fig. 7) | 改进 2（采样端） |
 | 6 | [`fig_exp3_sampler_matrix_labeled.png`](../ldm-project/outputs/ppt_figures/fig_exp3_sampler_matrix_labeled.png) | **改进 2 固定种子 3×4 视觉矩阵**：DDPM vs DDIM vs DPM-Solver++ | 改进 2 视觉页 |
 | 7 | [`fig_exp4_decoder_finetune.png`](../ldm-project/outputs/ppt_figures/fig_exp4_decoder_finetune.png) | **改进 3 初版双图**：`0.15·VGG` 感知-失真消融 & PatchGAN 热插拔 | 改进 3 初版页 |
@@ -182,7 +182,7 @@
 
 1. **Q：你们在 Stage 1 里看到 `kl-f4` 的 R-FID (`3.61`) 远好于 `vq-f4` (`5.82`)，为什么主线不直接用 `kl-f4`？**
    - **A（实验 11 直接亮数据！）**：我们专门跑了严格控制变量的 60k 步 `KL-f4` vs `VQ-f4` 对照实验（图 20），结果发生了戏剧性反转——`vq-f4` 在全部 Stage 2 指标上全面击败 `kl-f4`（DDIM-50 `17.84 vs 19.48`，DPM-50s `15.95 vs 17.39`）！这是因为 VQ 离散码本将潜空间几何规整到紧致有界流形，比 KL 连续重尾分布更易被扩散模型建模，直接复现并证实了原论文 **Table 8** 的关键发现！
-2. **Q：为什么 `LDM-8` 的 60k DDIM-50 FID (`16.58`) 比 `LDM-4 Vanilla` (`18.29`) 更低？**
+2. **Q：为什么 `LDM-8` 的 60k DDIM-50 FID (`16.58`) 比 `LDM-4` (`18.29`) 更低？**
    - **A（实验 7a 亮图 14！）**：`vq-f8` 潜空间仅 1,024 维，早期收敛确实快；但我们做了同口径 `DPM-Solver++` 对比后发现 `LDM-8` 彻底卡死在 `16.51` 的解码画质地板上（因 `vq-f8` 重建 PSNR 仅 `23.14 dB`），而 `LDM-4` 叠加改进后全线击穿 `LDM-8` 直达 **`14.11`**（`P=0.745, R=0.500`），且五官锐度肉眼完胜！
 3. **Q：改进 3 解码器微调到底是因为提高了 VGG 权重还是因为加了 PatchGAN？**
    - **A（实验 8 亮图 17，最加分的科学严谨性！）**：我们主动发现了初版消融的变量混淆，并补做了统一 `0.50·VGG16` + Cosine+EMA 的严格无混淆实验：结果证明**提高感知损失权重 (`0.15→0.50`) 是降低扩散生成 FID (`15.76→14.11`) 的主要推手**（因其温和滤除扩散潜变量的微量去噪残差），而**加入 PatchGAN 使真实验证集重建 R-FID 进一步单调压低至全场最低 `5.38`**（`-0.40`），同时在 4× SR 上零样本迁移全指标提分！

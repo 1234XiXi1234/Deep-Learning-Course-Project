@@ -101,7 +101,7 @@ def plot_minsnr_comparison(out_dir: Path, fig_dir: Path) -> None:
     fb = [e["fid"] for e in d_base["eval_log"]]
     ss = [e["step"] / 1000.0 for e in d_snr["eval_log"]]
     fs = [e["fid"] for e in d_snr["eval_log"]]
-    ax.plot(sb, fb, marker="o", lw=2.3, ms=6.5, color="#1f77b4", label="LDM-4 Vanilla Eq.(2)")
+    ax.plot(sb, fb, marker="o", lw=2.3, ms=6.5, color="#1f77b4", label="LDM-4 (Eq. 2)")
     ax.plot(ss, fs, marker="D", lw=2.3, ms=6.0, color="#ff7f0e", label="LDM-4 + Min-SNR-5 (ICCV 2023)")
 
     # Staggered clean value labels
@@ -358,7 +358,7 @@ def plot_end_to_end_summary(out_dir: Path, fig_dir: Path) -> None:
     """Cumulative end-to-end summary chart: Pixel-DDPM -> LDM-4 -> +Min-SNR-5 -> +DPM++ 20s -> +FT-GAN Dec."""
     stages = [
         "Pixel-DDPM\n(60k, DDIM-50)\n201m | 15 img/s",
-        "LDM-4 Vanilla\n(60k, DDIM-50)\n68m | 50 img/s",
+        "LDM-4\n(60k, DDIM-50)\n68m | 50 img/s",
         "+ Imp.1: Min-SNR-5\n(60k, DDIM-50)\n67m | 51 img/s",
         "+ Imp.2: DPM++ 20s\n(Zero Retrain)\n67m | 123 img/s",
         "+ Imp.3: FT-GAN Dec\n(Zero U-Net Retrain)\n+16m | 123 img/s",
@@ -580,7 +580,7 @@ def plot_rigor_and_demos(out_dir: Path, fig_dir: Path) -> None:
     # Left: 3-Seed DDIM-50 Mean +- Std with Precision/Recall callouts
     ms = d["multi_seed_audit"]
     keys = ["pixel_ddpm_base", "ldm4_vqf4_base", "ldm4_vqf4_minsnr5", "ldm8_vqf8_base"]
-    lbls = ["Pixel-DDPM\n(f=1)", "LDM-4\nVanilla", "LDM-4\n+Min-SNR-5", "LDM-8\n(vq-f8)"]
+    lbls = ["Pixel-DDPM\n(f=1)", "LDM-4\n(vq-f4)", "LDM-4\n+Min-SNR-5", "LDM-8\n(vq-f8)"]
     means = [ms[k]["fid_3k_mean"] for k in keys]
     stds = [ms[k]["fid_3k_std"] for k in keys]
     cols = ["#d62728", "#4c78a8", "#f58518", "#54a24b"]
@@ -594,7 +594,7 @@ def plot_rigor_and_demos(out_dir: Path, fig_dir: Path) -> None:
             (bar.get_x() + bar.get_width() / 2, h + rec["fid_3k_std"]),
             xytext=(0, 5), textcoords="offset points", ha="center", va="bottom", fontsize=8.1, fontweight="bold",
         )
-    axes[0].annotate("Beats Vanilla on 3/3 seeds!\n(17.96 vs 18.29, KID 8.15 vs 8.59)",
+    axes[0].annotate("Beats LDM-4 on 3/3 seeds!\n(17.96 vs 18.29, KID 8.15 vs 8.59)",
                      xy=(2.0, 22.8), xytext=(1.15, 31.8),
                      arrowprops=dict(arrowstyle="->", color="#d95f02", lw=1.3),
                      fontsize=8.3, fontweight="bold",
