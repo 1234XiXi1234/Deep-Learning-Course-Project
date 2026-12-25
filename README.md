@@ -57,7 +57,8 @@
 - 📘 **[项目总计划与实验规范（已同步新版三棒顺序）](docs/00_项目计划与实验规范.md)**
 - 📄 **[交接文档 — lm（第 1 棒）](docs/02_交接文档_lm_模块二.md)** · **[交接文档 — qqr（第 2 棒）](docs/01_交接文档_qqr_模块一.md)** · **[行动指南 — fyx（第 3 棒）](docs/03_行动指南_fyx_模块三.md)**
 - 📑 **[原论文正文 1:1 中英对照 PDF（第 1–9 页，不含附录）](paper/16-Latent_Diffusion_Models_中英对照正文.pdf)**
-- 🗂️ **[数据集下载与预处理说明](ldm-project/README.md)**
+- 🗂️ **[数据集下载与预处理说明（Release `v1.0`）](ldm-project/README.md)**
+- 📦 **[全部 11 个训练模型权重与 SHA-256 校验清单（Release `weights-v1`，约 1.41 GB）](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/tag/weights-v1)**
 
 ---
 
@@ -69,3 +70,23 @@
 ### 2. Sec. 4.4 4× 超分 & Sec. 4.5 人脸补全（Spatial Concat 条件机制）
 ![4x Super-Resolution Showcase](ldm-project/outputs/ppt_figures/fig_exp9_sr4x_showcase.png)
 ![Face Inpainting Showcase](ldm-project/outputs/ppt_figures/fig_exp10_inpaint_showcase.png)
+
+---
+
+## 五、训练模型权重下载（GitHub Releases [`weights-v1`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/tag/weights-v1)）
+
+全部 11 个训练完成的 PyTorch 权重（`.pt`，每个 122–168 MB，总计约 1.41 GB）及 [`SHA256SUMS.txt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/SHA256SUMS.txt) 已统一托管在 **[GitHub Release `weights-v1`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/tag/weights-v1)**：
+
+| 类别 | 权重文件 | 大小 | 对应实验 |
+| :--- | :--- | ---: | :--- |
+| 汇报核心（8 个） | [`pixel_ddpm_60k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/pixel_ddpm_60k_ema.pt) | 122.31 MB | Pixel-DDPM (`f=1`) 60k 像素基线 |
+| | [`ldm4_vqf4_60k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_vqf4_60k_ema.pt) | 123.41 MB | LDM-4 (`vq-f4`) 60k 基准 |
+| | [`ldm4_vqf4_minsnr5_60k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_vqf4_minsnr5_60k_ema.pt) | 123.41 MB | 改进 1：LDM-4 + Min-SNR-5（DPM-Solver++ 与微调解码器底座） |
+| | [`ldm8_vqf8_60k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm8_vqf8_60k_ema.pt) | 125.96 MB | LDM-8 (`vq-f8`) 60k 压缩率对比 |
+| | [`ldm4_klf4_60k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_klf4_60k_ema.pt) | 123.41 MB | LDM-4 (`kl-f4`) 60k Table 8 消融 |
+| | [`vqf4_decoder_ft_gan_6ep_best.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/vqf4_decoder_ft_gan_6ep_best.pt) | 125.78 MB | 改进 3：Decoder-only 微调 + PatchGAN（6 epoch） |
+| | [`vqf4_decoder_ftgan_plus_12ep_best.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/vqf4_decoder_ftgan_plus_12ep_best.pt) | 125.77 MB | 改进 3：稳定化 12 epoch Cosine+EMA FT-GAN+（Val R-FID `5.38`） |
+| | [`ldm4_t2i_clip_40k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_t2i_clip_40k_ema.pt) | 167.57 MB | 文生图 Text-to-Face LDM-4（CLIP Cross-Attention `Q/K/V`） |
+| 夜间扩展（3 个） | [`ldm4_sr4x_60k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_sr4x_60k_ema.pt) | 123.41 MB | Sec. 4.4 4× 潜空间超分 |
+| | [`ldm4_inpaint_50k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_inpaint_50k_ema.pt) | 123.42 MB | Sec. 4.5 人脸修复 Inpainting |
+| | [`ldm4_scaling157k_ema.pt`](https://github.com/1234XiXi1234/Deep-Learning-Course-Project/releases/download/weights-v1/ldm4_scaling157k_ema.pt) | 123.41 MB | 156.9k 步长程缩放研究 |
