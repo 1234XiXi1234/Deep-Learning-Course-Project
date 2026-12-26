@@ -39,9 +39,9 @@ def plot_compression_comparison(out_dir: Path, fig_dir: Path) -> None:
                      label=f"{label} [{d['n_params']/1e6:.1f}M]")
         axes[1].plot(mins, fids, marker=mk, lw=2.3, ms=6, color=col, label=label)
 
-    # Annotate equal-wall-clock (~67 min) advantage on right panel
-    axes[1].axvline(67.5, color="#666666", ls="--", lw=1.2, alpha=0.75)
-    axes[1].text(70.5, 118, "Same ~67 min compute:\nPixel-DDPM: FID 46.9 (20k)\nLDM-4: FID 18.0 (60k)",
+    # Annotate equal-actual-time (~68 min) advantage on right panel
+    axes[1].axvline(68.0, color="#666666", ls="--", lw=1.2, alpha=0.75)
+    axes[1].text(71.5, 114, "At ~68 min actual time:\nLDM-4 finishes 60k (FID@3k 18.0)\nPixel-DDPM only reaches 20k",
                  fontsize=8.5, bbox=dict(boxstyle="round,pad=0.35", fc="#fff8e6", ec="#cc9900", alpha=0.92))
 
     axes[0].set_xlabel("Training Steps (×1k)", fontsize=10.5)
@@ -50,7 +50,7 @@ def plot_compression_comparison(out_dir: Path, fig_dir: Path) -> None:
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(fontsize=8.8, loc="upper right")
 
-    axes[1].set_xlabel("A800 Wall-Clock Training Time (Minutes)", fontsize=10.5)
+    axes[1].set_xlabel("A800 Actual Training Time (Minutes)", fontsize=10.5)
     axes[1].set_ylabel("FID ↓ (DDIM-50)", fontsize=10.5)
     axes[1].set_title("FID vs. Compute Time (LDM App. Fig. 17 Analogue)", fontsize=11.5, fontweight="bold")
     axes[1].grid(True, alpha=0.3)
@@ -63,14 +63,14 @@ def plot_compression_comparison(out_dir: Path, fig_dir: Path) -> None:
 
 def plot_faces_compare(out_dir: Path, fig_dir: Path) -> None:
     panels = [
-        ("Pixel-DDPM @ 20k\n(67 min, Same Compute)\nFID@1k = 46.9",
+        ("Pixel-DDPM @ 20k\n(67 min, Same Compute)\nEarly Stage (Not Converged)",
          out_dir / "pixel_ddpm_base" / "samples" / "step_020000_grid16.png"),
         ("Pixel-DDPM @ 60k\n(201 min, 3× Compute)\nFID@3k = 30.7",
          out_dir / "pixel_ddpm_base" / "samples" / "step_060000_grid16.png"),
         ("LDM-8 (vq-f8) @ 60k\n(53 min, 3.0 GB VRAM)\nFID@3k = 16.6",
          out_dir / "ldm8_vqf8_base" / "samples" / "step_060000_grid16.png"),
-        ("LDM-4 + All 3 Improvements\n(DPM++ 20s + FT-GAN Dec)\nFID@3k = 15.85 | 122.8 img/s",
-         out_dir / "decoder_finetune_gan" / "gen_ftgan_decoder_grid16.png"),
+        ("LDM-4 (vq-f4) @ 60k Baseline\n(68 min, 4.2 GB VRAM)\nFID@3k = 18.0 | 50.9 img/s",
+         out_dir / "ldm4_vqf4_base" / "samples" / "step_060000_grid16.png"),
     ]
     if not all(p.is_file() for _, p in panels):
         return
@@ -121,7 +121,7 @@ def plot_minsnr_comparison(out_dir: Path, fig_dir: Path) -> None:
     ax.set_ylim(13.5, 56.0)
     ax.set_xlim(2.0, 64.0)
     ax.set_xlabel("Training Steps (×1k)", fontsize=10.5)
-    ax.set_ylabel("FID ↓ (DDIM-50; 1k @ 5–40k, 3k @ 60k)", fontsize=10.0)
+    ax.set_ylabel("FID ↓ (DDIM-50)", fontsize=10.5)
     ax.set_title("Improvement 1: Min-SNR-γ Loss Weighting Convergence", fontsize=11.5, fontweight="bold")
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9.5, loc="upper right")
@@ -188,7 +188,7 @@ def plot_sampler_pareto(out_dir: Path, fig_dir: Path) -> None:
 
     axes[1].set_xlabel("Sampling Throughput (images / sec on A800) ↑", fontsize=10.5)
     axes[1].set_ylabel("FID@3k ↓", fontsize=10.5)
-    axes[1].set_title("Speed–Quality Pareto Frontier (LDM Fig. 7 Analogue)", fontsize=11.5, fontweight="bold")
+    axes[1].set_title("Speed vs. Quality Trade-Off (LDM Fig. 7 Analogue)", fontsize=11.5, fontweight="bold")
     axes[1].set_ylim(12.5, 60.0)
     axes[1].set_xlim(0, 222)
     axes[1].grid(True, alpha=0.3)

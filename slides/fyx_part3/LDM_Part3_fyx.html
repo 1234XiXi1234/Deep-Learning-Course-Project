@@ -798,6 +798,8 @@ table.s-table td {
   transition: background 0.18s ease;
 }
 table.s-table tbody tr:hover td { background: var(--surface-2); }
+table.s-table.spacious th { padding: 10px 12px; }
+table.s-table.spacious td { padding: 10.5px 12px; }
 table.s-table tr:last-child td { border-bottom: none; }
 table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--amber-soft); color: var(--text-1); font-weight: 700; }
 .mono { font-family: var(--font-display); font-size: 17.4px; }
@@ -1335,14 +1337,14 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
             <!-- View 2: 4-Col Faces -->
             <div id="p2-pane-faces" class="card card-teal flex-grow" style="display:none;gap:7px;padding:10px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">128×128 CelebA-HQ 四列生成样图横向对比</div>
+              <div class="c-title" style="font-size:20px;padding-right:34px;">128×128 CelebA-HQ 四列纯基线生成样图横向对比</div>
               <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="Pixel@20k vs Pixel@60k vs LDM-8 vs 改进后 LDM-4 视觉对比">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="Pixel@20k vs Pixel@60k vs LDM-8 vs 基础版 LDM-4 视觉对比">
               </div>
               <div class="card card-tint-teal has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17.2px;">
-                  <strong>视觉直觉：</strong>同等训练时间（67 min）下的 Pixel@20k 五官明显畸变；LDM-8 构图快但眼唇略糊；最右叠加三项改进后的 LDM-4 清晰度与指标全面领先。
+                  <strong>视觉直觉：</strong>同等 67 分钟耗时下 Pixel@20k 五官明显扭曲；LDM-8 构图快但眼唇略糊；最右基础版 LDM-4（68 分钟）清晰度与五官锐度明显胜出。
                 </div>
               </div>
             </div>
@@ -1350,7 +1352,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
             <!-- View 3: Step Evolution -->
             <div id="p2-pane-steps" class="card card-purple flex-grow" style="display:none;gap:7px;padding:10px 14px;">
               <div class="c-title-row">
-                <div class="c-title" style="font-size:20px;">同节点生成样本演进对比</div>
+                <div class="c-title" style="font-size:20px;">同节点纯基线样本演进对比</div>
                 <div class="ctrl-row" id="p2-step-btns">
                   <button class="seg-btn" data-st="005000">5k 步</button>
                   <button class="seg-btn" data-st="010000">10k 步</button>
@@ -1361,15 +1363,15 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
               </div>
               <div class="step-grid-3">
                 <div class="step-pane">
-                  <div class="step-pane-head" id="p2-m-pix">Pixel-DDPM @ 60k · 201 min · FID@3k 30.71</div>
+                  <div class="step-pane-head" id="p2-m-pix">Pixel-DDPM @ 60k · 201m · FID@3k 30.71</div>
                   <div class="chart-frame"><img id="p2-i-pix" src="../../ldm-project/outputs/pixel_ddpm_base/samples/step_060000_grid16.png" alt="Pixel-DDPM 样图"></div>
                 </div>
                 <div class="step-pane">
-                  <div class="step-pane-head" id="p2-m-l4">LDM-4 (+Min-SNR-5) @ 60k · 67 min · FID@3k 17.69</div>
-                  <div class="chart-frame"><img id="p2-i-l4" src="../../ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_060000_grid16.png" alt="LDM-4 样图"></div>
+                  <div class="step-pane-head" id="p2-m-l4">LDM-4 (vq-f4) @ 60k · 68m · FID@3k 18.03</div>
+                  <div class="chart-frame"><img id="p2-i-l4" src="../../ldm-project/outputs/ldm4_vqf4_base/samples/step_060000_grid16.png" alt="LDM-4 基础版样图"></div>
                 </div>
                 <div class="step-pane">
-                  <div class="step-pane-head" id="p2-m-l8">LDM-8 (vq-f8) @ 60k · 53 min · FID@3k 16.64</div>
+                  <div class="step-pane-head" id="p2-m-l8">LDM-8 (vq-f8) @ 60k · 53m · FID@3k 16.64</div>
                   <div class="chart-frame"><img id="p2-i-l8" src="../../ldm-project/outputs/ldm8_vqf8_base/samples/step_060000_grid16.png" alt="LDM-8 样图"></div>
                 </div>
               </div>
@@ -1381,7 +1383,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P03 · 延伸思考：FID 指标与人类主观视觉的分歧                         -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="3" data-chapter="2" data-zigzag="peach" data-title="延伸思考：FID 与人类视觉的分歧"
-          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们先直接看上面这组生成的真图，马上会发现两个很有意思的反差：第一，LDM-8 的 60k FID 是 16.64，看起来比基础 LDM-4 的 18.03 还低，但放大细看眼睛、嘴唇和牙齿，LDM-8 明显偏糊；第二，Pixel-DDPM 挑几张正脸看观感似乎还行，整体 FID 却高达 30.71。为什么机器算的 FID 会和人眼产生分歧？下面三张卡片拆解了原因：第一，算 FID 用的 InceptionV3 是在通用物体数据集 ImageNet 上训练的，并不是人脸专家，对整体色温与构图敏感，但对瞳孔对齐、牙齿等局部人脸微瑕疵相对迟钝；第二，FID 看的是整批 3,000 张图的整体分布与多样性，LDM-8 潜空间更小、生成多样性 Recall 达 0.512 拉低了 FID，但 8 倍压缩造成局部发糊，而 Pixel-DDPM 整批图里畸变样本较多、Precision 仅 0.608，拉差了整体分数；第三，因此不能只看单一 FID，后续评测我们会联合考察 FID、Precision（单图逼真度）、Recall（多样性）和人眼细节共同把关——就像最右列预览所示，在后面三项针对性改进之后，LDM-4 将在画质和指标上全面超越 LDM-8。">
+          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们先直接看上面这组纯基线的生成真图，马上会发现两个很有意思的反差：第一，对比最右两列，基础版 LDM-4 的 60k FID 是 18.0，比 LDM-8 的 16.6 高了 1.4 分，但人眼放大细看眼睛、嘴唇和皮肤纹理，基础版 LDM-4 明显比 LDM-8 更锐利自然，LDM-8 存在明显的局部发糊；第二，看左二 Pixel@60k，挑几张正脸看观感似乎还行，但整体 FID 却高达 30.7。为什么机器算的 FID 会和人眼产生分歧？下面三张卡片拆解了核心原因：第一，算 FID 用的 InceptionV3 是在通用物体数据集 ImageNet 上训练的，并不是人脸专家，对整体色温与构图敏感，但对瞳孔对齐、牙齿等局部人脸微瑕疵相对迟钝；第二，FID 看的是整批 3,000 张图的整体分布与多样性，LDM-8 潜空间更小、生成多样性 Recall 达 0.512 拉低了 FID，但 8 倍压缩造成局部发糊，而 Pixel-DDPM 整批图里畸变样本多、Precision 仅 0.608，拉差了整体分数；第三，因此不能只看单一 FID，后续评测我们会联合考察 FID、Precision（单图逼真度）、Recall（多样性）与人眼细节共同把关；而且在后面的三项改进之后，LDM-4 将在画质和指标上全面超越 LDM-8。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">一、基准复现 · 2/3</span></div>
@@ -1393,17 +1395,17 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
           </div>
 
           <div class="s-body" style="gap:10px;">
-            <!-- Top Hero Visual (~62% height): 4-Column Face Comparison -->
+            <!-- Top Hero Visual (~62% height): 4-Column Pure-Baseline Face Comparison -->
             <div class="card card-blue flex-grow" style="gap:6px;padding:10px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">先看生成真图：四列 128×128 CelebA-HQ 人脸细节横向对比</div>
+              <div class="c-title" style="font-size:20px;padding-right:34px;">先看生成真图：四列 128×128 CelebA-HQ 纯基线人脸细节对比</div>
               <div class="chart-frame" style="flex:1;min-height:0;padding:4px 6px;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="四列 128×128 人脸生成细节对比">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="四列 128×128 纯基线人脸生成细节对比">
               </div>
               <div class="card card-tint-amber has-stamp" style="padding:6px 44px 6px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17px;">
-                  <strong>目视反差：</strong>LDM-8 虽有更低 60k FID（<strong>16.64</strong> vs 基础 LDM-4 <strong>18.03</strong>），但眼唇细节明显偏糊；Pixel@60k 虽有几张正脸尚可，整体 FID 却达 <strong>30.71</strong>。
+                  <strong>目视反差：</strong>对比最右两列，基础版 LDM-4（<strong>18.0</strong>）眼唇明显比 LDM-8（<strong>16.6</strong>）更锐利，FID 却高出 1.4 分；左二 Pixel@60k 偶有正脸尚可，整体 FID 却达 <strong>30.7</strong>。
                 </div>
               </div>
             </div>
@@ -1581,49 +1583,54 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
           </div>
 
           <div class="s-body">
-            <div class="grid-asym-l flex-grow" style="grid-template-columns:0.96fr 1.04fr;">
-              <!-- Left: Formula + 3-Line Code + Table -->
-              <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
-                <div class="card card-amber card-lift" style="gap:7px;padding:11px 15px;">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:0.98fr 1.02fr;gap:14px;">
+              <!-- Left: Formula + 3-Line Code + Spacious 4-Row Table -->
+              <div style="display:flex;flex-direction:column;gap:12px;min-height:0;">
+                <div class="card card-amber card-lift" style="gap:10px;padding:13px 16px;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title" style="font-size:20px;padding-right:34px;">缓解跨时间步梯度冲突（ICCV 2023）</div>
-                  <div class="c-body" style="font-size:17px;">
-                    原论文 Eq. (2) 等权求和易使低噪细修步梯度压制高噪构图步；按信噪比 $\mathrm{SNR}(t)=\bar{\alpha}_t/(1-\bar{\alpha}_t)$ 截断加权（$\gamma=5$）：
+                  <div class="c-body" style="font-size:17.2px;">
+                    原论文 Eq. (2) 等权训练易让低噪细修步压制高噪构图；按 $\mathrm{SNR}(t)$ 截断加权（$\gamma=5$）：
                   </div>
-                  <div class="math-box" style="padding:7px 10px;">
+                  <div class="math-box" style="padding:9px 12px;">
                     $$w_t = \frac{\min(\mathrm{SNR}(t),\, 5)}{\mathrm{SNR}(t)}, \qquad \mathcal{L}_{\text{Min-SNR}} = \mathbb{E}\!\left[w_t \|\epsilon - \epsilon_\theta(z_t, t)\|_2^2\right]$$
                   </div>
-                  <div class="code-box" style="padding:8px 12px;font-size:15.5px;line-height:1.42;"><span class="cm"># 仅增 3 行代码，零参数与显存开销</span>
+                  <div class="code-box" style="padding:10px 14px;font-size:15.6px;line-height:1.50;"><span class="cm"># 仅增 3 行代码，零参数与显存开销</span>
 snr = alphas_cumprod[t] / (<span class="num">1.0</span> - alphas_cumprod[t])
 w_t = torch.<span class="fn">clamp</span>(snr, max=<span class="num">5.0</span>) / snr
 loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 </div>
 
-                <div class="card card-teal flex-grow" style="gap:6px;padding:10px 14px;">
-                  <div class="c-title" style="font-size:19.5px;">关键节点与 3 组种子终评对照（DDIM-50）</div>
-                  <table class="s-table" style="font-size:16.8px;">
+                <div class="card card-teal flex-grow" style="gap:10px;padding:13px 16px;">
+                  <div class="c-title" style="font-size:19.8px;">关键节点与终评指标对照（DDIM-50）</div>
+                  <table class="s-table spacious" style="font-size:17px;">
                     <thead>
                       <tr><th>评测节点</th><th>LDM-4 (Eq. 2)</th><th>+ Min-SNR-5</th><th>增益 ($\Delta$)</th></tr>
                     </thead>
                     <tbody>
-                      <tr class="hi"><td><strong>5k 步（前期收敛）</strong></td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
-                      <tr><td>40k 步（中期收敛）</td><td>26.27</td><td class="t-good">25.42</td><td class="t-good">-0.85</td></tr>
+                      <tr class="hi"><td><strong>5k 步（前期）</strong></td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
+                      <tr><td>40k 步（中期）</td><td>26.27</td><td class="t-good">25.42</td><td class="t-good">-0.85</td></tr>
                       <tr class="hi"><td><strong>60k 终评 (FID@3k)</strong></td><td>18.03</td><td class="t-good">17.69</td><td class="t-good">-0.34</td></tr>
-                      <tr><td><strong>60k 三组种子均值</strong></td><td>18.29 ± 0.15</td><td class="t-good">17.96 ± 0.22</td><td class="t-good">3/3 种子胜出</td></tr>
                       <tr><td>KID×10<sup>3</sup> / P / R</td><td>8.59 / 0.723 / 0.413</td><td class="t-good">8.15 / 0.728 / 0.422</td><td class="t-good">全指标占优</td></tr>
                     </tbody>
                   </table>
+                  <div class="card card-tint-good has-stamp" style="padding:8px 44px 8px 14px;margin-top:auto;">
+                    <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                    <div class="c-body" style="font-size:16.8px;">
+                      <strong>3 组种子均胜出：</strong><code>17.96 ± 0.22</code> vs <code>18.29 ± 0.15</code>，额外开销为 <strong>0</strong>。
+                    </div>
+                  </div>
                 </div>
               </div>
 
               <!-- Right: Convergence Curve -->
-              <div class="card card-blue" style="gap:8px;padding:11px 15px;">
+              <div class="card card-blue" style="gap:10px;padding:13px 16px;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
                 <div class="c-title" style="font-size:20.5px;padding-right:34px;">训练收敛加速曲线（完全一致的超参与随机种子）</div>
                 <div class="chart-frame" style="flex:1;min-height:0;">
                   <img src="../../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="LDM-4 vs +Min-SNR-5 训练收敛曲线">
                 </div>
-                <div class="card card-tint-amber has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
+                <div class="card card-tint-amber has-stamp" style="padding:9px 44px 9px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
                   <div class="c-body" style="font-size:17px;">
                     <strong>结论：</strong>实际训练耗时 <strong>67.3 min</strong>（零开销），前期构图明显提速，后续均复用此权重。
@@ -1638,74 +1645,172 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         <!-- P06 · 改进二（采样端 · 零重训）：DPM-Solver++ 少步加速               -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="6" data-chapter="5" data-zigzag="peach" data-title="改进二：DPM-Solver++ 少步加速"
-          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒 P05 介绍的确定性采样思想。我们直接加载刚才训好的同一个 LDM-4 + Min-SNR-5 权重，不花一秒钟重训，把采样器换成 NeurIPS 2022 的高阶快速求解器 DPM-Solver++，完整实测了 DDPM、DDIM 和 DPM-Solver++ 共 14 组步数配置。看下方的速度与画质平衡曲线：DPM-Solver++ 20 步就能达到 17.17 的 FID、吞吐高达 122.8 张每秒（大批量可达 162.7 张每秒），比原论文常用的 DDIM-50 快 2.4 倍且画质更优，比像素版 DDIM-50 快 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。切换到固定种子 3×4 矩阵还能直观看到随机采样与确定性采样的区别：DDPM 每步重新注入随机噪声，四列长成四张不同的脸；DDIM 与 DPM-Solver++ 走确定性路径，四列稳定收敛到同一张脸，而且 10 步时 DDIM 还发糊，DPM-Solver++ 已经锐利清晰。">
+          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒讲过的 ODE 确定性采样思想。先看左上方原理和路径图：扩散去噪本质上就是从纯噪声 zT 沿着一条微分方程轨迹往回走到清晰人脸 z0。传统 DDPM 像带着随机抖动的小碎步，往往需要 100 到 250 步；原论文常用的 DDIM 相当于一阶折线迈步，通常要 50 步；而 NeurIPS 2022 提出的 DPM-Solver++ 利用扩散方程已知的解析结构，用二阶高精曲率大步往前跨，只需 20 步就能走得很准。再看左中方的 3 行代码：我们直接加载刚才训好的 LDM-4 权重，完全不用重训 U-Net，推理时换一行调度器配置就能零成本生效。看右边的速度与画质平衡曲线和左下角小表：DPM-Solver++ 20 步就能达到 17.17 的 FID、每秒生成 122.8 张，比原论文 DDIM-50 快 2.41 倍而且画质更优，相比像素版更是提速 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。大家还可以看标签二的潜空间去噪全过程图，或者切到标签三的同种子 3×4 人脸矩阵，直观对比 DDPM 为什么每列换了 4 张脸、而 DPM-Solver++ 10 步就清晰锐利。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">二、三项改进 · 2/3</span></div>
               <h2 class="s-title">改进二（采样端 · 零重训）：DPM-Solver++ 少步加速</h2>
             </div>
             <div class="s-head-right">
-              <button class="seg-btn active" data-p6view="pareto">① 速度与画质平衡曲线</button>
-              <button class="seg-btn teal" data-p6view="matrix">② 固定种子 3×4 矩阵</button>
-              <button class="seg-btn purple" data-p6view="traj">③ 潜空间去噪轨迹</button>
+              <button class="seg-btn active" data-p6view="main">① 原理、代码与效果</button>
+              <button class="seg-btn teal" data-p6view="traj">② 潜空间去噪过程图</button>
+              <button class="seg-btn purple" data-p6view="matrix">③ 同种子视觉对比矩阵</button>
             </div>
           </div>
 
           <div class="s-body" style="gap:9px;">
-            <!-- Mode 1: Speed-Quality Balance Curve + Summary Table -->
-            <div id="p6-pane-pareto" style="display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;">
-              <table class="s-table" style="flex-shrink:0;font-size:17px;">
-                <thead>
-                  <tr>
-                    <th>采样步数 (NFE)</th>
-                    <th>DDPM (FID@3k / 吞吐)</th>
-                    <th>DDIM 原论文 (FID@3k / 吞吐)</th>
-                    <th>DPM-Solver++ (FID@3k / 吞吐)</th>
-                    <th>加速与质量突破</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>10 步</strong></td>
-                    <td>56.03 / 161.9 img/s</td>
-                    <td>33.95 / 183.0 img/s</td>
-                    <td class="t-good">22.11 / 196.5 img/s</td>
-                    <td>10 步即追平 DDIM-20（22.85）</td>
-                  </tr>
-                  <tr class="hi">
-                    <td><strong>20 步 ✿</strong></td>
-                    <td>34.09 / 109.0 img/s</td>
-                    <td>22.85 / 110.7 img/s</td>
-                    <td class="t-good">17.17 / 122.8 img/s</td>
-                    <td><strong>比 DDIM-50 快 2.41× 且更优；比 Pixel 快 8.2×</strong></td>
-                  </tr>
-                  <tr>
-                    <td><strong>50 步</strong></td>
-                    <td>21.95 / 50.2 img/s</td>
-                    <td>17.89 / 50.9 img/s</td>
-                    <td class="t-good">15.97 / 58.0 img/s</td>
-                    <td><strong>超越 DDIM-200（16.22）与 DDPM-250（16.33）</strong></td>
-                  </tr>
-                  <tr>
-                    <td><strong>100 步</strong></td>
-                    <td>19.04 / 26.5 img/s</td>
-                    <td>16.68 / 26.8 img/s</td>
-                    <td class="t-blue">15.81 / 30.8 img/s</td>
-                    <td>纯替换采样器下最优（14 组全表见附录 Q2）</td>
-                  </tr>
-                </tbody>
-              </table>
+            <!-- Mode 1: Principle + Path SVG + 3-Line Code + Compact Table | Right: Curve + Highlights -->
+            <div id="p6-pane-main" class="grid-asym-l flex-grow" style="grid-template-columns:0.96fr 1.04fr;gap:12px;">
+              <!-- Left Column: Principle + Code + Core 3-Row Table -->
+              <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
+                <div class="card card-amber card-lift" style="gap:6px;padding:10px 14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title" style="font-size:19.4px;padding-right:34px;">原理：为什么 20 步就能走准？（NeurIPS 2022）</div>
+                  <div class="c-body" style="font-size:16.4px;line-height:1.44;">
+                    去噪是沿 ODE 轨迹从噪声走向图像：<strong>DDPM</strong> 像随机抖动小碎步（100–250 步）；<strong>DDIM</strong> 像一阶折线迈步（50 步）；<strong>DPM-Solver++</strong> 用<strong>二阶曲率大步</strong>推进，<strong>20 步即准且零重训</strong>。
+                  </div>
+                  <div class="svg-wrap" style="height:118px;flex-shrink:0;padding:3px 6px;">
+                    <svg viewBox="0 0 560 114" aria-label="DDPM、DDIM 与 DPM-Solver++ 去噪路径对比示意图">
+                      <!-- Endpoints -->
+                      <rect x="6" y="30" width="76" height="54" rx="11" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="1.8"/>
+                      <text x="44" y="53" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-amber-stroke)">z<tspan dy="3" font-size="14.2">T</tspan></text>
+                      <text x="44" y="75" text-anchor="middle" font-size="14.4" fill="var(--svg-text-2)">纯噪声</text>
 
-              <div class="card card-teal flex-grow" style="gap:6px;padding:9px 14px;">
-                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-                <div class="c-title" style="font-size:19.5px;padding-right:34px;">14 组步数实测速度与画质平衡曲线（对应原论文 Fig. 7 · 同权重零重训）</div>
-                <div class="chart-frame" style="flex:1;min-height:0;">
-                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png" alt="DDPM vs DDIM vs DPM-Solver++ 速度与画质平衡曲线">
+                      <rect x="478" y="30" width="76" height="54" rx="11" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="1.8"/>
+                      <text x="516" y="53" text-anchor="middle" font-size="16" font-family="var(--font-display)" font-weight="400" fill="var(--svg-green-stroke)">z<tspan dy="3" font-size="14.2">0</tspan></text>
+                      <text x="516" y="75" text-anchor="middle" font-size="14.4" fill="var(--svg-text-2)">清晰人脸</text>
+
+                      <!-- Path 1: DDPM Jagged Random Steps -->
+                      <text x="280" y="15" text-anchor="middle" font-size="14.4" font-family="var(--font-display)" font-weight="400" fill="var(--svg-rose-stroke)">DDPM · 随机小碎步（100–250 步）</text>
+                      <polyline points="84,48 112,24 140,36 168,22 198,35 228,21 260,36 292,22 324,35 356,23 388,36 420,25 450,35 476,48"
+                        fill="none" stroke="var(--svg-rose-stroke)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+
+                      <!-- Path 2: DDIM 1st-Order Piecewise Straight -->
+                      <text x="280" y="51" text-anchor="middle" font-size="14.4" font-family="var(--font-display)" font-weight="400" fill="var(--svg-blue-stroke)">DDIM · 一阶折线迈步（50 步）</text>
+                      <polyline points="84,58 182,63 280,60 378,63 476,58"
+                        fill="none" stroke="var(--svg-blue-stroke)" stroke-width="2.3" stroke-dasharray="6 4"/>
+                      <circle cx="182" cy="63" r="3.8" fill="var(--svg-panel)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                      <circle cx="280" cy="60" r="3.8" fill="var(--svg-panel)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                      <circle cx="378" cy="63" r="3.8" fill="var(--svg-panel)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+
+                      <!-- Path 3: DPM-Solver++ 2nd-Order Smooth Curved Big Leaps -->
+                      <path d="M 84,65 Q 280,104 476,65" fill="none" stroke="var(--svg-green-stroke)" stroke-width="3.2" stroke-linecap="round"/>
+                      <path d="M 84,65 Q 280,104 476,65" fill="none" stroke="var(--svg-green-bar)" stroke-width="1.6" class="flow-line"/>
+                      <circle cx="215" cy="82" r="5" fill="var(--svg-green-stroke)"/>
+                      <circle cx="345" cy="82" r="5" fill="var(--svg-green-stroke)"/>
+                      <text x="280" y="107" text-anchor="middle" font-size="14.8" font-family="var(--font-display)" font-weight="400" fill="var(--svg-green-stroke)">DPM-Solver++ · 二阶曲率大步（20 步 ✿）</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="card card-blue" style="gap:5px;padding:9px 14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title" style="font-size:18.8px;padding-right:34px;">3 行代码直接替换采样器（零重训 U-Net）</div>
+                  <div class="code-box" style="padding:8px 12px;font-size:14.8px;line-height:1.44;"><span class="cm"># 无需重新训练 U-Net，推理时直接更换采样器</span>
+sched = DPMSolverMultistepScheduler.<span class="fn">from_config</span>(
+    ddpm_sched.config, algorithm_type=<span class="str">"dpmsolver++"</span>, solver_order=<span class="num">2</span>)
+sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span class="cm"># 20 步反超原论文 DDIM-50</span></div>
+                </div>
+
+                <div class="card card-teal flex-grow" style="gap:6px;padding:9px 14px;">
+                  <div class="c-title" style="font-size:18.8px;">核心步数实测（FID@3k ↓ · 完整 14 组见附录 Q2）</div>
+                  <table class="s-table spacious" style="font-size:16.4px;">
+                    <thead>
+                      <tr>
+                        <th>步数</th>
+                        <th>DDPM</th>
+                        <th>DDIM</th>
+                        <th>DPM-Solver++ (吞吐)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>10 步</strong></td>
+                        <td>56.03</td>
+                        <td>33.95</td>
+                        <td class="t-good">22.11 (196.5 img/s)</td>
+                      </tr>
+                      <tr class="hi">
+                        <td><strong>20 步 ✿</strong></td>
+                        <td>34.09</td>
+                        <td>22.85</td>
+                        <td class="t-good">17.17 (122.8 img/s)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>50 步</strong></td>
+                        <td>21.95</td>
+                        <td>17.89</td>
+                        <td class="t-good">15.97 (58.0 img/s)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Right Column: Speed-Quality Curve + Takeaway Highlights -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-teal flex-grow" style="gap:7px;padding:11px 14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="c-title" style="font-size:19.8px;padding-right:34px;">14 组步数实测：速度与画质平衡曲线（对应 Fig. 7）</div>
+                  <div class="chart-frame" style="flex:1;min-height:0;">
+                    <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_sampler_pareto.png" alt="DDPM vs DDIM vs DPM-Solver++ 速度与画质平衡曲线">
+                  </div>
+                  <div class="card card-tint-good has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
+                    <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
+                    <div class="c-body" style="font-size:16.6px;">
+                      <strong>核心突破：</strong><strong>20 步</strong>比 DDIM-50 快 <strong>2.41×</strong> 且 FID 更优（17.17 vs 17.89），较像素版提速 <strong>8.2×</strong>！
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card card-purple card-lift" style="gap:7px;padding:11px 14px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title" style="font-size:19.4px;padding-right:34px;">三组关键收益与过程延伸</div>
+                  <div class="grid-3" style="gap:8px;">
+                    <div class="card card-tint-good" style="padding:7px 10px;gap:2px;text-align:center;">
+                      <div style="font-family:var(--font-display);font-size:21px;color:var(--good);">2.41× 快</div>
+                      <div style="font-size:15.4px;color:var(--text-2);">20 步反超 DDIM-50</div>
+                    </div>
+                    <div class="card card-tint-amber" style="padding:7px 10px;gap:2px;text-align:center;">
+                      <div style="font-family:var(--font-display);font-size:21px;color:var(--amber);">8.2× 提速</div>
+                      <div style="font-size:15.4px;color:var(--text-2);">对比 Pixel DDIM-50</div>
+                    </div>
+                    <div class="card card-tint-blue" style="padding:7px 10px;gap:2px;text-align:center;">
+                      <div style="font-family:var(--font-display);font-size:21px;color:var(--p1);">15.97 FID</div>
+                      <div style="font-size:15.4px;color:var(--text-2);">50 步超 DDIM-200</div>
+                    </div>
+                  </div>
+                  <div class="c-body" style="font-size:16.6px;line-height:1.45;">
+                    <strong>延伸演示：</strong>点击右上角 <code>② 潜空间去噪过程图</code> 可观察 $t=1000 \to 0$ 逐帧成形；点击 <code>③ 同种子视觉对比矩阵</code> 可直观对比 DDPM 随机轨迹与 DPM++ 确定性少步锐度。
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Mode 2: Fixed-Seed 3x4 Matrix -->
+            <!-- Mode 2: Latent Denoising Trajectory -->
+            <div id="p6-pane-traj" class="card card-purple flex-grow" style="display:none;gap:8px;padding:10px 14px;">
+              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+              <div class="c-title" style="font-size:20.2px;padding-right:34px;">潜空间逆向去噪全过程（LDM-4 + vq-f4 解码器，$t=1000 \to 0$）</div>
+              <div class="chart-frame" style="flex:1;min-height:0;">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_denoising_trajectory_labeled.png" alt="潜空间逆向去噪轨迹">
+              </div>
+              <div class="grid-3" style="flex-shrink:0;gap:10px;">
+                <div class="card card-tint-amber" style="padding:8px 12px;gap:2px;">
+                  <div style="font-family:var(--font-display);font-size:17.5px;color:var(--amber);">① 高噪声阶段（$t=1000 \to 660$）</div>
+                  <div style="font-size:16.2px;color:var(--text-2);">先从纯高斯噪声中定下大致色块、脸部朝向与背景色调。</div>
+                </div>
+                <div class="card card-tint-blue" style="padding:8px 12px;gap:2px;">
+                  <div style="font-family:var(--font-display);font-size:17.5px;color:var(--p1);">② 中噪声阶段（$t=480 \to 300$）</div>
+                  <div style="font-size:16.2px;color:var(--text-2);">眼睛、鼻梁、嘴唇与发型轮廓快速浮现，人物身份定型。</div>
+                </div>
+                <div class="card card-tint-good" style="padding:8px 12px;gap:2px;">
+                  <div style="font-family:var(--font-display);font-size:17.5px;color:var(--good);">③ 低噪声阶段（$t=140 \to 0$）</div>
+                  <div style="font-size:16.2px;color:var(--text-2);">集中精修瞳孔高光、发丝边缘与皮肤纹理，最终解码输出。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 3: Fixed-Seed 3x4 Matrix -->
             <div id="p6-pane-matrix" class="grid-asym-l flex-grow" style="display:none;grid-template-columns:1.05fr 0.95fr;">
               <div class="card card-blue" style="gap:8px;padding:10px 14px;">
                 <div class="c-title-row">
@@ -1725,7 +1830,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
                 <div class="card card-amber card-lift" style="gap:8px;padding:12px 16px;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么 DPM-Solver++ 少步也能很清晰？（NeurIPS 2022）</div>
+                  <div class="c-title" style="font-size:20.5px;padding-right:34px;">为什么 DPM-Solver++ 10–20 步就很清晰？</div>
                   <ul class="c-list amber" style="font-size:17.6px;gap:7px;">
                     <li><strong>DDIM 局限：</strong>相当于用一阶折线近似去噪轨迹，步数减至 10 步时步长误差迅速放大，画面明显发灰模糊。</li>
                     <li><strong>DPM-Solver++ 优势：</strong>将扩散方程中已知的线性项精确解析求解，仅对神经网络预测项做二阶多步近似，10–20 步即收敛锐利。</li>
@@ -1740,15 +1845,6 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                     <li><strong>确定性采样（DDIM / DPM++）：</strong>初始噪声 $z_T$ 唯一决定终态人脸，横向直接对齐同一人物的清晰度收敛速度。</li>
                   </ul>
                 </div>
-              </div>
-            </div>
-
-            <!-- Mode 3: Denoising Trajectory -->
-            <div id="p6-pane-traj" class="card card-purple flex-grow" style="display:none;gap:8px;padding:10px 14px;">
-              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-              <div class="c-title" style="font-size:20.5px;padding-right:34px;">潜空间逆向去噪全轨迹（LDM-4 + vq-f4 解码器，DDIM-50）</div>
-              <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_denoising_trajectory_labeled.png" alt="潜空间逆向去噪轨迹">
               </div>
             </div>
           </div>
@@ -2629,19 +2725,19 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
   }
 
   bindTabGroup('data-p2view', { curve: 'p2-pane-curve', faces: 'p2-pane-faces', steps: 'p2-pane-steps' });
-  bindTabGroup('data-p6view', { pareto: 'p6-pane-pareto', matrix: 'p6-pane-matrix', traj: 'p6-pane-traj' });
+  bindTabGroup('data-p6view', { main: 'p6-pane-main', traj: 'p6-pane-traj', matrix: 'p6-pane-matrix' });
   bindTabGroup('data-p7view', { ablation: 'p7-pane-ablation', visual: 'p7-pane-visual' });
   bindTabGroup('data-p8view', { curve: 'p8-pane-curve', cfgvis: 'p8-pane-cfgvis', wall: 'p8-pane-wall' });
   bindTabGroup('data-p11view', { slerp: 'p11-pane-slerp', sdedit: 'p11-pane-sdedit' });
   bindTabGroup('data-p12view', { tables: 'p12-pane-tables', chart: 'p12-pane-chart' });
 
-  // P02 Step Evolution Switcher
+  // P02 Step Evolution Switcher (Pure Baselines Only)
   const stepMeta = {
-    '005000': ['Pixel-DDPM @ 5k · 17 min', 'LDM-4 (+Min-SNR-5) @ 5k · 5.7 min', 'LDM-8 (vq-f8) @ 5k · 4.4 min'],
-    '010000': ['Pixel-DDPM @ 10k · 34 min', 'LDM-4 (+Min-SNR-5) @ 10k · 11.3 min', 'LDM-8 (vq-f8) @ 10k · 8.9 min'],
-    '020000': ['Pixel-DDPM @ 20k · 67 min', 'LDM-4 (+Min-SNR-5) @ 20k · 22.5 min', 'LDM-8 (vq-f8) @ 20k · 17.7 min'],
-    '040000': ['Pixel-DDPM @ 40k · 134 min', 'LDM-4 (+Min-SNR-5) @ 40k · 44.9 min', 'LDM-8 (vq-f8) @ 40k · 35.5 min'],
-    '060000': ['Pixel-DDPM @ 60k · 201 min · FID@3k 30.71', 'LDM-4 (+Min-SNR-5) @ 60k · 67 min · FID@3k 17.69', 'LDM-8 (vq-f8) @ 60k · 53 min · FID@3k 16.64']
+    '005000': ['Pixel-DDPM @ 5k · 17m', 'LDM-4 (vq-f4) @ 5k · 5.7m', 'LDM-8 (vq-f8) @ 5k · 4.4m'],
+    '010000': ['Pixel-DDPM @ 10k · 34m', 'LDM-4 (vq-f4) @ 10k · 11.3m', 'LDM-8 (vq-f8) @ 10k · 8.9m'],
+    '020000': ['Pixel-DDPM @ 20k · 67m', 'LDM-4 (vq-f4) @ 20k · 22.6m', 'LDM-8 (vq-f8) @ 20k · 17.7m'],
+    '040000': ['Pixel-DDPM @ 40k · 134m', 'LDM-4 (vq-f4) @ 40k · 45.3m', 'LDM-8 (vq-f8) @ 40k · 35.5m'],
+    '060000': ['Pixel-DDPM @ 60k · 201m · FID@3k 30.71', 'LDM-4 (vq-f4) @ 60k · 68m · FID@3k 18.03', 'LDM-8 (vq-f8) @ 60k · 53m · FID@3k 16.64']
   };
   document.querySelectorAll('#p2-step-btns .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2653,7 +2749,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
       document.getElementById('p2-m-l4').textContent = m[1];
       document.getElementById('p2-m-l8').textContent = m[2];
       document.getElementById('p2-i-pix').src = `../../ldm-project/outputs/pixel_ddpm_base/samples/step_${s}_grid16.png`;
-      document.getElementById('p2-i-l4').src  = `../../ldm-project/outputs/ldm4_vqf4_minsnr5/samples/step_${s}_grid16.png`;
+      document.getElementById('p2-i-l4').src  = `../../ldm-project/outputs/ldm4_vqf4_base/samples/step_${s}_grid16.png`;
       document.getElementById('p2-i-l8').src  = `../../ldm-project/outputs/ldm8_vqf8_base/samples/step_${s}_grid16.png`;
     });
   });
