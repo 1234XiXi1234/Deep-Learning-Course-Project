@@ -1080,6 +1080,90 @@ def plot_klf4_and_scaling(out_dir: Path, fig_dir: Path) -> None:
     plt.close(fig)
 
 
+def plot_t2i_orig_dec_curve(out_dir: Path, fig_dir: Path) -> None:
+    """Plot 3-point Official vq-f4 Decoder T2I CFG trade-off (FID@3k vs CLIP Score)."""
+    p_rig = out_dir / "ov_job1_rigor_demos" / "rigor_demos_metrics.json"
+    if not p_rig.is_file():
+        return
+    d_rig = json.loads(p_rig.read_text(encoding="utf-8"))
+    paired = sorted(d_rig.get("t2i_decoder_paired", []), key=lambda r: r["cfg_scale"])
+    if not paired:
+        return
+
+    real_clip = 25.81
+    p_t2i = out_dir / "t2i_ldm4_vqf4" / "t2i_metrics.json"
+    if p_t2i.is_file():
+        d_t2i = json.loads(p_t2i.read_text(encoding="utf-8"))
+        if d_t2i.get("real_val_clip_score") is not None:
+            real_clip = float(d_t2i["real_val_clip_score"])
+
+    scales = [float(r["cfg_scale"]) for r in paired]
+    fids = [float(r["orig_decoder"]["fid_3k"]) for r in paired]
+    clips = [float(r["orig_decoder"]["clip_score"]) for r in paired]
+    precs = [float(r["orig_decoder"]["precision"]) for r in paired]
+    recs = [float(r["orig_decoder"]["recall"]) for r in paired]
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.1))
+    ax0, ax1 = axes
+
+    # Left: FID@3k (Official vq-f4 Decoder)
+    ax0.plot(scales, fids, "o-", lw=2.6, ms=8.0, color="#1f77b4", label="Official vq-f4 Decoder FID@3k ↓")
+    for idx, (x, y) in enumerate(zip(scales, fids)):
+        dy = -18 if idx == 0 else (10 if idx == 1 else 10)
+        dx = 12 if idx == 0 else (0 if idx == 1 else -14)
+        ax0.annotate(f"{y:.2f}", (x, y), xytext=(dx, dy), textcoords="offset points",
+                     ha="center", fontsize=10.2, fontweight="bold", color="#1f77b4")
+
+    ax0.annotate(
+        f"Best Balance (s=2.0):\nFID {fids[0]:.2f} | P={precs[0]:.3f}, R={recs[0]:.3f}",
+        xy=(scales[0], fids[0] + 0.15), xytext=(1.92, 19.95),
+        arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.6),
+        fontsize=9.5, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.38", fc="#eefbe8", ec="#1b7837", alpha=0.97),
+    )
+    ax0.annotate(
+        f"Precision drops\n{precs[0]:.3f} → {precs[-1]:.3f}",
+        xy=(scales[-1], fids[-1] - 0.18), xytext=(3.82, 15.85),
+        arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.6),
+        fontsize=9.4, fontweight="bold", color="#922b21",
+        bbox=dict(boxstyle="round,pad=0.36", fc="#fdf2f2", ec="#c0392b", alpha=0.97),
+    )
+
+    ax0.set_xticks(scales)
+    ax0.set_xticklabels([f"s = {s:.1f}" for s in scales], fontsize=10.5, fontweight="bold")
+    ax0.set_xlim(1.65, 5.45)
+    ax0.set_ylim(12.8, 22.8)
+    ax0.set_xlabel("Classifier-Free Guidance Scale (DPM++ 25s)", fontsize=11.0, fontweight="bold")
+    ax0.set_ylabel("FID@3k ↓ (Lower is Better)", fontsize=11.0, fontweight="bold")
+    ax0.set_title("Official vq-f4 Decoder: Distribution Quality (FID)", fontsize=11.8, fontweight="bold", pad=8)
+    ax0.grid(True, alpha=0.32)
+    ax0.legend(fontsize=9.5, loc="lower right")
+
+    # Right: CLIP Score (Official vq-f4 Decoder)
+    ax1.plot(scales, clips, "D-", lw=2.6, ms=7.5, color="#2ca02c", label="Official vq-f4 Decoder CLIP Score ↑")
+    for idx, (x, y) in enumerate(zip(scales, clips)):
+        dy = 10 if idx < 2 else -18
+        dx = 8 if idx == 0 else (-10 if idx == 2 else 0)
+        ax1.annotate(f"{y:.2f}", (x, y), xytext=(dx, dy), textcoords="offset points",
+                     ha="center", fontsize=10.2, fontweight="bold", color="#1b7837")
+
+    ax1.axhline(real_clip, color="#d62728", ls="--", lw=1.8,
+                label=f"Real CelebA-HQ Val Reference ({real_clip:.2f})")
+    ax1.set_xticks(scales)
+    ax1.set_xticklabels([f"s = {s:.1f}" for s in scales], fontsize=10.5, fontweight="bold")
+    ax1.set_xlim(1.65, 5.45)
+    ax1.set_ylim(25.1, 29.2)
+    ax1.set_xlabel("Classifier-Free Guidance Scale (DPM++ 25s)", fontsize=11.0, fontweight="bold")
+    ax1.set_ylabel("CLIP Score ↑ (Text-Image Alignment)", fontsize=11.0, fontweight="bold")
+    ax1.set_title("Official vq-f4 Decoder: Text Alignment (CLIP)", fontsize=11.8, fontweight="bold", pad=8)
+    ax1.grid(True, alpha=0.32)
+    ax1.legend(fontsize=9.5, loc="lower right")
+
+    fig.tight_layout(w_pad=2.4)
+    fig.savefig(fig_dir / "fig_exp6_t2i_cfg_orig_dec.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     out_dir = root / "outputs"
@@ -1093,6 +1177,7 @@ def main() -> None:
     plot_decoder_finetune(out_dir, fig_dir)
     plot_end_to_end_summary(out_dir, fig_dir)
     plot_t2i_results(out_dir, fig_dir)
+    plot_t2i_orig_dec_curve(out_dir, fig_dir)
     plot_rigor_and_demos(out_dir, fig_dir)
     plot_decoder_ablation_v2(out_dir, fig_dir)
     plot_sr4x_showcase(out_dir, fig_dir)
