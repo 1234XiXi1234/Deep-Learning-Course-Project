@@ -1270,7 +1270,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P02 · 实验底座：128×128 CelebA-HQ 预处理、固定划分与 dataset.py      -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="2" data-chapter="2" data-zigzag="mint" data-title="实验底座：128×128 预处理与固定划分"
-          data-notes="【建议时长 1.0 min】在正式看实验对比之前，先交代全组三棒共用的统一数据底座。我们使用 Hugging Face 上的 CelebA-HQ 全量 30,000 张 1024×1024 人脸图（CC BY-NC 4.0），通过 prepare_data.py 统一转 RGB、中心裁剪正方形，再用 PIL LANCZOS 缩放到 128×128 PNG；同时固定随机种子 42 做零重叠划分：27,000 张训练、3,000 张验证，划分清单做 SHA256 校验锁定。为什么降采样到 128×128？既保留全量 3 万张人脸多样性，又让 65M 参数的像素版与潜空间版能在单卡 A800 上都跑满 60k 步做严格公平对照。所有图像经 dataset.py 严格线性映射到 [-1, 1]（uint8 / 127.5 - 1.0），直接对齐官方 Stage-1 编解码器与标准高斯噪声区间，确保全组三棒所有实验指标完全可比。">
+          data-notes="【建议时长 1.0 min】在正式看实验对比之前，先交代全组共用的统一数据底座。我们使用 CelebA-HQ 全量 30,000 张 1024×1024 原始高清人脸图，通过 prepare_data.py 统一转 RGB、中心裁剪为正方形，再用 PIL LANCZOS 缩放到 128×128 PNG；同时固定随机种子 42 做零重叠划分：训练集 27,000 张、验证集 3,000 张。预处理主要包含两步：第一是分辨率统一至 128×128，既完整保留 3 万张人脸多样性，又让 65M 像素版与潜空间版均能在单卡 A800 上跑满 60k 步做公平对照；第二是像素归一化至 [-1, 1]（x = uint8 / 127.5 - 1.0），严格对齐官方 Stage-1 编解码器与扩散标准高斯噪声区间，避免 [0, 1] 数值错位。右侧展示了全组共用的 dataset.py 核心代码，统一输出 [B, 3, 128, 128] float32 张量，保障所有实验指标严格可比。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">一、数据与基准 · 1/4</span></div>
@@ -1283,42 +1283,42 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
 
           <div class="s-body">
             <div class="grid-asym-r flex-grow" style="grid-template-columns:0.86fr 1.14fr;gap:12px;">
-              <!-- Left Column: 8x8 Preview Grid + Verified Specs -->
+              <!-- Left Column: 8x8 Preview Grid + Dataset Specs -->
               <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
                 <div class="card card-blue flex-grow" style="gap:6px;padding:10px 13px;">
                   <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                  <div class="c-title" style="font-size:21px;padding-right:34px;">64 张验证集真实样本预览（128×128 RGB PNG）</div>
+                  <div class="c-title" style="font-size:21px;padding-right:34px;">64 张验证集样本预览（128×128 PNG）</div>
                   <div class="chart-frame" style="flex:1;min-height:0;padding:4px;">
                     <img src="../../ldm-project/data/preview_grid.png" alt="CelebA-HQ 128×128 64张验证集真实人脸预览">
                   </div>
                 </div>
 
-                <div class="card card-amber card-lift" style="gap:5px;padding:10px 14px;flex-shrink:0;">
+                <div class="card card-amber card-lift" style="gap:6px;padding:11px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-title" style="font-size:21px;padding-right:34px;">数据集来源与校验规格</div>
-                  <ul class="c-list amber" style="font-size:18px;gap:4px;">
-                    <li><strong>来源：</strong>HF <code>bitmind/celeb-a-hq</code>（全量 <strong>30,000</strong> 张 1024²，CC BY-NC 4.0）。</li>
-                    <li><strong>预处理（<code>prepare_data.py</code>）：</strong>转 RGB → 中心裁方 → <code>LANCZOS</code> 缩至 <strong>128×128</strong> PNG。</li>
-                    <li><strong>固定划分（<code>seed=42</code>，零重叠）：</strong>训练 <strong>27,000</strong>（<code>a08eef08…</code>） / 验证 <strong>3,000</strong>（<code>b22286ef…</code>）。</li>
+                  <div class="c-title" style="font-size:21px;padding-right:34px;">数据集来源与划分规格</div>
+                  <ul class="c-list amber" style="font-size:18.2px;gap:5px;">
+                    <li><strong>来源：</strong><code>CelebA-HQ</code>（全量 <strong>30,000</strong> 张 <code>1024×1024</code> 原始高清人脸图）。</li>
+                    <li><strong>预处理（<code>prepare_data.py</code>）：</strong>转 RGB → 中心裁方 → <code>LANCZOS</code> 缩至 <code>128×128</code> PNG。</li>
+                    <li><strong>固定划分（<code>seed=42</code>，零重叠）：</strong>训练集 <strong>27,000</strong> 张 / 验证集 <strong>3,000</strong> 张。</li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Right Column: Design Motivation + dataset.py Code + Takeaway -->
-              <div style="display:flex;flex-direction:column;gap:9px;min-height:0;">
-                <div class="card card-teal card-lift" style="gap:6px;padding:10px 15px;flex-shrink:0;">
+              <!-- Right Column: Preprocessing Method + Enriched dataset.py Code -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-teal card-lift" style="gap:7px;padding:12px 16px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-                  <div class="c-title" style="font-size:21.5px;padding-right:34px;">设计动机与 [-1, 1] 归一化约定</div>
-                  <ul class="c-list teal" style="font-size:18.4px;gap:5px;">
-                    <li><strong>为何缩至 <code>128×128</code>：</strong>完整保留 3 万张人脸多样性，同时让 65M 像素版与潜空间版均能在单卡 A800 上跑满 60k 步做公平对照。</li>
-                    <li><strong>严格映射 <code>[-1, 1]</code>：</strong>按 $x = \text{uint8} / 127.5 - 1.0$（<code>0→-1, 255→+1</code>）归一化，对齐官方 Stage-1 编解码器与标准高斯噪声区间，避免 <code>[0, 1]</code> 错位。</li>
+                  <div class="c-title" style="font-size:22px;padding-right:36px;">预处理的方法</div>
+                  <ul class="c-list teal" style="font-size:18.6px;gap:7px;line-height:1.48;">
+                    <li><strong>分辨率统一（<code>128×128</code>）：</strong>将原始 <code>1024×1024</code> 图像转 RGB、中心裁方并用 <code>PIL LANCZOS</code> 缩放至 <code>128×128</code>，完整保留 3 万张人脸多样性，同时让 65M 像素版与潜空间版均能在单卡 A800 跑满 60k 步。</li>
+                    <li><strong>像素归一化（<code>[-1, 1]</code>）：</strong>按 $x = \mathrm{uint8}/127.5 - 1.0$（<code>0→-1, 255→+1</code>）线性映射，严格对齐官方 Stage-1 编解码器与扩散标准高斯噪声区间，避免 <code>[0, 1]</code> 错位。</li>
                   </ul>
                 </div>
 
-                <div class="card card-purple flex-grow" style="gap:6px;padding:10px 15px;">
+                <div class="card card-purple flex-grow" style="gap:7px;padding:12px 16px;">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-                  <div class="c-title" style="font-size:21.5px;padding-right:34px;">全组统一加载器（<code>dataset.py</code> 核心代码）</div>
-                  <div class="code-box" style="flex:1;padding:10px 14px;font-size:16.8px;line-height:1.48;"><span class="kw">def</span> <span class="fn">_open_rgb</span>(path: Path, size: <span class="fn">int</span> = <span class="num">128</span>) -&gt; Image.Image:
+                  <div class="c-title" style="font-size:21.8px;padding-right:36px;">全组统一加载器（<code>dataset.py</code> 核心代码）</div>
+                  <div class="code-box" style="flex:1;padding:12px 15px;font-size:17.2px;line-height:1.52;"><span class="kw">def</span> <span class="fn">_open_rgb</span>(path: Path, size: <span class="fn">int</span> = <span class="num">128</span>) -&gt; Image.Image:
     <span class="kw">with</span> Image.<span class="fn">open</span>(path) <span class="kw">as</span> im:  <span class="cm"># 非 128² 时中心裁方 + LANCZOS 兜底</span>
         im = im.<span class="fn">convert</span>(<span class="str">"RGB"</span>)
         ...  <span class="cm"># crop((left, top, left+side, top+side)).resize((size, size))</span>
@@ -1327,16 +1327,14 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
     arr = np.<span class="fn">asarray</span>(<span class="fn">_open_rgb</span>(path), np.float32) / <span class="num">127.5</span> - <span class="num">1.0</span>
     <span class="kw">return</span> torch.<span class="fn">from_numpy</span>(np.<span class="fn">ascontiguousarray</span>(arr.<span class="fn">transpose</span>(<span class="num">2</span>, <span class="num">0</span>, <span class="num">1</span>)))
 
-<span class="cm"># CelebAHQ128 严格读取 train_split.txt / val_split.txt</span>
-loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="str">"train"</span>, batch_size=<span class="num">64</span>)
-<span class="cm"># 输出张量: [B, 3, 128, 128] float32，严格位于 [-1.0, +1.0]</span></div>
-                </div>
+<span class="kw">class</span> <span class="fn">CelebAHQ128</span>(Dataset):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, data_root, split=<span class="str">"train"</span>):
+        self.filenames = (Path(data_root) / <span class="str">f"{split}_split.txt"</span>).<span class="fn">read_text</span>().<span class="fn">splitlines</span>()
+    <span class="kw">def</span> <span class="fn">__getitem__</span>(self, i):
+        <span class="kw">return</span> <span class="fn">load_image</span>(self.image_dir / self.filenames[i])
 
-                <div class="card card-tint-good has-stamp" style="padding:9px 44px 9px 15px;flex-shrink:0;">
-                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:22px;height:22px;">
-                  <div class="c-body" style="font-size:18.6px;">
-                    <strong>全组统一保障：</strong>三棒共用同一份 <code>27k / 3k</code> 划分与 <code>dataset.py</code> 接口，所有模型与指标严格可比。
-                  </div>
+loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="str">"train"</span>, batch_size=<span class="num">64</span>)
+<span class="cm"># 全组统一输出: [B, 3, 128, 128] float32，严格位于 [-1.0, +1.0]</span></div>
                 </div>
               </div>
             </div>
@@ -1408,17 +1406,28 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
               </tbody>
             </table>
 
-            <!-- View 1: Dual Curves -->
-            <div id="p3-pane-curve" class="card card-blue flex-grow" style="gap:6px;padding:9px 14px;">
-              <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-              <div class="c-title" style="font-size:21px;padding-right:36px;">训练步数轴（复现 Fig. 6）与 A800 实际训练时间（分钟，复现 App. Fig. 17）</div>
-              <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_pixel_vs_ldm.png" alt="Pixel-DDPM vs LDM-4 vs LDM-8 双轴收敛曲线">
+            <!-- View 1: Dual Curves (Left Big Chart + Right Core Findings Card) -->
+            <div id="p3-pane-curve" class="grid-asym-l flex-grow" style="grid-template-columns:1.38fr 0.62fr;gap:12px;">
+              <div class="card card-blue" style="gap:6px;padding:10px 14px;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title" style="font-size:21px;padding-right:36px;">训练步数轴（复现 Fig. 6）与 A800 实际训练时间（复现 App. Fig. 17）</div>
+                <div class="chart-frame" style="flex:1;min-height:0;padding:5px 7px;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_pixel_vs_ldm.png" alt="Pixel-DDPM vs LDM-4 vs LDM-8 双轴收敛曲线">
+                </div>
               </div>
-              <div class="card card-tint-blue has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
-                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
-                <div class="c-body" style="font-size:18.2px;">
-                  <strong>核心发现：</strong>60k 终评 <code>FID@3k</code> 下，LDM-4（<strong>18.03</strong>）大幅领先 Pixel-DDPM（<strong>30.71</strong>），训练提速 <strong>3.0×</strong>（201→68m）、显存省 <strong>4.0×</strong>（16.8→4.2 GB）、采样提速 <strong>3.4×</strong>（14.9→50.9 img/s）。
+
+              <div class="card card-tint-blue card-lift" style="gap:9px;padding:13px 16px;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                <div class="c-title" style="font-size:22px;padding-right:36px;color:var(--p1);">核心发现</div>
+                <ul class="c-list" style="font-size:18px;gap:9px;line-height:1.45;">
+                  <li><strong>终评画质大幅领先：</strong>同为 ~65M 参数跑满 60k 步，LDM-4（<strong>18.03</strong>）较像素扩散 Pixel-DDPM（<strong>30.71</strong>）直降 <strong>12.68</strong>，LDM-8 达 <strong>16.64</strong>。</li>
+                  <li><strong>训练与显存效率倍增：</strong>LDM-4 训练提速 <strong>3.0×</strong>（<code>201 → 68 min</code>），显存直降 <strong>4.0×</strong>（<code>16.80 → 4.20 GB</code>），DDIM-50 采样吞吐提速 <strong>3.4×</strong>（<code>14.9 → 50.9 img/s</code>）。</li>
+                  <li><strong>同耗时（68 分钟）悬殊反差：</strong>右图虚线可见，同样训练约 68 分钟，LDM-4 已跑完 60k 步收敛，而像素版才刚跑到 20k 步，算力性价比差距巨大。</li>
+                </ul>
+                <div class="card card-tint-amber" style="padding:9px 13px;margin-top:auto;">
+                  <div class="c-body" style="font-size:17.8px;line-height:1.42;">
+                    <strong>延伸思考：</strong>LDM-8 显存更低（<code>2.97 GB</code>）且 FID 更低，实际观感真的更好吗？标签 <code>③ 视觉三列图</code> 直接看真图。
+                  </div>
                 </div>
               </div>
             </div>
@@ -1451,17 +1460,32 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
               </div>
             </div>
 
-            <!-- View 3: 3-Col 60k Faces (Swapped to 3rd position + Visual Contrast Line) -->
-            <div id="p3-pane-faces" class="card card-teal flex-grow" style="display:none;gap:6px;padding:9px 14px;">
-              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-              <div class="c-title" style="font-size:21px;padding-right:36px;">128×128 CelebA-HQ 三列 60k 纯基线样图横向对比</div>
-              <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_60k_3col.png" alt="Pixel-DDPM @ 60k vs LDM-8 @ 60k vs LDM-4 @ 60k 三列视觉对比">
+            <!-- View 3: 3-Col 60k Faces (Left Big Visual + Right Visual Contrast Card) -->
+            <div id="p3-pane-faces" class="grid-asym-l flex-grow" style="display:none;grid-template-columns:1.34fr 0.66fr;gap:12px;">
+              <div class="card card-teal" style="gap:6px;padding:10px 14px;">
+                <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                <div class="c-title" style="font-size:21px;padding-right:36px;">128×128 CelebA-HQ 三列 60k 纯基线样图横向对比</div>
+                <div class="chart-frame" style="flex:1;min-height:0;padding:5px 7px;">
+                  <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_60k_3col.png" alt="Pixel-DDPM @ 60k vs LDM-8 @ 60k vs LDM-4 @ 60k 三列视觉对比">
+                </div>
               </div>
-              <div class="card card-tint-amber has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
-                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
-                <div class="c-body" style="font-size:18.2px;">
-                  <strong>目视反差：</strong>左列 Pixel@60k 偶有正脸尚可，整体 FID 却达 <strong>30.71</strong>；对比右两列，基础版 LDM-4（<strong>18.0</strong>）眼唇明显比 LDM-8（<strong>16.6</strong>）更锐利，FID 却高出 1.4 分。
+
+              <div class="card card-amber card-lift" style="gap:10px;padding:13px 16px;">
+                <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                <div class="c-title" style="font-size:22px;padding-right:36px;color:var(--amber);">目视反差</div>
+                <div class="card card-tint-amber" style="padding:10px 13px;">
+                  <div class="c-body" style="font-size:18.2px;line-height:1.48;color:var(--text-1);">
+                    左列 Pixel@60k 偶有正脸尚可，整体 FID 却达 <strong>30.71</strong>；对比右两列，基础版 LDM-4（<strong>18.0</strong>）眼唇明显比 LDM-8（<strong>16.6</strong>）更锐利，FID 却高出 1.4 分。
+                  </div>
+                </div>
+                <ul class="c-list amber" style="font-size:18.2px;gap:9px;line-height:1.48;">
+                  <li><strong>左列 Pixel@60k（201m）：</strong>虽能挑出个别正脸，但整批仍常见局部五官扭曲与背景畸变。</li>
+                  <li><strong>中列 LDM-8 vs 右列 LDM-4：</strong>LDM-8 经 8 倍压缩导致眼唇与发丝发糊；基础版 LDM-4（68m）清晰自然。</li>
+                </ul>
+                <div class="card card-tint-teal" style="padding:9px 13px;margin-top:auto;">
+                  <div class="c-body" style="font-size:18px;line-height:1.44;">
+                    <strong>延伸追问：</strong>为何更锐利的 LDM-4 反而比 LDM-8 高 1.4 分？下两页从 FID 原理与多维指标拆解。
+                  </div>
                 </div>
               </div>
             </div>
