@@ -1,0 +1,23 @@
+{
+  "evaluated_at_cst": "2026-12-26T13:58:42.588139+08:00",
+  "s0_60k_dpm50_3seed_mean": 15.6252,
+  "vq_60k_dpm50_3seed_mean": 16.1508,
+  "delta_dpm50_s0_minus_vq": -0.5256,
+  "s0_60k_dpm10_3seed_mean": 25.5868,
+  "vq_60k_dpm10_3seed_mean": 22.5298,
+  "delta_dpm10_s0_minus_vq": 3.057,
+  "s0_60k_dpm100_3seed_mean": 15.8812,
+  "worsen_50s_to_100s": 0.256,
+  "s0_ddim50_40k": 17.9275,
+  "s0_ddim50_60k": 16.9712,
+  "rebound_40k_to_60k": -0.9563,
+  "conditions": {
+    "delta_dpm50_le_0p35": true,
+    "rebound_40k_60k_le_0p15": true,
+    "worsen_50s_100s_le_0p15": false,
+    "delta_dpm10_le_1p0": false
+  },
+  "h1_early_stop_triggered": false,
+  "decision": "PROCEED_TO_S1_ZCA",
+  "ignore_h1_early_stop_flag": true
+}

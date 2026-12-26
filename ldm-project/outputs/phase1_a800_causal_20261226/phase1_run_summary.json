@@ -1,0 +1,75 @@
+{
+  "status": "ALL_COMPLETED",
+  "gpu": "NVIDIA A800-SXM4-80GB",
+  "started_at_cst": "2026-12-26T10:07:08.384783+08:00",
+  "finished_at_cst": "2026-12-26T15:38:36.171148+08:00",
+  "total_elapsed_sec": 19876.7,
+  "stages_completed": [
+    "phase1_s0_klf4",
+    "phase1_c1a_vq_on",
+    "phase1_c2a_kl_clean",
+    "phase1_c2b_kl_rae",
+    "phase1_s1_zca"
+  ],
+  "stages_skipped": [
+    "c1b_vq_off (Phase 0 T0-3 DiD <= 0, H3a unsupported)",
+    "s2_vanilla (Phase 0 T0-4 KL eps-MSE lower at all t, H4a unsupported)",
+    "s3a_sample",
+    "5b_eqvae"
+  ],
+  "stage_timings": {
+    "phase1_s0_klf4": {
+      "started_at_cst": "2026-12-26T10:07:09.806995+08:00",
+      "finished_at_cst": "2026-12-26T11:43:40.483296+08:00",
+      "elapsed_sec": 5790.7,
+      "rc": 0
+    },
+    "phase1_c1a_vq_on": {
+      "started_at_cst": "2026-12-26T11:43:42.323494+08:00",
+      "finished_at_cst": "2026-12-26T12:25:42.321782+08:00",
+      "elapsed_sec": 2520.0,
+      "rc": 0
+    },
+    "phase1_c2a_kl_clean": {
+      "started_at_cst": "2026-12-26T12:25:44.341972+08:00",
+      "finished_at_cst": "2026-12-26T13:14:39.971461+08:00",
+      "elapsed_sec": 2935.6,
+      "rc": 0
+    },
+    "phase1_c2b_kl_rae": {
+      "started_at_cst": "2026-12-26T13:14:42.727507+08:00",
+      "finished_at_cst": "2026-12-26T13:58:41.442723+08:00",
+      "elapsed_sec": 2638.7,
+      "rc": 0
+    },
+    "phase1_s1_zca": {
+      "started_at_cst": "2026-12-26T13:58:43.541855+08:00",
+      "finished_at_cst": "2026-12-26T15:38:35.194637+08:00",
+      "elapsed_sec": 5991.7,
+      "rc": 0
+    }
+  },
+  "h1_gate": {
+    "evaluated_at_cst": "2026-12-26T13:58:42.588139+08:00",
+    "s0_60k_dpm50_3seed_mean": 15.6252,
+    "vq_60k_dpm50_3seed_mean": 16.1508,
+    "delta_dpm50_s0_minus_vq": -0.5256,
+    "s0_60k_dpm10_3seed_mean": 25.5868,
+    "vq_60k_dpm10_3seed_mean": 22.5298,
+    "delta_dpm10_s0_minus_vq": 3.057,
+    "s0_60k_dpm100_3seed_mean": 15.8812,
+    "worsen_50s_to_100s": 0.256,
+    "s0_ddim50_40k": 17.9275,
+    "s0_ddim50_60k": 16.9712,
+    "rebound_40k_to_60k": -0.9563,
+    "conditions": {
+      "delta_dpm50_le_0p35": true,
+      "rebound_40k_60k_le_0p15": true,
+      "worsen_50s_100s_le_0p15": false,
+      "delta_dpm10_le_1p0": false
+    },
+    "h1_early_stop_triggered": false,
+    "decision": "PROCEED_TO_S1_ZCA",
+    "ignore_h1_early_stop_flag": true
+  }
+}
