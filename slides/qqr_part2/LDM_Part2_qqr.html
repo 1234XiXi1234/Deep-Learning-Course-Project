@@ -692,34 +692,32 @@ table.s-table tr.hi-blue td, table.s-table tbody tr.hi-blue:hover td { backgroun
 table.s-table tr td.cell-good, table.s-table tbody tr:hover td.cell-good { background: var(--good-soft); color: var(--good); font-weight: 700; }
 table.s-table tr td.cell-bad,  table.s-table tbody tr:hover td.cell-bad  { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
 table.s-table tr td.cell-amb,  table.s-table tbody tr:hover td.cell-amb  { background: var(--amber-soft); color: var(--amber); font-weight: 700; }
-table.s-table.spacious-p3 { font-size: clamp(19.5px, 1.30vw, 21.2px); }
-table.s-table.spacious-p3 th { font-size: clamp(20px, 1.34vw, 21.8px); padding: 15px 10px; }
-table.s-table.spacious-p3 td { padding: 17px 10px; }
+table.s-table.spacious-p3 { font-size: clamp(20.2px, 1.35vw, 22.0px); }
+table.s-table.spacious-p3 th { font-size: clamp(20.6px, 1.38vw, 22.4px); padding: 18px 11px; }
+table.s-table.spacious-p3 td { padding: 22.5px 11px; }
 table.s-table.dense { font-size: clamp(18.2px, 1.18vw, 19.2px); }
 table.s-table.dense th { font-size: clamp(18.5px, 1.20vw, 19.6px); padding: 6.5px 7px; }
 table.s-table.dense td { padding: 6.5px 7px; }
-table.s-table.spacious-p4 th { padding: 13.5px 7px; }
-table.s-table.spacious-p4 td { padding: 15.5px 7px; }
+table.s-table.spacious-p4 { font-size: clamp(19.0px, 1.24vw, 20.4px); }
+table.s-table.spacious-p4 th { font-size: clamp(19.2px, 1.26vw, 20.6px); padding: 19px 8px; }
+table.s-table.spacious-p4 td { padding: 24px 8px; }
 table.s-table.p5-table th { padding: 10px 7px; }
 table.s-table.p5-table td { padding: 10.5px 7px; }
 
-/* Balanced per-card vertical rhythm (aligned top headers + zero hollow belly across 3 viewports) */
-.p2-card { padding: 15px 19px; gap: 11px; }
-.p2-list { gap: 13px; line-height: 1.48; }
-.p3-obs-card { padding: 15px 19px; gap: 12px; }
-.p3-obs-list { gap: 15px; line-height: 1.48; }
-.p4-info-card { padding: 14px 46px 14px 17px !important; }
+/* Balanced per-card vertical rhythm (v5 streamlined 8-slide layout, zero hollow belly) */
+.p2-card { padding: 18px 20px; gap: 14px; }
+.p2-card-top { flex: 1.38; }
+.p2-card-bot { flex: 0.96; }
+.p2-list { gap: 16px; line-height: 1.52; }
+.p3-obs-card { padding: 18px 20px; gap: 15px; }
+.p3-obs-list { gap: 20px; line-height: 1.54; }
+.p4-info-card { padding: 17px 46px 17px 19px !important; gap: 6px; }
 .p5-explain-card { padding: 15px 18px; gap: 13px; }
 .p5-list { gap: 14px; line-height: 1.48; }
-.p6-find-card { padding: 14px 18px; gap: 11px; }
-.p6-list { gap: 12px; line-height: 1.46; }
-.tbl-footnote-bar {
-  background: var(--p1-soft);
-  border: 1.3px solid var(--p1-bd);
-  border-radius: 12px;
-  padding: 10px 14px;
-  flex-shrink: 0;
-}
+.p6-find-card { padding: 18px 20px; gap: 14px; }
+.p6-list { gap: 16px; line-height: 1.52; }
+.p8-sem-card { padding: 20px 20px; gap: 14px; }
+.p8-sem-card .c-body { line-height: 1.50; }
 
 /* KPI Pill Cards (v4 Projection Scale) */
 .kpi-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; flex-shrink: 0; }
@@ -744,28 +742,28 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
 
 /* Compact Metric Badge Cards (P03 bottom) & 2x2 Geo Mini-Grid (P06) */
 .metric-badge-card {
-  padding: 13px 16px;
-  gap: 6px;
+  padding: 15px 16px;
+  gap: 7px;
   justify-content: center;
 }
 .metric-badge-head {
   font-family: var(--font-display);
-  font-size: clamp(21px, 1.44vw, 23.5px);
+  font-size: clamp(21.5px, 1.46vw, 24px);
   line-height: 1.18;
 }
 .geo-mini-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px 10px;
+  gap: 10px 11px;
 }
 .geo-mini-item {
   background: var(--surface);
-  border: 1.3px solid var(--amber-bd);
-  border-radius: 11px;
-  padding: 8px 11px;
-  font-size: clamp(17.5px, 1.14vw, 18.6px);
+  border: 1.4px solid var(--amber-bd);
+  border-radius: 12px;
+  padding: 13px 13px;
+  font-size: clamp(19px, 1.24vw, 20.4px);
   color: var(--text-2);
-  line-height: 1.32;
+  line-height: 1.40;
 }
 
 /* Full-width Takeaway Strip */
@@ -930,8 +928,8 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
 }
 .overview-modal.open { display: block; }
 .ov-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
-  max-width: 1260px; margin: 22px auto 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px;
+  max-width: 1360px; margin: 22px auto 0;
 }
 .ov-item {
   background: var(--surface); border: 1.8px solid var(--border); border-radius: 16px;
@@ -994,26 +992,29 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
   table.s-table.dense { font-size: clamp(15.4px, 1.07vw, 16.8px); }
   table.s-table.dense th { font-size: clamp(15.6px, 1.09vw, 17.0px); padding: 5px 6px; }
   table.s-table.dense td { padding: 5px 6px; }
-  table.s-table.spacious-p3 { font-size: clamp(17.0px, 1.18vw, 18.5px); }
-  table.s-table.spacious-p3 th { font-size: clamp(17.4px, 1.22vw, 19.0px); padding: 11.5px 8px; }
-  table.s-table.spacious-p3 td { padding: 13.5px 8px; }
-  table.s-table.spacious-p4 th { padding: 11px 6px; }
-  table.s-table.spacious-p4 td { padding: 12.5px 6px; }
+  table.s-table.spacious-p3 { font-size: clamp(17.6px, 1.22vw, 19.2px); }
+  table.s-table.spacious-p3 th { font-size: clamp(18.0px, 1.26vw, 19.6px); padding: 14px 9px; }
+  table.s-table.spacious-p3 td { padding: 17.5px 9px; }
+  table.s-table.spacious-p4 { font-size: clamp(16.2px, 1.12vw, 17.6px); }
+  table.s-table.spacious-p4 th { font-size: clamp(16.4px, 1.14vw, 17.8px); padding: 14.5px 7px; }
+  table.s-table.spacious-p4 td { padding: 18.5px 7px; }
   table.s-table.p5-table th { padding: 8.5px 6px; }
   table.s-table.p5-table td { padding: 9px 6px; }
-  .p2-card, .p3-obs-card, .p5-explain-card, .p6-find-card { padding: 12px 15px; gap: 10px; }
-  .p2-list, .p5-list, .p6-list { gap: 11px; line-height: 1.43; }
-  .p3-obs-list { gap: 13px; line-height: 1.44; }
-  .p4-info-card { padding: 11px 42px 11px 15px !important; }
-  .tbl-footnote-bar { padding: 7.5px 12px; }
+  .p2-card, .p3-obs-card, .p5-explain-card, .p6-find-card { padding: 14px 16px; gap: 11px; }
+  .p2-list, .p6-list { gap: 13px; line-height: 1.46; }
+  .p5-list { gap: 11px; line-height: 1.43; }
+  .p3-obs-list { gap: 16px; line-height: 1.48; }
+  .p4-info-card { padding: 13px 42px 13px 16px !important; }
+  .p8-sem-card { padding: 15px 16px; gap: 10px; }
+  .p8-sem-card .c-body { line-height: 1.44; }
   .kpi-pill-card { padding: 7px 12px; gap: 2px; border-radius: 14px; }
   .kpi-pill-card.has-stamp { padding-right: 38px !important; }
   .kpi-lbl { font-size: clamp(15.2px, 1.08vw, 16.2px); }
   .kpi-val { font-size: clamp(21.5px, 1.56vw, 24px); }
   .kpi-sub { font-size: clamp(15px, 1.04vw, 15.8px); }
-  .metric-badge-card { padding: 10px 13px; gap: 4px; }
-  .metric-badge-head { font-size: clamp(18px, 1.28vw, 20px); }
-  .geo-mini-item { padding: 6.5px 9px; font-size: clamp(15.2px, 1.06vw, 16.4px); }
+  .metric-badge-card { padding: 11px 13px; gap: 5px; }
+  .metric-badge-head { font-size: clamp(18.5px, 1.30vw, 20.5px); }
+  .geo-mini-item { padding: 10px 10px; font-size: clamp(16.2px, 1.12vw, 17.6px); line-height: 1.36; }
   .takeaway-strip { padding: 8px 42px 8px 14px !important; }
   .floral-hero-card { width: min(1100px, 90%); padding: 30px 44px 28px; gap: 12px; }
   .cover-course-title { font-size: clamp(21px, 1.55vw, 24px); }
@@ -1059,25 +1060,28 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
   table.s-table.dense { font-size: clamp(14.5px, 1.03vw, 15.6px); }
   table.s-table.dense th { font-size: clamp(14.6px, 1.04vw, 15.8px); padding: 4.5px 5px; }
   table.s-table.dense td { padding: 4.5px 5px; }
-  table.s-table.spacious-p3 { font-size: clamp(15.8px, 1.12vw, 17.0px); }
-  table.s-table.spacious-p3 th { font-size: clamp(16.0px, 1.14vw, 17.2px); padding: 10px 7px; }
-  table.s-table.spacious-p3 td { padding: 11.5px 7px; }
-  table.s-table.spacious-p4 th { padding: 9.5px 5px; }
-  table.s-table.spacious-p4 td { padding: 10.5px 5px; }
+  table.s-table.spacious-p3 { font-size: clamp(16.4px, 1.16vw, 17.6px); }
+  table.s-table.spacious-p3 th { font-size: clamp(16.6px, 1.18vw, 17.8px); padding: 12.5px 8px; }
+  table.s-table.spacious-p3 td { padding: 15px 8px; }
+  table.s-table.spacious-p4 { font-size: clamp(15.2px, 1.08vw, 16.4px); }
+  table.s-table.spacious-p4 th { font-size: clamp(15.4px, 1.10vw, 16.6px); padding: 12.5px 6px; }
+  table.s-table.spacious-p4 td { padding: 16px 6px; }
   table.s-table.p5-table th { padding: 7.5px 5px; }
   table.s-table.p5-table td { padding: 8px 5px; }
-  .p2-card, .p3-obs-card, .p5-explain-card, .p6-find-card { padding: 10px 13px; gap: 8px; }
-  .p2-list, .p5-list, .p6-list { gap: 9.5px; line-height: 1.40; }
-  .p3-obs-list { gap: 11px; line-height: 1.41; }
-  .p4-info-card { padding: 9px 38px 9px 13px !important; }
-  .tbl-footnote-bar { padding: 6.5px 10px; }
+  .p2-card, .p3-obs-card, .p5-explain-card, .p6-find-card { padding: 12px 14px; gap: 9px; }
+  .p2-list, .p6-list { gap: 11px; line-height: 1.42; }
+  .p5-list { gap: 9.5px; line-height: 1.40; }
+  .p3-obs-list { gap: 14px; line-height: 1.44; }
+  .p4-info-card { padding: 11px 38px 11px 14px !important; }
+  .p8-sem-card { padding: 13px 14px; gap: 8px; }
+  .p8-sem-card .c-body { line-height: 1.40; }
   .kpi-pill-card { padding: 6px 10px; gap: 2px; }
   .kpi-lbl { font-size: clamp(14.5px, 1.02vw, 15.2px); }
   .kpi-val { font-size: clamp(20px, 1.46vw, 21.5px); }
   .kpi-sub { font-size: clamp(14.2px, 1.0vw, 14.8px); }
-  .metric-badge-card { padding: 9px 11px; gap: 3px; }
-  .metric-badge-head { font-size: clamp(16.8px, 1.20vw, 18.2px); }
-  .geo-mini-item { padding: 5.5px 8px; font-size: clamp(14.2px, 1.0vw, 15.2px); }
+  .metric-badge-card { padding: 10px 11px; gap: 4px; }
+  .metric-badge-head { font-size: clamp(17.2px, 1.22vw, 18.6px); }
+  .geo-mini-item { padding: 8.5px 9px; font-size: clamp(15px, 1.06vw, 16.2px); line-height: 1.34; }
   .takeaway-strip { padding: 7px 38px 7px 12px !important; }
   .floral-hero-card { padding: 24px 36px 24px; gap: 10px; }
   .floral-cover-h1 { font-size: clamp(40px, 3.4vw, 50px); margin-bottom: 8px; }
@@ -1101,12 +1105,12 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         <button class="ch-pill active" data-goto="1" data-tone="amber">一、底座选型</button>
         <button class="ch-pill" data-goto="5" data-tone="sky">二、正则与几何</button>
         <button class="ch-pill" data-goto="7" data-tone="mint">三、解码鲁棒性</button>
-        <button class="ch-pill" data-goto="9" data-tone="lilac">四、通道与白化</button>
+        <button class="ch-pill" data-goto="8" data-tone="lilac">四、通道与白化</button>
       </nav>
     </div>
     <div class="tb-right">
       <button class="icon-btn" id="btn-prev" title="上一页">←</button>
-      <div class="page-ind" id="page-ind">1 / 9</div>
+      <div class="page-ind" id="page-ind">1 / 8</div>
       <button class="icon-btn" id="btn-next" title="下一页">→</button>
       <button class="icon-btn" id="btn-grid" title="全页总览">总览 G</button>
       <button class="icon-btn" id="btn-notes" title="演讲备注">备注 N</button>
@@ -1184,14 +1188,14 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         <img class="tv-petal" src="./assets/floral/flower_sky.png" alt="" style="top:78%;left:70%;--d:125ms;width:26px;height:26px;">
       </div>
 
-      <!-- SLIDES STAGE (9 SLIDES) -->
+      <!-- SLIDES STAGE (8 SLIDES) -->
       <main class="stage" id="stage">
 
         <!-- ================================================================ -->
         <!-- P01 · 封面 · Stage 1                                             -->
         <!-- ================================================================ -->
-        <section class="slide active" data-slide="1" data-chapter="1" data-bgscene="cover" data-zigzag="peach" data-title="Stage 1 · 感知压缩与潜空间机制"
-          data-notes="【建议时长 0.3 min】承接前序主线留下的核心问题：既然一阶段重建指标上 kl-f4 明显好于 vq-f4，为什么我们在二阶段主线选择了 vq-f4，且两类模型在低步扩散与解码微调上呈现截然不同的表现？接下来我打开第一阶段自编码器黑盒，先展示损失消融与 5 款官方模型选型，再用潜空间几何、解码鲁棒性与零参数 ZCA 因果实验给出完整解答。">
+        <section class="slide active" data-slide="1" data-chapter="1" data-bgscene="cover" data-zigzag="peach" data-title="Stage 1 · 感知压缩与正则选型"
+          data-notes="【建议时长 0.3 min】承接前序 LDM 全景框架留下的第一阶段自编码器黑盒：先打开 Stage 1 感知压缩框架，再通过损失消融与 5 款官方模型选型锁定 f=4，最后用潜空间几何、解码鲁棒性与零参数 ZCA 因果实验解答 KL 正则与 VQ 正则的二阶段表现反差。">
           <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
             <div class="floral-hero-card">
               <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
@@ -1208,9 +1212,9 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
                 </span>
               </h1>
 
-              <div class="floral-cover-h2">KL 正则 vs VQ 正则 · 潜空间矛盾与因果验证</div>
+              <div class="floral-cover-h2">感知压缩自编码器 · 架构与正则选型</div>
 
-              <div class="cover-paper-ref">第一阶段感知压缩自编码器选型与潜空间机理实证 · CelebA-HQ 128×128</div>
+              <div class="cover-paper-ref">KL 正则 vs VQ 正则 · 潜空间机理与因果验证 · CelebA-HQ 128×128</div>
 
               <div class="cover-members">
                 <span class="cover-members-lbl">主讲人</span>
@@ -1226,7 +1230,7 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         <!-- P02 · VAE 感知压缩框架                                           -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="2" data-chapter="1" data-bgscene="base" data-zigzag="peach" data-title="VAE 感知压缩框架"
-          data-notes="【建议时长 0.8 min】先看 Stage 1 感知压缩自编码器的统一框架：训练完成后冻结参数，专职去掉人眼不敏感的高频像素冗余。注意示意图沿用原论文 256x256 到 64x64x3 的标注，而本组 CelebA-HQ 统一为 128x128 到 32x32x3（f=4 对应 16 倍总压缩）。右侧总损失修正了示意图末尾笔误为 lambda_r * L_reg：单靠 L1/L2 会偏糊，需要 LPIPS 对齐深层语义、PatchGAN 约束局部纹理真实性；同一套主干只替换潜空间正则，即可得到连续高斯的 KL 与离散码本的 VQ 两条路线。">
+          data-notes="【建议时长 0.8 min】先看 Stage 1 感知压缩自编码器的统一框架：训练完成后冻结参数，专职去掉人眼不敏感的高频像素冗余。口头可顺带说明示意图沿用原论文 256x256 到 64x64x3 的标注，本组 CelebA-HQ 统一为 128x128 到 32x32x3（f=4 对应 16 倍总压缩）。右侧总损失修正了示意图末尾笔误为 lambda_r * L_reg：单靠 L1/L2 会偏糊，需要 LPIPS 对齐深层语义、PatchGAN 约束局部纹理真实性；同一套主干替换潜空间正则即可得到连续高斯的 KL 与离散码本的 VQ 两条路线。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">底座选型 · 1/3</span></div>
@@ -1237,44 +1241,35 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
 
           <div class="s-body">
             <div class="p2-grid">
-              <!-- Left: Architecture Diagram + Dimension Calibrator -->
-              <div class="col-stack">
-                <div class="card card-blue flex-grow" style="padding:10px 12px;">
-                  <div class="chart-frame flex-grow" onclick="openLightbox('./assets/qqr/qqr_01_ppt_vae.png', 'LDM Stage 1 感知压缩自编码器（VAE）框架示意图')">
-                    <img src="./assets/qqr/qqr_01_ppt_vae.png" alt="LDM Stage 1 感知压缩自编码器框架示意图">
-                  </div>
-                </div>
-                <div class="card card-tint-amber card-lift has-stamp" style="padding:10px 46px 10px 16px;flex-shrink:0;">
-                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-body-sm">
-                    <strong>尺寸口径：</strong>示意图为原论文 ${256^2\!\to\!64^2\times 3}$；本组实测 ${128^2\!\to\!32^2\times 3}$（$f=4$，$16\times$）。
-                  </div>
+              <!-- Left: Full-Height Architecture Diagram -->
+              <div class="card card-blue flex-grow" style="padding:10px 12px;">
+                <div class="chart-frame flex-grow" onclick="openLightbox('./assets/qqr/qqr_01_ppt_vae.png', 'LDM Stage 1 感知压缩自编码器（VAE）框架示意图')">
+                  <img src="./assets/qqr/qqr_01_ppt_vae.png" alt="LDM Stage 1 感知压缩自编码器框架示意图">
                 </div>
               </div>
 
               <!-- Right: Corrected Total Loss + 2 Semantic Cards -->
-              <div class="col-stack">
-                <div class="math-box">
+              <div class="col-stack" style="gap:12px;">
+                <div class="math-box" style="padding:13px 16px;">
                   $$L = L_{\text{rec}} + \lambda_p L_{\text{LPIPS}} + \lambda_{\text{adv}} L_{\text{GAN}} + \lambda_r L_{\text{reg}}$$
                 </div>
 
-                <div class="card card-purple card-lift flex-grow p2-card">
+                <div class="card card-purple card-lift p2-card p2-card-top">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
                   <div class="c-title c-title-stamp">感知与对抗损失</div>
                   <ul class="c-list purple p2-list">
                     <li><strong>像素损失局限：</strong>$\ell_1 / \ell_2$ 仅约束逐像素平均误差，容易产出平滑偏糊的五官与皮肤。</li>
                     <li><strong>LPIPS 感知项：</strong>在深层特征空间对齐原图与重建图，保住轮廓与发丝质感。</li>
-                    <li><strong>PatchGAN 判别器：</strong>判别局部真假，抑制高频发灰。</li>
+                    <li><strong>PatchGAN 判别器：</strong>逐块判别局部纹理真假，抑制高频细节发灰。</li>
                   </ul>
                 </div>
 
-                <div class="card card-blue card-lift flex-grow p2-card">
+                <div class="card card-blue card-lift p2-card p2-card-bot">
                   <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
                   <div class="c-title c-title-stamp">KL 正则 vs VQ 正则</div>
                   <ul class="c-list p2-list">
-                    <li><strong>KL 正则：</strong>约束潜变量逼近高斯，连续且可重参数化。</li>
-                    <li><strong>VQ 正则：</strong>经码本 $\mathcal{Z}$ 离散量化，以 STE 回传梯度。</li>
-                    <li><strong>对照设计：</strong>共享编解码主干，仅替换潜空间正则项。</li>
+                    <li><strong>KL 正则：</strong>约束潜变量逼近标准高斯分布，空间连续且支持重参数化采样。</li>
+                    <li><strong>VQ 正则：</strong>经离散码本 $\mathcal{Z}$ 最近邻量化，配合直通估计（STE）回传梯度。</li>
                   </ul>
                 </div>
               </div>
@@ -1286,7 +1281,7 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         <!-- P03 · L1/L2 vs LPIPS vs PatchGAN                                 -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="3" data-chapter="1" data-bgscene="base" data-zigzag="mint" data-title="L1/L2 vs LPIPS vs PatchGAN"
-          data-notes="【建议时长 0.9 min】我们固定官方 kl-f4 权重，仅替换重建损失做了 10k 步微调消融。可以看到非常直观的分歧：单用 MSE 或 L1 时，PSNR 涨到 31.27 和 32.67 dB、SSIM 涨到 0.9387，但 LPIPS 从 0.047 恶化到 0.164/0.115，重建 R-FID 直接升至 42.82 和 31.77，画面明显变糊。加入 LPIPS 后感知距离迅速恢复到 0.0433、R-FID 降至 6.916；再加 PatchGAN 后 R-FID 续降至 5.873，而充分训练的官方 baseline 仍保持 3.612。这里提醒一点：R-FID 是原图与重建图的分布距离，不是二阶段生成 FID。">
+          data-notes="【建议时长 0.8 min】我们固定官方 kl-f4 权重，仅替换重建损失做了 10k 步微调消融。可以看到非常直观的分歧：单用 MSE 或 L1 时，PSNR 涨到 31.27 和 32.67 dB、SSIM 涨到 0.9387，但 LPIPS 从 0.047 恶化到 0.164/0.115，重建 R-FID 直接升至 42.82 和 31.77，画面明显变糊。加入 LPIPS 后感知距离迅速恢复到 0.0433、R-FID 降至 6.916；再加 PatchGAN 后 R-FID 续降至 5.873，而充分训练的官方 baseline 仍保持 3.612。这里提醒一点：R-FID 是原图与重建图的分布距离，不是二阶段生成 FID。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-amber">底座选型 · 2/3</span></div>
@@ -1297,8 +1292,8 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
 
           <div class="s-body">
             <div class="p3-top">
-              <!-- Left: Native High-DPI Ablation Table -->
-              <div class="card card-blue" style="gap:15px;">
+              <!-- Left: Native High-DPI Ablation Table (Clean Full Height) -->
+              <div class="card card-blue" style="gap:16px;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
                 <div class="c-title c-title-stamp">重建损失函数消融实测（3k 验证集）</div>
                 <table class="s-table spacious-p3">
@@ -1349,27 +1344,21 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
                     </tr>
                   </tbody>
                 </table>
-                <div class="tbl-footnote-bar">
-                  <div class="c-body-sm">
-                    <strong>指标背离：</strong>纯 <code>L1</code> 获最高 PSNR/SSIM，但 <code>R-FID</code> 退化近 9 倍，分布保真须配感知与对抗项。
-                  </div>
-                </div>
               </div>
 
-              <!-- Right: Observations + Core Takeaway -->
-              <div class="col-stack">
+              <!-- Right: Observations (3 crisp bullets) + Core Takeaway -->
+              <div class="col-stack" style="gap:12px;">
                 <div class="card card-teal card-lift flex-grow p3-obs-card">
                   <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
                   <div class="c-title c-title-stamp">消融观察</div>
                   <ul class="c-list teal p3-obs-list">
                     <li><strong>像素损失陷阱：</strong><code>MSE / L1</code> 拉高 PSNR 与 SSIM，却令 LPIPS 与 R-FID 明显恶化。</li>
                     <li><strong>LPIPS 恢复感知：</strong>加入深层特征约束后 LPIPS 降至 <code>0.0433</code>，R-FID 降至 <code>6.916</code>。</li>
-                    <li><strong>PatchGAN 补细节：</strong>局部判别进一步压低 R-FID 至 <code>5.873</code>，减轻皮肤与边缘模糊。</li>
-                    <li><strong>充分训练基线：</strong>本次仅做 10k 步单目标微调，官方 baseline 仍保持最低 <code>3.612</code>。</li>
+                    <li><strong>PatchGAN 补细节：</strong>局部判别压低 R-FID 至 <code>5.873</code>，官方 baseline 仍最低（<code>3.612</code>）。</li>
                   </ul>
                 </div>
 
-                <div class="card card-tint-amber card-lift has-stamp" style="padding:11px 46px 11px 16px;flex-shrink:0;">
+                <div class="card card-tint-amber card-lift has-stamp" style="padding:15px 46px 15px 18px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-body">
                     <strong>核心结论：</strong>像素、感知与分布指标并非同一目标，不能仅凭 PSNR / SSIM 判断优劣。
@@ -1415,9 +1404,9 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
 
           <div class="s-body">
             <div class="p4-grid">
-              <!-- Left: Native 6-col Table + Conclusions -->
-              <div class="col-stack" style="gap:11px;">
-                <div class="card card-blue flex-grow" style="gap:14px;">
+              <!-- Left: Native 6-col Table Card + Core Conclusion Card -->
+              <div class="col-stack" style="gap:13px;">
+                <div class="card card-blue flex-grow" style="gap:16px;">
                   <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
                   <div class="c-title c-title-stamp">官方 Stage 1 冻结评估对比</div>
                   <table class="s-table dense spacious-p4">
@@ -1474,24 +1463,13 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
                       </tr>
                     </tbody>
                   </table>
-                  <div class="tbl-footnote-bar">
-                    <div class="c-body-sm">
-                      <strong>压缩比：</strong>输入 $3 \times 128^2$ 与潜张量元素数之比，<code>f=4</code> 兼顾保真与压缩。
-                    </div>
-                  </div>
                 </div>
 
                 <div class="card card-tint-amber card-lift has-stamp p4-info-card" style="flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-body-sm">
-                    <strong>核心结论：</strong>同 $f$ 下 KL 重建全面优于 VQ；$f=4 \to 8 \to 16$ 退化明显，<code>vq-f16</code> 过压缩，主底座锁定 $f=4$。
-                  </div>
-                </div>
-
-                <div class="card card-tint-teal card-lift has-stamp p4-info-card" style="flex-shrink:0;">
-                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-                  <div class="c-body-sm">
-                    <strong>指标口径：</strong>$f$ 为空间下采样倍率（$f=4$ 对应 $128 \to 32$）；表中 <code>R-FID</code> 为重建分布距离，非生成 FID。
+                  <div class="c-title c-title-stamp">选型核心结论</div>
+                  <div class="c-body">
+                    同 $f$ 下 KL 重建全面优于 VQ；从 $f=4 \to 8 \to 16$ 退化明显，<code>vq-f16</code> 过压缩失真，主底座锁定 $f=4$。
                   </div>
                 </div>
               </div>
@@ -1517,7 +1495,7 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         <!-- P05 · KL 正则 vs VQ 正则                                         -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="5" data-chapter="5" data-bgscene="klvq" data-zigzag="peach" data-title="KL 正则 vs VQ 正则"
-          data-notes="【建议时长 1.0 min】锁定 f=4 后，我们遇到一个经典反差：原论文 Table 8 中，KL 在一阶段重建明显优于 VQ（R-FID 0.27 vs 0.58）；但到 Table 11 二阶段生成时，VQ 反而略优于 KL（FID@2k 14.99 vs 15.21），训练吞吐也更快。原论文作者将其归因于潜空间方差对扩散 SNR 的影响：KL 潜空间方差偏大，未缩放时 SNR 偏高，模型早期分配过多语义细节；按标准差缩放后右侧 Fig. 15 风景生成效果显著改善（注意这是二阶段生成对比，不是一阶段重建）。若听众想看完整数字，右上两枚按钮可随时展开 Table 8 与 Table 11 原表。但是，仅靠一个全局标量缩放，就真的解决 KL 与 VQ 的差异了吗？后面四页给出本组的机理验证。">
+          data-notes="【建议时长 1.0 min】锁定 f=4 后，我们遇到一个经典反差：原论文 Table 8 中，KL 在一阶段重建明显优于 VQ（R-FID 0.27 vs 0.58）；但到 Table 11 二阶段生成时，VQ 反而略优于 KL（FID@2k 14.99 vs 15.21），训练吞吐也更快。原论文作者将其归因于潜空间方差对扩散 SNR 的影响：KL 潜空间方差偏大，未缩放时 SNR 偏高，模型早期分配过多语义细节；按标准差缩放后右侧 Fig. 15 风景生成效果显著改善（注意这是二阶段生成对比，不是一阶段重建）。若听众想看完整数字，右上两枚按钮可随时展开 Table 8 与 Table 11 原表。但是，仅靠一个全局标量缩放，就真的解决 KL 与 VQ 的差异了吗？后面三页给出本组的机理验证。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">正则与几何 · 1/2</span></div>
@@ -1611,7 +1589,7 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
                 <div class="card card-tint-purple card-lift has-stamp" style="padding:11px 46px 11px 16px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
                   <div class="c-body">
-                    <strong>核心追问：</strong>仅靠标量缩放是否足够？后四页从潜空间几何、解码鲁棒性与通道条件数逐层实证。
+                    <strong>核心追问：</strong>仅靠标量缩放是否足够？后三页从潜空间几何、解码鲁棒性与通道条件数逐层实证。
                   </div>
                 </div>
               </div>
@@ -1641,39 +1619,26 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
                 </div>
               </div>
 
-              <!-- Right: Dual KPI + Findings + 2x2 Metric Legend -->
-              <div class="col-stack">
-                <div class="kpi-row-2">
-                  <div class="kpi-pill-card card-tint-blue">
-                    <div class="kpi-lbl">有效秩 (KL vs VQ)</div>
-                    <div class="kpi-val" style="color:var(--p1);">102 vs 685</div>
-                    <div class="kpi-sub">KL 占据方向更紧凑</div>
-                  </div>
-                  <div class="kpi-pill-card card-tint-teal">
-                    <div class="kpi-lbl">Lag-1 空间自相关</div>
-                    <div class="kpi-val" style="color:var(--p2);">0.761 vs 0.349</div>
-                    <div class="kpi-sub">KL 邻域相关性更高</div>
-                  </div>
-                </div>
-
+              <!-- Right: Findings + 2x2 Metric Legend (Full Balanced Column) -->
+              <div class="col-stack" style="gap:12px;">
                 <div class="card card-blue card-lift flex-grow p6-find-card">
                   <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                  <div class="c-title c-title-stamp">实验发现</div>
+                  <div class="c-title c-title-stamp">3k 验证集实测发现</div>
                   <ul class="c-list p6-list">
+                    <li><strong>秩与自相关反差：</strong>KL 有效秩 <code>102</code>、Lag-1 自相关 <code>0.761</code>，远比 VQ（<code>685</code> / <code>0.349</code>）更低秩紧凑。</li>
                     <li><strong>与平滑猜测相反：</strong>VQ 的 $h$ 与 $q(h)$ 几乎重合，更近高斯、通道均衡，但<strong>并不更平滑</strong>。</li>
-                    <li><strong>KL 隐含几何隐患：</strong>KL 更低秩平滑，却伴随通道失衡 <code>[1.26, 1.02, 0.48]</code> 与重尾峰度 <code>1.006</code>。</li>
-                    <li><strong>跨通道尺差悬殊：</strong>KL 第 3 通道标准差仅 <code>0.48</code>，不足第 1 通道四成（约 38%），埋下条件数隐患。</li>
+                    <li><strong>跨通道尺差隐患：</strong>KL 峰度 <code>1.006</code> 重尾，三通道 std <code>[1.26, 1.02, 0.48]</code>，末通道不足首通道四成。</li>
                   </ul>
                 </div>
 
-                <div class="card card-amber card-lift" style="flex-shrink:0;">
+                <div class="card card-amber card-lift" style="flex-shrink:0;padding:15px 18px;gap:12px;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title c-title-stamp">几何指标速读</div>
                   <div class="geo-mini-grid">
-                    <div class="geo-mini-item"><strong style="display:block;">有效秩</strong>实占特征方向数</div>
-                    <div class="geo-mini-item"><strong style="display:block;">Lag-1 自相关</strong>相邻空间平滑度</div>
-                    <div class="geo-mini-item"><strong style="display:block;">超额峰度</strong>尾部偏离高斯程度</div>
-                    <div class="geo-mini-item"><strong style="display:block;">分通道 std</strong>三通道尺度均衡度</div>
+                    <div class="geo-mini-item"><strong style="display:block;margin-bottom:2px;">有效秩</strong>潜空间实占特征方向数</div>
+                    <div class="geo-mini-item"><strong style="display:block;margin-bottom:2px;">Lag-1 自相关</strong>相邻空间位置平滑程度</div>
+                    <div class="geo-mini-item"><strong style="display:block;margin-bottom:2px;">超额峰度</strong>尾部偏离高斯的厚重度</div>
+                    <div class="geo-mini-item"><strong style="display:block;margin-bottom:2px;">分通道 std</strong>三个潜通道尺度均衡度</div>
                   </div>
                 </div>
               </div>
@@ -1693,17 +1658,17 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         <!-- P07 · VQ 解码器鲁棒性                                            -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="7" data-chapter="7" data-bgscene="robust" data-zigzag="mint" data-title="VQ 解码器鲁棒性"
-          data-notes="【建议时长 0.8 min】既然 VQ 潜空间并不更平滑，为什么扩散生成仍偏向稳定？我们接着做解码器抗噪压测：取 256 张验证潜变量，直接加入标准差 sigma 从 0 到 1 的高斯噪声后解码。仅在无噪原点 KL 略高于 VQ；一旦噪声达到 0.1 以上，VQ 立刻反超。在 sigma=0.25 时 VQ 领先 3.46 dB（26.36 vs 22.90）；在 sigma=0.50 时领先扩大到 4.23 dB（21.49 vs 17.26），SSIM 也保持在 0.66 对 0.38。更关键的是橙线 quantized 与紫虚线 no-quant 几乎完全重合，说明抗噪红利主要来自解码器本身，而非仅仅依靠码本查表纠偏。">
+          data-notes="【建议时长 0.8 min】既然 VQ 潜空间并不更平滑，为什么扩散生成仍偏向稳定？我们接着做解码器抗噪压测：取 256 张验证潜变量，直接加入标准差 sigma 从 0 到 1 的高斯噪声后解码。仅在无噪原点 KL 略高于 VQ；一旦噪声达到 0.1 以上，VQ 立刻反超。在 sigma=0.25 时 VQ 领先 3.46 dB（26.36 vs 22.90）；在 sigma=0.50 时领先扩大到 4.23 dB（21.49 vs 17.26），SSIM 也保持在 0.66 对 0.38。更关键的是橙线 quantized 与紫虚线 no-quant 几乎完全重合，说明抗噪红利主要来自解码器本身。下一页进一步从潜空间通道几何与条件数给出直接的因果验证。">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">解码鲁棒性 · 1/2</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">解码鲁棒性</span></div>
               <h2 class="s-title">VQ 解码器鲁棒性</h2>
               <span class="s-title-sub">256 张验证潜变量加噪测试</span>
             </div>
           </div>
 
           <div class="s-body">
-            <!-- Top: Wide Chart + 2 Stacked Rich KPI Cards -->
+            <!-- Top: Wide Chart + 3 Stacked Rich KPI Cards -->
             <div class="p7-top">
               <div class="card card-teal" style="padding:9px 11px;">
                 <div class="chart-frame flex-grow" onclick="openLightbox('../../ldm-project/outputs/stage2_mechanism_20261225/results/fig_decoder_robustness.png', '256 张验证潜变量加噪后 VQ 与 KL 解码器 PSNR 与 SSIM 鲁棒性对比')">
@@ -1765,86 +1730,10 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
         </section>
 
         <!-- ================================================================ -->
-        <!-- P08 · KL 解码器对 OOD 残差敏感                                    -->
+        <!-- P08 · KL 通道几何与条件数问题                                     -->
         <!-- ================================================================ -->
-        <section class="slide" data-slide="8" data-chapter="7" data-bgscene="robust" data-zigzag="lilac" data-title="KL 解码器对 OOD 残差敏感"
-          data-notes="【建议时长 1.0 min】为排除合成高斯噪声与真实扩散残差的偏差，我们进一步在真实扩散回环（SDEdit roundtrip）和 A800 因果微调上检验。左上图可见，面对同样幅度的真实扩散残差，KL 的 Delta FID 始终更大，解码器误差放大倍率 G 约为 13.5 对 6.7，达到 VQ 的两倍。左下和右下对照更揭示了去 GAN 税：使用同样 6 轮无 GAN 目标（L1 + 0.5 VGG16）微调解码器，VQ（C1a）重建微降 -0.11、生成 FID 做到 14.17；而 KL（C2a/C2b）却因脱离原训练的 PatchGAN 约束，R-FID 立刻付出 +1.83 和 +2.12 的平滑税。不过在同无 GAN 目标内，加噪增强的 C2b 确实在 10 步和 20 步优于干净微调的 C2a，验证了解码器抗噪方向本身有效。">
-          <div class="s-head">
-            <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">解码鲁棒性 · 2/2</span></div>
-              <h2 class="s-title">KL 解码器对 OOD 残差敏感</h2>
-              <span class="s-title-sub">真实扩散残差与无 GAN 微调</span>
-            </div>
-          </div>
-
-          <div class="s-body">
-            <div class="p8-top">
-              <!-- Left: 47%/53% Vertically Stacked Research Charts -->
-              <div class="dual-fig-stack">
-                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_5_sdedit.png', '真实扩散残差回环损伤与解码器放大倍率 G（KL vs VQ）')">
-                  <img src="../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_5_sdedit.png" alt="真实扩散残差损伤与解码器放大倍率对比">
-                </div>
-                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_decoder_asymmetry.png', '无 GAN 微调在 VQ 与 KL 上的 R-FID 平滑税与配对生成 FID 变化')">
-                  <img src="../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_decoder_asymmetry.png" alt="无 GAN 微调在 VQ 与 KL 上的非对称效应对比">
-                </div>
-              </div>
-
-              <!-- Right: Dual KPI + 3 Concise Semantic Cards -->
-              <div class="col-stack" style="gap:8px;">
-                <div class="kpi-row-2">
-                  <div class="kpi-pill-card card-tint-rose">
-                    <div class="kpi-lbl">残差放大倍率 $G$</div>
-                    <div class="kpi-val" style="color:var(--bad);">13.5 vs 6.7</div>
-                    <div class="kpi-sub">KL 约为 VQ 的 $2\times$</div>
-                  </div>
-                  <div class="kpi-pill-card card-tint-good">
-                    <div class="kpi-lbl">C1a 最优生成 FID</div>
-                    <div class="kpi-val" style="color:var(--good);">14.17</div>
-                    <div class="kpi-sub">VQ 干净微调胜出</div>
-                  </div>
-                </div>
-
-                <div class="card card-rose card-lift flex-grow" style="padding:10px 14px;gap:4px;justify-content:center;">
-                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-title c-title-stamp">真实扩散残差放大</div>
-                  <div class="c-body-sm">
-                    真实扩散回环中，KL 的 $\Delta\text{FID}$ 全程高于 VQ，解码器放大倍率 $G$ 达 <code>13.5 vs 6.7</code>。
-                  </div>
-                </div>
-
-                <div class="card card-amber card-lift flex-grow" style="padding:10px 14px;gap:4px;justify-content:center;">
-                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-                  <div class="c-title c-title-stamp">无 GAN 微调平滑税</div>
-                  <div class="c-body-sm">
-                    同用 6 轮无 GAN 微调：VQ（C1a）降 <code>-0.11</code>，KL（C2a/C2b）却付 <code>+1.83 / +2.12</code> R-FID 平滑税。
-                  </div>
-                </div>
-
-                <div class="card card-blue card-lift flex-grow" style="padding:10px 14px;gap:4px;justify-content:center;">
-                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                  <div class="c-title c-title-stamp">同目标内 C2b 低步有效</div>
-                  <div class="c-body-sm">
-                    同无 GAN 目标下，C2b 的 RAE 噪声增强在 10/20 步优于 C2a，但全局最佳仍是 C1a。
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Full-width Coral Takeaway Strip -->
-            <div class="card card-tint-rose card-lift has-stamp takeaway-strip">
-              <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-              <div class="c-body">
-                <strong>实验结论：</strong>KL 解码器对 OOD 扩散残差更敏感，且强依赖原训练中的 PatchGAN 锐化项；对其做抗噪微调须保留对抗约束。
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================================================================ -->
-        <!-- P09 · KL 通道几何与条件数问题                                     -->
-        <!-- ================================================================ -->
-        <section class="slide" data-slide="9" data-chapter="9" data-bgscene="zca" data-zigzag="peach" data-title="KL 通道几何与条件数问题"
-          data-notes="【建议时长 1.2 min】最后收束到我们发现的第二条主因：KL 的病态通道几何。三个潜通道不仅标准差失衡 [1.26, 1.02, 0.48]，前两通道相关系数 R01 更高达 -0.868，协方差条件数 kappa=20.51，只乘一个全局标量根本无法去相关。左上图证实了一个反直觉现象：KL 在无权噪声预测 MSE 上比 VQ 低得多，但在白化后的 48 维 Patch-LFD 分布距离上反而差一倍（0.1696 对 0.0828），说明低训练 Loss 并不等于低生成 FID。为了给这条假说做严格因果验证，我们在 S1 中引入零可学参数的 3x3 可逆 ZCA 白化，直接把条件数从 20.51 压到 1.00。左下和右下对比非常直观：S1 的 Min-SNR-5 训练 Loss 反而升高了 49.5%，但 DPM-10s 的生成 FID 从 25.59 显著降到 21.52，5 种采样器全部反超官方 vq-f4。综上，本组给出清晰收束：当前实用工程最优解仍是 vq-f4 叠加无 GAN 解码微调（14.11 / 14.17）；而对 kl-f4 联用 ZCA 白化与保 GAN 抗噪微调，则能同时化解通道病态与解码敏感，进一步释放生成上限。谢谢老师和同学，欢迎提问！">
+        <section class="slide" data-slide="8" data-chapter="8" data-bgscene="zca" data-zigzag="peach" data-title="KL 通道几何与条件数问题"
+          data-notes="【建议时长 1.2 min】最后收束到我们发现的核心主因：KL 的病态通道几何。三个潜通道不仅标准差失衡 [1.26, 1.02, 0.48]，前两通道相关系数 R01 更高达 -0.868，协方差条件数 kappa=20.51，只乘一个全局标量根本无法去相关。左上图证实了一个反直觉现象：KL 在无权噪声预测 MSE 上比 VQ 低得多，但在白化后的 48 维 Patch-LFD 分布距离上反而差一倍（0.1696 对 0.0828），说明低训练 Loss 并不等于低生成 FID。为了给这条假说做严格因果验证，我们在 S1 中引入零可学参数的 3x3 可逆 ZCA 白化，直接把条件数从 20.51 压到 1.00。左下和右下对比非常直观：S1 的 Min-SNR-5 训练 Loss 反而升高了 49.5%，但 DPM-10s 的生成 FID 从 25.59 显著降到 21.52，5 种采样器全部反超官方 vq-f4。口头收束时可总结：工程上 vq-f4 叠加无 GAN 解码微调仍是实用最优（14.11 / 14.17），而对 kl-f4 联用 ZCA 白化可进一步释放生成上限。谢谢老师和同学，欢迎提问！">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">通道与白化 · 因果验证</span></div>
@@ -1855,7 +1744,7 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
 
           <div class="s-body">
             <div class="p9-top">
-              <!-- Left: 47%/53% Vertically Stacked Research Charts -->
+              <!-- Left: Full-Height 47%/53% Vertically Stacked Research Charts -->
               <div class="dual-fig-stack">
                 <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_4_latent_fit.png', '白化后 48 维 Patch-LFD 潜空间拟合与无权扩散 MSE 对比')">
                   <img src="../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_4_latent_fit.png" alt="白化后 Patch-LFD 与无权扩散 Loss 对比">
@@ -1865,54 +1754,32 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
                 </div>
               </div>
 
-              <!-- Right: Dual KPI + 3 Semantic Cards (incl. compact ZCA eq) -->
-              <div class="col-stack" style="gap:8px;">
-                <div class="kpi-row-2">
-                  <div class="kpi-pill-card card-tint-purple">
-                    <div class="kpi-lbl">条件数 $\kappa$</div>
-                    <div class="kpi-val" style="color:var(--p3);">20.51 → 1.00</div>
-                    <div class="kpi-sub">零参数 3×3 ZCA 白化</div>
-                  </div>
-                  <div class="kpi-pill-card card-tint-good">
-                    <div class="kpi-lbl">DPM-10s FID</div>
-                    <div class="kpi-val" style="color:var(--good);">25.59 → 21.52</div>
-                    <div class="kpi-sub">5/5 采样器全胜 VQ</div>
-                  </div>
-                </div>
-
-                <div class="card card-rose card-lift flex-grow" style="padding:9px 14px;gap:4px;justify-content:center;">
+              <!-- Right: 3 Full-Height Semantic Cards (Clean, Bold, Zero Hollow Belly) -->
+              <div class="col-stack" style="gap:12px;">
+                <div class="card card-rose card-lift flex-grow p8-sem-card">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title c-title-stamp">病态通道几何</div>
-                  <div class="c-body-sm">
-                    KL 三通道 std <code>[1.26, 1.02, 0.48]</code>，相关 $R_{01}=-0.868$ 且 $\kappa=20.51$，全局标量缩放无法去相关。
+                  <div class="c-body">
+                    KL 三通道标准差失衡 <code>[1.26, 1.02, 0.48]</code>，前两通道强负相关 $R_{01}=-0.868$，协方差条件数高达 $\kappa=20.51$，单一全局标量缩放无法去相关。
                   </div>
                 </div>
 
-                <div class="card card-blue card-lift flex-grow" style="padding:9px 14px;gap:4px;justify-content:center;">
+                <div class="card card-blue card-lift flex-grow p8-sem-card">
                   <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
                   <div class="c-title c-title-stamp">低 Loss 不等于低 FID</div>
-                  <div class="c-body-sm">
-                    白化后 Patch-LFD 达 <code>0.1696 vs 0.0828</code>；无权噪声 MSE 更低，但弱方差方向易放大失真。
+                  <div class="c-body">
+                    KL 无权噪声预测 MSE 明显更低，但白化后 48 维 Patch-LFD 达 <code>0.1696 vs 0.0828</code>；弱方差方向易在低步采样中被放大失真。
                   </div>
                 </div>
 
-                <div class="card card-good card-lift flex-grow" style="padding:9px 14px;gap:5px;justify-content:center;">
+                <div class="card card-good card-lift flex-grow p8-sem-card">
                   <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
                   <div class="c-title c-title-stamp">S1 可逆 ZCA 因果验证</div>
-                  <div class="math-box math-compact">$\tilde{z} = W(z - \mu),\quad \kappa: 20.51 \to 1.00$</div>
-                  <div class="c-body-sm">
-                    Loss 反升 <code>+49.5%</code>，而 <code>DPM-10s</code> 从 <code>25.59</code> 降至 <code>21.52</code>，全采样器反超 VQ。
+                  <div class="math-box math-compact" style="padding:8px 14px;">$\tilde{z} = W(z - \mu),\quad \kappa: 20.51 \to 1.00$</div>
+                  <div class="c-body">
+                    零参数 3×3 ZCA 使训练 Loss 反升 <code>+49.5%</code>，而 <code>DPM-10s</code> 从 <code>25.59</code> 降至 <code>21.52</code>，5 组采样器全部反超官方 <code>vq-f4</code>。
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <!-- Final Full-Width Mint Closing Summary Strip -->
-            <div class="card card-tint-good card-lift has-stamp takeaway-strip">
-              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-              <div class="c-body" style="display:flex;align-items:center;gap:10px;">
-                <span class="k-badge kb-good" style="flex-shrink:0;">全组总结</span>
-                <span>实用最优解仍是 <code>vq-f4</code> 与无 GAN 微调（<code>14.11 / 14.17</code>）；<code>kl-f4</code> 叠加 ZCA 白化与保 GAN 抗噪微调可进一步释放上限。</span>
               </div>
             </div>
           </div>
@@ -1942,10 +1809,10 @@ table.s-table.p5-table td { padding: 10.5px 7px; }
   <div class="notes-body" id="notes-body"></div>
 </aside>
 
-<!-- OVERVIEW MODAL (G, 3x3 GRID) -->
+<!-- OVERVIEW MODAL (G, 4x2 GRID) -->
 <div class="overview-modal" id="overview-modal" role="dialog" aria-label="全页总览">
-  <div style="max-width:1260px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
-    <div style="font-family:var(--font-display);font-size:24px;color:#faefe0;">全页总览（9 页 · 按 Esc 关闭）</div>
+  <div style="max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+    <div style="font-family:var(--font-display);font-size:24px;color:#faefe0;">全页总览（8 页 · 按 Esc 关闭）</div>
     <button class="icon-btn" id="btn-grid-close">关闭 Esc</button>
   </div>
   <div class="ov-grid" id="ov-grid"></div>

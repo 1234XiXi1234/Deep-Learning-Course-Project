@@ -932,7 +932,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 }
 .role-row.card {
   display: grid;
-  grid-template-columns: 208px 1fr 286px;
+  grid-template-columns: 208px 1fr 296px;
   align-items: center;
   gap: 18px;
   padding: 15px 20px;
@@ -1003,27 +1003,27 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   white-space: nowrap;
 }
 
-/* P03 Roadmap with 16:9 Top Figure Slots */
+/* P03 Roadmap with 4-Stage Relay & 16:9 Top Figure Slots */
 .p3-grid {
   display: grid;
-  grid-template-columns: 1fr 30px 1fr 30px 1fr;
+  grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex: 1; min-height: 0;
 }
 .p3-col {
-  display: flex; flex-direction: column; min-height: 0;
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
 }
 .p3-fig-slot {
   aspect-ratio: 16 / 9;
   width: 100%;
-  max-height: 274px;
-  border-radius: 18px;
+  max-height: 214px;
+  border-radius: 16px;
   overflow: hidden;
   flex-shrink: 0;
   background: #ffffff;
   border: 2px solid var(--amber-bd);
-  padding: 8px;
+  padding: 7px 9px;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 5px 16px rgba(135, 96, 62, 0.08);
   transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
@@ -1034,8 +1034,8 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 .p3-fig-slot.is-pending {
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
-  padding: 12px 14px;
+  gap: 5px;
+  padding: 9px 10px;
   border-style: dashed;
   box-shadow: none;
 }
@@ -1045,7 +1045,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 .p3-pending-tag {
   font-family: var(--font-display);
   font-size: clamp(19.2px, 1.28vw, 20.5px);
-  padding: 3px 11px; border-radius: 999px;
+  padding: 2.5px 10px; border-radius: 999px;
   background: var(--surface); border: 1.4px solid var(--border-strong);
   white-space: nowrap;
 }
@@ -1053,23 +1053,28 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 .pending-sky  .p3-pending-tag { color: var(--p1); border-color: var(--p1-bd); }
 
 .p3-col .sg-toc-card {
-  margin-top: 26px;
-  padding: 32px 18px 18px;
+  min-height: 296px;
+  margin-top: 24px;
+  padding: 28px 14px 16px;
   gap: 12px;
+}
+.p3-col .sg-toc-box {
+  padding: 9px 10px;
+  font-size: clamp(21.5px, 1.48vw, 24.2px);
 }
 .p3-arrow {
   align-self: stretch;
   display: flex; align-items: center; justify-content: center;
-  padding-top: 270px;
+  padding-top: 216px;
 }
 .p3-tags {
   margin-top: auto;
-  display: flex; flex-wrap: wrap; gap: 7px; justify-content: center;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
 }
 .p3-tag {
   font-family: var(--font-display);
   font-size: clamp(19.2px, 1.28vw, 20.5px);
-  padding: 4px 11px; border-radius: 999px;
+  padding: 3px 9px; border-radius: 999px;
   background: var(--surface); border: 1.4px solid var(--border-strong);
   color: var(--text-1); white-space: nowrap;
 }
@@ -2166,7 +2171,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .cover-members-lbl { font-size: clamp(17px, 1.20vw, 19px); }
 
   .role-stack { gap: 10px; }
-  .role-row.card { grid-template-columns: 180px 1fr 242px; padding: 11px 16px; gap: 14px; }
+  .role-row.card { grid-template-columns: 180px 1fr 250px; padding: 11px 16px; gap: 14px; }
   .role-left { padding: 9px 12px; gap: 5px; }
   .role-num { font-size: 29px; }
   .role-name { font-size: clamp(22px, 1.56vw, 25px); }
@@ -2174,10 +2179,12 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .role-mid .c-list { font-size: clamp(16.8px, 1.20vw, 18.5px); gap: 4px; }
   .role-chip, .role-handoff { font-size: 17.2px; padding: 3px 9px; }
 
-  .p3-fig-slot { max-height: 218px; }
-  .p3-col .sg-toc-card { margin-top: 22px; padding: 24px 14px 14px; gap: 8px; }
-  .p3-arrow { padding-top: 214px; }
-  .p3-tag, .p3-pending-tag { font-size: 17.0px; padding: 3px 9px; }
+  .p3-grid { grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr; gap: 5px; }
+  .p3-fig-slot { max-height: 186px; }
+  .p3-col .sg-toc-card { min-height: 256px; margin-top: 20px; padding: 22px 12px 13px; gap: 9px; }
+  .p3-col .sg-toc-box { padding: 7px 8px; font-size: 20.2px; }
+  .p3-arrow { padding-top: 188px; }
+  .p3-tag, .p3-pending-tag { font-size: 17.0px; padding: 2.5px 8px; }
 
   .p4-row-band { padding: 9px 15px; gap: 6px; }
   .p4-band-head { font-size: clamp(20px, 1.44vw, 22.5px); }
@@ -2295,16 +2302,19 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .floral-cover-h2 { font-size: clamp(21px, 1.75vw, 26px); }
 
   .role-stack { gap: 8px; }
-  .role-row.card { grid-template-columns: 166px 1fr 222px; padding: 9px 14px; gap: 12px; }
+  .role-row.card { grid-template-columns: 166px 1fr 230px; padding: 9px 14px; gap: 12px; }
   .role-num { font-size: 25px; }
   .role-name { font-size: clamp(20px, 1.44vw, 22px); }
   .role-title { font-size: clamp(18.5px, 1.34vw, 20.5px); }
   .role-mid .c-list { font-size: 15.8px; gap: 3px; }
   .role-chip, .role-handoff { font-size: 15.8px; padding: 2.5px 8px; }
 
-  .p3-fig-slot { max-height: 196px; }
-  .p3-arrow { padding-top: 192px; }
-  .p3-tag, .p3-pending-tag { font-size: 15.8px; padding: 2.5px 8px; }
+  .p3-grid { grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr; gap: 4px; }
+  .p3-fig-slot { max-height: 172px; }
+  .p3-col .sg-toc-card { min-height: 238px; margin-top: 18px; padding: 20px 10px 12px; gap: 8px; }
+  .p3-col .sg-toc-box { font-size: 18.5px; padding: 6px 7px; }
+  .p3-arrow { padding-top: 174px; }
+  .p3-tag, .p3-pending-tag { font-size: 15.8px; padding: 2px 7px; }
   .sg-toc-box { font-size: 18.5px; padding: 6px 9px; }
 
   .p4-row-band { padding: 8px 13px; gap: 5px; }
@@ -2521,7 +2531,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         <!-- P02 · 成员分工与实验职责（竖排三行横流长条卡）                      -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="2" data-chapter="1" data-bgscene="intro" data-zigzag="peach" data-title="成员分工与全组协作"
-          data-notes="【建议时长 0.6 min】先简要交代三位同学在实验代码与课堂汇报上的明确分工：我（李萌）负责像素基线 Pixel-DDPM 复现与 LDM 文生图训练，课堂上承担扩散原理与 LDM 全景汇报；付钰茜负责 vq-f4 / vq-f8 主线训练、Min-SNR-5、DPM-Solver++ 与解码微调，课堂上汇报基准复现、三项改进与文生图实证并抛出 KL/VQ 悬念；邱千柔负责 CelebA-HQ 数据划分、5 款官方 VAE 实测选型与潜空间机理诊断，压轴拆解一阶段自编码器并验证 KL/VQ 反常矛盾的双猜想。全组统一跑在 CelebA-HQ 30,000 张 128x128 人脸与约 65M 参数底座上。">
+          data-notes="【建议时长 0.6 min】先简要交代三位同学在实验代码与课堂汇报上的明确分工：实验代码上，我（李萌）负责像素基线 Pixel-DDPM 复现与 LDM 文生图训练；付钰茜负责 vq-f4 / vq-f8 主线训练、Min-SNR-5、DPM-Solver++ 与解码微调；邱千柔负责 CelebA-HQ 数据划分、5 款官方 VAE 实测选型与潜空间机理诊断。课堂汇报按四段串联展开：先由李萌讲扩散原理与 LDM 全景，再由邱千柔引入 Stage 1 感知压缩 VAE 框架，接着由付钰茜展示 Stage 2 基准复现、三项改进与文生图实证，最后由邱千柔压轴拆解损失消融、5 款官方 VAE 选型与 KL/VQ 反常矛盾的双猜想验证。全组统一跑在 CelebA-HQ 30,000 张 128x128 人脸与约 65M 参数底座上。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">开场与分工 · 1/2</span></div>
@@ -2549,7 +2559,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                 <div class="role-right">
                   <span class="role-chip">Pixel-DDPM 公平基线</span>
                   <span class="role-chip">LDM 文生图训练</span>
-                  <span class="role-handoff">→ 衔接主线实测</span>
+                  <span class="role-handoff">→ 衔接 Stage 1 框架</span>
                 </div>
               </div>
 
@@ -2571,7 +2581,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                 <div class="role-right">
                   <span class="role-chip">主线复现 30.7→14.1</span>
                   <span class="role-chip">文生图跨模态实证</span>
-                  <span class="role-handoff">→ 抛出 KL/VQ 悬念</span>
+                  <span class="role-handoff">→ 衔接选型与探究</span>
                 </div>
               </div>
 
@@ -2584,16 +2594,16 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                   <div class="role-name">邱千柔</div>
                 </div>
                 <div class="role-mid">
-                  <div class="role-title">VAE 选型与 KL / VQ 矛盾探究</div>
+                  <div class="role-title">VAE 框架、选型与 KL / VQ 探究</div>
                   <ul class="c-list teal">
                     <li><strong>实验代码：</strong>CelebA-HQ 数据划分、5 款官方 VAE 实测选型与潜空间机理诊断。</li>
-                    <li><strong>课堂汇报：</strong>拆解一阶段自编码器、同口径 KL / VQ 反常矛盾、双猜想与因果验证。</li>
+                    <li><strong>课堂汇报：</strong>先引入一阶段 VAE 框架，压轴拆解损失消融、5 款选型与 KL/VQ 矛盾。</li>
                   </ul>
                 </div>
                 <div class="role-right">
                   <span class="role-chip">5 款官方 VAE 选型</span>
                   <span class="role-chip">双猜想与因果验证</span>
-                  <span class="role-handoff">→ 独立思考收束</span>
+                  <span class="role-handoff">Stage 1 引入 + 压轴探究</span>
                 </div>
               </div>
             </div>
@@ -2608,10 +2618,10 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         </section>
 
         <!-- ================================================================ -->
-        <!-- P03 · 全组汇报脉络与主线衔接（上 16:9 代表图槽 + 下粉彩徽章卡）     -->
+        <!-- P03 · 全组汇报脉络与主线衔接（4 段接力：李萌→邱千柔→付钰茜→邱千柔） -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="3" data-chapter="1" data-bgscene="intro" data-zigzag="peach" data-title="全组汇报脉络与主线衔接"
-          data-notes="【建议时长 0.5 min】全组汇报按三部分顺次展开：先由李萌讲清多步扩散原理、DDPM 与 DDIM 动态推导以及 LDM 两阶段潜空间全景；接着由付钰茜基于 A800 同口径底座展示压缩基准复现、三项原位改进与文生图跨模态实证；最后由邱千柔压轴打开第一阶段 VAE 与 5 款模型选型，验证 KL 与 VQ 矛盾成因与双猜想实验。下面进入第一章扩散原理。">
+          data-notes="【建议时长 0.5 min】全组汇报按四段串联顺次展开：第一段由李萌讲清多步扩散原理、DDPM 与 DDIM 动态推导以及 LDM 两阶段全景；第二段由邱千柔引入 Stage 1 感知压缩自编码器框架；第三段由付钰茜基于 A800 同口径底座展示 Stage 2 压缩基准复现、三项原位改进与文生图跨模态实证；第四段再由邱千柔压轴展开损失消融、5 款官方 VAE 选型与 KL/VQ 反常矛盾双猜想验证。下面进入第一章扩散原理。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">开场与分工 · 2/2</span></div>
@@ -2621,7 +2631,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 
           <div class="s-body" style="justify-content:center;">
             <div class="p3-grid">
-              <!-- Column 1: Part 1 -->
+              <!-- Column 1: 01 李萌 -->
               <div class="p3-col">
                 <div class="p3-fig-slot is-real" onclick="openLightbox('./assets/fig03_ldm_architecture.png', 'LDM 两阶段潜空间全景架构图（Rombach et al., CVPR 2022 Fig. 3）')">
                   <img src="./assets/fig03_ldm_architecture.png" alt="LDM 全景架构图">
@@ -2629,10 +2639,9 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                 <div class="sg-toc-card toc-peach" style="cursor:pointer;" onclick="goSlide(4)">
                   <div class="toc-medallion"><img src="./assets/floral/flower_peach.png" alt=""></div>
                   <div class="sg-toc-num"><span>01</span><span class="k-badge kb-amber">李萌</span></div>
-                  <div class="sg-toc-box">扩散原理与 LDM 全景</div>
-                  <div class="c-body">从多步去噪推导 DDPM 与 DDIM，拆解 LDM 潜空间动机与两阶段全景。</div>
+                  <div class="sg-toc-box">扩散与 LDM 原理</div>
+                  <div class="c-body">推导 DDPM / DDIM 去噪机制，拆解潜空间动机与两阶段全景。</div>
                   <div class="p3-tags">
-                    <span class="p3-tag">多步扩散</span>
                     <span class="p3-tag">DDPM / DDIM</span>
                     <span class="p3-tag">LDM 全景</span>
                   </div>
@@ -2640,80 +2649,113 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
               </div>
 
               <div class="p3-arrow" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path d="M4 14 H22 M16 7 L23 14 L16 21" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                  <path d="M4 14 H22 M16 7 L23 14 L16 21" stroke="var(--amber)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </div>
 
-              <!-- Column 2: Part 2 (blue middle, merge slot for fyx) -->
+              <!-- Column 2: 02 邱千柔 · Stage 1 框架引入 -->
               <div class="p3-col">
-                <div class="p3-fig-slot is-pending pending-sky" data-merge-slot="fyx-exp">
-                  <svg class="p3-pending-svg" viewBox="0 0 360 124" aria-label="FID 阶梯优化示意">
-                    <line x1="42" y1="90" x2="318" y2="90" stroke="var(--svg-line)" stroke-width="2"/>
-                    <rect x="64" y="24" width="54" height="66" rx="7" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
-                    <text x="91" y="19" text-anchor="middle" font-size="18" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">30.7</text>
-                    <text x="91" y="114" text-anchor="middle" font-size="17.5" font-family="var(--font-display)" fill="var(--svg-text-2)">像素基线</text>
-                    <rect x="153" y="48" width="54" height="42" rx="7" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="2"/>
-                    <text x="180" y="42" text-anchor="middle" font-size="18" font-family="var(--font-display)" fill="var(--svg-amber-stroke)">18.0</text>
-                    <text x="180" y="114" text-anchor="middle" font-size="17.5" font-family="var(--font-display)" fill="var(--svg-text-2)">LDM-4</text>
-                    <rect x="242" y="60" width="54" height="30" rx="7" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="2"/>
-                    <text x="269" y="54" text-anchor="middle" font-size="18" font-family="var(--font-display)" fill="var(--svg-green-stroke)">14.1</text>
-                    <text x="269" y="114" text-anchor="middle" font-size="17.5" font-family="var(--font-display)" fill="var(--svg-green-stroke)">原位改进</text>
-                    <path d="M122,19 Q188,8 242,36" fill="none" stroke="var(--svg-blue-stroke)" stroke-width="2.4" stroke-dasharray="5 4"/>
-                    <text x="292" y="26" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">FID ↓</text>
+                <div class="p3-fig-slot is-pending pending-mint" data-merge-slot="qqr-stage1-intro">
+                  <svg class="p3-pending-svg" viewBox="0 0 320 128" aria-label="Stage 1 感知压缩框架示意">
+                    <rect x="10" y="20" width="42" height="62" rx="8" fill="var(--svg-panel)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
+                    <foreignObject x="10" y="20" width="42" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:21px;color:var(--svg-teal-stroke);">$x$</div></foreignObject>
+                    <line x1="52" y1="51" x2="66" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
+                    <polygon points="68,18 124,30 124,72 68,84" fill="var(--svg-teal-fill)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
+                    <foreignObject x="70" y="28" width="52" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:22px;color:var(--svg-teal-stroke);">$\mathcal{E}$</div></foreignObject>
+                    <line x1="124" y1="51" x2="140" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
+                    <rect x="142" y="28" width="34" height="46" rx="6" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="2"/>
+                    <foreignObject x="142" y="28" width="34" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:21px;color:var(--svg-amber-stroke);">$z$</div></foreignObject>
+                    <line x1="176" y1="51" x2="192" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
+                    <polygon points="194,30 250,18 250,84 194,72" fill="var(--svg-teal-fill)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
+                    <foreignObject x="196" y="28" width="52" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:22px;color:var(--svg-teal-stroke);">$\mathcal{D}$</div></foreignObject>
+                    <line x1="250" y1="51" x2="264" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
+                    <rect x="266" y="20" width="44" height="62" rx="8" fill="var(--svg-panel)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
+                    <foreignObject x="266" y="20" width="44" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:21px;color:var(--svg-teal-stroke);">$\tilde{x}$</div></foreignObject>
+                    <text x="160" y="116" text-anchor="middle" font-size="19" font-family="var(--font-display)" fill="var(--svg-teal-stroke)">Stage 1 · 感知压缩框架</text>
                   </svg>
-                  <span class="p3-pending-tag">待合入 · 合入付钰茜复现与改进部分后替换</span>
+                  <span class="p3-pending-tag">待合入 · 邱千柔 Stage 1 引入</span>
                 </div>
-                <div class="sg-toc-card toc-sky">
-                  <div class="toc-medallion"><img src="./assets/floral/flower_sky.png" alt=""></div>
-                  <div class="sg-toc-num"><span>02</span><span class="k-badge kb-blue">付钰茜</span></div>
-                  <div class="sg-toc-box">基准复现与三项改进</div>
-                  <div class="c-body">基于 A800 同口径底座验证压缩收益，展示三项改进与文生图实证。</div>
+                <div class="sg-toc-card toc-mint">
+                  <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
+                  <div class="sg-toc-num"><span>02</span><span class="k-badge kb-teal">邱千柔</span></div>
+                  <div class="sg-toc-box">Stage 1 框架引入</div>
+                  <div class="c-body">打开像素到潜空间的感知压缩自编码器，承接一阶段重建机制。</div>
                   <div class="p3-tags">
-                    <span class="p3-tag">A800 基准对比</span>
-                    <span class="p3-tag">三项原位改进</span>
-                    <span class="p3-tag">文生图实证</span>
+                    <span class="p3-tag">感知压缩</span>
+                    <span class="p3-tag">VAE 框架</span>
                   </div>
                 </div>
               </div>
 
               <div class="p3-arrow" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path d="M4 14 H22 M16 7 L23 14 L16 21" stroke="var(--p1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                  <path d="M4 14 H22 M16 7 L23 14 L16 21" stroke="var(--p2)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </div>
 
-              <!-- Column 3: Part 3 (green last, merge slot for qqr) -->
+              <!-- Column 3: 03 付钰茜 · Stage 2 复现与改进 -->
               <div class="p3-col">
-                <div class="p3-fig-slot is-pending pending-mint" data-merge-slot="qqr-stage1">
-                  <svg class="p3-pending-svg" viewBox="0 0 360 124" aria-label="自编码器选型与矛盾探究示意">
-                    <rect x="14" y="20" width="46" height="62" rx="8" fill="var(--svg-panel)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
-                    <foreignObject x="14" y="20" width="46" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:21px;color:var(--svg-teal-stroke);">$x$</div></foreignObject>
-                    <line x1="60" y1="51" x2="78" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
-                    <polygon points="80,16 144,30 144,72 80,86" fill="var(--svg-teal-fill)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
-                    <foreignObject x="82" y="28" width="58" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:22px;color:var(--svg-teal-stroke);">$\mathcal{E}$</div></foreignObject>
-                    <line x1="144" y1="51" x2="162" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
-                    <rect x="164" y="28" width="32" height="46" rx="6" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="2"/>
-                    <foreignObject x="164" y="28" width="32" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;color:var(--svg-amber-stroke);">$z$</div></foreignObject>
-                    <line x1="196" y1="51" x2="214" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
-                    <polygon points="216,30 280,16 280,86 216,72" fill="var(--svg-teal-fill)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
-                    <foreignObject x="220" y="28" width="58" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:22px;color:var(--svg-teal-stroke);">$\mathcal{D}$</div></foreignObject>
-                    <line x1="280" y1="51" x2="298" y2="51" stroke="var(--svg-teal-stroke)" stroke-width="2.4"/>
-                    <rect x="300" y="20" width="46" height="62" rx="8" fill="var(--svg-panel)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
-                    <foreignObject x="300" y="20" width="46" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:21px;color:var(--svg-teal-stroke);">$\tilde{x}$</div></foreignObject>
-                    <text x="180" y="114" text-anchor="middle" font-size="18.2" font-family="var(--font-display)" fill="var(--svg-teal-stroke)">VAE 选型 · KL/VQ 矛盾探究</text>
+                <div class="p3-fig-slot is-pending pending-sky" data-merge-slot="fyx-exp">
+                  <svg class="p3-pending-svg" viewBox="0 0 320 128" aria-label="FID 阶梯优化示意">
+                    <line x1="22" y1="92" x2="298" y2="92" stroke="var(--svg-line)" stroke-width="2"/>
+                    <rect x="40" y="26" width="54" height="66" rx="7" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
+                    <text x="67" y="20" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">30.7</text>
+                    <text x="67" y="116" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-text-2)">像素基线</text>
+                    <rect x="133" y="50" width="54" height="42" rx="7" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="2"/>
+                    <text x="160" y="44" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-amber-stroke)">18.0</text>
+                    <text x="160" y="116" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-text-2)">LDM-4</text>
+                    <rect x="226" y="62" width="54" height="30" rx="7" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="2"/>
+                    <text x="253" y="56" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-green-stroke)">14.1</text>
+                    <text x="253" y="116" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-green-stroke)">原位改进</text>
+                    <path d="M98,20 Q168,10 226,38" fill="none" stroke="var(--svg-blue-stroke)" stroke-width="2.4" stroke-dasharray="5 4"/>
+                    <text x="272" y="28" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">FID ↓</text>
                   </svg>
-                  <span class="p3-pending-tag">待合入 · 合入邱千柔选型与探究部分后替换</span>
+                  <span class="p3-pending-tag">待合入 · 付钰茜复现与改进</span>
+                </div>
+                <div class="sg-toc-card toc-sky">
+                  <div class="toc-medallion"><img src="./assets/floral/flower_sky.png" alt=""></div>
+                  <div class="sg-toc-num"><span>03</span><span class="k-badge kb-blue">付钰茜</span></div>
+                  <div class="sg-toc-box">复现与三项改进</div>
+                  <div class="c-body">在 A800 同口径验证压缩收益，展示三项改进与文生图实证。</div>
+                  <div class="p3-tags">
+                    <span class="p3-tag">A800 基准</span>
+                    <span class="p3-tag">三项改进</span>
+                    <span class="p3-tag">文生图</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p3-arrow" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                  <path d="M4 14 H22 M16 7 L23 14 L16 21" stroke="var(--p1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <!-- Column 4: 04 邱千柔 · 选型与 KL/VQ 探究 -->
+              <div class="p3-col">
+                <div class="p3-fig-slot is-pending pending-mint" data-merge-slot="qqr-stage1-deep">
+                  <svg class="p3-pending-svg" viewBox="0 0 320 128" aria-label="KL 与 VQ 矛盾对比与双猜想验证示意">
+                    <rect x="16" y="18" width="122" height="68" rx="10" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                    <text x="77" y="46" text-anchor="middle" font-size="19.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">KL-f4</text>
+                    <text x="77" y="74" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-text-2)">重建更优</text>
+                    <text x="160" y="60" text-anchor="middle" font-size="21" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">vs</text>
+                    <rect x="182" y="18" width="122" height="68" rx="10" fill="var(--svg-teal-fill)" stroke="var(--svg-teal-stroke)" stroke-width="2"/>
+                    <text x="243" y="46" text-anchor="middle" font-size="19.5" font-family="var(--font-display)" fill="var(--svg-teal-stroke)">VQ-f4</text>
+                    <text x="243" y="74" text-anchor="middle" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-text-2)">生成更优</text>
+                    <text x="160" y="116" text-anchor="middle" font-size="19" font-family="var(--font-display)" fill="var(--svg-teal-stroke)">5 款选型 · KL/VQ 矛盾</text>
+                  </svg>
+                  <span class="p3-pending-tag">待合入 · 邱千柔选型与探究</span>
                 </div>
                 <div class="sg-toc-card toc-mint">
                   <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
-                  <div class="sg-toc-num"><span>03</span><span class="k-badge kb-teal">邱千柔</span></div>
-                  <div class="sg-toc-box">VAE 选型与矛盾探究</div>
-                  <div class="c-body">打开一阶段 VAE 与 5 款选型，验证 KL / VQ 矛盾成因与双猜想实验。</div>
+                  <div class="sg-toc-num"><span>04</span><span class="k-badge kb-teal">邱千柔</span></div>
+                  <div class="sg-toc-box">选型与 KL/VQ 探究</div>
+                  <div class="c-body">拆解损失消融与 5 款官方 VAE，验证 KL / VQ 矛盾双猜想。</div>
                   <div class="p3-tags">
-                    <span class="p3-tag">5 款 VAE 选型</span>
-                    <span class="p3-tag">KL / VQ 矛盾</span>
-                    <span class="p3-tag">双猜想验证</span>
+                    <span class="p3-tag">5 款 VAE</span>
+                    <span class="p3-tag">KL/VQ 矛盾</span>
+                    <span class="p3-tag">双猜想</span>
                   </div>
                 </div>
               </div>
@@ -3472,10 +3514,10 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         </section>
 
         <!-- ================================================================ -->
-        <!-- P09 · LDM 潜空间全景架构（2×2 正交双开关 + 常亮 QKV + 全幅放大）   -->
+        <!-- P09 · LDM 潜空间全景架构（2×2 正交双开关 + Stage 1/2 显式标识）    -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="9" data-chapter="8" data-bgscene="ldm" data-zigzag="peach" data-title="LDM 潜空间全景架构"
-          data-notes="【建议时长 1.6 min】这是原理与全景部分的压轴架构图，顶栏提供阶段（训练模式 / 推理采样）与条件路由（Cross-Attention / 通道 Concat）两组正交开关。训练期经冻结编码器 E 压成 z 并一步闭式加噪至 z_t，直接在 Denoising U-Net 优化 L_LDM，全程免跑解码器 D；推理期从纯噪 z_T 迭代去噪 T 步得 z_0，最后仅过一次 D 解码。切换路由时，U-Net 内部的 4 个 QKV 模块全程常亮：走 Cross-Attention 时接收外部 tau_theta 的 K,V 注入，走通道 Concat 时由上组语义图/掩码直接拼通道进 [z_t, c]，内部 QKV 模块则切换为纯自注意力 Self-Attn (Q,K,V)。需要深入 U-Net 内部层级与 PyTorch 实现时可打开 U-Net 详图弹窗。本页后交由付钰茜展示 A800 同口径基准复现与三项改进，左侧一阶段自编码器选型与 KL/VQ 矛盾探究留给邱千柔压轴拆解。">
+          data-notes="【建议时长 1.6 min】这是原理与全景部分的压轴架构图，顶栏提供阶段（训练模式 / 推理采样）与条件路由（Cross-Attention / 通道 Concat）两组正交开关，画面顶部清晰标出左侧 Stage 1（像素空间感知压缩）与中间 Stage 2（潜空间扩散生成）。训练期经冻结编码器 E 压成 z 并一步闭式加噪至 z_t，直接在 Denoising U-Net 优化 L_LDM，全程免跑解码器 D；推理期从纯噪 z_T 迭代去噪 T 步得 z_0，最后仅过一次 D 解码。切换路由时，U-Net 内部的 4 个 QKV 模块全程常亮：走 Cross-Attention 时接收外部 tau_theta 的 K,V 注入，走通道 Concat 时由上组语义图/掩码直接拼通道进 [z_t, c]，内部 QKV 模块则切换为纯自注意力 Self-Attn (Q,K,V)。需要深入 U-Net 内部层级与 PyTorch 实现时可打开 U-Net 详图弹窗。本页讲完后先交由邱千柔展开 Stage 1 感知压缩自编码器框架，再由付钰茜展示 Stage 2 复现与三项改进，最后由邱千柔压轴完成 5 款选型与 KL/VQ 矛盾探究。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">二、LDM 全景 · 2/2</span></div>
@@ -3501,32 +3543,35 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                   <marker id="p9-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--svg-line)"/></marker>
                 </defs>
 
-                <!-- Zone 1: Pixel Space -->
+                <!-- Zone 1: Pixel Space (Top Stage 1 Pill + Clean Bottom Title) -->
                 <rect x="10" y="10" width="206" height="530" rx="14" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="1.7"/>
-                <text x="113" y="488" text-anchor="middle" font-size="20.5" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">Pixel Space 像素空间</text>
-                <text x="113" y="520" text-anchor="middle" font-size="17.5" font-family="var(--font-display)" fill="var(--svg-blue-stroke)">一阶段黑盒 · 邱千柔拆解</text>
+                <rect x="52" y="16" width="122" height="30" rx="15" fill="var(--svg-panel)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
+                <text x="113" y="38" text-anchor="middle" font-size="20" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">Stage 1</text>
+                <text x="113" y="510" text-anchor="middle" font-size="20.5" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">Pixel Space 像素空间</text>
 
-                <!-- Zone 2: Latent Space (right edge x=930 -> cleanly houses Concat pill x=856..926) -->
+                <!-- Zone 2: Latent Space (Top Stage 2 Pill + Title) -->
                 <rect x="226" y="10" width="704" height="530" rx="14" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="1.7"/>
-                <foreignObject x="234" y="14" width="688" height="36">
-                  <div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:20.5px;color:var(--svg-green-stroke);">
-                    Latent Space 潜空间（$h \times w \times c$ · 维度压缩 $16\times$ 至 $48\times$）
+                <rect x="242" y="16" width="122" height="30" rx="15" fill="var(--svg-panel)" stroke="var(--svg-green-stroke)" stroke-width="2"/>
+                <text x="303" y="38" text-anchor="middle" font-size="20" font-family="var(--font-display)" fill="var(--svg-green-stroke)">Stage 2</text>
+                <foreignObject x="372" y="14" width="548" height="34">
+                  <div xmlns="http://www.w3.org/1999/xhtml" class="fo-row fo-left" style="font-family:var(--font-display);font-size:20.5px;color:var(--svg-green-stroke);white-space:nowrap;">
+                    Latent Space 潜空间（$h \times w \times c$ · 压缩 $16\times$ 至 $48\times$）
                   </div>
                 </foreignObject>
 
                 <!-- Zone 3: Conditioning (starts x=938, inner cards x=950 -> 24px gap from Concat pill!) -->
                 <rect x="938" y="10" width="272" height="530" rx="14" fill="var(--svg-gray-fill)" stroke="var(--svg-border)" stroke-width="1.7"/>
-                <text x="1074" y="42" text-anchor="middle" font-size="20.5" font-family="var(--font-display)" fill="var(--svg-text-1)">Conditioning 多模态条件</text>
+                <text x="1074" y="38" text-anchor="middle" font-size="20.5" font-family="var(--font-display)" fill="var(--svg-text-1)">Conditioning 多模态条件</text>
 
-                <!-- ENCODER GROUP (#p9-g-enc) -->
+                <!-- ENCODER GROUP (#p9-g-enc, clean clearance below Stage 1 pill y=46) -->
                 <g id="p9-g-enc" class="path-grp">
                   <rect x="22" y="64" width="54" height="58" rx="9" fill="var(--svg-panel)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
                   <foreignObject x="22" y="64" width="54" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:24px;">$x$</div></foreignObject>
                   <foreignObject x="10" y="126" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:17px;color:var(--svg-text-3);">$H\!\times\!W\!\times\!3$</div></foreignObject>
 
-                  <polygon points="100,50 188,68 188,118 100,136" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                  <polygon points="100,58 188,71 188,115 100,128" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
                   <foreignObject x="108" y="64" width="68" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:27px;color:var(--svg-blue-stroke);">$\mathcal{E}$</div></foreignObject>
-                  <foreignObject x="78" y="142" width="136" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:18px;color:var(--svg-blue-stroke);">冻结编码器 $\div f$</div></foreignObject>
+                  <foreignObject x="78" y="138" width="136" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:18px;color:var(--svg-blue-stroke);">冻结编码器 $\div f$</div></foreignObject>
 
                   <path class="flow-line" d="M76,93 L95,93" fill="none" stroke="var(--arrow-red)" stroke-width="3.2" marker-end="url(#p9-ac)"/>
                   <path class="flow-line" d="M188,93 L234,93" fill="none" stroke="var(--arrow-red)" stroke-width="3.2" marker-end="url(#p9-ac)"/>
@@ -3538,7 +3583,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                   <foreignObject x="22" y="316" width="54" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:24px;">$\tilde{x}$</div></foreignObject>
                   <text x="49" y="400" text-anchor="middle" font-size="18" font-family="var(--font-display)" fill="var(--svg-text-2)">高清输出</text>
 
-                  <polygon points="100,302 188,320 188,370 100,388" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
+                  <polygon points="100,310 188,323 188,367 100,380" fill="var(--svg-blue-fill)" stroke="var(--svg-blue-stroke)" stroke-width="2"/>
                   <foreignObject x="108" y="316" width="68" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:27px;color:var(--svg-blue-stroke);">$\mathcal{D}$</div></foreignObject>
                   <foreignObject x="78" y="394" width="136" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:18px;color:var(--svg-blue-stroke);">单次解码器 $\times f$</div></foreignObject>
 

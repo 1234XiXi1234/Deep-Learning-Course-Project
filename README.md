@@ -2,9 +2,8 @@
 
 > **课程**：《神经网络与深度学习》翻转课堂项目（占比 20%）  
 > **选定论文**：*High-Resolution Image Synthesis with Latent Diffusion Models*（CVPR 2022，Rombach et al.，Stable Diffusion 奠基之作）  
-> **团队成员与汇报顺序（2026-12-26 终版定案）**：**第 1 棒 lm（李萌）** → **第 2 棒 fyx（付钰茜）** → **第 3 棒 qqr（邱千柔）**  
-> **共享算力**：RTX 4090 (24GB) + 学校 HPC NVIDIA A800 (80GB)  
-> **汇报形式**：**约 30 分钟全员单文件 HTML 网页幻灯片汇报**（统一 Canva 手绘花卉粉彩主题 `meng-floral-theme`）+ **10 分钟现场提问讨论**
+> **团队成员与汇报顺序（2026-12-26 终版合并定案）**：**李萌（扩散与 LDM 原理）** → **邱千柔（Stage 1 VAE 框架引入）** → **付钰茜（Stage 2 复现、三项改进与文生图）** → **邱千柔（损失消融、5 款选型与 KL/VQ 矛盾探究）**  
+> **汇报形式**：**约 30 分钟全组合并单文件 16:9 HTML 网页幻灯片（共 30 页，[`slides/merged/LDM_Full_Deck.html`](slides/merged/LDM_Full_Deck.html)）**（统一 Canva 手绘花卉粉彩主题 `meng-floral-theme` + v4 投影大字号标准）+ **10 分钟现场提问讨论**
 
 ---
 
@@ -36,11 +35,12 @@
 
 > 🧭 **终版汇报故事主线与统一口径（2026-12-26 定案 · 三方智能体必读）**：详见 **[docs/11_全组汇报故事主线与统一口径_20261226.md](docs/11_全组汇报故事主线与统一口径_20261226.md)**（协作与主题规范见 **[docs/06_新版汇报分工与HTML协作规范.md](docs/06_新版汇报分工与HTML协作规范.md)**）
 
-| 棒次 | 成员 | 实验与代码职责 | ~30 分钟 HTML 汇报分工（单向三棒 `lm → fyx → qqr`） | 当前状态 |
+| 顺序 | 成员 | 实验与代码职责 | ~30 分钟全组合并 HTML 分工（30 页 · `李萌 → 邱千柔前两页 → 付钰茜 → 邱千柔其余页`） | 当前状态 |
 | :---: | :---: | :--- | :--- | :---: |
-| **第 1 棒** | **lm（李萌）** | 复现 **像素空间对照组 `Pixel-DDPM (LDM-1)`**（64.05M 参数、60k 步、3 种子统计审计）+ **`LDM 文生图` 训练** + **A800 Phase 1 因果实验执行** | **~9–10 min（9 页正文 + 1 页可选扩展 + 页内 U-Net 弹窗）**<br>封面、成员分工与全组脉络、多步扩散动机与真实去噪轨迹、15 拍慢速可逆单画布前向推导、统一 DDPM 架构、8 拍慢速可逆单画布 DDIM 推导（单槽位 `DDPM→DDIM`）、LDM 失真-码率动机、动态 Fig. 3 + U-Net 弹窗与交棒、可选 Cross-Attn/CFG 真实 8×8 网格热图扩展 | ✅ **实验与 v5 HTML 已上传**<br>[查看第 1 棒 HTML](slides/lm_part1/LDM_Part1_lm.html) |
-| **第 2 棒** | **fyx（付钰茜）** | ① 复现 `LDM-4 / LDM-8` 与 `Pixel-DDPM` 全面对比<br>② **Min-SNR-5**、**DPM-Solver++** 14 组采样评测、**无混淆 Decoder-FT 解码微调** 因果消融<br>③ **Sec. 4.3.1 Text-to-Face 评测与可视化 (`Q/K/V`)**、**SLERP & SDEdit**、**Sec. 4.4 4×SR**、**Sec. 4.5 Inpainting**、**156.9k Scaling** 与 20 张高清图表 | **~11–12 min（10 页正文 + 2 页附录）**<br>按论文选 `vq-f4` 的空间压缩基准、FID 与人类视觉分歧思考、三项原位改进（Min-SNR-5 / DPM-Solver++ / 无混淆 Decoder-FT 至 `14.11`）、CLIP 文生图 `Q/K/V` 词级热力图与总结，抛 `kl-f4 vs vq-f4` 选型探究给第 3 棒 | ✅ **实验与 HTML 已上传**<br>[查看第 2 棒 HTML](slides/fyx_part3/LDM_Part3_fyx.html) |
-| **第 3 棒** | **qqr（邱千柔）** | ① `128×128` CelebA-HQ 预处理/固定划分/`dataset.py`<br>② 5 款官方 Stage 1 重建选型、预缓存潜变量与共用 `eval_metrics.py`<br>③ **Phase 0 机理诊断（A/B/C + T0-3/4/5）** | **~8–9 min（9 页正文 · 统一手绘花卉 v4 投影大字号版）**<br>打开一阶段 $\mathcal{E}/\mathcal{D}$ 黑盒（VAE + LPIPS + PatchGAN、5 款实测选型）、原论文 KL vs VQ 矛盾、潜空间几何与解码器抗噪鲁棒性、真实扩散 OOD 残差与通道条件数 / 3×3 ZCA 白化验证，压轴收束全组汇报 | ✅ **实验与统一风格 HTML 已上传**<br>[查看第 3 棒 HTML](slides/qqr_part2/LDM_Part2_qqr.html) |
+| **第 1 段** | **lm（李萌）** | 复现 **像素空间对照组 `Pixel-DDPM (LDM-1)`**（64.05M 参数、60k 步、3 种子统计审计）+ **`LDM 文生图` 训练** + **A800 Phase 1 因果实验执行** | **合稿 P01–P10（9 页正文 + 1 页可选扩展 + U-Net 弹窗）**<br>封面、成员分工与四段脉络、多步扩散动机、15 拍慢速可逆前向推导、DDPM 架构、8 拍单槽位 DDIM 推导、LDM 失真-码率动机、动态 Fig. 3（顶标 `Stage 1 / Stage 2`）与可选 Cross-Attn/CFG 扩展 | ✅ **v5.2 已合入终版**<br>[单份稿](slides/lm_part1/LDM_Part1_lm.html) |
+| **第 2 段** | **qqr（邱千柔）** | ① `128×128` CelebA-HQ 预处理/固定划分/`dataset.py`<br>② 5 款官方 Stage 1 重建选型、预缓存潜变量与共用 `eval_metrics.py`<br>③ **Phase 0 机理诊断** | **合稿 P11–P12（Stage 1 引入，2 页）**<br>紧接 LDM 全景打开 `Stage 1`：过场页 + VAE 感知压缩框架（LPIPS + PatchGAN + KL vs VQ 正则） | ✅ **v5 已合入终版**<br>[单份稿](slides/qqr_part2/LDM_Part2_qqr.html) |
+| **第 3 段** | **fyx（付钰茜）** | ① 复现 `LDM-4 / LDM-8` 与 `Pixel-DDPM` 全面对比<br>② **Min-SNR-5**、**DPM-Solver++** 14 组采样评测、**无混淆 Decoder-FT 解码微调** 因果消融<br>③ **Text-to-Face 可视化 (`Q/K/V`)**、**SLERP & SDEdit**、**4×SR / Inpainting / 156.9k Scaling** | **合稿 P13–P24（Stage 2 实证与改进，12 页）**<br>Stage 2 路线与数据底座、空间压缩基准、FID 与视觉分歧思考、三项原位改进（Min-SNR-5 / DPM-Solver++ / 无混淆 Decoder-FT 至 `14.11`）、CLIP 文生图实证与全链路总结 | ✅ **v4 已合入终版**<br>[单份稿](slides/fyx_part3/LDM_Part3_fyx.html) |
+| **第 4 段** | **qqr（邱千柔）** | *(同上)* | **合稿 P25–P30（选型消融与 KL/VQ 探究，6 页）**<br>重建损失函数消融、5 款官方 Stage 1 冻结评估与放大对比、原论文 KL vs VQ 矛盾、潜空间几何与平滑性检验、VQ 解码器抗噪鲁棒性、KL 通道条件数与 3×3 ZCA 白化验证收尾 | ✅ **v5 已合入终版**<br>[合稿终版](slides/merged/LDM_Full_Deck.html) |
 
 ---
 
@@ -53,9 +53,10 @@
 - 📊 **[T0-3/4/5 Phase 0 快速诊断（2026-12-26；Quant ON/OFF、白化 latent fit、分 t 误差、SDEdit 残差）](docs/09_T0-3_4_5_Phase0结果_20261226.md)**
 - 🏆 **[A800 Phase 1 因果解耦实验交接与完整结果（2026-12-26；S0 去混淆、S1 3×3 ZCA 白化破 Loss 悖论、C1a/C2a/C2b 解码器微调）](docs/10_A800_Phase1因果实验交接与完整结果_20261226.md)**
 - 🎨 **[统一 HTML 主题 Skill（`meng-floral-theme`，含 19 张 Canva 贴图、离线字体与自动子集化/探针脚本）](slides/skills/meng-floral-theme/SKILL.md)**
-- 🎞️ **[第 1 棒（lm）展示 HTML v5（投影大字号 + 慢速逐拍可逆编舞 + P07 单槽位 `DDPM→DDIM` + 8×8 网格热图 + U-Net 弹窗，`T` 切深浅主题、`G` 总览、`N` 备注）](slides/lm_part1/LDM_Part1_lm.html)**
-- 🎞️ **[第 2 棒（fyx）展示 HTML（14 页版，统一 `meng-floral-theme` 离线套件）](slides/fyx_part3/LDM_Part3_fyx.html)**
-- 🎞️ **[第 3 棒（qqr）展示 HTML（9 页手绘花卉 v4 投影大字号版，原生高清表格 + 科研图灯箱 + 深浅双主题）](slides/qqr_part2/LDM_Part2_qqr.html)**
+- 🎞️ **🏆 [全组合并终版展示 HTML（30 页统一手绘花卉 v4 投影大字号版 · `李萌 → 邱千柔 Stage 1 → 付钰茜 Stage 2 → 邱千柔选型探究`）](slides/merged/LDM_Full_Deck.html)**
+- 🎞️ **[李萌（lm）独立版 HTML v5.2（10 页 + 15/8 拍慢速可逆编舞 + Stage 1/2 全景）](slides/lm_part1/LDM_Part1_lm.html)**
+- 🎞️ **[付钰茜（fyx）独立版 HTML v4（12 页统一投影大字号版）](slides/fyx_part3/LDM_Part3_fyx.html)**
+- 🎞️ **[邱千柔（qqr）独立版 HTML v5（8 页精简投影大字号版）](slides/qqr_part2/LDM_Part2_qqr.html)**
 - 🌐 **[交互式可视化实验展示网页（克隆/下载后双击直接用浏览器打开）](report.html)**
 - 📖 **[完整实验过程、工程实录与结果详报（Markdown 全文）](docs/05_完整实验过程与结果详报.md)**
 - 🏆 **[实验结果总览与 20 张高清图表逐页索引（含 6 题答辩 Q&A 弹药库）](docs/04_实验结果汇总与PPT素材索引.md)**
