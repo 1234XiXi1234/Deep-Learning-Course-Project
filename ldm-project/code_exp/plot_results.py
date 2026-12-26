@@ -88,6 +88,32 @@ def plot_faces_compare(out_dir: Path, fig_dir: Path) -> None:
     plt.close(fig)
 
 
+def plot_faces_60k_3col(out_dir: Path, fig_dir: Path) -> None:
+    """Dedicated 3-column 60k baseline visual comparison for P03 (FID vs. human perception)."""
+    panels = [
+        ("Pixel-DDPM @ 60k\n(201 min, 16.8 GB VRAM)\nFID@3k = 30.7 | Precision = 0.608",
+         out_dir / "pixel_ddpm_base" / "samples" / "step_060000_grid16.png"),
+        ("LDM-8 (vq-f8) @ 60k\n(53 min, 3.0 GB VRAM)\nFID@3k = 16.6 | Recall = 0.512",
+         out_dir / "ldm8_vqf8_base" / "samples" / "step_060000_grid16.png"),
+        ("LDM-4 (vq-f4) @ 60k Baseline\n(68 min, 4.2 GB VRAM)\nFID@3k = 18.0 | Precision = 0.723",
+         out_dir / "ldm4_vqf4_base" / "samples" / "step_060000_grid16.png"),
+    ]
+    if not all(p.is_file() for _, p in panels):
+        return
+
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.85))
+    for ax, (title, p) in zip(axes, panels):
+        im = Image.open(p)
+        ax.imshow(im)
+        ax.set_title(title, fontsize=10.6, fontweight="bold", pad=8)
+        ax.axis("off")
+    fig.suptitle("Visual Quality vs. Metrics on 128×128 CelebA-HQ (All Models @ 60k Steps, ~65M U-Net)",
+                 fontsize=13.0, fontweight="bold", y=0.99)
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
+    fig.savefig(fig_dir / "fig_exp1_faces_60k_3col.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def plot_minsnr_comparison(out_dir: Path, fig_dir: Path) -> None:
     p_base = out_dir / "ldm4_vqf4_base" / "metrics.json"
     p_snr = out_dir / "ldm4_vqf4_minsnr5" / "metrics.json"
@@ -1061,6 +1087,7 @@ def main() -> None:
     fig_dir.mkdir(parents=True, exist_ok=True)
     plot_compression_comparison(out_dir, fig_dir)
     plot_faces_compare(out_dir, fig_dir)
+    plot_faces_60k_3col(out_dir, fig_dir)
     plot_minsnr_comparison(out_dir, fig_dir)
     plot_sampler_pareto(out_dir, fig_dir)
     plot_decoder_finetune(out_dir, fig_dir)

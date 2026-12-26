@@ -1383,7 +1383,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P03 · 延伸思考：FID 指标与人类主观视觉的分歧                         -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="3" data-chapter="2" data-zigzag="peach" data-title="延伸思考：FID 与人类视觉的分歧"
-          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们先直接看上面这组纯基线的生成真图，马上会发现两个很有意思的反差：第一，对比最右两列，基础版 LDM-4 的 60k FID 是 18.0，比 LDM-8 的 16.6 高了 1.4 分，但人眼放大细看眼睛、嘴唇和皮肤纹理，基础版 LDM-4 明显比 LDM-8 更锐利自然，LDM-8 存在明显的局部发糊；第二，看左二 Pixel@60k，挑几张正脸看观感似乎还行，但整体 FID 却高达 30.7。为什么机器算的 FID 会和人眼产生分歧？下面三张卡片拆解了核心原因：第一，算 FID 用的 InceptionV3 是在通用物体数据集 ImageNet 上训练的，并不是人脸专家，对整体色温与构图敏感，但对瞳孔对齐、牙齿等局部人脸微瑕疵相对迟钝；第二，FID 看的是整批 3,000 张图的整体分布与多样性，LDM-8 潜空间更小、生成多样性 Recall 达 0.512 拉低了 FID，但 8 倍压缩造成局部发糊，而 Pixel-DDPM 整批图里畸变样本多、Precision 仅 0.608，拉差了整体分数；第三，因此不能只看单一 FID，后续评测我们会联合考察 FID、Precision（单图逼真度）、Recall（多样性）与人眼细节共同把关；而且在后面的三项改进之后，LDM-4 将在画质和指标上全面超越 LDM-8。">
+          data-notes="【建议时长 1.5 min】复现完实验 1 后，我们把三组跑满 60k 步的纯基线生成图放在一起仔细看，马上会发现两个很有意思的反差：第一，看最左列 Pixel@60k，虽然挑几张正脸看观感似乎还行，但整体 FID 却高达 30.71（Precision 仅 0.608）；第二，对比右两列，基础版 LDM-4 的 60k FID 是 18.0，比 LDM-8 的 16.6 高了 1.4 分，但人眼放大细看眼睛、嘴唇和皮肤纹理，基础版 LDM-4 明显比 LDM-8 更锐利自然，LDM-8 存在明显的局部发糊。为什么机器算的 FID 会和人眼产生分歧？下面三张卡片拆解了核心原因：第一，算 FID 用的 InceptionV3 是在通用物体数据集 ImageNet 上训练的，并不是人脸专家，对整体色温与构图敏感，但对瞳孔对齐、牙齿等局部人脸微瑕疵相对迟钝；第二，FID 看的是整批 3,000 张图的整体分布与多样性，LDM-8 潜空间更小、生成多样性 Recall 达 0.512 拉低了 FID，但 8 倍压缩造成局部发糊，而 Pixel-DDPM 整批图里畸变样本多、Precision 仅 0.608，拉差了整体分数；第三，因此不能只看单一 FID，后续评测我们会联合考察 FID、Precision（单图逼真度）、Recall（多样性）与人眼细节共同把关；而且在后面的三项改进之后，LDM-4 将在画质和指标上全面超越 LDM-8。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">一、基准复现 · 2/3</span></div>
@@ -1395,17 +1395,17 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
           </div>
 
           <div class="s-body" style="gap:10px;">
-            <!-- Top Hero Visual (~62% height): 4-Column Pure-Baseline Face Comparison -->
+            <!-- Top Hero Visual (~62% height): 3-Column 60k Pure-Baseline Face Comparison -->
             <div class="card card-blue flex-grow" style="gap:6px;padding:10px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">先看生成真图：四列 128×128 CelebA-HQ 纯基线人脸细节对比</div>
+              <div class="c-title" style="font-size:20px;padding-right:34px;">先看生成真图：三组 60k 步基线人脸细节横向对比</div>
               <div class="chart-frame" style="flex:1;min-height:0;padding:4px 6px;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="四列 128×128 纯基线人脸生成细节对比">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_60k_3col.png" alt="三组 60k 步基线人脸细节横向对比">
               </div>
               <div class="card card-tint-amber has-stamp" style="padding:6px 44px 6px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17px;">
-                  <strong>目视反差：</strong>对比最右两列，基础版 LDM-4（<strong>18.0</strong>）眼唇明显比 LDM-8（<strong>16.6</strong>）更锐利，FID 却高出 1.4 分；左二 Pixel@60k 偶有正脸尚可，整体 FID 却达 <strong>30.7</strong>。
+                  <strong>目视反差：</strong>左列 Pixel@60k 偶有正脸尚可，整体 FID 却达 <strong>30.71</strong>；对比右两列，基础版 LDM-4（<strong>18.0</strong>）眼唇明显比 LDM-8（<strong>16.6</strong>）更锐利，FID 却高出 1.4 分。
                 </div>
               </div>
             </div>
@@ -1571,7 +1571,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
         <!-- P05 · 改进一（训练端）：Min-SNR-γ 损失加权                         -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="5" data-chapter="5" data-zigzag="mint" data-title="改进一：Min-SNR-5 训练损失加权"
-          data-notes="【建议时长 1.5 min】接下来进入全链路三项针对性改进，紧扣原论文第 5 节的局限与第 1 棒埋下的伏笔。第一项改进在训练端，直接呼应第 1 棒 P04 讲过的信噪比 SNR(t)。原论文 Eq. (2) 对 1000 个时间步一视同仁全给权重 1，但低噪声步（高 SNR）梯度偏大，会干扰高噪声步（低 SNR）学习全局脸型构图。我们引入 ICCV 2023 的 Min-SNR-5 加权，只改了 3 行代码，把高信噪比时间步的权重截断在 5/SNR(t)。结果非常干脆：零额外参数、零额外显存、实际训练时间还略快（67.3 vs 68.0 分钟），前期 5k 步大幅领先 4.05 FID，中期 40k 步领先 0.85，并且在 60k 终评的全部 3 组随机种子（42、123、819）上稳定胜出，Precision 和 Recall 同步提升。">
+          data-notes="【建议时长 1.5 min】接下来进入全链路三项针对性改进，紧扣原论文第 5 节的局限与第 1 棒埋下的伏笔。第一项改进在训练端，直接呼应第 1 棒 P04 讲过的信噪比 SNR(t)。原论文 Eq. (2) 对 1000 个时间步一视同仁全给权重 1，但低噪声步（高 SNR）梯度偏大，会干扰高噪声步（低 SNR）学习全局脸型构图。我们引入 ICCV 2023 的 Min-SNR-5 加权，只改了 3 行代码，把高信噪比时间步的权重截断在 5/SNR(t)。结果非常干脆：零额外参数、零额外显存、实际训练时间还略快（67.3 vs 68.0 分钟），前期 5k 步大幅领先 4.05 FID（右侧曲线也能看到 40k 步领先 0.85），60k 终评 FID@3k 降至 17.69；更看多维指标：无偏小样本分布距离 KID×1000 从 8.59 降到 8.15，单图逼真度 Precision 从 0.723 升到 0.728，生成多样性 Recall 从 0.413 升到 0.422，并且在全部 3 组随机种子（42、123、819）上全部稳定胜出。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">二、三项改进 · 1/3</span></div>
@@ -1583,40 +1583,41 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
           </div>
 
           <div class="s-body">
-            <div class="grid-asym-l flex-grow" style="grid-template-columns:0.98fr 1.02fr;gap:14px;">
-              <!-- Left: Formula + 3-Line Code + Spacious 4-Row Table -->
-              <div style="display:flex;flex-direction:column;gap:12px;min-height:0;">
-                <div class="card card-amber card-lift" style="gap:10px;padding:13px 16px;">
+            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.00fr 1.00fr;gap:14px;">
+              <!-- Left: Formula + 3-Line Code + Clear 5-Row Full-Metric Table -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+                <div class="card card-amber card-lift" style="gap:8px;padding:11px 15px;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-title" style="font-size:20px;padding-right:34px;">缓解跨时间步梯度冲突（ICCV 2023）</div>
-                  <div class="c-body" style="font-size:17.2px;">
+                  <div class="c-title" style="font-size:19.8px;padding-right:34px;">缓解跨时间步梯度冲突（ICCV 2023）</div>
+                  <div class="c-body" style="font-size:17px;">
                     原论文 Eq. (2) 等权训练易让低噪细修步压制高噪构图；按 $\mathrm{SNR}(t)$ 截断加权（$\gamma=5$）：
                   </div>
-                  <div class="math-box" style="padding:9px 12px;">
+                  <div class="math-box" style="padding:7px 11px;">
                     $$w_t = \frac{\min(\mathrm{SNR}(t),\, 5)}{\mathrm{SNR}(t)}, \qquad \mathcal{L}_{\text{Min-SNR}} = \mathbb{E}\!\left[w_t \|\epsilon - \epsilon_\theta(z_t, t)\|_2^2\right]$$
                   </div>
-                  <div class="code-box" style="padding:10px 14px;font-size:15.6px;line-height:1.50;"><span class="cm"># 仅增 3 行代码，零参数与显存开销</span>
+                  <div class="code-box" style="padding:8px 13px;font-size:15.4px;line-height:1.44;"><span class="cm"># 仅增 3 行代码，零参数与显存开销</span>
 snr = alphas_cumprod[t] / (<span class="num">1.0</span> - alphas_cumprod[t])
 w_t = torch.<span class="fn">clamp</span>(snr, max=<span class="num">5.0</span>) / snr
 loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                 </div>
 
-                <div class="card card-teal flex-grow" style="gap:10px;padding:13px 16px;">
-                  <div class="c-title" style="font-size:19.8px;">关键节点与终评指标对照（DDIM-50）</div>
-                  <table class="s-table spacious" style="font-size:17px;">
+                <div class="card card-teal flex-grow" style="gap:8px;padding:11px 15px;">
+                  <div class="c-title" style="font-size:19.4px;">多维指标终评对照（DDIM-50 · 40k 节点见右图）</div>
+                  <table class="s-table" style="font-size:16.5px;">
                     <thead>
-                      <tr><th>评测节点</th><th>LDM-4 (Eq. 2)</th><th>+ Min-SNR-5</th><th>增益 ($\Delta$)</th></tr>
+                      <tr><th>评测指标</th><th>LDM-4 (Eq. 2)</th><th>+ Min-SNR-5</th><th>变化 ($\Delta$)</th></tr>
                     </thead>
                     <tbody>
-                      <tr class="hi"><td><strong>5k 步（前期）</strong></td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
-                      <tr><td>40k 步（中期）</td><td>26.27</td><td class="t-good">25.42</td><td class="t-good">-0.85</td></tr>
-                      <tr class="hi"><td><strong>60k 终评 (FID@3k)</strong></td><td>18.03</td><td class="t-good">17.69</td><td class="t-good">-0.34</td></tr>
-                      <tr><td>KID×10<sup>3</sup> / P / R</td><td>8.59 / 0.723 / 0.413</td><td class="t-good">8.15 / 0.728 / 0.422</td><td class="t-good">全指标占优</td></tr>
+                      <tr><td>5k 步（前期收敛）</td><td>50.88</td><td class="t-good">46.83</td><td class="t-good">-4.05</td></tr>
+                      <tr class="hi"><td><strong>60k 终评（FID@3k ↓）</strong></td><td>18.03</td><td class="t-good">17.69</td><td class="t-good">-0.34</td></tr>
+                      <tr><td>KID×10<sup>3</sup>（无偏分布距离 ↓）</td><td>8.59</td><td class="t-good">8.15</td><td class="t-good">-0.44</td></tr>
+                      <tr><td>Precision（单图逼真度 ↑）</td><td>0.723</td><td class="t-good">0.728</td><td class="t-good">+0.005</td></tr>
+                      <tr><td>Recall（生成多样性 ↑）</td><td>0.413</td><td class="t-good">0.422</td><td class="t-good">+0.009</td></tr>
                     </tbody>
                   </table>
-                  <div class="card card-tint-good has-stamp" style="padding:8px 44px 8px 14px;margin-top:auto;">
+                  <div class="card card-tint-good has-stamp" style="padding:7px 44px 7px 14px;margin-top:auto;">
                     <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="" style="width:20px;height:20px;">
-                    <div class="c-body" style="font-size:16.8px;">
+                    <div class="c-body" style="font-size:16.6px;">
                       <strong>3 组种子均胜出：</strong><code>17.96 ± 0.22</code> vs <code>18.29 ± 0.15</code>，额外开销为 <strong>0</strong>。
                     </div>
                   </div>
@@ -1624,15 +1625,15 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               </div>
 
               <!-- Right: Convergence Curve -->
-              <div class="card card-blue" style="gap:10px;padding:13px 16px;">
+              <div class="card card-blue" style="gap:10px;padding:12px 15px;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                <div class="c-title" style="font-size:20.5px;padding-right:34px;">训练收敛加速曲线（完全一致的超参与随机种子）</div>
+                <div class="c-title" style="font-size:20.2px;padding-right:34px;">训练收敛加速曲线（完全一致的超参与随机种子）</div>
                 <div class="chart-frame" style="flex:1;min-height:0;">
                   <img src="../../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="LDM-4 vs +Min-SNR-5 训练收敛曲线">
                 </div>
-                <div class="card card-tint-amber has-stamp" style="padding:9px 44px 9px 14px;flex-shrink:0;">
+                <div class="card card-tint-amber has-stamp" style="padding:8px 44px 8px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="" style="width:20px;height:20px;">
-                  <div class="c-body" style="font-size:17px;">
+                  <div class="c-body" style="font-size:16.8px;">
                     <strong>结论：</strong>实际训练耗时 <strong>67.3 min</strong>（零开销），前期构图明显提速，后续均复用此权重。
                   </div>
                 </div>
