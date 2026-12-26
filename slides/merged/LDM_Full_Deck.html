@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latent Diffusion Models · 全组课堂展示（30 页）</title>
+<title>Latent Diffusion Models · 全组课堂展示（32 页）</title>
 <link rel="stylesheet" href="./assets/fonts/floral_fonts.css">
 <link rel="stylesheet" href="./assets/katex/katex.min.css">
 <script defer src="./assets/katex/katex.min.js"></script>
@@ -2396,7 +2396,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 }
 
 /* ================================================================
-   MERGED 30-SLIDE SHELL ENHANCEMENTS (6-PILL TOPBAR, LIGHTBOX, OVERVIEW)
+   MERGED 32-SLIDE SHELL ENHANCEMENTS (6-PILL TOPBAR, COVERS, 4x8 OVERVIEW)
    ================================================================ */
 :root {
   --teal: #287a6b;
@@ -2417,6 +2417,18 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   --text-3: #b7a99e;
   --svg-text-3: #b7a99e;
 }
+/* Global hero corner botanical accents (consistent across all 4 section covers) */
+.hero-corner-fl {
+  position: absolute;
+  width: 34px; height: 34px; object-fit: contain;
+  pointer-events: none; user-select: none;
+  opacity: 0.94;
+}
+.hero-corner-tl { top: 24px; left: 42px; }
+.hero-corner-tr { top: 24px; right: 42px; }
+.hero-corner-bl { bottom: 24px; left: 42px; }
+.hero-corner-br { bottom: 24px; right: 42px; }
+
 .tb-chapters { gap: 4px; flex-wrap: nowrap; }
 .stage, .paper-sheet, .slide { overflow: clip !important; }
 .ch-pill { font-size: 16.6px; padding: 4px 10.5px; }
@@ -2433,15 +2445,23 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   mix-blend-mode: normal !important;
 }
 .p3-fig-slot.is-real { background: #ffffff !important; }
+
+/* P03 4-card alignment polish: compact equal cards & single-row tags at 1600/1440/1366 */
+.p3-col .sg-toc-card { padding: 28px 12px 15px; }
+.p3-tags { gap: 5px; }
+.p3-tag { font-size: clamp(16.8px, 1.10vw, 18.0px); padding: 2.5px 7.5px; }
+
+/* 4x8 symmetric grid for 32-slide Overview Modal */
+.overview-modal { padding: 22px 36px; }
 .ov-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 11px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 12px;
   max-width: 1480px;
-  margin: 16px auto 0;
+  margin: 14px auto 0;
 }
-.ov-item { padding: 11px 14px; border-radius: 14px; }
-.ov-num { font-size: 15px; margin-bottom: 3px; }
-.ov-t { font-size: 16.8px; line-height: 1.30; }
+.ov-item { padding: 9.5px 14px; border-radius: 13px; }
+.ov-num { font-size: 14.5px; margin-bottom: 2px; }
+.ov-t { font-size: 16.4px; line-height: 1.28; }
 
 @media (max-height: 830px), (max-width: 1460px) {
   .topbar { padding: 0 12px; gap: 8px; }
@@ -2451,6 +2471,13 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .ch-pill { font-size: 15.0px; padding: 3px 8.5px; }
   .icon-btn { font-size: 14.6px; padding: 2px 9px; }
   .page-ind { font-size: 15.0px; min-width: 68px; padding: 2.5px 10px; }
+  .hero-corner-fl { width: 30px; height: 30px; }
+  .hero-corner-tl { top: 20px; left: 34px; }
+  .hero-corner-tr { top: 20px; right: 34px; }
+  .hero-corner-bl { bottom: 20px; left: 34px; }
+  .hero-corner-br { bottom: 20px; right: 34px; }
+  .p3-col .sg-toc-card { padding: 22px 11px 13px; }
+  .p3-tag { font-size: 16.4px; padding: 2px 7px; }
 }
 @media (max-height: 785px), (max-width: 1380px) {
   .topbar { padding: 0 10px; gap: 6px; }
@@ -2462,10 +2489,17 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .tb-right { gap: 4px; }
   .icon-btn { font-size: 14.0px; padding: 2px 8px; }
   .page-ind { font-size: 14.2px; min-width: 64px; padding: 2px 8px; }
+  .hero-corner-fl { width: 26px; height: 26px; }
+  .hero-corner-tl { top: 16px; left: 26px; }
+  .hero-corner-tr { top: 16px; right: 26px; }
+  .hero-corner-bl { bottom: 16px; left: 26px; }
+  .hero-corner-br { bottom: 16px; right: 26px; }
+  .p3-col .sg-toc-card { padding: 20px 10px 12px; }
+  .p3-tag { font-size: 15.2px; padding: 2px 6.5px; }
 }
 
 /* ================================================================
-   SCOPED QQR STYLES (.qqr-scope · Slides 11-12, 25-30)
+   SCOPED QQR STYLES (.qqr-scope · Slides 12-14, 27-32)
    ================================================================ */
 .qqr-scope code { font-family: var(--font-display);
   font-weight: 400;
@@ -2915,7 +2949,7 @@ section.slide.qqr-scope { padding: 11px 24px 10px; }
 }
 
 /* ================================================================
-   SCOPED FYX STYLES (.fyx-scope · Slides 13-24)
+   SCOPED FYX STYLES (.fyx-scope · Slides 15-26)
    ================================================================ */
 .fyx-scope code { font-family: var(--font-display);
   font-weight: 400;
@@ -3464,7 +3498,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
 </head>
 <body>
 <div class="deck-shell">
-    <!-- TOP NAVIGATION BAR (6 CHAPTERS · 30 SLIDES) -->
+    <!-- TOP NAVIGATION BAR (6 CHAPTERS · 32 SLIDES) -->
   <header class="topbar">
     <div class="tb-left">
       <div class="tb-brand">
@@ -3473,16 +3507,16 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
       </div>
       <nav class="tb-chapters" id="chapter-nav">
         <button class="ch-pill active" data-goto="1" data-tone="amber">开场与原理</button>
-        <button class="ch-pill" data-goto="11" data-tone="teal">Stage 1 框架</button>
-        <button class="ch-pill" data-goto="13" data-tone="sky">数据与基准</button>
-        <button class="ch-pill" data-goto="18" data-tone="mint">三项改进</button>
-        <button class="ch-pill" data-goto="21" data-tone="lilac">文生图与总结</button>
-        <button class="ch-pill" data-goto="25" data-tone="coral">选型与探究</button>
+        <button class="ch-pill" data-goto="12" data-tone="teal">Stage 1</button>
+        <button class="ch-pill" data-goto="15" data-tone="sky">Stage 2 基准</button>
+        <button class="ch-pill" data-goto="20" data-tone="mint">三项改进</button>
+        <button class="ch-pill" data-goto="23" data-tone="lilac">文生图总结</button>
+        <button class="ch-pill" data-goto="27" data-tone="coral">选型与探究</button>
       </nav>
     </div>
     <div class="tb-right">
       <button class="icon-btn" id="btn-prev" title="上一页">←</button>
-      <div class="page-ind" id="page-ind">1 / 30</div>
+      <div class="page-ind" id="page-ind">1 / 32</div>
       <button class="icon-btn" id="btn-next" title="下一页">→</button>
       <button class="icon-btn" id="btn-grid" title="全页总览">总览 G</button>
       <button class="icon-btn" id="btn-notes" title="演讲备注">备注 N</button>
@@ -3595,7 +3629,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
 
         <!-- ========== MERGED P02 (lm P02) ========== -->
         <section class="slide" data-slide="2" data-chapter="1" data-bgscene="intro" data-zigzag="peach" data-title="成员分工与全组协作"
-          data-notes="【建议时长 0.6 min】先简要交代三位同学在实验代码与课堂汇报上的明确分工：实验代码上，我（李萌）负责像素基线 Pixel-DDPM 复现与 LDM 文生图训练；付钰茜负责 vq-f4 / vq-f8 主线训练、Min-SNR-5、DPM-Solver++ 与解码微调；邱千柔负责 CelebA-HQ 数据划分、5 款官方 VAE 实测选型与潜空间机理诊断。课堂汇报按四段串联展开：先由李萌讲扩散原理与 LDM 全景，再由邱千柔引入 Stage 1 感知压缩 VAE 框架，接着由付钰茜展示 Stage 2 基准复现、三项改进与文生图实证，最后由邱千柔压轴拆解损失消融、5 款官方 VAE 选型与 KL/VQ 反常矛盾的双猜想验证。全组统一跑在 CelebA-HQ 30,000 张 128x128 人脸与约 65M 参数底座上。">
+          data-notes="【建议时长 0.6 min】先简要交代三位同学在实验代码与课堂汇报上的明确分工：实验代码上，李萌负责像素基线 Pixel-DDPM 复现与 LDM 文生图训练；付钰茜负责 vq-f4 / vq-f8 主线训练、Min-SNR-5、DPM-Solver++ 与解码微调；邱千柔负责 CelebA-HQ 数据划分、5 款官方 VAE 实测选型与潜空间机理诊断。课堂汇报按四大板块顺次展开：先由李萌讲扩散原理与 LDM 全景，再由邱千柔引入 Stage 1 感知压缩框架与重建损失消融，接着由付钰茜展示 Stage 2 复现与三项改进及文生图实证，最后由邱千柔压轴拆解 5 款官方 VAE 选型与 KL/VQ 矛盾的几何和因果验证。全组统一跑在 CelebA-HQ 30,000 张 128x128 人脸与约 65M 参数底座上。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">开场与分工 · 1/2</span></div>
@@ -3661,7 +3695,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                   <div class="role-title">VAE 框架、选型与 KL / VQ 探究</div>
                   <ul class="c-list teal">
                     <li><strong>实验代码：</strong>CelebA-HQ 数据划分、5 款官方 VAE 实测选型与潜空间机理诊断。</li>
-                    <li><strong>课堂汇报：</strong>先引入一阶段 VAE 框架，压轴拆解损失消融、5 款选型与 KL/VQ 矛盾。</li>
+                    <li><strong>课堂汇报：</strong>先引入一阶段 VAE 框架与损失消融，压轴拆解 5 款选型与 KL/VQ 矛盾。</li>
                   </ul>
                 </div>
                 <div class="role-right">
@@ -3683,7 +3717,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
 
         <!-- ========== MERGED P03 (lm P03) ========== -->
         <section class="slide" data-slide="3" data-chapter="1" data-bgscene="intro" data-zigzag="peach" data-title="全组汇报脉络与主线衔接"
-          data-notes="【建议时长 0.5 min】全组汇报按四段串联顺次展开：第一段由李萌讲清多步扩散原理、DDPM 与 DDIM 动态推导以及 LDM 两阶段全景；第二段由邱千柔引入 Stage 1 感知压缩自编码器框架；第三段由付钰茜基于 A800 同口径底座展示 Stage 2 压缩基准复现、三项原位改进与文生图跨模态实证；第四段再由邱千柔压轴展开损失消融、5 款官方 VAE 选型与 KL/VQ 反常矛盾双猜想验证。下面进入第一章扩散原理。">
+          data-notes="【建议时长 0.5 min】全组汇报按四大板块顺次展开，每个板块前均有独立封面衔接：板块一由李萌讲清多步扩散原理、DDPM 与 DDIM 动态推导以及 LDM 两阶段全景；板块二由邱千柔引入 Stage 1 感知压缩框架，并实测对比 L1/L2、LPIPS 与 PatchGAN 损失消融；板块三由付钰茜展示 Stage 2 复现与三项改进及文生图跨模态实证；板块四由邱千柔压轴冻结评估 5 款官方 VAE，验证 KL/VQ 矛盾的几何、鲁棒性与 ZCA 因果成因。点击任意卡片可直接跳转对应板块封面。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">开场与分工 · 2/2</span></div>
@@ -3716,19 +3750,19 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                 </svg>
               </div>
 
-              <!-- Column 2: 02 邱千柔 · Stage 1 框架引入 -->
+              <!-- Column 2: 02 邱千柔 · Stage 1 框架与损失 -->
               <div class="p3-col">
                 <div class="p3-fig-slot is-real" style="border-color:var(--p2-bd);" onclick="openLightbox('./assets/qqr/qqr_01_ppt_vae.png', 'LDM Stage 1 感知压缩自编码器（VAE）框架示意图')">
                   <img src="./assets/qqr/qqr_01_ppt_vae.png" alt="Stage 1 感知压缩自编码器框架图">
                 </div>
-                <div class="sg-toc-card toc-mint" style="cursor:pointer;" onclick="goSlide(11)">
+                <div class="sg-toc-card toc-mint" style="cursor:pointer;" onclick="goSlide(12)">
                   <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
                   <div class="sg-toc-num"><span>02</span><span class="k-badge kb-teal">邱千柔</span></div>
-                  <div class="sg-toc-box">Stage 1 框架引入</div>
-                  <div class="c-body">打开像素到潜空间的感知压缩自编码器，承接一阶段重建机制。</div>
+                  <div class="sg-toc-box">Stage 1 框架与损失</div>
+                  <div class="c-body">打开一阶段感知压缩框架，实测对比 L1/L2、LPIPS 与 PatchGAN 损失。</div>
                   <div class="p3-tags">
-                    <span class="p3-tag">感知压缩</span>
                     <span class="p3-tag">VAE 框架</span>
+                    <span class="p3-tag">损失消融</span>
                   </div>
                 </div>
               </div>
@@ -3739,15 +3773,15 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                 </svg>
               </div>
 
-              <!-- Column 3: 03 付钰茜 · 复现与三项改进 -->
+              <!-- Column 3: 03 付钰茜 · Stage 2 复现与三项改进 -->
               <div class="p3-col">
                 <div class="p3-fig-slot is-real" style="border-color:var(--p1-bd);" onclick="openLightbox('../../ldm-project/outputs/ppt_figures/fig_exp5_end_to_end_summary.png', 'Pixel-DDPM 到最终版 LDM-4 端到端累计收益图')">
                   <img src="../../ldm-project/outputs/ppt_figures/fig_exp5_end_to_end_summary.png" alt="全链路端到端累计收益图">
                 </div>
-                <div class="sg-toc-card toc-sky" style="cursor:pointer;" onclick="goSlide(13)">
+                <div class="sg-toc-card toc-sky" style="cursor:pointer;" onclick="goSlide(15)">
                   <div class="toc-medallion"><img src="./assets/floral/flower_sky.png" alt=""></div>
                   <div class="sg-toc-num"><span>03</span><span class="k-badge kb-blue">付钰茜</span></div>
-                  <div class="sg-toc-box">复现与三项改进</div>
+                  <div class="sg-toc-box">Stage 2 复现与三项改进</div>
                   <div class="c-body">在 A800 同口径验证压缩收益，展示三项改进与文生图实证。</div>
                   <div class="p3-tags">
                     <span class="p3-tag">A800 基准</span>
@@ -3768,15 +3802,15 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                 <div class="p3-fig-slot is-real" style="border-color:var(--p2-bd);" onclick="openLightbox('../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png', 'S1 零参数 3×3 ZCA 白化：训练 Loss 升 49.5% 却在 5 组采样器全胜官方 VQ-f4')">
                   <img src="../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png" alt="S0 与 S1 ZCA 白化因果验证图">
                 </div>
-                <div class="sg-toc-card toc-mint" style="cursor:pointer;" onclick="goSlide(25)">
+                <div class="sg-toc-card toc-mint" style="cursor:pointer;" onclick="goSlide(27)">
                   <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
                   <div class="sg-toc-num"><span>04</span><span class="k-badge kb-teal">邱千柔</span></div>
                   <div class="sg-toc-box">选型与 KL/VQ 探究</div>
-                  <div class="c-body">拆解损失消融与 5 款官方 VAE，验证 KL / VQ 矛盾双猜想。</div>
+                  <div class="c-body">冻结评估 5 款官方 VAE，验证 KL/VQ 矛盾的几何与鲁棒成因。</div>
                   <div class="p3-tags">
                     <span class="p3-tag">5 款 VAE</span>
                     <span class="p3-tag">KL/VQ 矛盾</span>
-                    <span class="p3-tag">双猜想</span>
+                    <span class="p3-tag">ZCA 验证</span>
                   </div>
                 </div>
               </div>
@@ -3784,8 +3818,43 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P04 (lm P04) ========== -->
-        <section class="slide" data-slide="4" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="为什么需要多步扩散"
+        <!-- ========== MERGED P04 (NEW Section 1 Cover) ========== -->
+        <section class="slide" data-slide="4" data-chapter="1" data-bgscene="cover" data-zigzag="peach" data-title="板块一 · Diffusion &amp; LDM"
+          data-notes="【建议时长 0.3 min】进入板块一：扩散原理与 LDM 潜空间全景（由李萌主讲）。先从多步去噪直觉切入，逐步推导 DDPM 前向闭式公式与 DDIM 跳步采样机制，再通过信息论率失真曲线引出 LDM 两阶段潜空间解耦全景，并附文字条件 Cross-Attention 与 CFG 交互演示。">
+          <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
+            <div class="floral-hero-card">
+              <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
+              <img class="hero-corner-fl hero-corner-tr anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.5s;">
+              <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
+              <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
+
+              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
+
+              <h1 class="floral-cover-h1">
+                <span class="cover-wave-word" aria-label="Diffusion">
+                  <span class="rb-word"><span class="rb-1">D</span><span class="rb-2">i</span><span class="rb-3">f</span><span class="rb-4">f</span><span class="rb-5">u</span><span class="rb-6">s</span><span class="rb-1">i</span><span class="rb-4">o</span><span class="rb-5">n</span></span>
+                  <img class="cover-word-wave" src="./assets/floral/zigzag_peach.png" alt="" aria-hidden="true">
+                </span>
+                <span class="rb-word" aria-label="&amp;"><span class="rb-3">&amp;</span></span>
+                <span class="rb-word" aria-label="LDM"><span class="rb-4">L</span><span class="rb-1">D</span><span class="rb-5">M</span></span>
+              </h1>
+
+              <div class="floral-cover-h2">扩散原理与 LDM 潜空间全景</div>
+
+              <div class="cover-paper-ref">从多步去噪推导 DDPM / DDIM，到两阶段潜空间解耦架构</div>
+
+              <div class="cover-members">
+                <span class="cover-members-lbl">主讲人</span>
+                <span class="k-badge kb-amber">李萌</span>
+                <span class="k-badge kb-blue">DDPM &amp; DDIM 推导</span>
+                <span class="k-badge kb-teal">Stage 1 &amp; 2 全景</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== MERGED P05 (lm P04) ========== -->
+        <section class="slide" data-slide="5" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="为什么需要多步扩散"
           data-notes="【建议时长 1.2 min】正式进入第一章扩散原理，先不抛公式，直接用真实生成对比回答为什么一定要多步去噪。上方是真实 CelebA Plain MSE-VAE 的 3 张生成人脸（源自 Hou et al.），单次前向面对多种合理画法时被迫输出条件期望 E[x|z]，高频发丝和五官边缘在平均中相互抵消而发糊。中间是本组 A800 在 CelebA-HQ 128x128 上实测的 5 步去噪演变：从 t=1000 纯噪出发，依次定轮廓、成五官、精修发丝，到 t=0 自然定稿。底部双栏醒目总结多步扩散的两大代价：采样推理慢由后文 DDIM 解决，像素计算重由下章 LDM 迁入潜空间解决。">
           <div class="s-head">
             <div>
@@ -3893,8 +3962,8 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P05 (lm P05) ========== -->
-        <section class="slide" data-slide="5" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="前向加噪公式的逐步推导"
+        <!-- ========== MERGED P06 (lm P05) ========== -->
+        <section class="slide" data-slide="6" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="前向加噪公式的逐步推导"
           data-notes="【建议时长 2.0 min】本页在同一张全幅公式画布中分 15 拍（0 到 14）慢速、完全可逆地展开前向闭式推导（上下方向键或方括号逐拍推进/回退，1 到 4 直达四大阶段完成态，0 回初始裸公式，R 重播本拍）：Beat 0 进页静止展示居中裸公式 x_t = a x_{t-1} + b eps_{t-1}；Beat 1 公式左移让位并慢绘标注、红圈高斯卡与核心追问；Beat 2 整式保持 a, b 平滑上移停靠顶栏；Beat 3 墨迹替换为 sqrt(1-beta_t) 与 sqrt(beta_t) 并引出 alpha_t；Beat 4 到 6 依次显现独立方差守恒推导绿框、a+b=1 衰减红框（附 0.82^t 慢描曲线）以及人脸加噪与单位圆弧交互区；Beat 7 到 10 依次递推展开 1 步、2 步、滑入右侧高斯噪声合并机理黑板、再展开第 3 步与归纳链；Beat 11 到 14 将连乘系数升顶、定义 alpha_bar_t、双侧绕行飞入绿光闭式大公式，最后浮现底部 Min-SNR-5 伏笔条衔接付钰茜部分。">
           <div class="s-head">
             <div>
@@ -4107,8 +4176,8 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P06 (lm P06) ========== -->
-        <section class="slide" data-slide="6" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="DDPM 训练与反向生成架构"
+        <!-- ========== MERGED P07 (lm P06) ========== -->
+        <section class="slide" data-slide="7" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="DDPM 训练与反向生成架构"
           data-notes="【建议时长 1.3 min】刚推出闭式前向加噪公式，现在直接把它放进完整的 DDPM 训练与生成架构里。默认高亮上方训练路径：随机采样 (x_0, t, eps)，用闭式公式一步合成 x_t 送入共享 U-Net，以真实噪声 eps 为监督标签做均方误差回归并反向传播更新权重。切到下方生成路径时，权重冻结，从纯高斯 x_T 出发反复预测噪声并按 DDPM 单步更新式串行迭代 T=1000 步得到 x_0。两条路径共用同一个时间条件 U-Net。">
           <div class="s-head">
             <div>
@@ -4264,8 +4333,8 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P07 (lm P07) ========== -->
-        <section class="slide" data-slide="7" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="DDIM 跳步加速采样"
+        <!-- ========== MERGED P08 (lm P07) ========== -->
+        <section class="slide" data-slide="8" data-chapter="1" data-bgscene="diff" data-zigzag="mint" data-title="DDIM 跳步加速采样"
           data-notes="【建议时长 1.6 min】针对 DDPM 生成耗时高的问题，本页在一张全幅画布里分 8 拍（0 到 7）用显式 t_now 与 t_next 慢速、可逆地展开 DDIM 跳步推导（上下键或方括号逐拍推进/回退，0 到 3 切四大宏阶段，R 重播本拍）：Beat 0 干净进页，仅展示居中已知时刻方程，下方独占呈现 DDPM 1000 步逐格瓶颈链；Beat 1 上方公式上移并引入目标时刻方程，下方平滑由 DDPM 切换为同槽位 DDIM 稀疏框架；Beat 2 慢绘双 x_0 绿圈与共锚弧；Beat 3 移项解出 x_0 并标注未知噪声；Beat 4 原位用已训权重 eps_theta 替换未知噪声并由 x_{t_now} 反推 x_0_hat，下方绘制绿色反推弧；Beat 5 到 7 依次将估计值代入目标方程、展开原图方向与噪声方向双花括号、最终点亮确定性跳步飞跃弧与 20 到 50 倍提速结论。">
           <div class="s-head">
             <div>
@@ -4451,8 +4520,8 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P08 (lm P08) ========== -->
-        <section class="slide p8-slide" data-slide="8" data-chapter="1" data-bgscene="ldm" data-zigzag="peach" data-title="LDM 动机与感知语义解耦"
+        <!-- ========== MERGED P09 (lm P08) ========== -->
+        <section class="slide p8-slide" data-slide="9" data-chapter="1" data-bgscene="ldm" data-zigzag="peach" data-title="LDM 动机与感知语义解耦"
           data-notes="【建议时长 1.3 min】进入第二章 LDM 全景。既然 DDIM 无法缓解高维像素的训练负担，LDM 从图像信息论入手分析：看左侧论文原图 Figure 2（源自 DDPM Sec. 4.3），横轴 Rate 是反向解码累计耗费的平均每维编码比特数，纵轴 Distortion 是重建图与原图的逐像素 RMSE。左侧 0 到 0.5 bpd 的陡降段决定人脸轮廓、姿态与光照骨架，交给扩散模型精雕细琢；右侧 0.5 到 1.8 bpd 的平坦段失真近零且人眼难辨，交给一阶段自编码器一次性剥离。换算到本组 CelebA-HQ 128x128 底座：像素 49,152 维经 vq-f4 压至 3,072 维（16 倍），经 vq-f8 压至 1,024 维（48 倍）。">
           <div class="s-head">
             <div>
@@ -4524,9 +4593,9 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P09 (lm P09) ========== -->
-        <section class="slide" data-slide="9" data-chapter="1" data-bgscene="ldm" data-zigzag="peach" data-title="LDM 潜空间全景架构"
-          data-notes="【建议时长 1.6 min】这是原理与全景部分的压轴架构图，顶栏提供阶段（训练模式 / 推理采样）与条件路由（Cross-Attention / 通道 Concat）两组正交开关，画面顶部清晰标出左侧 Stage 1（像素空间感知压缩）与中间 Stage 2（潜空间扩散生成）。训练期经冻结编码器 E 压成 z 并一步闭式加噪至 z_t，直接在 Denoising U-Net 优化 L_LDM，全程免跑解码器 D；推理期从纯噪 z_T 迭代去噪 T 步得 z_0，最后仅过一次 D 解码。切换路由时，U-Net 内部的 4 个 QKV 模块全程常亮：走 Cross-Attention 时接收外部 tau_theta 的 K,V 注入，走通道 Concat 时由上组语义图/掩码直接拼通道进 [z_t, c]，内部 QKV 模块则切换为纯自注意力 Self-Attn (Q,K,V)。需要深入 U-Net 内部层级与 PyTorch 实现时可打开 U-Net 详图弹窗。本页讲完后先交由邱千柔展开 Stage 1 感知压缩自编码器框架，再由付钰茜展示 Stage 2 复现与三项改进，最后由邱千柔压轴完成 5 款选型与 KL/VQ 矛盾探究。">
+        <!-- ========== MERGED P10 (lm P09) ========== -->
+        <section class="slide" data-slide="10" data-chapter="1" data-bgscene="ldm" data-zigzag="peach" data-title="LDM 潜空间全景架构"
+          data-notes="【建议时长 1.6 min】这是原理与全景部分的压轴架构图，顶栏提供阶段（训练模式 / 推理采样）与条件路由（Cross-Attention / 通道 Concat）两组正交开关，画面顶部清晰标出左侧 Stage 1（像素空间感知压缩）与中间 Stage 2（潜空间扩散生成）。训练期经冻结编码器 E 压成 z 并一步闭式加噪至 z_t，直接在 Denoising U-Net 优化 L_LDM，全程免跑解码器 D；推理期从纯噪 z_T 迭代去噪 T 步得 z_0，最后仅过一次 D 解码。切换路由时，U-Net 内部的 4 个 QKV 模块全程常亮：走 Cross-Attention 时接收外部 tau_theta 的 K,V 注入，走通道 Concat 时由上组语义图/掩码直接拼通道进 [z_t, c]，内部 QKV 模块则切换为纯自注意力 Self-Attn (Q,K,V)。需要深入 U-Net 内部层级与 PyTorch 实现时可打开 U-Net 详图弹窗。本页讲完后先交由邱千柔展开 Stage 1 感知压缩自编码器框架与重建损失消融，再由付钰茜展示 Stage 2 复现与三项改进，最后由邱千柔压轴完成 5 款选型与 KL/VQ 矛盾探究。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">二、LDM 全景 · 2/2</span></div>
@@ -4778,8 +4847,8 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P10 (lm P10) ========== -->
-        <section class="slide" data-slide="10" data-chapter="1" data-bgscene="ext" data-zigzag="lilac" data-title="如何用文字条件控制生成？"
+        <!-- ========== MERGED P11 (lm P10) ========== -->
+        <section class="slide" data-slide="11" data-chapter="1" data-bgscene="ext" data-zigzag="lilac" data-title="如何用文字条件控制生成？"
           data-notes="【扩展页 · 按课堂节奏或提问按需展开】这一页回答如何用文字条件控制图像生成。左侧先给出 Cross-Attention 矩阵公式与维度角标（N 为空间格点数，由 16x16 聚合为 8x8 离散网格展示；M 为文本词元数；d 为通道维度），下方以本组实测文生图人脸（A smiling young woman with blonde hair wearing glasses in a portrait.）展示真实词元到空间格子的绑定：点击 portrait、blonde、woman、smiling 四个词元，可直观看到高权重亮格与金边轮廓精准锁在背景边框、金发轮廓、眉眼五官与微笑唇部，并将右栏词元连向峰值格子。右侧是 Classifier-Free Guidance 条件外推：支持一键切换 s=0 无条件、s=1 标准条件、s=2.0 与 s=3.5 沿条件差向量共线外推。">
           <div class="s-head">
             <div>
@@ -4951,9 +5020,9 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P11 (qqr P01) ========== -->
-        <section class="slide qqr-scope" data-slide="11" data-chapter="11" data-bgscene="cover" data-zigzag="peach" data-title="Stage 1 · 感知压缩与正则选型"
-          data-notes="【建议时长 0.3 min】承接前序 LDM 全景框架留下的第一阶段自编码器黑盒：先打开 Stage 1 感知压缩框架，再通过损失消融与 5 款官方模型选型锁定 f=4，最后用潜空间几何、解码鲁棒性与零参数 ZCA 因果实验解答 KL 正则与 VQ 正则的二阶段表现反差。">
+        <!-- ========== MERGED P12 (qqr P01 · Stage 1 Cover) ========== -->
+        <section class="slide qqr-scope" data-slide="12" data-chapter="12" data-bgscene="cover" data-zigzag="peach" data-title="Stage 1 · 框架与损失消融"
+          data-notes="【建议时长 0.3 min】承接前序 LDM 两阶段全景，先由邱千柔打开 Stage 1 感知压缩自编码器：第 1 页介绍 VAE 编解码框架、复合总损失与 KL/VQ 两条正则路线；第 2 页用 10k 步微调消融实测对比 MSE、L1、LPIPS 与 PatchGAN 对 PSNR/SSIM 与感知指标 R-FID 的不同影响，随后交由付钰茜展开 Stage 2 复现与三项改进。">
           <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
             <div class="floral-hero-card">
               <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
@@ -4970,26 +5039,26 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                 </span>
               </h1>
 
-              <div class="floral-cover-h2">感知压缩自编码器 · 架构与正则选型</div>
+              <div class="floral-cover-h2">感知压缩自编码器 · 框架与损失消融</div>
 
-              <div class="cover-paper-ref">KL 正则 vs VQ 正则 · 潜空间机理与因果验证 · CelebA-HQ 128×128</div>
+              <div class="cover-paper-ref">像素到潜空间的感知压缩 · L1/L2、LPIPS 与 PatchGAN 重建消融 · CelebA-HQ 128×128</div>
 
               <div class="cover-members">
                 <span class="cover-members-lbl">主讲人</span>
                 <span class="k-badge kb-teal">邱千柔</span>
-                <span class="k-badge kb-amber">5 款官方 VAE 实测</span>
-                <span class="k-badge kb-purple">潜空间几何与 ZCA 验证</span>
+                <span class="k-badge kb-amber">VAE 编解码框架</span>
+                <span class="k-badge kb-purple">LPIPS &amp; PatchGAN 消融</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ========== MERGED P12 (qqr P02) ========== -->
-        <section class="slide qqr-scope" data-slide="12" data-chapter="11" data-bgscene="intro" data-zigzag="peach" data-title="VAE 感知压缩框架"
+        <!-- ========== MERGED P13 (qqr P02 · VAE Framework) ========== -->
+        <section class="slide qqr-scope" data-slide="13" data-chapter="12" data-bgscene="intro" data-zigzag="peach" data-title="VAE 感知压缩框架"
           data-notes="【建议时长 0.8 min】先看 Stage 1 感知压缩自编码器的统一框架：训练完成后冻结参数，专职去掉人眼不敏感的高频像素冗余。口头可顺带说明示意图沿用原论文 256x256 到 64x64x3 的标注，本组 CelebA-HQ 统一为 128x128 到 32x32x3（f=4 对应 16 倍总压缩）。右侧总损失修正了示意图末尾笔误为 lambda_r * L_reg：单靠 L1/L2 会偏糊，需要 LPIPS 对齐深层语义、PatchGAN 约束局部纹理真实性；同一套主干替换潜空间正则即可得到连续高斯的 KL 与离散码本的 VQ 两条路线。">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">Stage 1 · 框架</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">Stage 1 · 1/2</span></div>
               <h2 class="s-title">VAE 感知压缩框架</h2>
               <span class="s-title-sub">训练冻结 · 专职去除高频冗余</span>
             </div>
@@ -5016,7 +5085,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                   <ul class="c-list purple p2-list">
                     <li><strong>像素损失局限：</strong>$\ell_1 / \ell_2$ 仅约束逐像素平均误差，容易产出平滑偏糊的五官与皮肤。</li>
                     <li><strong>LPIPS 感知项：</strong>在深层特征空间对齐原图与重建图，保住轮廓与发丝质感。</li>
-                    <li><strong>PatchGAN 判别器：</strong>逐块判别局部纹理真假，抑制高频细节发灰。</li>
+                    <li><strong>PatchGAN 判别器：</strong>逐块判别局部纹理真假，抑制细节发灰。</li>
                   </ul>
                 </div>
 
@@ -5033,9 +5102,119 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P13 (fyx P01) ========== -->
-        <section class="slide fyx-scope" data-slide="13" data-chapter="13" data-bgscene="cover" data-zigzag="peach" data-title="Stage 2 · 基准复现与原位改进"
-          data-notes="【建议时长 0.7 min】承接李萌搭建的扩散与 LDM 理论框架，接下来进入 Stage 2 基准复现与原位改进主线（共 12 页，约 11–12 分钟），由付钰茜围绕三条清晰主线展开：第一，先交代全组共用的 128×128 CelebA-HQ 数据底座与固定划分，在统一 A800 条件下复现像素扩散与潜空间扩散的真实差距，拆解 FID 的计算原理以及它与人眼视觉分歧的原因；第二，针对原论文第 5 节指出的采样慢和解码上限两大局限，从训练、采样、解码三个独立环节做针对性改进与控制变量消融，把无条件生成推到 14.11；第三，沿用官方原解码器完成 CLIP 文生图实战与词级注意力热力图实证，最后总结全链路端到端成果并自然交棒给邱千柔展开 Stage 1 自编码器选型与潜空间矛盾探究。">
+        <!-- ========== MERGED P14 (qqr P03 · Moved Loss Ablation) ========== -->
+        <section class="slide qqr-scope" data-slide="14" data-chapter="12" data-bgscene="intro" data-zigzag="mint" data-title="L1/L2 vs LPIPS vs PatchGAN"
+          data-notes="【建议时长 0.8 min】我们固定官方 kl-f4 权重，仅替换重建损失做了 10k 步微调消融。可以看到非常直观的分歧：单用 MSE 或 L1 时，PSNR 涨到 31.27 和 32.67 dB、SSIM 涨到 0.9387，但 LPIPS 从 0.047 恶化到 0.164/0.115，重建 R-FID 直接升至 42.82 和 31.77，画面明显变糊。加入 LPIPS 后感知距离迅速恢复到 0.0433、R-FID 降至 6.916；再加 PatchGAN 后 R-FID 续降至 5.873，而充分训练的官方 baseline 仍保持 3.612。这里提醒一点：R-FID 是原图与重建图的分布距离，不是二阶段生成 FID。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-amber">Stage 1 · 2/2</span></div>
+              <h2 class="s-title">L1/L2 vs LPIPS vs PatchGAN</h2>
+              <span class="s-title-sub">固定官方 kl-f4 · 10k 步微调</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p3-top">
+              <!-- Left: Native High-DPI Ablation Table (Clean Full Height) -->
+              <div class="card card-blue" style="gap:16px;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title c-title-stamp">重建损失函数消融实测（3k 验证集）</div>
+                <table class="s-table spacious-p3">
+                  <thead>
+                    <tr>
+                      <th>损失配置</th>
+                      <th>PSNR ↑</th>
+                      <th>SSIM ↑</th>
+                      <th>LPIPS ↓</th>
+                      <th>R-FID ↓</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hi-blue">
+                      <td>baseline (官方)</td>
+                      <td>30.364</td>
+                      <td>0.90462</td>
+                      <td>0.04696</td>
+                      <td class="cell-good">3.612</td>
+                    </tr>
+                    <tr>
+                      <td>MSE</td>
+                      <td>31.266</td>
+                      <td>0.9102</td>
+                      <td class="cell-bad">0.16377</td>
+                      <td class="cell-bad">42.824</td>
+                    </tr>
+                    <tr>
+                      <td>L1</td>
+                      <td class="cell-amb">32.665</td>
+                      <td class="cell-amb">0.9387</td>
+                      <td class="cell-bad">0.11481</td>
+                      <td class="cell-bad">31.766</td>
+                    </tr>
+                    <tr>
+                      <td>L1 + LPIPS</td>
+                      <td>31.259</td>
+                      <td>0.92552</td>
+                      <td class="cell-good">0.04332</td>
+                      <td>6.916</td>
+                    </tr>
+                    <tr>
+                      <td>L1 + LPIPS + PatchGAN</td>
+                      <td>30.888</td>
+                      <td>0.91624</td>
+                      <td>0.04394</td>
+                      <td class="cell-good">5.873</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Right: Observations (3 crisp bullets) + Core Takeaway -->
+              <div class="col-stack" style="gap:12px;">
+                <div class="card card-teal card-lift flex-grow p3-obs-card">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="c-title c-title-stamp">消融观察</div>
+                  <ul class="c-list teal p3-obs-list">
+                    <li><strong>像素损失陷阱：</strong><code>MSE / L1</code> 拉高 PSNR 与 SSIM，却令 LPIPS 与 R-FID 明显恶化。</li>
+                    <li><strong>LPIPS 恢复感知：</strong>加入深层特征约束后 LPIPS 降至 <code>0.0433</code>，R-FID 降至 <code>6.916</code>。</li>
+                    <li><strong>PatchGAN 补细节：</strong>局部判别压低 R-FID 至 <code>5.873</code>，官方 baseline 仍最低（<code>3.612</code>）。</li>
+                  </ul>
+                </div>
+
+                <div class="card card-tint-amber card-lift has-stamp" style="padding:15px 46px 15px 18px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-body">
+                    <strong>核心结论：</strong>像素、感知与分布指标并非同一目标，不能仅凭 PSNR / SSIM 判断优劣。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower 4-col Compact Metric Badges -->
+            <div class="grid-4" style="flex-shrink:0;">
+              <div class="card card-tint-blue card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--p1);">PSNR ↑</div>
+                <div class="c-body-sm">像素 MSE 换算 dB，奖励平滑平均</div>
+              </div>
+              <div class="card card-tint-teal card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--p2);">SSIM ↑</div>
+                <div class="c-body-sm">局部结构相似度，越高结构越接近</div>
+              </div>
+              <div class="card card-tint-purple card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--p3);">LPIPS ↓</div>
+                <div class="c-body-sm">深层特征距离，越低感知越贴近</div>
+              </div>
+              <div class="card card-tint-rose card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--bad);">R-FID ↓</div>
+                <div class="c-body-sm">实图与重建分布距离，<strong>非生成 FID</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== MERGED P15 (fyx P01 · Stage 2 Cover) ========== -->
+        <section class="slide fyx-scope" data-slide="15" data-chapter="15" data-bgscene="cover" data-zigzag="peach" data-title="Stage 2 · 复现与三项改进"
+          data-notes="【建议时长 0.7 min】承接前序扩散理论与 Stage 1 感知压缩框架及损失消融，接下来进入 Stage 2 复现与三项改进主线（共 12 页），由付钰茜围绕三条主线展开：第一，交代全组共用的 128×128 CelebA-HQ 数据底座与固定划分，在统一 A800 条件下复现像素扩散与潜空间扩散的真实差距，拆解 FID 原理及与人眼视觉分歧的原因；第二，针对采样慢和解码上限两大局限，从训练、采样、解码三个独立环节做针对性改进与控制变量消融，把无条件生成推到 14.11；第三，沿用官方原解码器完成 CLIP 文生图实战与词级注意力热力图实证，最后总结全链路端到端成果并交由邱千柔展开 5 款官方 VAE 选型与 KL/VQ 矛盾探究。">
           <div class="s-body fyx-cover-body">
             <div class="floral-hero-card">
               <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
@@ -5050,7 +5229,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                   <span class="rb-word"><span class="rb-1">S</span><span class="rb-2">t</span><span class="rb-3">a</span><span class="rb-4">g</span><span class="rb-5">e</span><span class="rb-6">&nbsp;2</span></span>
                   <img class="cover-word-wave" src="./assets/floral/zigzag_peach.png" alt="" aria-hidden="true">
                 </span>
-                <span>基准复现与原位改进</span>
+                <span>复现与三项改进</span>
               </h1>
 
               <div class="floral-cover-h2">从数据底座与基准复现，到三项改进与文生图实证</div>
@@ -5066,21 +5245,21 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
             </div>
 
             <div class="grid-3">
-              <div class="sg-toc-card toc-sky" onclick="goSlide(14)">
+              <div class="sg-toc-card toc-sky" onclick="goSlide(16)">
                 <div class="toc-medallion"><img src="./assets/floral/flower_sky.png" alt=""></div>
-                <div class="sg-toc-num"><span>01</span><span class="k-badge kb-blue">P14 – P17</span></div>
+                <div class="sg-toc-num"><span>01</span><span class="k-badge kb-blue">P16 – P19</span></div>
                 <div class="sg-toc-box">数据底座、基准与指标辨析</div>
                 <div class="sg-toc-desc">统一 128<sup>2</sup> 数据划分，对比 Pixel-DDPM 与 LDM-4/8，拆解 FID 原理与视觉分歧。</div>
               </div>
-              <div class="sg-toc-card toc-mint" onclick="goSlide(18)">
+              <div class="sg-toc-card toc-mint" onclick="goSlide(20)">
                 <div class="toc-medallion"><img src="./assets/floral/flower_mint.png" alt=""></div>
-                <div class="sg-toc-num"><span>02</span><span class="k-badge kb-teal">P18 – P20</span></div>
+                <div class="sg-toc-num"><span>02</span><span class="k-badge kb-teal">P20 – P22</span></div>
                 <div class="sg-toc-box">全链路三项针对性改进</div>
                 <div class="sg-toc-desc">训练端 Min-SNR-5、采样端 DPM-Solver++、解码端微调与控制变量消融，无条件 FID 降至 14.11。</div>
               </div>
-              <div class="sg-toc-card toc-lilac" onclick="goSlide(21)">
+              <div class="sg-toc-card toc-lilac" onclick="goSlide(23)">
                 <div class="toc-medallion"><img src="./assets/floral/flower_lilac.png" alt=""></div>
-                <div class="sg-toc-num"><span>03</span><span class="k-badge kb-purple">P21 – P24</span></div>
+                <div class="sg-toc-num"><span>03</span><span class="k-badge kb-purple">P23 – P26</span></div>
                 <div class="sg-toc-box">文生图实证与总结</div>
                 <div class="sg-toc-desc">基于官方原解码器完成 CLIP 交叉注意力文生图与词级热图实证，总结全链路端到端成果。</div>
               </div>
@@ -5088,8 +5267,8 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P14 (fyx P02) ========== -->
-        <section class="slide fyx-scope" data-slide="14" data-chapter="13" data-bgscene="diff" data-zigzag="mint" data-title="实验底座：128×128 预处理与固定划分"
+        <!-- ========== MERGED P16 (fyx P02) ========== -->
+        <section class="slide fyx-scope" data-slide="16" data-chapter="15" data-bgscene="diff" data-zigzag="mint" data-title="实验底座：128×128 预处理与固定划分"
           data-notes="【建议时长 1.0 min】在正式看实验对比之前，先交代全组共用的统一数据底座。我们使用 CelebA-HQ 全量 30,000 张 1024×1024 原始高清人脸图，通过 prepare_data.py 统一转 RGB、中心裁剪为正方形，再用 PIL LANCZOS 缩放到 128×128 PNG；同时固定随机种子 42 做零重叠划分：训练集 27,000 张、验证集 3,000 张。预处理主要包含两步：第一是分辨率统一至 128×128，既完整保留 3 万张人脸多样性，又让 65M 像素版与潜空间版均能在单卡 A800 上跑满 60k 步做公平对照；第二是像素归一化至 [-1, 1]（x = uint8 / 127.5 - 1.0），严格对齐官方 Stage-1 编解码器与扩散标准高斯噪声区间，避免 [0, 1] 数值错位。右侧展示了全组共用的 dataset.py 核心代码，统一输出 [B, 3, 128, 128] float32 张量，保障所有实验指标严格可比。">
           <div class="s-head">
             <div>
@@ -5161,8 +5340,8 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
           </div>
         </section>
 
-        <!-- ========== MERGED P15 (fyx P03) ========== -->
-        <section class="slide fyx-scope" data-slide="15" data-chapter="13" data-bgscene="diff" data-zigzag="mint" data-title="空间压缩基准：Pixel vs LDM-4/8"
+        <!-- ========== MERGED P17 (fyx P03) ========== -->
+        <section class="slide fyx-scope" data-slide="17" data-chapter="15" data-bgscene="diff" data-zigzag="mint" data-title="空间压缩基准：Pixel vs LDM-4/8"
           data-notes="【建议时长 1.6 min】先看无条件扩散基准复现。严格按照李萌此前约定的公平协议：三组模型参数量都锁定在 64M–66M，自注意力统一只在 16×16 和 8×8 分辨率开启，全部在同一台 A800 上跑满 60k 步。看表格中的 60k 步 FID@3k 终评：LDM-4 达到 18.03、LDM-8 达到 16.64，大幅领先像素扩散 Pixel-DDPM 的 30.71。与此同时，LDM-4 的实际训练时间从 201.0 分钟降到 68.0 分钟（提速 3.0 倍），纯训练显存从 16.80 GB 降到 4.20 GB（节省 4.0 倍），DDIM-50 采样吞吐从 14.91 提升到 50.94 张每秒（提速 3.4 倍）。再看右图按实际训练时间绘制的收敛曲线：在同等约 68 分钟训练时间下，LDM-4 已经跑完 60k 步收敛到 18.03，而像素版才刚跑到 20k 步，领先优势非常悬殊。切到标签二可以看到三个纯基线在 5k 到 60k 步的演进过程；切到标签三的视觉三列图，我们会立刻发现一个很有意思的目视反差：基础版 LDM-4 眼唇明显比 LDM-8 更锐利，但 FID 反而高了 1.4 分，接下来两页我们专门拆解 FID 指标原理与视觉分歧。">
           <div class="s-head">
             <div>
@@ -5300,8 +5479,8 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
           </div>
         </section>
 
-        <!-- ========== MERGED P16 (fyx P04) ========== -->
-        <section class="slide fyx-scope" data-slide="16" data-chapter="13" data-bgscene="diff" data-zigzag="peach" data-title="延伸思考（1/2）：什么是 FID 与如何计算"
+        <!-- ========== MERGED P18 (fyx P04) ========== -->
+        <section class="slide fyx-scope" data-slide="18" data-chapter="15" data-bgscene="diff" data-zigzag="peach" data-title="延伸思考（1/2）：什么是 FID 与如何计算"
           data-notes="【建议时长 1.2 min】刚才在视觉三列图里我们看到了一个很直观的反差：为什么 LDM-4 眼唇更锐利，FID 却比 LDM-8 高 1.4 分？要真正答透这个问题，这一页我们先花 1 分钟把 FID 的定义和计算流程讲透。上方保留缩小版的三组 60k 真图作为视觉锚点，下方看 FID 的三步计算法：第一步，把 3,000 张真实人脸和 3,000 张生成人脸分别送进 ImageNet 预训练好的 InceptionV3，取出 pool3 层的 2048 维特征向量；第二步，把这两批特征分别拟合成两个多维高斯分布，用均值向量表示分布中心、用协方差矩阵表示离散程度与多样性；第三步，计算这两个高斯分布之间的 Fréchet 距离，数值越小说明整批生成分布越贴近真图。看右边的公式，第一项衡量平均外观与整体画风的偏移，第二项协方差项衡量多样性范围是否匹配；为了弥补单一 FID 的盲区，我们同时配套观察 Precision（单图逼真度）、Recall（生成多样性）与 KID（小样本无偏分布距离）。">
           <div class="s-head">
             <div>
@@ -5356,8 +5535,8 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
           </div>
         </section>
 
-        <!-- ========== MERGED P17 (fyx P05) ========== -->
-        <section class="slide fyx-scope" data-slide="17" data-chapter="13" data-bgscene="diff" data-zigzag="peach" data-title="延伸思考（2/2）：FID 与视觉分歧剖析"
+        <!-- ========== MERGED P19 (fyx P05) ========== -->
+        <section class="slide fyx-scope" data-slide="19" data-chapter="15" data-bgscene="diff" data-zigzag="peach" data-title="延伸思考（2/2）：FID 与视觉分歧剖析"
           data-notes="【建议时长 1.2 min】懂了 FID 怎么算，现在就能把上一页留下的视觉反差讲得一清二楚。看上方这张四行量化对照表：第一，为什么 LDM-8 的 FID 是 16.64 比 LDM-4 的 18.03 还低？看 Precision 和 Recall 就破案了：LDM-4 的单图逼真度 Precision 其实更高（0.723 vs 0.716），但 LDM-8 潜空间小、多样性 Recall 高达 0.512（远高于基础版 LDM-4 的 0.413），多样性红利在协方差项里拉低了 FID，却掩盖了 8 倍压缩带来的眼唇发糊；第二，为什么 Pixel-DDPM 挑几张看还行、整体 FID 却高达 30.71？因为整批 3,000 张里畸变样本太多，Precision 掉到只有 0.608；第三，算 FID 的 InceptionV3 是在通用物体 ImageNet 上训的，并不是人脸专家，对瞳孔对齐、牙齿等局部人脸微瑕疵不够敏感。因此不能只看单一 FID 下结论，后续评测我们联合 FID、KID、Precision、Recall 与人眼细节把关，表底最后一行也剧透了：三项改进后 LDM-4 将全面反超 LDM-8，下面正式进入第二章三项改进！">
           <div class="s-head">
             <div>
@@ -5453,8 +5632,8 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
           </div>
         </section>
 
-        <!-- ========== MERGED P18 (fyx P06) ========== -->
-        <section class="slide fyx-scope" data-slide="18" data-chapter="18" data-bgscene="ldm" data-zigzag="mint" data-title="改进一：Min-SNR-5 训练损失加权"
+        <!-- ========== MERGED P20 (fyx P06) ========== -->
+        <section class="slide fyx-scope" data-slide="20" data-chapter="20" data-bgscene="ldm" data-zigzag="mint" data-title="改进一：Min-SNR-5 训练损失加权"
           data-notes="【建议时长 1.5 min】接下来进入全链路三项针对性改进。第一项改进在训练端：原论文 Eq. (2) 对 1000 个时间步一视同仁全给权重 1，但低噪声步（高信噪比）梯度偏大，会压制高噪声步（低信噪比）学习全局脸型与五官构图。我们引入 ICCV 2023 的 Min-SNR-5 损失加权，仅增 3 行代码，把高信噪比时间步的权重截断在 5/SNR(t)，不增加参数量与显存占用，实际训练耗时 67.3 分钟与改进前的 68.0 分钟几乎相同。实测前期 5k 步大幅领先 4.05 分，40k 步仍快 0.85 分，60k 终评降至 17.69；同时无偏分布距离 KID、单图逼真度 Precision 与生成多样性 Recall 同步变好。为了排除单次随机采样运气，我们还换用 3 组不同随机种子各重新生成 3,000 张人脸，平均 FID 从 18.29 降至 17.96，3 次全部更优，因此后续改进均直接复用这组权重。">
           <div class="s-head">
             <div>
@@ -5526,8 +5705,8 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
           </div>
         </section>
 
-        <!-- ========== MERGED P19 (fyx P07) ========== -->
-        <section class="slide fyx-scope" data-slide="19" data-chapter="18" data-bgscene="ldm" data-zigzag="peach" data-title="改进二：DPM-Solver++ 少步加速"
+        <!-- ========== MERGED P21 (fyx P07) ========== -->
+        <section class="slide fyx-scope" data-slide="21" data-chapter="20" data-bgscene="ldm" data-zigzag="peach" data-title="改进二：DPM-Solver++ 少步加速"
           data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及李萌讲过的 ODE 确定性采样思想。先看左上方原理和路径图：扩散去噪本质上就是从纯噪声 zT 沿着一条微分方程轨迹往回走到清晰人脸 z0。传统 DDPM 像带着随机抖动的小碎步，往往需要 100 到 250 步；原论文常用的 DDIM 相当于一阶折线迈步，通常要 50 步；而 NeurIPS 2022 提出的 DPM-Solver++ 利用扩散方程已知的解析结构，用二阶高精曲率大步往前跨，只需 20 步就能走得很准。再看左中方的 3 行代码：我们直接加载刚才训好的 LDM-4 权重，完全不用重训 U-Net，推理时换一行调度器配置就能直接生效。看右边的速度与画质平衡曲线和左下角小表：DPM-Solver++ 20 步就能达到 17.17 的 FID、每秒生成 122.8 张，比原论文 DDIM-50 快 2.41 倍而且画质更优，相比像素版更是提速 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。大家还可以切到右上角标签二的同种子 3×4 人脸矩阵，直观对比 DDPM 为什么每列换了 4 张脸、而 DPM-Solver++ 10 步就清晰锐利。">
           <div class="s-head">
             <div>
@@ -5712,8 +5891,8 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P20 (fyx P08) ========== -->
-        <section class="slide fyx-scope" data-slide="20" data-chapter="18" data-bgscene="ldm" data-zigzag="lilac" data-title="改进三：解码器微调与控制变量消融"
+        <!-- ========== MERGED P22 (fyx P08) ========== -->
+        <section class="slide fyx-scope" data-slide="22" data-chapter="20" data-bgscene="ldm" data-zigzag="lilac" data-title="改进三：解码器微调与控制变量消融"
           data-notes="【建议时长 2.0 min】第三项改进在解码端，直击原论文第 5 节的第二个局限：第一阶段解码器的重建能力决定了画质上限。官方 vq-f4 是在通用自然图 OpenImages 上训练的，迁移到 128×128 人脸数据时存在风格偏差。我们的核心设计是：把 Encoder 和 8192 码本全部冻结，只微调 Decoder。因为潜空间分布 p(z) 完全没变，前面训好的扩散 U-Net 无需重训，新解码器直接替换就能生效。更值得分享的是一次严谨的控制变量排查：初版低感知 L1+0.15·VGG 虽然把 PSNR 提到 31.46，但真实重建 R-FID 退化到 6.30，因此提前淘汰未测生成；将感知权重提高到 0.50·VGG 后首先修复了 R-FID 退化（6.30→5.62）。接着我们在严格固定 0.50·VGG 权重（配 Cosine 学习率与 EMA 0.995）的前提下，单独对比加不加 PatchGAN：结果发现无对抗的 No-GAN 在 1–6 轮即收敛平台化（最优第 1 轮原始权重 5.62），它温和滤除扩散残差，一举拿下扩散生成最优 FID 14.11（Precision 0.745、Recall 0.500，对齐原论文 Table 1）；而加入 PatchGAN 的 FT-GAN+ 需要 12 轮度过判别器预热（EMA 0.995 平滑收敛，第 11 轮原始权重达 5.38），拿下真实人脸重建最优 R-FID 5.38。">
           <div class="s-head">
             <div>
@@ -5827,8 +6006,8 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P21 (fyx P09) ========== -->
-        <section class="slide fyx-scope" data-slide="21" data-chapter="21" data-bgscene="ext" data-zigzag="mint" data-title="文生图实战：CLIP 与 CFG 定量权衡"
+        <!-- ========== MERGED P23 (fyx P09) ========== -->
+        <section class="slide fyx-scope" data-slide="23" data-chapter="23" data-bgscene="ext" data-zigzag="mint" data-title="文生图实战：CLIP 与 CFG 定量权衡"
           data-notes="【建议时长 1.3 min】只做无条件生成的话，此前 Fig. 3 右侧最标志性的 Cross-Attention (Q, K, V) 条件机制还没有在实验里跑起来。所以我们基于官方 vq-f4 潜空间与原解码器，结合 Min-SNR-5 训练加权与 DPM++ 25 步采样，搭配冻结的 CLIP ViT-B/32 文本编码器和 30,000 条对齐英文描述，从零训练了一套 87.76M 参数的 Text-to-Face LDM-4（11 层交叉注意力，10% 概率置空文本以支持 CFG）。看右上方的完整 5 档官方原解码器 CFG 定量实测与下方双曲线：s=1.0 纯条件无放大时 FID 15.41、CLIP 仅 25.85 刚贴近真图参考线；升至 s=2.0 达到最佳平衡点，FID 降至 14.61（KID 5.19，Precision 0.748，Recall 0.470），同时文本对齐度 CLIP 跃升至 27.29；继续推高到 s=3.0、5.0 直至 s=7.5，CLIP 虽一路升至 28.66，但 FID 恶化至 25.83、单图逼真度 Precision 从 0.748 骤降至 0.594。下一页我们直接看官方原解码器下不同 CFG 强度和自定义组合描述的生成真图。">
           <div class="s-head">
             <div>
@@ -5914,8 +6093,8 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P22 (fyx P10) ========== -->
-        <section class="slide fyx-scope" data-slide="22" data-chapter="21" data-bgscene="ext" data-zigzag="lilac" data-title="文生图视觉验证：CFG 演化与属性墙"
+        <!-- ========== MERGED P24 (fyx P10) ========== -->
+        <section class="slide fyx-scope" data-slide="24" data-chapter="23" data-bgscene="ext" data-zigzag="lilac" data-title="文生图视觉验证：CFG 演化与属性墙"
           data-notes="【建议时长 1.1 min】这一页直接看官方原解码器下文字生图的视觉效果。默认标签一展示了固定初始噪声下 CFG 系数从 1.0 到 7.5 的渐进变化：s=1.0 纯条件无放大时人脸自然，但红唇、墨镜、黑帽等细粒度词条偶有遗漏；s=2.0 到 3.0 是最佳平衡区，所有目标属性精准浮现且肤色光照自然；到 s=5.0–7.5 过度放大后色彩过饱和、高光过曝。看右下方官方原解码器下的完整区间指标拆解：当 s 从 2.0 增至 7.5，CLIP 从 27.29 升至 28.66，但单图逼真度 Precision 从 0.748 骤降至 0.594，而多样性 Recall 反保持 0.470 到 0.517，这证明过强引导并非丢失多样性，而是把生成潜变量推出了真实人脸分布。切到标签二可以看到 8 组自定义多属性描述 × 4 颗种子的展示墙（官方原解码器平均 CLIP 达 30.76），金发红唇、墨镜西装、浓须眼镜、黑帽夹克均能并发呈现且保持多样性；模型能准确判断每个词该落在哪个部位，背后正是交叉注意力在潜空间建立的词—区空间对应。">
           <div class="s-head">
             <div>
@@ -6001,8 +6180,8 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P23 (fyx P11) ========== -->
-        <section class="slide fyx-scope" data-slide="23" data-chapter="21" data-bgscene="ext" data-zigzag="peach" data-title="Cross-Attention Q/K/V 词级热力图"
+        <!-- ========== MERGED P25 (fyx P11) ========== -->
+        <section class="slide fyx-scope" data-slide="25" data-chapter="23" data-bgscene="ext" data-zigzag="peach" data-title="Cross-Attention Q/K/V 词级热力图"
           data-notes="【建议时长 1.5 min】这一页是我最喜欢的机理实证图。我们直接挂钩到 Text-to-Face LDM-4 内部的 80 层 16×16 交叉注意力层，把图像潜特征作为 Query，把 CLIP 文本词元作为 Key 和 Value。提取原始注意力后我们发现所有词都有轻微的人脸中心偏置，于是采用相对平均注意力归一化，用每个词的注意力图除以全部内容词的平均注意力图，消除人脸中心偏置。归一化后的空间热力图非常震撼：第一行 blonde 高亮整片金发、glasses 紧扣镜框轮廓；第二行 beard 精准锁在下巴胡须、sunglasses 锁在双眼墨镜、suit 落在下方西装领口；第三行 hat 牢牢盖在头顶黑帽区域；第四行 lipstick 像画笔一样严丝合缝点亮嘴唇。这组真实实验图把论文 Fig. 3 里的 Cross-Attention (Q, K, V) 文本词与图像区域对应定位机制直观呈现了出来。">
           <div class="s-head">
             <div>
@@ -6069,9 +6248,9 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P24 (fyx P12) ========== -->
-        <section class="slide fyx-scope" data-slide="24" data-chapter="21" data-bgscene="ext" data-zigzag="lilac" data-title="全链路总收益与前沿演进"
-          data-notes="【建议时长 1.3 min】最后用一页收束 Stage 2 的全部实证成果与前沿演进。上方阶梯图与核心指标完整串联了我们的端到端收益：在参数严格对齐 ~65M 的前提下，从像素版 Pixel-DDPM（30.71）迁入潜空间 LDM-4（18.03），再叠加训练端 Min-SNR-5、采样端 DPM-Solver++ 与解码端控制变量微调，左图 20 步高速档累计降至 15.85，升至 50 步搭配 0.50·VGG 无对抗解码器更达右卡最优 14.11（相对下降 54.1%），Precision/Recall 达到 0.745/0.500 对齐原论文 Table 1，训练提速 3 倍、显存省 4 倍、采样提速 8.2 倍以上；文生图拓展沿用官方 vq-f4 原解码器也达到 FID 14.61、CLIP 27.29，并直观验证了词级 Cross-Attention 空间定位。潜空间扩散范式从 LDM 一路演进至 SDXL、DiT、SD3、FLUX 与 Sora，成为当今多模态生成的核心底座。【衔接交棒给邱千柔】刚才我们严格按原论文配置选定 vq-f4 底座，把无条件生成一路推到了 14.11，但这里留下一个关键问题：我们在 Stage 1 实测多款官方自编码器时，明明 kl-f4 的重建指标优于 vq-f4，为何两类潜空间正则在 Stage 2 上会出现显著反差？下面交给邱千柔，打开 Stage 1 黑盒，展开损失消融、5 款模型选型以及 KL vs VQ 矛盾的因果验证。">
+        <!-- ========== MERGED P26 (fyx P12) ========== -->
+        <section class="slide fyx-scope" data-slide="26" data-chapter="23" data-bgscene="ext" data-zigzag="lilac" data-title="全链路总收益与前沿演进"
+          data-notes="【建议时长 1.3 min】最后用一页收束 Stage 2 的全部实证成果与前沿演进。上方阶梯图与核心指标完整串联了我们的端到端收益：在参数严格对齐 ~65M 的前提下，从像素版 Pixel-DDPM（30.71）迁入潜空间 LDM-4（18.03），再叠加训练端 Min-SNR-5、采样端 DPM-Solver++ 与解码端控制变量微调，左图 20 步高速档累计降至 15.85，升至 50 步搭配 0.50·VGG 无对抗解码器更达右卡最优 14.11（相对下降 54.1%），Precision/Recall 达到 0.745/0.500 对齐原论文 Table 1，训练提速 3 倍、显存省 4 倍、采样提速 8.2 倍以上；文生图拓展沿用官方 vq-f4 原解码器也达到 FID 14.61、CLIP 27.29，并直观验证了词级 Cross-Attention 空间定位。潜空间扩散范式从 LDM 一路演进至 SDXL、DiT、SD3、FLUX 与 Sora，成为当今多模态生成的核心底座。【衔接交棒给邱千柔】刚才我们严格按原论文配置选定 vq-f4 底座，把无条件生成一路推到了 14.11，但这里留下一个关键问题：我们在 Stage 1 实测多款官方自编码器时，明明 kl-f4 的重建指标优于 vq-f4，为何两类潜空间正则在 Stage 2 上会出现显著反差？下面交给邱千柔，展开 5 款官方 VAE 冻结选型以及 KL vs VQ 矛盾的几何、鲁棒性与 ZCA 因果验证。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-rose">总结 · 全链路成果</span></div>
@@ -6124,7 +6303,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                 <div class="toc-medallion" style="border-color:var(--p1-bd);"><img src="./assets/floral/flower_sky.png" alt=""></div>
                 <div class="c-title" style="text-align:center;">数据底座与指标辨析</div>
                 <ul class="c-list" style="gap:9px;line-height:1.45;">
-                  <li>统一 128<sup>2</sup> 与 65M 参数，复现 Fig. 6/17 收益。</li>
+                  <li>统一 128<sup>2</sup>、65M 参数，复现 Fig. 6/17。</li>
                   <li>拆解 FID 原理与视觉分歧，建立多维评测。</li>
                 </ul>
                 <div class="card card-tint-blue" style="flex-shrink:0;margin-top:auto;">
@@ -6157,122 +6336,45 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P25 (qqr P03) ========== -->
-        <section class="slide qqr-scope" data-slide="25" data-chapter="25" data-bgscene="intro" data-zigzag="mint" data-title="L1/L2 vs LPIPS vs PatchGAN"
-          data-notes="【建议时长 0.8 min】我们固定官方 kl-f4 权重，仅替换重建损失做了 10k 步微调消融。可以看到非常直观的分歧：单用 MSE 或 L1 时，PSNR 涨到 31.27 和 32.67 dB、SSIM 涨到 0.9387，但 LPIPS 从 0.047 恶化到 0.164/0.115，重建 R-FID 直接升至 42.82 和 31.77，画面明显变糊。加入 LPIPS 后感知距离迅速恢复到 0.0433、R-FID 降至 6.916；再加 PatchGAN 后 R-FID 续降至 5.873，而充分训练的官方 baseline 仍保持 3.612。这里提醒一点：R-FID 是原图与重建图的分布距离，不是二阶段生成 FID。">
-          <div class="s-head">
-            <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-amber">底座选型 · 1/2</span></div>
-              <h2 class="s-title">L1/L2 vs LPIPS vs PatchGAN</h2>
-              <span class="s-title-sub">固定官方 kl-f4 · 10k 步微调</span>
-            </div>
-          </div>
+        <!-- ========== MERGED P27 (NEW Section 4 Cover) ========== -->
+        <section class="slide qqr-scope" data-slide="27" data-chapter="27" data-bgscene="cover" data-zigzag="lilac" data-title="选型与探究 · KL vs VQ"
+          data-notes="【建议时长 0.3 min】进入压轴板块四：VAE 冻结选型与潜空间矛盾探究（由邱千柔主讲）。我们在 CelebA-HQ 3k 验证集上冻结实测 5 款官方 Stage 1 模型，直面 KL 一阶段重建更强而 VQ 二阶段生成略优的反差，并依次从潜空间几何平滑度、解码器抗噪鲁棒性与通道条件数 ZCA 白化三层实验给出直接因果验证。">
+          <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
+            <div class="floral-hero-card">
+              <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
+              <img class="hero-corner-fl hero-corner-tr anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.5s;">
+              <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
+              <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
 
-          <div class="s-body">
-            <div class="p3-top">
-              <!-- Left: Native High-DPI Ablation Table (Clean Full Height) -->
-              <div class="card card-blue" style="gap:16px;">
-                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                <div class="c-title c-title-stamp">重建损失函数消融实测（3k 验证集）</div>
-                <table class="s-table spacious-p3">
-                  <thead>
-                    <tr>
-                      <th>损失配置</th>
-                      <th>PSNR ↑</th>
-                      <th>SSIM ↑</th>
-                      <th>LPIPS ↓</th>
-                      <th>R-FID ↓</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="hi-blue">
-                      <td>baseline (官方)</td>
-                      <td>30.364</td>
-                      <td>0.90462</td>
-                      <td>0.04696</td>
-                      <td class="cell-good">3.612</td>
-                    </tr>
-                    <tr>
-                      <td>MSE</td>
-                      <td>31.266</td>
-                      <td>0.9102</td>
-                      <td class="cell-bad">0.16377</td>
-                      <td class="cell-bad">42.824</td>
-                    </tr>
-                    <tr>
-                      <td>L1</td>
-                      <td class="cell-amb">32.665</td>
-                      <td class="cell-amb">0.9387</td>
-                      <td class="cell-bad">0.11481</td>
-                      <td class="cell-bad">31.766</td>
-                    </tr>
-                    <tr>
-                      <td>L1 + LPIPS</td>
-                      <td>31.259</td>
-                      <td>0.92552</td>
-                      <td class="cell-good">0.04332</td>
-                      <td>6.916</td>
-                    </tr>
-                    <tr>
-                      <td>L1 + LPIPS + PatchGAN</td>
-                      <td>30.888</td>
-                      <td>0.91624</td>
-                      <td>0.04394</td>
-                      <td class="cell-good">5.873</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
 
-              <!-- Right: Observations (3 crisp bullets) + Core Takeaway -->
-              <div class="col-stack" style="gap:12px;">
-                <div class="card card-teal card-lift flex-grow p3-obs-card">
-                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-                  <div class="c-title c-title-stamp">消融观察</div>
-                  <ul class="c-list teal p3-obs-list">
-                    <li><strong>像素损失陷阱：</strong><code>MSE / L1</code> 拉高 PSNR 与 SSIM，却令 LPIPS 与 R-FID 明显恶化。</li>
-                    <li><strong>LPIPS 恢复感知：</strong>加入深层特征约束后 LPIPS 降至 <code>0.0433</code>，R-FID 降至 <code>6.916</code>。</li>
-                    <li><strong>PatchGAN 补细节：</strong>局部判别压低 R-FID 至 <code>5.873</code>，官方 baseline 仍最低（<code>3.612</code>）。</li>
-                  </ul>
-                </div>
+              <h1 class="floral-cover-h1">
+                <span class="cover-wave-word" aria-label="KL vs VQ">
+                  <span class="rb-word"><span class="rb-1">K</span><span class="rb-4">L</span><span class="rb-2">&nbsp;v</span><span class="rb-3">s&nbsp;</span><span class="rb-5">V</span><span class="rb-6">Q</span></span>
+                  <img class="cover-word-wave" src="./assets/floral/zigzag_lilac.png" alt="" aria-hidden="true">
+                </span>
+              </h1>
 
-                <div class="card card-tint-amber card-lift has-stamp" style="padding:15px 46px 15px 18px;flex-shrink:0;">
-                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
-                  <div class="c-body">
-                    <strong>核心结论：</strong>像素、感知与分布指标并非同一目标，不能仅凭 PSNR / SSIM 判断优劣。
-                  </div>
-                </div>
-              </div>
-            </div>
+              <div class="floral-cover-h2">VAE 冻结选型与潜空间矛盾探究</div>
 
-            <!-- Lower 4-col Compact Metric Badges -->
-            <div class="grid-4" style="flex-shrink:0;">
-              <div class="card card-tint-blue card-lift metric-badge-card">
-                <div class="metric-badge-head" style="color:var(--p1);">PSNR ↑</div>
-                <div class="c-body-sm">像素 MSE 换算 dB，奖励平滑平均</div>
-              </div>
-              <div class="card card-tint-teal card-lift metric-badge-card">
-                <div class="metric-badge-head" style="color:var(--p2);">SSIM ↑</div>
-                <div class="c-body-sm">局部结构相似度，越高结构越接近</div>
-              </div>
-              <div class="card card-tint-purple card-lift metric-badge-card">
-                <div class="metric-badge-head" style="color:var(--p3);">LPIPS ↓</div>
-                <div class="c-body-sm">深层特征距离，越低感知越贴近</div>
-              </div>
-              <div class="card card-tint-rose card-lift metric-badge-card">
-                <div class="metric-badge-head" style="color:var(--bad);">R-FID ↓</div>
-                <div class="c-body-sm">实图与重建分布距离，<strong>非生成 FID</strong></div>
+              <div class="cover-paper-ref">5 款官方 Stage 1 实测对比 · 潜空间几何、解码鲁棒性与 ZCA 因果验证</div>
+
+              <div class="cover-members">
+                <span class="cover-members-lbl">主讲人</span>
+                <span class="k-badge kb-teal">邱千柔</span>
+                <span class="k-badge kb-amber">5 款官方 VAE 实测</span>
+                <span class="k-badge kb-purple">通道条件数与 ZCA 验证</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ========== MERGED P26 (qqr P04) ========== -->
-        <section class="slide qqr-scope" data-slide="26" data-chapter="25" data-bgscene="intro" data-zigzag="lilac" data-title="5 款 Stage 1 模型冻结实测"
+        <!-- ========== MERGED P28 (qqr P04) ========== -->
+        <section class="slide qqr-scope" data-slide="28" data-chapter="27" data-bgscene="intro" data-zigzag="lilac" data-title="5 款 Stage 1 模型冻结实测"
           data-notes="【建议时长 0.9 min】接下来在 CelebA-HQ 固定 3k 验证集上，冻结评估 5 款官方 Stage 1 权重。规律非常明确：同压缩倍率下 KL 重建始终优于 VQ，例如 f=4 上 kl-f4 R-FID 为 3.61、vq-f4 为 5.82（说明：4090 环境实测 3.61/5.82，A800 重测口径为 3.69/5.94，两者差值同为约 2.2，排序完全一致，答辩若被问到数字差异可直接说明硬件与插值算子微差）。随着 f 从 4 增大到 8 和 16，重建质量急剧退化，右侧放大图里 vq-f16 的眼睛和发丝已严重糊化。因此压缩倍率锚定 f=4。">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-amber">底座选型 · 2/2</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-amber">选型与探究 · 1/5</span></div>
               <h2 class="s-title">5 款 Stage 1 模型冻结实测</h2>
               <span class="s-title-sub">CelebA-HQ 3k 验证集</span>
             </div>
@@ -6367,12 +6469,12 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P27 (qqr P05) ========== -->
-        <section class="slide qqr-scope" data-slide="27" data-chapter="25" data-bgscene="diff" data-zigzag="peach" data-title="KL 正则 vs VQ 正则"
+        <!-- ========== MERGED P29 (qqr P05) ========== -->
+        <section class="slide qqr-scope" data-slide="29" data-chapter="27" data-bgscene="diff" data-zigzag="peach" data-title="KL 正则 vs VQ 正则"
           data-notes="【建议时长 1.0 min】锁定 f=4 后，我们遇到一个经典反差：原论文 Table 8 中，KL 在一阶段重建明显优于 VQ（R-FID 0.27 vs 0.58）；但到 Table 11 二阶段生成时，VQ 反而略优于 KL（FID@2k 14.99 vs 15.21），训练吞吐也更快。原论文作者将其归因于潜空间方差对扩散 SNR 的影响：KL 潜空间方差偏大，未缩放时 SNR 偏高，模型早期分配过多语义细节；按标准差缩放后右侧 Fig. 15 风景生成效果显著改善（注意这是二阶段生成对比，不是一阶段重建）。若听众想看完整数字，右上两枚按钮可随时展开 Table 8 与 Table 11 原表。但是，仅靠一个全局标量缩放，就真的解决 KL 与 VQ 的差异了吗？后面三页给出本组的机理验证。">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">正则与几何 · 1/2</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">选型与探究 · 2/5</span></div>
               <h2 class="s-title">KL 正则 vs VQ 正则</h2>
               <span class="s-title-sub">原论文 Table 8 &amp; Table 11 现象</span>
             </div>
@@ -6471,12 +6573,12 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P28 (qqr P06) ========== -->
-        <section class="slide qqr-scope" data-slide="28" data-chapter="25" data-bgscene="diff" data-zigzag="mint" data-title="VQ 潜空间是否更平滑"
+        <!-- ========== MERGED P30 (qqr P06) ========== -->
+        <section class="slide qqr-scope" data-slide="30" data-chapter="27" data-bgscene="diff" data-zigzag="mint" data-title="VQ 潜空间是否更平滑"
           data-notes="【建议时长 0.9 min】首先检验一个常见猜测：是不是 VQ 的潜空间更平滑、更容易让扩散模型学？我们在 3k 验证集上统计了四项潜空间几何指标。结果恰好相反：KL 的有效秩只有 102、Lag-1 空间自相关高达 0.761；而 VQ 的有效秩达 685、空间自相关只有 0.349，且量化前 h 与量化后 q(h) 几乎完全重合。也就是说 VQ 并不更平滑，反而是 KL 更低秩更平滑。但右上和左上子图同时暴露了 KL 的两个隐患：三个通道的标准差严重失衡 [1.26, 1.02, 0.48]，且超额峰度高达 1.006，尾部明显重于高斯分布。">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">正则与几何 · 2/2</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">选型与探究 · 3/5</span></div>
               <h2 class="s-title">VQ 潜空间是否更平滑</h2>
               <span class="s-title-sub">3k 验证集潜空间几何</span>
             </div>
@@ -6526,12 +6628,12 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P29 (qqr P07) ========== -->
-        <section class="slide qqr-scope" data-slide="29" data-chapter="25" data-bgscene="ldm" data-zigzag="mint" data-title="VQ 解码器鲁棒性"
+        <!-- ========== MERGED P31 (qqr P07) ========== -->
+        <section class="slide qqr-scope" data-slide="31" data-chapter="27" data-bgscene="ldm" data-zigzag="mint" data-title="VQ 解码器鲁棒性"
           data-notes="【建议时长 0.8 min】既然 VQ 潜空间并不更平滑，为什么扩散生成仍偏向稳定？我们接着做解码器抗噪压测：取 256 张验证潜变量，直接加入标准差 sigma 从 0 到 1 的高斯噪声后解码。仅在无噪原点 KL 略高于 VQ；一旦噪声达到 0.1 以上，VQ 立刻反超。在 sigma=0.25 时 VQ 领先 3.46 dB（26.36 vs 22.90）；在 sigma=0.50 时领先扩大到 4.23 dB（21.49 vs 17.26），SSIM 也保持在 0.66 对 0.38。更关键的是橙线 quantized 与紫虚线 no-quant 几乎完全重合，说明抗噪红利主要来自解码器本身。下一页进一步从潜空间通道几何与条件数给出直接的因果验证。">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">解码鲁棒性</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">选型与探究 · 4/5</span></div>
               <h2 class="s-title">VQ 解码器鲁棒性</h2>
               <span class="s-title-sub">256 张验证潜变量加噪测试</span>
             </div>
@@ -6599,12 +6701,12 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P30 (qqr P08) ========== -->
-        <section class="slide qqr-scope" data-slide="30" data-chapter="25" data-bgscene="ext" data-zigzag="peach" data-title="KL 通道几何与条件数问题"
+        <!-- ========== MERGED P32 (qqr P08) ========== -->
+        <section class="slide qqr-scope" data-slide="32" data-chapter="27" data-bgscene="ext" data-zigzag="peach" data-title="KL 通道几何与条件数问题"
           data-notes="【建议时长 1.2 min】最后收束到我们发现的核心主因：KL 的病态通道几何。三个潜通道不仅标准差失衡 [1.26, 1.02, 0.48]，前两通道相关系数 R01 更高达 -0.868，协方差条件数 kappa=20.51，只乘一个全局标量根本无法去相关。左上图证实了一个反直觉现象：KL 在无权噪声预测 MSE 上比 VQ 低得多，但在白化后的 48 维 Patch-LFD 分布距离上反而差一倍（0.1696 对 0.0828），说明低训练 Loss 并不等于低生成 FID。为了给这条假说做严格因果验证，我们在 S1 中引入零可学参数的 3x3 可逆 ZCA 白化，直接把条件数从 20.51 压到 1.00。左下和右下对比非常直观：S1 的 Min-SNR-5 训练 Loss 反而升高了 49.5%，但 DPM-10s 的生成 FID 从 25.59 显著降到 21.52，5 种采样器全部反超官方 vq-f4。口头收束时可总结：工程上 vq-f4 叠加无 GAN 解码微调仍是实用最优（14.11 / 14.17），而对 kl-f4 联用 ZCA 白化可进一步释放生成上限。谢谢老师和同学，欢迎提问！">
           <div class="s-head">
             <div>
-              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">通道与白化 · 因果验证</span></div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">选型与探究 · 5/5</span></div>
               <h2 class="s-title">KL 通道几何与条件数问题</h2>
               <span class="s-title-sub">零参数 3×3 ZCA 因果验证</span>
             </div>
@@ -6871,7 +6973,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
 <!-- OVERVIEW MODAL (G) -->
 <div class="overview-modal" id="overview-modal" role="dialog" aria-label="全页总览">
   <div style="max-width:1460px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
-    <div style="font-family:var(--font-display);font-size:24px;color:#faefe0;">全页总览（共 30 页 · 按 Esc 关闭）</div>
+    <div style="font-family:var(--font-display);font-size:24px;color:#faefe0;">全页总览（共 32 页 · 按 Esc 关闭）</div>
     <button class="icon-btn" id="btn-grid-close">关闭 Esc</button>
   </div>
   <div class="ov-grid" id="ov-grid"></div>
@@ -9864,7 +9966,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
 
 
   /* ==============================================================
-     7B. FYX STAGE-2 INTERACTIVE SWITCHERS (Slides 15, 19, 20, 22, 23)
+     7B. FYX STAGE-2 INTERACTIVE SWITCHERS (Slides 17, 21, 22, 24, 25)
      ============================================================== */
   (function initFyxInteractive() {
     function bindFyxTabGroup(attr, paneMap) {
@@ -9972,9 +10074,9 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
     if (e.key === 'Home') { go(0); return; }
     if (e.key === 'End') { go(total - 1); return; }
 
-    // 3. Nested beat steppers on P05 (beats 0-14, 1-4 macro, 0 reset, R replay) and P07 (beats 0-7, 0-3 macro, R replay)
+    // 3. Nested beat steppers on P06 (beats 0-14, 1-4 macro, 0 reset, R replay) and P08 (beats 0-7, 0-3 macro, R replay)
     const curSlideNum = curIdx + 1;
-    if (curSlideNum === 5) {
+    if (curSlideNum === 6) {
       if (e.key === 'ArrowDown' || e.key === ']') { e.preventDefault(); setP5Beat(p5Beat + 1); return; }
       if (e.key === 'ArrowUp' || e.key === '[') { e.preventDefault(); setP5Beat(p5Beat - 1); return; }
       if (e.key === '0') { setP5Beat(0); return; }
@@ -9984,7 +10086,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
         setP5Beat(p5Beat, { replay: true });
         return;
       }
-    } else if (curSlideNum === 7) {
+    } else if (curSlideNum === 8) {
       if (e.key === 'ArrowDown' || e.key === ']') { e.preventDefault(); setP7Beat(p7Beat + 1); return; }
       if (e.key === 'ArrowUp' || e.key === '[') { e.preventDefault(); setP7Beat(p7Beat - 1); return; }
       if (/^[0-3]$/.test(e.key)) { setP7Step(Number(e.key)); return; }
@@ -10009,19 +10111,19 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
      9. HOOKS & BOOTSTRAP
      ============================================================== */
   window.onSlideEnter = (slideNum) => {
-    if (slideNum === 5) {
+    if (slideNum === 6) {
       redrawP5();
       realignP5();
-      setTimeout(() => { if (curIdx === 4) { redrawP5(); realignP5(); } }, 540);
+      setTimeout(() => { if (curIdx === 5) { redrawP5(); realignP5(); } }, 540);
     }
-    if (slideNum === 7) {
+    if (slideNum === 8) {
       realignP7();
-      setTimeout(() => { if (curIdx === 6) realignP7(); }, 540);
+      setTimeout(() => { if (curIdx === 7) realignP7(); }, 540);
     }
-    if (slideNum === 10) {
+    if (slideNum === 11) {
       redrawP10Links();
       setP10Cfg();
-      setTimeout(() => { if (curIdx === 9) { redrawP10Links(); setP10Cfg(); } }, 540);
+      setTimeout(() => { if (curIdx === 10) { redrawP10Links(); setP10Cfg(); } }, 540);
     }
   };
   window.onThemeChange = () => {
