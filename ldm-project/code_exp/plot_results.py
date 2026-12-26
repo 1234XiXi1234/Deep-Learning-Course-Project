@@ -779,7 +779,7 @@ def plot_decoder_ablation_v2(out_dir: Path, fig_dir: Path) -> None:
                      arrowprops=dict(arrowstyle="->", color="#145a32", lw=1.4),
                      fontsize=8.5, fontweight="bold",
                      bbox=dict(boxstyle="round,pad=0.32", fc="#eefbe8", ec="#145a32", alpha=0.95))
-    axes[0].set_xlabel("Finetuning Epoch (Cosine LR + EMA 0.999)", fontsize=10.2)
+    axes[0].set_xlabel("Finetuning Epoch (Cosine LR + EMA 0.995)", fontsize=10.2)
     axes[0].set_ylabel("Validation R-FID ↓ (3,000 Real Faces)", fontsize=10.2)
     axes[0].set_xticks(range(1, 13))
     axes[0].set_ylim(5.0, 8.4)
