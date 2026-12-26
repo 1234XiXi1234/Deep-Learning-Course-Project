@@ -1261,12 +1261,12 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   text-align: center;
   font-size: 16px;
   color: var(--text-2);
-  opacity: 0.42;
+  opacity: 0.46;
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.35s ease;
   z-index: 1;
 }
 .fm-prev-trace .katex { font-size: 1.0em; color: inherit; }
@@ -1282,6 +1282,21 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   display: inline-flex; align-items: center; justify-content: center;
   gap: 14px;
   max-width: 100%;
+}
+[data-row-vis="1"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.42s ease, visibility 0s linear 0s;
+}
+[data-row-vis="0"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s ease, visibility 0s linear 0.36s;
+}
+.no-trans [data-row-vis],
+.fm-instant [data-row-vis] {
+  transition: none !important;
 }
 .fm-row-badge {
   font-family: var(--font-display);
@@ -1308,13 +1323,13 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   gap: 0.14em;
   font-size: clamp(28px, 2.10vw, 34px);
   line-height: 1.1;
-  transition: opacity 0.36s ease;
+  transition: opacity 0.42s ease;
 }
 .fm-row.fm-dense { font-size: clamp(23px, 1.72vw, 27px); gap: 0.09em; }
 .fm-row.fm-sub-row { font-size: clamp(22px, 1.65vw, 26px); }
 .fm-row.fm-frac-row { font-size: clamp(20px, 1.52vw, 24px); }
-.fm-row.fm-standby { opacity: 0.66; }
-.fm-row.fm-dim { opacity: 0.32; transform: scale(0.86); }
+.fm-row.fm-standby { opacity: 0.68; }
+.fm-row.fm-dim { opacity: 0.34; transform: scale(0.86); }
 .fm-tok {
   display: inline-flex; align-items: center; justify-content: center;
   white-space: nowrap;
@@ -1371,7 +1386,20 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   overflow: visible;
 }
 
-/* ---------- P05 SINGLE-CANVAS CHOREOGRAPHY ---------- */
+/* Inline circular 0 badge matching ①②③ with zero missing glyphs */
+.pill-zero {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.14em; height: 1.14em;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 0.80em;
+  line-height: 1;
+  margin-right: 3px;
+  vertical-align: 0.04em;
+  flex-shrink: 0;
+}
+
+/* ---------- P05 SINGLE-CANVAS 15-BEAT CHOREOGRAPHY ---------- */
 .p5-unified-canvas {
   flex: 1; min-height: 0;
   position: relative;
@@ -1384,42 +1412,58 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   display: flex; flex-direction: column;
   box-shadow: 0 5px 18px rgba(135, 96, 62, 0.06);
 }
-.p5-unified-canvas[data-step="3"] { flex-direction: row; }
+.p5-unified-canvas[data-macro="3"] { flex-direction: row; }
 
 .p5-formula-zone {
   position: relative;
   flex: 1; min-height: 0; min-width: 0;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 6;
   display: flex; align-items: center; justify-content: center;
   background: transparent;
   border: none;
   border-radius: 0;
 }
-.p5-formula-zone[data-step="1"] .fm-canvas {
+.p5-formula-zone::after {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; bottom: 0;
+  border-bottom: 1.5px dashed var(--border-strong);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease 0.35s;
+}
+.p5-formula-zone[data-macro="2"]::after { opacity: 1; }
+.no-trans .p5-formula-zone::after { transition: none !important; }
+
+.p5-formula-zone[data-dom="s1_bare"] .fm-canvas {
+  padding: 20px 30px 32px;
+  justify-content: center;
+}
+.p5-formula-zone[data-dom="s1_anno"] .fm-canvas {
   padding: 20px 260px 84px 30px;
   justify-content: center;
 }
-.p5-formula-zone[data-step="2"] {
-  flex: 0 0 172px;
-  height: 172px;
-  border-bottom: 1.5px dashed var(--border-strong);
+.p5-formula-zone[data-macro="2"] {
+  flex: 0 0 166px;
+  height: 166px;
 }
-.p5-formula-zone[data-step="2"] .fm-canvas {
-  padding: 18px 24px 40px;
+.p5-formula-zone[data-macro="2"] .fm-canvas {
+  padding: 18px 24px 36px;
 }
-.p5-formula-zone[data-step="3"] {
+.p5-formula-zone[data-macro="3"] {
   flex: 0 0 65.5%;
   width: 65.5%;
   height: 100%;
 }
-.p5-formula-zone[data-step="3"] .fm-canvas {
+.p5-formula-zone[data-macro="3"] .fm-canvas {
   padding: 36px 22px 76px 28px;
   align-items: flex-start;
   justify-content: center;
   gap: 80px;
 }
-.p5-formula-zone[data-step="4"] .fm-canvas {
+.p5-formula-zone[data-macro="4"] .fm-canvas {
   padding: 30px 28px 66px;
   justify-content: space-between;
   gap: 10px;
@@ -1466,51 +1510,73 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   box-shadow: 0 0 0 6px var(--p5-aura), 0 8px 24px rgba(47, 124, 72, 0.14);
 }
 
-/* Step 2 Lower Split inside Unified Canvas */
+/* Step 2 Lower Split inside Unified Canvas (PPT-style progressive reveal) */
 .p5-s2-lower {
+  position: relative; z-index: 2;
   display: none;
   flex: 1; min-height: 0;
-  padding: 13px 20px 14px;
-  grid-template-columns: 0.94fr 1.06fr;
-  gap: 18px;
+  overflow: hidden;
+  padding: 11px 20px 12px;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 16px;
 }
-.p5-unified-canvas[data-step="2"] .p5-s2-lower { display: grid; }
+.p5-unified-canvas[data-macro="2"] .p5-s2-lower { display: grid; }
 .p5-s2-left {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 11px; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 0;
 }
 .p5-s2-blk {
   border-radius: 16px;
-  padding: 11px 16px;
-  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 15px;
+  display: flex; flex-direction: column; gap: 5px;
   min-height: 0;
 }
 .p5-s2-blk.blk-good { background: var(--good-soft); border: 1.6px solid var(--good-bd); }
 .p5-s2-blk.blk-bad  { background: var(--bad-soft);  border: 1.6px solid var(--bad-bd); flex: 1; justify-content: space-between; }
 .p5-s2-blk-h {
   font-family: var(--font-display);
-  font-size: clamp(19.5px, 1.34vw, 21.8px);
-  line-height: 1.24;
+  font-size: clamp(19px, 1.30vw, 21px);
+  line-height: 1.22;
 }
 .p5-s2-blk-h .katex { font-size: 1.02em; color: inherit; }
+.p5-s2-premise {
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: clamp(16.2px, 1.10vw, 17.6px);
+  line-height: 1.30;
+  color: var(--text-2);
+}
+.p5-s2-premise strong { color: var(--text-1); font-weight: 700; }
+.p5-s2-premise .katex { font-size: 1.02em; }
+.p5-s2-eq-stack {
+  background: var(--surface);
+  border: 1.4px solid var(--good-bd);
+  border-radius: 11px;
+  padding: 5px 10px;
+  display: flex; flex-direction: column; gap: 3px;
+  text-align: center;
+  font-size: clamp(15.6px, 1.06vw, 17.4px);
+}
+.p5-s2-eq-stack .katex { font-size: 1.04em; }
+.p5-s2-eq-stack .katex-display { margin: 0 !important; }
+.p5-s2-eq-hl, .p5-s2-eq-hl .katex { color: var(--good) !important; }
 .p5-s2-eq {
   background: var(--surface);
   border: 1.4px solid var(--border);
   border-radius: 11px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   text-align: center;
-  font-size: clamp(16.5px, 1.12vw, 18.5px);
+  font-size: clamp(16px, 1.10vw, 18px);
 }
-.p5-s2-eq .katex { font-size: 1.06em; }
+.p5-s2-eq .katex { font-size: 1.05em; }
 .p5-s2-eq .katex-display { margin: 0 !important; }
 .p5-decay-wrap {
   background: var(--surface);
   border: 1.4px solid var(--bad-bd);
   border-radius: 12px;
-  padding: 4px 8px;
-  flex: 1; min-height: 82px;
+  padding: 3px 8px;
+  flex: 1; min-height: 74px;
   display: flex; align-items: center; justify-content: center;
 }
-.p5-decay-wrap svg { width: 100%; height: 100%; max-height: 118px; display: block; }
+.p5-decay-wrap svg { width: 100%; height: 100%; max-height: 108px; display: block; }
 
 .p5-s2-right {
   background: var(--surface);
@@ -1538,8 +1604,30 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 }
 .p5-cir-wrap { width: 100%; height: 212px; padding: 3px; }
 
+/* Orthogonal PPT-style reveal transitions for P05 Step 2 cards */
+#p5-s2-good, #p5-s2-bad, #p5-s2-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 7px, 0) scale(0.985);
+  transition: opacity 0.38s ease, transform 0.38s ease, visibility 0s linear 0.38s;
+}
+.p5-unified-canvas[data-s2-reveal="1"] #p5-s2-good,
+.p5-unified-canvas[data-s2-reveal="2"] #p5-s2-good,
+.p5-unified-canvas[data-s2-reveal="3"] #p5-s2-good,
+.p5-unified-canvas[data-s2-reveal="2"] #p5-s2-bad,
+.p5-unified-canvas[data-s2-reveal="3"] #p5-s2-bad,
+.p5-unified-canvas[data-s2-reveal="3"] #p5-s2-right {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.64s cubic-bezier(0.22,1,0.36,1), transform 0.64s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0s;
+}
+
 /* Step 3 Right Open Chalkboard Merge Panel */
 .p5-s3-merge-panel {
+  position: relative; z-index: 2;
   display: none;
   flex: 0 0 34.5%;
   width: 34.5%;
@@ -1549,8 +1637,20 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   justify-content: center;
   gap: 14px;
   min-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0) scale(0.975);
+  transition: opacity 0.38s ease, transform 0.38s ease, visibility 0s linear 0.38s;
 }
-.p5-unified-canvas[data-step="3"] .p5-s3-merge-panel { display: flex; }
+.p5-unified-canvas[data-macro="3"] .p5-s3-merge-panel { display: flex; }
+.p5-unified-canvas[data-macro="3"][data-s3-merge="1"] .p5-s3-merge-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.64s cubic-bezier(0.22,1,0.36,1), transform 0.64s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0s;
+}
 .p5-s3-panel-title {
   font-family: var(--font-display);
   font-size: clamp(22px, 1.52vw, 25px);
@@ -1583,7 +1683,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 }
 .p5-s3-bar-row {
   display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 10px;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 .p5-s3-bar-row.bar-pending { opacity: 0.25; transform: translateX(8px); }
 .p5-s3-bar-lbl {
@@ -1608,8 +1708,9 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   font-family: var(--font-display); font-size: 15px; white-space: nowrap;
 }
 
-/* Step 4 Bottom SNR Strip inside Unified Canvas */
+/* Step 4 Bottom SNR Strip inside Unified Canvas (in-flow placeholder, zero jump!) */
 .p5-s4-snr-strip {
+  position: relative; z-index: 2;
   display: none;
   margin: 0 24px 14px;
   padding: 10px 20px;
@@ -1620,10 +1721,28 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   flex-shrink: 0;
   font-size: clamp(18.5px, 1.26vw, 20.5px);
   color: var(--text-1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 7px, 0) scale(0.985);
+  transition: opacity 0.38s ease, transform 0.38s ease, visibility 0s linear 0.38s;
 }
-.p5-unified-canvas[data-step="4"] .p5-s4-snr-strip { display: flex; }
+.p5-unified-canvas[data-macro="4"] .p5-s4-snr-strip { display: flex; }
+.p5-unified-canvas[data-macro="4"][data-s4-snr="1"] .p5-s4-snr-strip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.64s cubic-bezier(0.22,1,0.36,1), transform 0.64s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0s;
+}
+.no-trans #p5-s2-good, .no-trans #p5-s2-bad, .no-trans #p5-s2-right,
+.no-trans .p5-s3-merge-panel, .no-trans .p5-s4-snr-strip,
+.p5-instant #p5-s2-good, .p5-instant #p5-s2-bad, .p5-instant #p5-s2-right,
+.p5-instant .p5-s3-merge-panel, .p5-instant .p5-s4-snr-strip {
+  transition: none !important;
+}
 
-/* ---------- P07 SINGLE-CANVAS DDIM ---------- */
+/* ---------- P07 SINGLE-CANVAS DDIM (8 BEATS + SINGLE-SLOT DDPM/DDIM) ---------- */
 .p7-unified-canvas {
   flex: 1; min-height: 0;
   display: flex; flex-direction: column;
@@ -1636,31 +1755,98 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   box-shadow: 0 5px 18px rgba(135, 96, 62, 0.06);
 }
 .p7-fm-stage {
-  flex: 56 1 0;
+  flex: 62 1 0;
   min-height: 0;
   position: relative;
+  z-index: 6;
   display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 .p7-fm-stage .fm-canvas {
-  padding: 30px 24px 22px;
-  gap: 24px;
+  padding: 32px 24px 20px;
+  gap: 26px;
 }
+.p7-hero-row { font-size: clamp(36px, 2.68vw, 43px) !important; gap: 0.15em !important; }
 .p7-dual-row { font-size: clamp(32px, 2.30vw, 37px) !important; gap: 0.14em !important; }
 .p7-frac-row { font-size: clamp(27px, 2.02vw, 33px) !important; gap: 0.12em !important; }
-.p7-jump-row { font-size: clamp(25px, 1.82vw, 29px) !important; gap: 0.10em !important; }
+.p7-jump-row { font-size: clamp(25px, 1.84vw, 29.5px) !important; gap: 0.10em !important; }
 .p7-canvas-divider {
   margin: 0 28px;
   border-top: 1.5px dashed var(--border-strong);
   flex-shrink: 0;
+  position: relative; z-index: 3;
 }
 .p7-path-zone {
-  flex: 44 1 0;
+  flex: 38 1 0;
   min-height: 0;
-  display: flex; align-items: center; justify-content: center;
-  padding: 6px 14px 8px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
 }
-.p7-path-zone svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+.p7-track-svg {
+  position: absolute;
+  inset: 4px 12px 6px;
+  width: calc(100% - 24px);
+  height: calc(100% - 10px);
+  display: block;
+  will-change: opacity, transform;
+}
+.p7-path-zone[data-track="ddpm"] #p7-svg-ddpm {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.68s cubic-bezier(0.22,1,0.36,1) 0.14s, transform 0.68s cubic-bezier(0.22,1,0.36,1) 0.14s, visibility 0s linear 0s;
+}
+.p7-path-zone[data-track="ddpm"] #p7-svg-ddim {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(30px, 0, 0);
+  transition: opacity 0.36s ease, transform 0.36s ease, visibility 0s linear 0.36s;
+}
+.p7-path-zone[data-track="ddim"] #p7-svg-ddpm {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-30px, 0, 0);
+  transition: opacity 0.36s ease, transform 0.36s ease, visibility 0s linear 0.36s;
+}
+.p7-path-zone[data-track="ddim"] #p7-svg-ddpm .flow-line,
+.p7-path-zone[data-track="ddpm"] #p7-svg-ddim .flow-line,
+.p7-path-zone[data-track="ddpm"] #p7-svg-ddim .flow-line-slow {
+  animation-play-state: paused;
+}
+.p7-path-zone[data-track="ddim"] #p7-svg-ddim {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.78s cubic-bezier(0.22,1,0.36,1) 0.20s, transform 0.78s cubic-bezier(0.22,1,0.36,1) 0.20s, visibility 0s linear 0s;
+}
+.no-trans .p7-track-svg,
+.p7-instant .p7-track-svg {
+  transition: none !important;
+}
+.p7-arc-grp {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.42s ease, visibility 0s linear 0.42s;
+}
+.p7-arc-grp.lit {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.56s ease, visibility 0s linear 0s;
+}
+.p7-arc-grp.faded {
+  opacity: 0.16;
+  visibility: visible;
+  transition: opacity 0.48s ease, visibility 0s linear 0s;
+}
+.no-trans .p7-arc-grp,
+.p7-instant .p7-arc-grp {
+  transition: none !important;
+}
 
 /* P08 Main Grid & Metric Tiles (Uses Global Enlarged v4 Typography) */
 .p8-slide .p8-main-grid {
@@ -2000,10 +2186,12 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p4-cost-lbl { font-size: 17.5px; }
   .p4-cost-desc { font-size: 16px; }
 
-  .p5-formula-zone[data-step="1"] .fm-canvas { padding: 16px 230px 72px 22px; }
-  .p5-formula-zone[data-step="2"] { flex: 0 0 150px; height: 150px; }
-  .p5-formula-zone[data-step="3"] .fm-canvas { padding: 28px 18px 66px 22px; gap: 64px; }
-  .p5-formula-zone[data-step="4"] .fm-canvas { padding: 22px 22px 58px; }
+  .p5-formula-zone[data-dom="s1_bare"] .fm-canvas { padding: 16px 24px 26px; }
+  .p5-formula-zone[data-dom="s1_anno"] .fm-canvas { padding: 16px 230px 72px 22px; }
+  .p5-formula-zone[data-macro="2"] { flex: 0 0 144px; height: 144px; }
+  .p5-formula-zone[data-macro="2"] .fm-canvas { padding: 14px 20px 30px; }
+  .p5-formula-zone[data-macro="3"] .fm-canvas { padding: 28px 18px 66px 22px; gap: 64px; }
+  .p5-formula-zone[data-macro="4"] .fm-canvas { padding: 22px 22px 58px; }
   .p5-hero-row { font-size: clamp(33px, 2.60vw, 39px) !important; }
   .p5-s2-row   { font-size: clamp(25px, 1.92vw, 30px) !important; }
   .p5-s3-row   { font-size: clamp(21px, 1.62vw, 24.5px) !important; }
@@ -2011,12 +2199,15 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p5-s4-hero  { font-size: clamp(32px, 2.50vw, 38px) !important; }
   .p5-def-pill { padding: 7px 20px; font-size: clamp(18px, 1.32vw, 21px); }
   .p5-hero-aura { padding: 12px 26px; }
-  .p5-s2-lower { padding: 10px 15px 10px; gap: 13px; }
-  .p5-s2-blk { padding: 9px 13px; gap: 5px; }
-  .p5-s2-blk-h { font-size: 17.5px; }
-  .p5-s2-eq { padding: 5px 8px; font-size: 15.2px; }
-  .p5-decay-wrap { min-height: 70px; }
-  .p5-decay-wrap svg { max-height: 98px; }
+  .p5-s2-lower { padding: 8px 15px 9px; gap: 12px; }
+  .p5-s2-left { gap: 8px; }
+  .p5-s2-blk { padding: 8px 12px; gap: 4px; }
+  .p5-s2-blk-h { font-size: 17px; }
+  .p5-s2-premise { font-size: 14.4px; line-height: 1.26; gap: 1px; }
+  .p5-s2-eq-stack { padding: 4px 8px; font-size: 14.2px; gap: 2px; }
+  .p5-s2-eq { padding: 4px 8px; font-size: 14.6px; }
+  .p5-decay-wrap { min-height: 62px; }
+  .p5-decay-wrap svg { max-height: 92px; }
   .p5-s2-right { padding: 9px 12px; gap: 6px; }
   .p5-s2-widget-title { font-size: 18px; }
   #p5-face-c { width: 174px; height: 174px; }
@@ -2029,10 +2220,11 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p5-s3-bar-sig, .p5-s3-bar-noi { font-size: 13.5px; }
   .p5-s4-snr-strip { margin: 0 18px 10px; padding: 8px 15px; font-size: 16.5px; }
 
-  .p7-fm-stage .fm-canvas { padding: 24px 18px 16px; gap: 18px; }
-  .p7-dual-row { font-size: clamp(25px, 1.92vw, 29px) !important; }
-  .p7-frac-row { font-size: clamp(22px, 1.72vw, 26px) !important; }
-  .p7-jump-row { font-size: clamp(20.5px, 1.56vw, 23.5px) !important; }
+  .p7-fm-stage .fm-canvas { padding: 24px 18px 16px; gap: 20px; }
+  .p7-hero-row { font-size: clamp(29px, 2.22vw, 34px) !important; }
+  .p7-dual-row { font-size: clamp(26px, 1.98vw, 30px) !important; }
+  .p7-frac-row { font-size: clamp(22.5px, 1.76vw, 26.5px) !important; }
+  .p7-jump-row { font-size: clamp(21px, 1.60vw, 24px) !important; }
   .fm-row-badge { font-size: 15px; padding: 2.5px 10px; }
 
   .p8-slide .p8-right-col { gap: 10px; }
@@ -2112,11 +2304,12 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p4-cost-lbl { font-size: 16px; }
   .p4-cost-desc { font-size: 14.8px; }
 
-  .p5-formula-zone[data-step="1"] .fm-canvas { padding: 14px 210px 62px 18px; }
-  .p5-formula-zone[data-step="2"] { flex: 0 0 138px; height: 138px; }
-  .p5-formula-zone[data-step="2"] .fm-canvas { padding: 18px 18px 28px; }
-  .p5-formula-zone[data-step="3"] .fm-canvas { padding: 22px 14px 58px 18px; gap: 54px; }
-  .p5-formula-zone[data-step="4"] .fm-canvas { padding: 18px 18px 50px; }
+  .p5-formula-zone[data-dom="s1_bare"] .fm-canvas { padding: 14px 20px 22px; }
+  .p5-formula-zone[data-dom="s1_anno"] .fm-canvas { padding: 14px 210px 62px 18px; }
+  .p5-formula-zone[data-macro="2"] { flex: 0 0 128px; height: 128px; }
+  .p5-formula-zone[data-macro="2"] .fm-canvas { padding: 14px 18px 24px; }
+  .p5-formula-zone[data-macro="3"] .fm-canvas { padding: 22px 14px 58px 18px; gap: 54px; }
+  .p5-formula-zone[data-macro="4"] .fm-canvas { padding: 18px 18px 50px; }
   .p5-hero-row { font-size: clamp(30px, 2.38vw, 35px) !important; }
   .p5-s2-row   { font-size: clamp(23px, 1.78vw, 27px) !important; }
   .p5-s3-row   { font-size: clamp(19px, 1.48vw, 22px) !important; }
@@ -2125,13 +2318,16 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p5-s2-note-chip { font-size: 15px; padding: 3.5px 11px; margin-left: 10px; }
   .p5-def-pill { padding: 6px 18px; font-size: 17.5px; }
   .p5-hero-aura { padding: 10px 22px; }
-  .p5-s2-lower { padding: 8px 13px 9px; gap: 11px; }
-  .p5-s2-left { gap: 8px; }
-  .p5-s2-blk { padding: 7px 11px; gap: 4px; }
-  .p5-s2-blk-h { font-size: 16px; }
-  .p5-s2-eq { padding: 4px 7px; font-size: 14.2px; }
-  .p5-decay-wrap { min-height: 60px; }
-  .p5-decay-wrap svg { max-height: 112px; }
+  .p5-s2-lower { padding: 7px 13px 8px; gap: 10px; }
+  .p5-s2-left { gap: 7px; }
+  .p5-s2-blk { padding: 6px 10px; gap: 3px; }
+  .p5-s2-blk-h { font-size: 15.4px; }
+  .p5-s2-premise { font-size: 13.2px; line-height: 1.22; gap: 1px; }
+  .p5-s2-eq-stack { padding: 3.5px 7px; font-size: 13.2px; gap: 1.5px; }
+  .p5-s2-blk .c-body-sm { font-size: 13.4px; line-height: 1.22; }
+  .p5-s2-eq { padding: 3.5px 7px; font-size: 13.8px; }
+  .p5-decay-wrap { min-height: 54px; }
+  .p5-decay-wrap svg { max-height: 86px; }
   .p5-s2-right { padding: 8px 11px; gap: 5px; }
   .p5-s2-widget-title { font-size: 16.5px; }
   #p5-face-c { width: 152px; height: 152px; }
@@ -2144,10 +2340,11 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p5-s3-bar-track { height: 22px; }
   .p5-s4-snr-strip { margin: 0 16px 8px; padding: 7px 13px; font-size: 15px; }
 
-  .p7-fm-stage .fm-canvas { padding: 20px 14px 14px; gap: 14px; }
-  .p7-dual-row { font-size: clamp(22px, 1.72vw, 25.5px) !important; }
-  .p7-frac-row { font-size: clamp(19.5px, 1.54vw, 22.5px) !important; }
-  .p7-jump-row { font-size: clamp(18.5px, 1.42vw, 21px) !important; }
+  .p7-fm-stage .fm-canvas { padding: 20px 14px 14px; gap: 16px; }
+  .p7-hero-row { font-size: clamp(26px, 2.02vw, 30px) !important; }
+  .p7-dual-row { font-size: clamp(23px, 1.78vw, 26.5px) !important; }
+  .p7-frac-row { font-size: clamp(20px, 1.58vw, 23.5px) !important; }
+  .p7-jump-row { font-size: clamp(19px, 1.46vw, 21.5px) !important; }
   .fm-row-badge { font-size: 13.8px; padding: 2px 8px; }
 
   .p10-img-wrap { width: clamp(204px, 16.2vw, 232px); height: clamp(204px, 16.2vw, 232px); }
@@ -2606,10 +2803,10 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         </section>
 
         <!-- ================================================================ -->
-        <!-- P05 · 前向加噪公式的逐步推导（全页单画布 3B1B 公式编舞）            -->
+        <!-- P05 · 前向加噪公式的逐步推导（全页单画布 15 拍可逆慢速公式编舞）    -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="5" data-chapter="4" data-bgscene="diff" data-zigzag="mint" data-title="前向加噪公式的逐步推导"
-          data-notes="【建议时长 1.8 min】本页在同一张全幅公式画布中原位展开前向闭式推导（按上下方向键或 1-4 切步，Step 3 与 Step 4 按 R 可重播递推编舞）：Step 1 展示单步线性加噪 x_t = a x_{t-1} + b eps_{t-1} 与右侧独立标准高斯钟形曲线，提出核心追问；Step 2 由独立方差叠加证明为什么必须是平方和 a^2+b^2=1 而不是线性和 a+b=1（50 步内 0.82^50 归零），右侧单位圆弧对比红虚线衰减弦，并支持拖动滑块观察真实人脸加噪；Step 3 左侧按时间顺序逐行递推展开 1 步、2 步、3 步，右侧联动高斯合并代数消项与信号/噪声能量占比条；Step 4 将连乘系数打包为 alpha_bar_t，通过双侧绕行箭头飞入绿光主公式，底部引出付钰茜后续 Min-SNR-5 权重平衡优化。">
+          data-notes="【建议时长 2.0 min】本页在同一张全幅公式画布中分 15 拍（0 到 14）慢速、完全可逆地展开前向闭式推导（上下方向键或方括号逐拍推进/回退，1 到 4 直达四大阶段完成态，0 回初始裸公式，R 重播本拍）：Beat 0 进页静止展示居中裸公式 x_t = a x_{t-1} + b eps_{t-1}；Beat 1 公式左移让位并慢绘标注、红圈高斯卡与核心追问；Beat 2 整式保持 a, b 平滑上移停靠顶栏；Beat 3 墨迹替换为 sqrt(1-beta_t) 与 sqrt(beta_t) 并引出 alpha_t；Beat 4 到 6 依次显现独立方差守恒推导绿框、a+b=1 衰减红框（附 0.82^t 慢描曲线）以及人脸加噪与单位圆弧交互区；Beat 7 到 10 依次递推展开 1 步、2 步、滑入右侧高斯噪声合并机理黑板、再展开第 3 步与归纳链；Beat 11 到 14 将连乘系数升顶、定义 alpha_bar_t、双侧绕行飞入绿光闭式大公式，最后浮现底部 Min-SNR-5 伏笔条衔接付钰茜部分。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">一、扩散原理 · 2/4</span></div>
@@ -2618,7 +2815,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
           </div>
 
           <div class="s-body" id="p5-stepper" style="gap:9px;">
-            <!-- Nested 4-Step Top Bar -->
+            <!-- Nested 4-Stage Top Bar + 15-Beat Nav -->
             <div class="stepper-bar">
               <div class="stepper-pills">
                 <button class="step-pill active" data-p5step="1">① 单步直觉</button>
@@ -2627,20 +2824,20 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                 <button class="step-pill" data-p5step="4">④ 连乘直达</button>
               </div>
               <div class="stepper-nav">
-                <button class="seg-btn amber" id="p5-replay" style="display:none;" title="重播本步编舞动画 (R)">
+                <button class="seg-btn amber" id="p5-replay" style="display:none;" title="重播本拍动画 (R)">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
-                  <span>重播动画</span>
+                  <span>重播本拍</span>
                 </button>
-                <span class="val-chip" id="p5-step-chip">步骤 1 / 4</span>
+                <span class="val-chip" id="p5-step-chip">步骤 0 / 14</span>
                 <button class="seg-btn" id="p5-prev" disabled>← 上一步</button>
                 <button class="seg-btn active" id="p5-next">下一步 →</button>
               </div>
             </div>
 
             <!-- ONE Seamless Full-Slide Unified Formula Canvas -->
-            <div class="p5-unified-canvas" id="p5-unified-canvas" data-step="1">
-              <!-- FormulaMorph Live Zone (Resizes Cleanly Per Step With Zero CSS Height Transition) -->
-              <div class="p5-formula-zone" id="p5-fm-stage" data-step="1">
+            <div class="p5-unified-canvas" id="p5-unified-canvas" data-macro="1" data-dom="s1_bare" data-s2-reveal="0" data-s3-merge="0" data-s4-snr="0">
+              <!-- FormulaMorph Live Zone (overflow: visible so Beat 1->2 lift never clips!) -->
+              <div class="p5-formula-zone" id="p5-fm-stage" data-macro="1" data-dom="s1_bare">
                 <div class="fm-prev-trace" id="p5-fm-trace"></div>
                 <div class="fm-canvas" id="p5-fm-canvas"></div>
                 <svg class="fm-anno-svg" id="p5-fm-anno" aria-hidden="true"></svg>
@@ -2649,13 +2846,20 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
               <!-- Step 2 Lower Band: Proof (a^2+b^2=1 vs a+b=1 Decay) + Interactive Face & Unit Circle -->
               <div class="p5-s2-lower" id="p5-s2-lower">
                 <div class="p5-s2-left">
-                  <div class="p5-s2-blk blk-good">
-                    <div class="p5-s2-blk-h" style="color:var(--good);">✓ 为什么是 $a^2 + b^2 = 1$？（独立方差平方叠加）</div>
-                    <div class="p5-s2-eq">$$\mathrm{Var}(x_t)=a^2\mathrm{Var}(x_{t-1})+b^2\mathrm{Var}(\epsilon_{t-1})=(a^2+b^2)I \implies a^2+b^2=1$$</div>
-                    <div class="c-body-sm" style="color:var(--text-1);">取 $\beta_t \in (0,1)$，令 $a=\sqrt{1-\beta_t},\, b=\sqrt{\beta_t}$，每步总方差恒为 $1$。</div>
+                  <div class="p5-s2-blk blk-good" id="p5-s2-good">
+                    <div class="p5-s2-blk-h" style="color:var(--good);">✓ 为什么是 $a^2 + b^2 = 1$？（独立方差守恒推导）</div>
+                    <div class="p5-s2-premise">
+                      <div><strong>前提：</strong>先标准化原图 $\mathrm{Var}(x_0)=I$，噪声独立且 $\mathrm{Var}(\epsilon_{t-1})=I$</div>
+                      <div><strong>目标：</strong>每步保持 $\mathrm{Var}(x_t)=\mathrm{Var}(x_{t-1})=I$，既不爆炸也不坍缩</div>
+                    </div>
+                    <div class="p5-s2-eq-stack">
+                      <div>$$\mathrm{Var}(x_t) = a^2\mathrm{Var}(x_{t-1}) + b^2\mathrm{Var}(\epsilon_{t-1}) = (a^2+b^2)I$$</div>
+                      <div class="p5-s2-eq-hl">$$\text{由 }\mathrm{Var}(x_t)=I \;\Longrightarrow\; (a^2+b^2)I = I \;\Longrightarrow\; a^2+b^2 = 1$$</div>
+                    </div>
+                    <div class="c-body-sm" style="color:var(--text-1);">取 $\beta_t \in (0,1)$，令 $a=\sqrt{1-\beta_t},\, b=\sqrt{\beta_t}$，每步总方差恒为 $I$。</div>
                   </div>
 
-                  <div class="p5-s2-blk blk-bad">
+                  <div class="p5-s2-blk blk-bad" id="p5-s2-bad">
                     <div class="p5-s2-blk-h" style="color:var(--bad);">✗ 若误用 $a + b = 1\;(a,b>0)$：交叉项丢失，方差归零</div>
                     <div class="p5-s2-eq" style="border-color:var(--bad-bd);">$$a^2 + b^2 = (a+b)^2 - 2ab = 1 - 2ab < 1$$</div>
                     <div class="p5-decay-wrap">
@@ -2673,8 +2877,8 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                           <div xmlns="http://www.w3.org/1999/xhtml" class="fo-row fo-right" style="font-family:var(--font-display);font-size:15px;color:var(--svg-green-stroke);">$a^2+b^2=1$：方差恒为 $1.00$</div>
                         </foreignObject>
                         <!-- Exact 0.82^t decay curve (a=0.9, b=0.1 -> a^2+b^2=0.82) -->
-                        <path d="M 42,16 L 59.2,40.2 L 76.4,56.5 L 93.6,67.5 L 110.8,74.9 L 128.0,79.8 L 162.4,85.4 L 214.0,88.6 L 300.0,89.8 L 472.0,90.0" fill="none" stroke="var(--arrow-red)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="472" cy="90" r="4.5" fill="var(--arrow-red)"/>
+                        <path id="p5-decay-path" d="M 42,16 L 59.2,40.2 L 76.4,56.5 L 93.6,67.5 L 110.8,74.9 L 128.0,79.8 L 162.4,85.4 L 214.0,88.6 L 300.0,89.8 L 472.0,90.0" fill="none" stroke="var(--arrow-red)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle id="p5-decay-dot" cx="472" cy="90" r="4.5" fill="var(--arrow-red)"/>
                         <foreignObject x="148" y="48" width="326" height="32">
                           <div xmlns="http://www.w3.org/1999/xhtml" class="fo-row fo-right" style="font-family:var(--font-display);font-size:15px;color:var(--svg-rose-stroke);">$a=0.9,\,b=0.1 \Rightarrow 0.82^t$，$50$ 步跌至 $&lt;10^{-4}$</div>
                         </foreignObject>
@@ -2683,7 +2887,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
                   </div>
                 </div>
 
-                <div class="p5-s2-right">
+                <div class="p5-s2-right" id="p5-s2-right">
                   <div class="p5-s2-widget-head">
                     <span class="p5-s2-widget-title">真实人脸加噪 · 单位圆弧 vs 衰减弦</span>
                     <div class="ctrl-row">
@@ -2974,10 +3178,10 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         </section>
 
         <!-- ================================================================ -->
-        <!-- P07 · DDIM 跳步加速采样（全页单画布 + 显式 t_now / t_next 记号）     -->
+        <!-- P07 · DDIM 跳步加速采样（8 拍慢速编舞 + 单槽位 DDPM/DDIM 切换）     -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="7" data-chapter="4" data-bgscene="diff" data-zigzag="mint" data-title="DDIM 跳步加速采样"
-          data-notes="【建议时长 1.3 min】针对 DDPM 生成耗时高的问题，本页在一张完整画布里用显式的当前时刻 t_now 与目标时刻 t_next 展开 DDIM 跳步推导（按 1-3 或上下键切步）：Step 1 写出当前已知 x_{t_now} 与更干净目标 x_{t_next} 共享原图 x_0 的双步直达式，指出 x_0 与噪声 eps 均未知；Step 2 由 x_{t_now} 移项反推干净原图估计 x_0_hat，并直接复用已训 DDPM 权重 eps_theta 替代未知噪声；Step 3 将 x_0_hat 与 eps_theta 代入目标时刻方程，实现免重训跨步直达，将 1000 步压缩至 20 到 50 步。下方路径框架图与三步公式同画布联动；DDIM 仅解决推理步数，高维像素训练计算量问题留给下章 LDM 潜空间。">
+          data-notes="【建议时长 1.6 min】针对 DDPM 生成耗时高的问题，本页在一张全幅画布里分 8 拍（0 到 7）用显式 t_now 与 t_next 慢速、可逆地展开 DDIM 跳步推导（上下键或方括号逐拍推进/回退，0 到 3 切四大宏阶段，R 重播本拍）：Beat 0 干净进页，仅展示居中已知时刻方程，下方独占呈现 DDPM 1000 步逐格瓶颈链；Beat 1 上方公式上移并引入目标时刻方程，下方平滑由 DDPM 切换为同槽位 DDIM 稀疏框架；Beat 2 慢绘双 x_0 绿圈与共锚弧；Beat 3 移项解出 x_0 并标注未知噪声；Beat 4 原位用已训权重 eps_theta 替换未知噪声并由 x_{t_now} 反推 x_0_hat，下方绘制绿色反推弧；Beat 5 到 7 依次将估计值代入目标方程、展开原图方向与噪声方向双花括号、最终点亮确定性跳步飞跃弧与 20 到 50 倍提速结论。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">一、扩散原理 · 4/4</span></div>
@@ -2989,19 +3193,24 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
           <div class="s-body" id="p7-stepper" style="gap:9px;">
             <div class="stepper-bar">
               <div class="stepper-pills">
-                <button class="step-pill purple active" data-p7step="1">① 已知与目标双步式</button>
-                <button class="step-pill purple" data-p7step="2">② 由 $x_{t_{\text{now}}}$ 反推 $\hat{x}_0$</button>
-                <button class="step-pill purple" data-p7step="3">③ 代入 $t_{\text{next}}$ 直达跳步</button>
+                <button class="step-pill purple active" data-p7macro="0"><span class="pill-zero">0</span>初始 · DDPM 瓶颈</button>
+                <button class="step-pill purple" data-p7macro="1">① 已知与目标双步式</button>
+                <button class="step-pill purple" data-p7macro="2">② 由 $x_{t_{\text{now}}}$ 反推 $\hat{x}_0$</button>
+                <button class="step-pill purple" data-p7macro="3">③ 代入 $t_{\text{next}}$ 直达跳步</button>
               </div>
               <div class="stepper-nav">
-                <span class="val-chip" id="p7-step-chip">步骤 1 / 3</span>
+                <button class="seg-btn amber" id="p7-replay" style="display:none;" title="重播本拍动画 (R)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span>重播本拍</span>
+                </button>
+                <span class="val-chip" id="p7-step-chip">步骤 0 / 7</span>
                 <button class="seg-btn" id="p7-prev" disabled>← 上一步</button>
                 <button class="seg-btn purple active" id="p7-next">下一步 →</button>
               </div>
             </div>
 
-            <!-- ONE Seamless Full-Slide DDIM Unified Canvas -->
-            <div class="p7-unified-canvas">
+            <!-- ONE Seamless Full-Slide DDIM Unified Canvas (62% Formula + 38% Single-Slot Track) -->
+            <div class="p7-unified-canvas" id="p7-unified-canvas">
               <div class="p7-fm-stage" id="p7-fm-stage">
                 <div class="fm-prev-trace" id="p7-fm-trace"></div>
                 <div class="fm-canvas" id="p7-fm-canvas"></div>
@@ -3010,107 +3219,147 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 
               <div class="p7-canvas-divider"></div>
 
-              <div class="p7-path-zone">
-                <svg id="p7-path-svg" viewBox="0 0 1320 250">
+              <!-- Single-Slot Track Switcher (DDPM at Beat 0 -> DDIM at Beats 1..7) -->
+              <div class="p7-path-zone" id="p7-path-zone" data-track="ddpm">
+                <!-- Slot Layer A: DDPM 1000-step Serial Chain (Beat 0 ONLY) -->
+                <svg id="p7-svg-ddpm" class="p7-track-svg" viewBox="0 0 1320 210" aria-label="DDPM 逐格串行回退瓶颈">
                   <defs>
                     <marker id="p7-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--arrow-red)"/></marker>
+                  </defs>
+                  <!-- Left 2-Line Track Title -->
+                  <text x="18" y="96" font-size="22" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">DDPM 逐格回退</text>
+                  <text x="18" y="126" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-text-2)">（串行 1000 步）</text>
+
+                  <!-- Node Chain Aligned to x0=(318,105) .. xT=(928,105) -->
+                  <g transform="translate(318,105)">
+                    <!-- Top Bottleneck Pill -->
+                    <rect x="112" y="-84" width="386" height="36" rx="18" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="1.6"/>
+                    <text x="305" y="-60" text-anchor="middle" font-size="18" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">受限于逐格马尔可夫链 · 推理耗时极高</text>
+
+                    <circle cx="0" cy="0" r="27" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="2.4"/>
+                    <foreignObject x="-26" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20.5px;color:var(--svg-green-stroke);">$x_0$</div></foreignObject>
+
+                    <circle cx="128" cy="0" r="26" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.1"/>
+                    <foreignObject x="102" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;">$x_1$</div></foreignObject>
+
+                    <circle cx="256" cy="0" r="26" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.1"/>
+                    <foreignObject x="230" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;">$x_2$</div></foreignObject>
+
+                    <text x="370" y="8" text-anchor="middle" font-size="28" font-family="var(--font-display)" fill="var(--svg-text-3)">···</text>
+
+                    <circle cx="482" cy="0" r="26" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.1"/>
+                    <foreignObject x="450" y="-18" width="64" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:18.5px;">$x_{T-1}$</div></foreignObject>
+
+                    <circle cx="610" cy="0" r="27" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.4"/>
+                    <foreignObject x="584" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20.5px;">$x_T$</div></foreignObject>
+
+                    <!-- Animated Red Reverse Step Arrows -->
+                    <line class="flow-line" x1="100" y1="0" x2="31" y2="0" stroke="var(--arrow-red)" stroke-width="3" marker-end="url(#p7-r)"/>
+                    <line class="flow-line" x1="228" y1="0" x2="158" y2="0" stroke="var(--arrow-red)" stroke-width="3" marker-end="url(#p7-r)"/>
+                    <line class="flow-line" x1="336" y1="0" x2="286" y2="0" stroke="var(--arrow-red)" stroke-width="3" marker-end="url(#p7-r)"/>
+                    <line class="flow-line" x1="454" y1="0" x2="404" y2="0" stroke="var(--arrow-red)" stroke-width="3" marker-end="url(#p7-r)"/>
+                    <line class="flow-line" x1="581" y1="0" x2="512" y2="0" stroke="var(--arrow-red)" stroke-width="3" marker-end="url(#p7-r)"/>
+
+                    <!-- Bottom Caption -->
+                    <text x="305" y="64" text-anchor="middle" font-size="17" font-family="var(--font-display)" fill="var(--svg-text-2)">每步仅能回退 1 格，必须串行执行千次 U-Net 前向</text>
+                  </g>
+
+                  <!-- Right Aligned Status Box (x=986, y=44, w=318, h=122) -->
+                  <rect x="986" y="44" width="318" height="122" rx="14" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
+                  <foreignObject x="994" y="52" width="302" height="106">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="fo-box" style="gap:7px;font-family:var(--font-display);font-size:19.5px;color:var(--svg-rose-stroke);">
+                      <div>DDPM 逐格瓶颈</div>
+                      <div style="font-family:var(--font-sans);font-size:17px;color:var(--svg-text-2);">需串行跑完 1000 次 U-Net</div>
+                      <div style="font-family:var(--font-sans);font-size:15.5px;color:var(--svg-text-3);">如何跳过中间冗余步骤？</div>
+                    </div>
+                  </foreignObject>
+                </svg>
+
+                <!-- Slot Layer B: DDIM Skip-Step Framework (Beats 1..7) -->
+                <svg id="p7-svg-ddim" class="p7-track-svg" viewBox="0 0 1320 210" aria-label="DDIM 稀疏跳步框架">
+                  <defs>
                     <marker id="p7-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--svg-purple-stroke)"/></marker>
                     <marker id="p7-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--arrow-good)"/></marker>
                     <marker id="p7-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--svg-amber-stroke)"/></marker>
                   </defs>
+                  <!-- Left 2-Line Track Title -->
+                  <text x="18" y="96" font-size="22" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">DDIM 稀疏跳步</text>
+                  <text x="18" y="126" font-size="18.5" font-family="var(--font-display)" fill="var(--svg-text-2)">（跳步 20–50 步）</text>
 
-                  <!-- Top Track: DDPM 1000-step chain (y=33) -->
-                  <g id="p7-g-ddpm" class="path-grp">
-                    <text x="16" y="40" font-size="21.5" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">DDPM 逐格回退（1000 步）</text>
-                    <g transform="translate(362,33)">
-                      <circle cx="0" cy="0" r="24" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="2.1"/>
-                      <foreignObject x="-24" y="-17" width="48" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:19px;">$x_0$</div></foreignObject>
-                      <circle cx="146" cy="0" r="24" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
-                      <foreignObject x="122" y="-17" width="48" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:19px;">$x_1$</div></foreignObject>
-                      <circle cx="292" cy="0" r="24" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2"/>
-                      <foreignObject x="268" y="-17" width="48" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:19px;">$x_2$</div></foreignObject>
-                      <text x="428" y="7" text-anchor="middle" font-size="26" font-family="var(--font-display)" fill="var(--svg-text-3)">···</text>
-                      <circle cx="564" cy="0" r="24" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.1"/>
-                      <foreignObject x="540" y="-17" width="48" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:19px;">$x_T$</div></foreignObject>
-                      <line x1="120" y1="0" x2="29" y2="0" stroke="var(--arrow-red)" stroke-width="2.6" marker-end="url(#p7-r)"/>
-                      <line x1="266" y1="0" x2="175" y2="0" stroke="var(--arrow-red)" stroke-width="2.6" marker-end="url(#p7-r)"/>
-                      <line x1="538" y1="0" x2="466" y2="0" stroke="var(--arrow-red)" stroke-width="2.6" marker-end="url(#p7-r)"/>
+                  <!-- Node Chain Aligned to x0=(318,104) .. xT=(928,104) -->
+                  <g transform="translate(318,104)">
+                    <!-- Subtle baseline guide connecting sparse stations -->
+                    <line x1="27" y1="0" x2="140" y2="0" stroke="var(--svg-border)" stroke-width="1.6" stroke-dasharray="5 5"/>
+                    <line x1="248" y1="0" x2="356" y2="0" stroke="var(--svg-border)" stroke-width="1.6" stroke-dasharray="5 5"/>
+                    <line x1="464" y1="0" x2="583" y2="0" stroke="var(--svg-border)" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+                    <circle id="p7-n-x0" cx="0" cy="0" r="27" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="2.4"/>
+                    <foreignObject x="-26" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20.5px;color:var(--svg-green-stroke);">$x_0$</div></foreignObject>
+
+                    <!-- Capsule: x_{t_next} (purple, x=140..248, center=194) -->
+                    <rect id="p7-n-tnext" x="140" y="-26" width="108" height="52" rx="26" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2.4"/>
+                    <foreignObject x="140" y="-23" width="108" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;color:var(--svg-purple-stroke);">$x_{t_{\text{next}}}$</div></foreignObject>
+
+                    <!-- Capsule: x_{t_now} (amber, x=356..464, center=410) -->
+                    <rect id="p7-n-tnow" x="356" y="-26" width="108" height="52" rx="26" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="2.4"/>
+                    <foreignObject x="356" y="-23" width="108" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;color:var(--svg-amber-stroke);">$x_{t_{\text{now}}}$</div></foreignObject>
+
+                    <circle id="p7-n-xT" cx="610" cy="0" r="27" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2.2"/>
+                    <foreignObject x="584" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20.5px;">$x_T$</div></foreignObject>
+
+                    <!-- Fixed Persistent Role Pills (local y=32..57 -> abs 136..161) -->
+                    <g id="p7-role-next">
+                      <rect x="144" y="32" width="100" height="25" rx="12.5" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="1.3"/>
+                      <text x="194" y="50" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">目标时刻</text>
                     </g>
-                    <rect x="996" y="10" width="308" height="46" rx="11" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="1.7"/>
-                    <text x="1150" y="40" text-anchor="middle" font-size="19.5" font-family="var(--font-display)" fill="var(--svg-rose-stroke)">受限于逐格马尔可夫链</text>
-                  </g>
+                    <g id="p7-role-now">
+                      <rect x="360" y="32" width="100" height="25" rx="12.5" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="1.3"/>
+                      <text x="410" y="50" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-amber-stroke)">当前已知</text>
+                    </g>
 
-                  <line x1="16" y1="74" x2="1304" y2="74" stroke="var(--svg-border)" stroke-width="1.5" stroke-dasharray="5 5"/>
-
-                  <!-- Bottom Track: Persistent DDIM Skip-Step Capsules (y=158) -->
-                  <g id="p7-g-ddim" class="path-grp">
-                    <text x="16" y="165" font-size="21.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">DDIM 稀疏跳步（20–50 步）</text>
-
-                    <g transform="translate(362,158)">
-                      <circle id="p7-n-x0" cx="0" cy="0" r="27" fill="var(--svg-green-fill)" stroke="var(--svg-green-stroke)" stroke-width="2.4"/>
-                      <foreignObject x="-26" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20.5px;color:var(--svg-green-stroke);">$x_0$</div></foreignObject>
-
-                      <!-- Capsule: x_{t_next} (purple, x=142..242) -->
-                      <rect id="p7-n-tnext" x="142" y="-27" width="100" height="54" rx="27" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2.4"/>
-                      <foreignObject x="142" y="-24" width="100" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;color:var(--svg-purple-stroke);">$x_{t_{\text{next}}}$</div></foreignObject>
-
-                      <!-- Capsule: x_{t_now} (amber, x=334..434) -->
-                      <rect id="p7-n-tnow" x="334" y="-27" width="100" height="54" rx="27" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="2.4"/>
-                      <foreignObject x="334" y="-24" width="100" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20px;color:var(--svg-amber-stroke);">$x_{t_{\text{now}}}$</div></foreignObject>
-
-                      <circle id="p7-n-xT" cx="564" cy="0" r="27" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2.2"/>
-                      <foreignObject x="538" y="-18" width="52" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-size:20.5px;">$x_T$</div></foreignObject>
-
-                      <!-- Micro-Role Pills -->
-                      <g id="p7-role-next" style="transition:opacity 0.25s ease;">
-                        <rect x="142" y="34" width="100" height="26" rx="13" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="1.3"/>
-                        <text x="192" y="52" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-purple-stroke)">目标时刻</text>
-                      </g>
-                      <g id="p7-role-now">
-                        <rect x="334" y="34" width="100" height="26" rx="13" fill="var(--svg-amber-fill)" stroke="var(--svg-amber-stroke)" stroke-width="1.3"/>
-                        <text x="384" y="52" text-anchor="middle" font-size="15.5" font-family="var(--font-display)" fill="var(--svg-amber-stroke)">当前已知</text>
-                      </g>
-
-                      <!-- Step 1 Highlight: Dual Shared x0 Anchor Arcs -->
-                      <g id="p7-g-s1" class="path-grp">
-                        <path class="flow-line-slow" d="M22,-18 Q192,-56 346,-24" fill="none" stroke="var(--svg-amber-stroke)" stroke-width="2.8" marker-end="url(#p7-a)"/>
-                        <path class="flow-line-slow" d="M24,-12 Q92,-38 152,-22" fill="none" stroke="var(--svg-amber-stroke)" stroke-width="2.6" marker-end="url(#p7-a)"/>
-                        <g id="p7-lbl-s1" style="transition:opacity 0.25s ease;">
-                          <rect x="104" y="-76" width="184" height="30" rx="8" fill="var(--svg-panel)" stroke="var(--svg-amber-stroke)" stroke-width="1.5"/>
-                          <foreignObject x="106" y="-76" width="180" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:17.5px;color:var(--svg-amber-stroke);">共锚同一原图 $x_0$</div></foreignObject>
-                        </g>
-                      </g>
-
-                      <!-- Step 2 Highlight: Predict x0_hat from x_{t_now} -->
-                      <g id="p7-g-s2" class="path-grp dimmed">
-                        <path class="flow-line" d="M334,18 Q182,82 26,20" fill="none" stroke="var(--arrow-good)" stroke-width="3.4" marker-end="url(#p7-g)"/>
-                        <g id="p7-lbl-s2" style="opacity:0;transition:opacity 0.25s ease;">
-                          <rect x="92" y="44" width="206" height="32" rx="9" fill="var(--svg-panel)" stroke="var(--svg-green-stroke)" stroke-width="1.6"/>
-                          <foreignObject x="94" y="44" width="202" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:17.5px;color:var(--svg-green-stroke);">用 $\epsilon_\theta$ 反推 $\hat{x}_0$</div></foreignObject>
-                        </g>
-                      </g>
-
-                      <!-- Step 3 Highlight: Multi-Skip DDIM Trajectory -->
-                      <g id="p7-g-s3" class="path-grp dimmed">
-                        <path class="flow-line" d="M534,-12 Q488,-36 440,-14" fill="none" stroke="var(--svg-purple-stroke)" stroke-width="3" marker-end="url(#p7-p)"/>
-                        <path class="flow-line" d="M332,-14 Q288,-40 246,-14" fill="none" stroke="var(--svg-purple-stroke)" stroke-width="3.8" marker-end="url(#p7-p)"/>
-                        <path class="flow-line" d="M140,-12 Q84,-36 30,-14" fill="none" stroke="var(--svg-purple-stroke)" stroke-width="3" marker-end="url(#p7-p)"/>
-                        <g id="p7-lbl-s3" style="opacity:0;transition:opacity 0.25s ease;">
-                          <rect x="176" y="-76" width="228" height="30" rx="8" fill="var(--svg-panel)" stroke="var(--svg-purple-stroke)" stroke-width="1.6"/>
-                          <foreignObject x="178" y="-76" width="224" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:17.5px;color:var(--svg-purple-stroke);">$t_{\text{now}} \to t_{\text{next}}$ 跨步直达</div></foreignObject>
-                        </g>
+                    <!-- Beat 2: Dual Shared x0 Anchor Arcs -->
+                    <g id="p7-g-s1" class="p7-arc-grp">
+                      <path id="p7-arc-s1a" d="M 22,-20 Q 204,-76 376,-26" fill="none" stroke="var(--svg-amber-stroke)" stroke-width="3" stroke-linecap="round" marker-end="url(#p7-a)"/>
+                      <path id="p7-arc-s1b" d="M 24,-14 Q 100,-50 156,-25" fill="none" stroke="var(--svg-amber-stroke)" stroke-width="2.8" stroke-linecap="round" marker-end="url(#p7-a)"/>
+                      <g id="p7-lbl-s1">
+                        <rect x="108" y="-94" width="196" height="32" rx="10" fill="var(--svg-panel)" stroke="var(--svg-amber-stroke)" stroke-width="1.5"/>
+                        <foreignObject x="110" y="-94" width="192" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:17.5px;color:var(--svg-amber-stroke);">共锚同一原图 $x_0$</div></foreignObject>
                       </g>
                     </g>
 
-                    <!-- Right Dynamic Status Box (x=996, y=108, w=308, h=96) -->
-                    <rect x="996" y="108" width="308" height="96" rx="14" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
-                    <foreignObject x="1002" y="114" width="296" height="84">
-                      <div xmlns="http://www.w3.org/1999/xhtml" class="fo-box" id="p7-svg-note" style="gap:6px;font-family:var(--font-display);font-size:19px;color:var(--svg-purple-stroke);">
-                        <div>① 边缘分布共享原图 $x_0$</div>
-                        <div style="font-family:var(--font-sans);font-size:17px;color:var(--svg-text-2);">脱离逐格链，允许任意跨步</div>
-                      </div>
-                    </foreignObject>
+                    <!-- Beat 4: Green Reverse Predict Arc (Strict >=11px clearance below #p7-role-next!) -->
+                    <g id="p7-g-s2" class="p7-arc-grp">
+                      <path id="p7-arc-s2" d="M 368,26 Q 195,142 22,24" fill="none" stroke="var(--arrow-good)" stroke-width="3.6" stroke-linecap="round" marker-end="url(#p7-g)"/>
+                      <g id="p7-lbl-s2">
+                        <rect x="92" y="68" width="206" height="32" rx="10" fill="var(--svg-panel)" stroke="var(--svg-green-stroke)" stroke-width="1.6"/>
+                        <foreignObject x="94" y="68" width="202" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:17.5px;color:var(--svg-green-stroke);">用 $\epsilon_\theta$ 反推 $\hat{x}_0$</div></foreignObject>
+                      </g>
+                    </g>
+
+                    <!-- Beats 5..7: Primary Purple Jump Arc x_{t_now} -> x_{t_next} -->
+                    <g id="p7-g-s3-mid" class="p7-arc-grp">
+                      <path id="p7-arc-s3m" d="M 356,-14 Q 302,-56 248,-14" fill="none" stroke="var(--svg-purple-stroke)" stroke-width="4.2" stroke-linecap="round" marker-end="url(#p7-p)"/>
+                    </g>
+
+                    <!-- Beat 7: Outer Wing Purple Skip Arcs + Top Capsule -->
+                    <g id="p7-g-s3-wings" class="p7-arc-grp">
+                      <path id="p7-arc-s3r" d="M 580,-14 Q 524,-52 466,-14" fill="none" stroke="var(--svg-purple-stroke)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#p7-p)"/>
+                      <path id="p7-arc-s3l" d="M 140,-14 Q 84,-52 28,-14" fill="none" stroke="var(--svg-purple-stroke)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#p7-p)"/>
+                      <g id="p7-lbl-s3">
+                        <rect x="188" y="-94" width="234" height="32" rx="10" fill="var(--svg-panel)" stroke="var(--svg-purple-stroke)" stroke-width="1.6"/>
+                        <foreignObject x="190" y="-94" width="230" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-row" style="font-family:var(--font-display);font-size:17.5px;color:var(--svg-purple-stroke);">$t_{\text{now}} \to t_{\text{next}}$ 跨步直达</div></foreignObject>
+                      </g>
+                    </g>
                   </g>
+
+                  <!-- Right Aligned Dynamic Status Box (Exact Same Rect as DDPM Box: x=986, y=44, w=318, h=122) -->
+                  <rect id="p7-note-box" x="986" y="44" width="318" height="122" rx="14" fill="var(--svg-purple-fill)" stroke="var(--svg-purple-stroke)" stroke-width="2"/>
+                  <foreignObject x="994" y="52" width="302" height="106">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="fo-box" id="p7-svg-note" style="gap:7px;font-family:var(--font-display);font-size:19px;color:var(--svg-purple-stroke);">
+                      <div>① 边缘分布共享原图 $x_0$</div>
+                      <div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">脱离逐格链，允许任意跨步</div>
+                    </div>
+                  </foreignObject>
                 </svg>
               </div>
             </div>
@@ -4237,7 +4486,24 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
     const annoSvg = cfg.annoSvg;
     const steps = cfg.steps;
 
-    let curStep = 1;
+    const stepKeys = Object.keys(steps).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+    const minStep = stepKeys.length ? stepKeys[0] : 0;
+    const maxStep = stepKeys.length ? stepKeys[stepKeys.length - 1] : 0;
+
+    const T = Object.assign({
+      flipMs: 880,
+      writeMs: 840,
+      penMs: 780,
+      ghostMs: 620,
+      exitGhostMs: 360,
+      barMs: 740,
+      rowMs: 740,
+      pathMs: 860,
+      labelMs: 540,
+      annoDelay: 460
+    }, cfg.timing || {});
+
+    let curStep = minStep;
     let mounted = false;
     let runId = 0;
     let activeAnims = [];
@@ -4258,6 +4524,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
       const map = new Map();
       if (sr.width < 10 || sr.height < 10) return { sr, map };
       canvas.querySelectorAll('[data-mid]').forEach(el => {
+        if (el.closest('[data-row-vis="0"]')) return;
         const r = el.getBoundingClientRect();
         if (r.width <= 0 && r.height <= 0) return;
         const cs = getComputedStyle(el);
@@ -4271,6 +4538,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
           html: el.innerHTML,
           cls: el.className,
           fontSize: cs.fontSize,
+          fontSizePx: parseFloat(cs.fontSize) || 24,
           color: cs.color,
           tex: el.dataset.tex || '',
           isBar: el.classList.contains('fm-frac-bar')
@@ -4316,6 +4584,8 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
           const holder = document.createElement('div');
           holder.className = rowSpec.cls || '';
           if (rowSpec.id) holder.id = rowSpec.id;
+          holder.dataset.rowIdx = String(idx);
+          holder.dataset.rowVis = rowSpec.visible === false ? '0' : '1';
           holder.innerHTML = rowSpec.html || '';
           canvas.appendChild(holder);
           renderInlineMath(holder);
@@ -4335,6 +4605,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         if (rowSpec.inlineNote) {
           const chip = document.createElement('span');
           chip.className = rowSpec.inlineNote.cls || 'p5-s2-note-chip';
+          chip.dataset.inlineNote = '1';
           chip.innerHTML = rowSpec.inlineNote.html;
           row.appendChild(chip);
           renderInlineMath(chip);
@@ -4354,13 +4625,30 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
           wrap.appendChild(row);
           targetEl = wrap;
         }
+        targetEl.dataset.rowIdx = String(idx);
+        targetEl.dataset.rowVis = rowSpec.visible === false ? '0' : '1';
         canvas.appendChild(targetEl);
         rowNodes.push({ el: targetEl, spec: rowSpec, idx });
       });
       return { metaMap, rowNodes };
     }
 
-    function spawnGhost(oldR, toX, toY, dur, scaleTo) {
+    function updateTrace(stepSpec) {
+      if (!traceEl) return;
+      if (stepSpec.hideTrace) {
+        traceEl.textContent = '';
+      } else if (stepSpec.initTrace) {
+        traceEl.innerHTML = `<span style="font-family:var(--font-display);">${stepSpec.initTrace}</span>`;
+        renderInlineMath(traceEl);
+      } else if (stepSpec.prevTraceTex) {
+        traceEl.innerHTML = `<span style="font-family:var(--font-display);margin-right:8px;">上步：</span><span class="fm-trace-math"></span>`;
+        renderTex(traceEl.querySelector('.fm-trace-math'), stepSpec.prevTraceTex, false);
+      } else {
+        traceEl.textContent = '';
+      }
+    }
+
+    function spawnGhost(oldR, toX, toY, dur, scaleTo, delayMs) {
       const g = document.createElement('span');
       g.className = `fm-ghost ${oldR.cls || ''}`.replace(/\bfm-tok\b/g, '').trim();
       g.innerHTML = oldR.html;
@@ -4374,9 +4662,9 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
       const dx = toX - oldR.cx;
       const dy = toY - oldR.cy;
       const anim = g.animate([
-        { transform: 'translate3d(0,0,0) scale(1)', opacity: 0.92 },
+        { transform: 'translate3d(0,0,0) scale(1)', opacity: 0.90 },
         { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${scaleTo})`, opacity: 0 }
-      ], { duration: dur, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+      ], { duration: dur, delay: delayMs || 0, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
       anim.onfinish = () => g.remove();
       activeAnims.push(anim);
     }
@@ -4400,10 +4688,11 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
       activeAnims.push(anim);
     }
 
-    function buildAnnoCtx(instant) {
+    function buildAnnoCtx(instant, parentEl, myRun) {
       const sr = stage.getBoundingClientRect();
       if (sr.width < 20 || sr.height < 20) return null;
       annoSvg.setAttribute('viewBox', `0 0 ${sr.width.toFixed(1)} ${sr.height.toFixed(1)}`);
+      const target = parentEl || annoSvg;
 
       const boxOf = (ids) => {
         const list = Array.isArray(ids) ? ids : [ids];
@@ -4432,11 +4721,13 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         p.setAttribute('stroke-linejoin', 'round');
         const dashed = opts && opts.dashed;
         if (dashed) p.setAttribute('stroke-dasharray', typeof dashed === 'string' ? dashed : '7 5');
-        annoSvg.appendChild(p);
-        const noAnim = instant || (opts && opts.instant);
+        target.appendChild(p);
+        const noAnim = instant || !!(opts && opts.instant);
+        const dur = (opts && opts.dur) || T.pathMs;
+        const delay = (opts && opts.delay) || 0;
         if (!noAnim) {
           if (dashed) {
-            const anim = p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'ease-out', fill: 'forwards' });
+            const anim = p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: Math.round(dur * 0.72), delay, easing: 'ease-out', fill: 'both' });
             activeAnims.push(anim);
           } else {
             let len = 120;
@@ -4446,7 +4737,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
             const anim = p.animate([
               { strokeDashoffset: len },
               { strokeDashoffset: 0 }
-            ], { duration: 460, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'forwards' });
+            ], { duration: dur, delay, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'both' });
             activeAnims.push(anim);
           }
         }
@@ -4480,13 +4771,14 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         pill.innerHTML = htmlText;
         div.appendChild(pill);
         fo.appendChild(div);
-        annoSvg.appendChild(fo);
+        target.appendChild(fo);
         if (isMath) renderInlineMath(pill);
-        if (!instant) {
+        const noAnim = instant || !!(opts && opts.instant);
+        if (!noAnim) {
           const anim = fo.animate([
-            { opacity: 0, transform: 'translateY(4px)' },
+            { opacity: 0, transform: 'translateY(5px)' },
             { opacity: 1, transform: 'translateY(0)' }
-          ], { duration: 300, delay: 120, easing: 'ease-out', fill: 'forwards' });
+          ], { duration: (opts && opts.dur) || T.labelMs, delay: (opts && opts.delay !== undefined) ? opts.delay : 160, easing: 'ease-out', fill: 'both' });
           activeAnims.push(anim);
         }
         return fo;
@@ -4509,135 +4801,252 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         wrap.style.justifyContent = 'center';
         wrap.innerHTML = html;
         fo.appendChild(wrap);
-        annoSvg.appendChild(fo);
+        target.appendChild(fo);
         renderInlineMath(wrap);
-        if (!instant) {
+        const noAnim = instant || !!(opts && opts.instant);
+        if (!noAnim) {
           const anim = fo.animate([
-            { opacity: 0, transform: 'translateY(6px)' },
+            { opacity: 0, transform: 'translateY(8px)' },
             { opacity: 1, transform: 'translateY(0)' }
-          ], { duration: 340, delay: (opts && opts.delay) || 120, easing: 'ease-out', fill: 'forwards' });
+          ], { duration: (opts && opts.dur) || T.labelMs, delay: (opts && opts.delay !== undefined) ? opts.delay : 160, easing: 'ease-out', fill: 'both' });
           activeAnims.push(anim);
         }
         return fo;
       };
 
-      return { sr, boxOf, addPath, addLabel, addHtmlBox, stage };
+      const addDot = (cx, cy, r, fill, opts) => {
+        const c = document.createElementNS(SVG_NS, 'circle');
+        c.setAttribute('cx', cx.toFixed(1));
+        c.setAttribute('cy', cy.toFixed(1));
+        c.setAttribute('r', String(r || 2.8));
+        c.setAttribute('fill', fill || 'var(--p1)');
+        target.appendChild(c);
+        const noAnim = instant || !!(opts && opts.instant);
+        if (!noAnim) {
+          const anim = c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: (opts && opts.delay) || 0, easing: 'ease-out', fill: 'both' });
+          activeAnims.push(anim);
+        }
+        return c;
+      };
+
+      const syncLayers = (keepKeys) => {
+        const keep = new Set(keepKeys || []);
+        Array.from(annoSvg.children).forEach(ch => {
+          const k = ch.getAttribute && ch.getAttribute('data-anno-layer');
+          if (!k || !keep.has(k)) ch.remove();
+        });
+      };
+
+      const ensureLayer = (key, drawFn, layerOpts) => {
+        let g = annoSvg.querySelector(`:scope > g[data-anno-layer="${key}"]`);
+        if (g && !(layerOpts && layerOpts.forceRedraw)) return g;
+        if (g) g.remove();
+        g = document.createElementNS(SVG_NS, 'g');
+        g.setAttribute('data-anno-layer', key);
+        annoSvg.appendChild(g);
+        const subInstant = instant || !!(layerOpts && layerOpts.instant);
+        const subCtx = buildAnnoCtx(subInstant, g, myRun);
+        if (subCtx) drawFn(subCtx);
+        return g;
+      };
+
+      const schedule = (fn, delayMs) => {
+        if (instant || !delayMs || delayMs <= 0) {
+          fn();
+          return;
+        }
+        const tid = setTimeout(() => {
+          if (myRun !== undefined && myRun !== runId) return;
+          fn();
+        }, delayMs);
+        seqTimers.push(tid);
+      };
+
+      return { sr, boxOf, addPath, addLabel, addHtmlBox, addDot, syncLayers, ensureLayer, schedule, stage, target };
     }
 
-    function drawAnnotations(stepNum, instant, myRun) {
-      annoSvg.innerHTML = '';
+    function drawAnnotations(stepNum, meta, myRun) {
       const spec = steps[stepNum];
-      if (!spec) return;
-      const ctx = buildAnnoCtx(instant);
-      if (!ctx) return;
-
-      if (typeof spec.annotate === 'function') {
-        spec.annotate(ctx);
+      if (!spec) { annoSvg.innerHTML = ''; return; }
+      if (!meta.sameDom) annoSvg.innerHTML = '';
+      if (typeof spec.annotate !== 'function') {
+        annoSvg.innerHTML = '';
+        return;
       }
-      if (Array.isArray(spec.annoPhases)) {
-        spec.annoPhases.forEach(ph => {
-          const d = instant ? 0 : (ph.delay || 0);
-          if (d <= 0) {
-            ph.draw(ctx, { instant: true });
-          } else {
-            const tid = setTimeout(() => {
-              if (myRun !== undefined && myRun !== runId) return;
-              const freshCtx = buildAnnoCtx(false);
-              if (freshCtx) ph.draw(freshCtx, { instant: false });
-            }, d);
-            seqTimers.push(tid);
-          }
-        });
+      const ctx = buildAnnoCtx(!!meta.instant, annoSvg, myRun);
+      if (!ctx) return;
+      spec.annotate(ctx, meta);
+    }
+
+    function animateRowReveal(el, spec, myRun) {
+      const delay = spec.revealDelay || 0;
+      const runReveal = () => {
+        if (myRun !== runId) return;
+        el.dataset.rowVis = '1';
+        if (Array.isArray(spec.ghostPairs)) {
+          const sr = stage.getBoundingClientRect();
+          spec.ghostPairs.forEach(([srcId, dstId]) => {
+            const sEl = canvas.querySelector(`[data-mid="${srcId}"]`);
+            const dEl = canvas.querySelector(`[data-mid="${dstId}"]`);
+            if (!sEl || !dEl) return;
+            const sRect = sEl.getBoundingClientRect();
+            const dRect = dEl.getBoundingClientRect();
+            const cs = getComputedStyle(sEl);
+            spawnGhost({
+              x: sRect.left - sr.left,
+              y: sRect.top - sr.top,
+              w: sRect.width,
+              h: sRect.height,
+              cx: sRect.left - sr.left + sRect.width / 2,
+              cy: sRect.top - sr.top + sRect.height / 2,
+              html: sEl.innerHTML,
+              cls: sEl.className,
+              fontSize: cs.fontSize,
+              color: cs.color
+            }, dRect.left - sr.left + dRect.width / 2, dRect.top - sr.top + dRect.height / 2, T.ghostMs + 140, 0.78, 0);
+          });
+        }
+        if (spec.reveal === 'bloom') {
+          const anim = el.animate([
+            { transform: 'scale(0.88) translateY(10px)', opacity: 0 },
+            { transform: 'scale(1.015) translateY(0)', opacity: 1, offset: 0.74 },
+            { transform: 'scale(1) translateY(0)', opacity: 1 }
+          ], { duration: T.rowMs + 80, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+          activeAnims.push(anim);
+        } else {
+          const anim = el.animate([
+            { clipPath: 'inset(0 100% 0 0)', opacity: 0.16 },
+            { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
+          ], { duration: T.rowMs, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+          activeAnims.push(anim);
+        }
+      };
+      if (delay > 0) {
+        const tid = setTimeout(runReveal, delay);
+        seqTimers.push(tid);
+      } else {
+        runReveal();
       }
     }
 
     function go(stepNum, opts) {
-      const next = Math.max(1, Math.min(Object.keys(steps).length, Number(stepNum) || 1));
+      const raw = Number(stepNum);
+      const next = Number.isFinite(raw) ? Math.max(minStep, Math.min(maxStep, raw)) : minStep;
       const force = !!(opts && opts.force);
       const replay = !!(opts && opts.replay);
       const prevStep = curStep;
       const isBackward = mounted && !replay && next < prevStep;
       const instant = !!(opts && opts.instant) || prefersReduced() || (deckShell && deckShell.classList.contains('no-trans')) || !mounted;
-      if (mounted && !force && next === curStep) return;
+      if (mounted && !force && !replay && next === curStep) return;
 
       const myRun = ++runId;
       cancelAll();
-      annoSvg.innerHTML = '';
 
+      const prevSpec = mounted ? steps[prevStep] : null;
+      const stepSpec = steps[next];
+      const sameDom = !!(mounted && !force && !replay && prevSpec && prevSpec.domKey && prevSpec.domKey === stepSpec.domKey);
+
+      if (instant) stage.classList.add('fm-instant');
+      else stage.classList.remove('fm-instant');
+
+      const meta = { prevStep, nextStep: next, isBackward, instant, sameDom, replay };
+
+      // Fast, zero-flicker orthogonal path when formula DOM stays structurally identical!
+      if (sameDom) {
+        if (typeof cfg.onBeforeDom === 'function') {
+          cfg.onBeforeDom(next, prevStep, meta);
+        }
+        updateTrace(stepSpec);
+        curStep = next;
+
+        const rowEls = Array.from(canvas.children);
+        stepSpec.rows.forEach((rowSpec, idx) => {
+          const el = rowEls[idx];
+          if (!el) return;
+          const wasVis = el.dataset.rowVis !== '0';
+          const nowVis = rowSpec.visible !== false;
+          if (!wasVis && nowVis) {
+            if (instant) {
+              el.dataset.rowVis = '1';
+            } else {
+              animateRowReveal(el, rowSpec, myRun);
+            }
+          } else if (wasVis && !nowVis) {
+            el.dataset.rowVis = '0';
+          }
+        });
+
+        drawAnnotations(next, meta, myRun);
+        if (instant) stage.classList.remove('fm-instant');
+        return;
+      }
+
+      // Cross-DOM transition with origin-independent isotropic FLIP + WriteInk
+      annoSvg.innerHTML = '';
       const oldSnap = replay ? { sr: stage.getBoundingClientRect(), map: new Map() } : snapshotRects();
       if (typeof cfg.onBeforeDom === 'function') {
-        cfg.onBeforeDom(next, prevStep, { instant, force, replay, isBackward });
-      }
-      const stepSpec = steps[next];
-
-      if (traceEl) {
-        if (stepSpec.hideTrace) {
-          traceEl.textContent = '';
-        } else if (next > 1 && steps[next - 1] && steps[next - 1].traceTex) {
-          traceEl.innerHTML = `<span style="font-family:var(--font-display);margin-right:8px;">上步：</span><span class="fm-trace-math"></span>`;
-          renderTex(traceEl.querySelector('.fm-trace-math'), steps[next - 1].traceTex, false);
-        } else if (stepSpec.initTrace) {
-          traceEl.innerHTML = `<span style="font-family:var(--font-display);">${stepSpec.initTrace}</span>`;
-          renderInlineMath(traceEl);
-        } else {
-          traceEl.textContent = '';
-        }
+        cfg.onBeforeDom(next, prevStep, meta);
       }
 
+      updateTrace(stepSpec);
       const { metaMap, rowNodes } = renderDom(stepSpec);
       curStep = next;
       mounted = true;
 
-      const skipStagger = instant || isBackward;
       if (instant) {
-        drawAnnotations(next, true, myRun);
+        drawAnnotations(next, meta, myRun);
+        stage.classList.remove('fm-instant');
         return;
       }
 
       const newSnap = snapshotRects();
       const usedOld = new Set();
+      const originDx = oldSnap.sr.left - newSnap.sr.left;
+      const originDy = oldSnap.sr.top - newSnap.sr.top;
+      const flipDur = stepSpec.flipMs || T.flipMs;
+      const flipEase = stepSpec.flipEase || 'cubic-bezier(0.22,1,0.36,1)';
 
-      // Hide delayed rows upfront when playing staggered choreography
-      const delayedIds = new Set();
-      rowNodes.forEach(({ el, spec }) => {
-        if (!skipStagger && spec.delay && spec.delay > 0) {
-          el.style.opacity = '0';
-          el.querySelectorAll('[data-mid]').forEach(t => delayedIds.add(t.dataset.mid));
-        }
-      });
+      // Check if visible token IDs & TeX are identical (pure position/scale glide)
+      let identicalTokens = oldSnap.map.size > 0 && oldSnap.map.size === newSnap.map.size;
+      if (identicalTokens) {
+        newSnap.map.forEach((nr, id) => {
+          const or = oldSnap.map.get(id);
+          if (!or || or.tex !== nr.tex) identicalTokens = false;
+        });
+      }
 
-      // Animate immediate tokens via FLIP / WriteInk
       if (oldSnap.map.size > 0) {
         canvas.querySelectorAll('[data-mid]').forEach(el => {
+          if (el.closest('[data-row-vis="0"]')) return;
           const id = el.dataset.mid;
-          if (delayedIds.has(id)) return;
           const newR = newSnap.map.get(id);
-          const meta = metaMap.get(id) || {};
+          const tokMeta = metaMap.get(id) || {};
           if (!newR) return;
 
-          if (meta.isBar) {
+          if (tokMeta.isBar) {
             if (oldSnap.map.has(id)) {
               usedOld.add(id);
             } else {
               const anim = el.animate([
                 { transform: 'scaleX(0)', opacity: 0 },
                 { transform: 'scaleX(1)', opacity: 1 }
-              ], { duration: 420, delay: 80, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+              ], { duration: T.barMs, delay: 110, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
               activeAnims.push(anim);
             }
             return;
           }
 
-          const mergeSrcs = (meta.mergeFrom || []).filter(sid => oldSnap.map.has(sid));
+          const mergeSrcs = (tokMeta.mergeFrom || []).filter(sid => oldSnap.map.has(sid));
           if (mergeSrcs.length >= 2) {
             mergeSrcs.forEach(sid => {
               usedOld.add(sid);
-              spawnGhost(oldSnap.map.get(sid), newR.cx, newR.cy, 440, 0.55);
+              const sR = oldSnap.map.get(sid);
+              spawnGhost(sR, newR.cx - originDx, newR.cy - originDy, T.ghostMs + 140, 0.58, 0);
             });
             const anim = el.animate([
               { transform: 'scale(0.76)', opacity: 0 },
               { transform: 'scale(1)', opacity: 1 }
-            ], { duration: 440, delay: 110, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+            ], { duration: T.writeMs, delay: 140, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
             activeAnims.push(anim);
             return;
           }
@@ -4645,125 +5054,108 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
           if (oldSnap.map.has(id)) {
             usedOld.add(id);
             const oldR = oldSnap.map.get(id);
-            const dx = oldR.cx - newR.cx;
-            const dy = oldR.cy - newR.cy;
-            const sx = Math.max(0.55, Math.min(1.6, oldR.w / Math.max(8, newR.w)));
-            const sy = Math.max(0.65, Math.min(1.5, oldR.h / Math.max(8, newR.h)));
-            const grewWide = oldR.tex !== newR.tex && newR.w > oldR.w * 1.35;
-            if (grewWide) {
-              spawnGhost(oldR, newR.cx, newR.cy, 240, 0.85);
-              const anim = el.animate([
-                { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`, clipPath: 'inset(0 100% 0 0)', opacity: 0.2 },
-                { transform: 'translate3d(0,0,0)', clipPath: 'inset(0 0% 0 0)', opacity: 1 }
-              ], { duration: 500, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
-              activeAnims.push(anim);
-              spawnPen(newR, newR.color, 440, 40);
+            const dx = (oldR.cx - newR.cx) + originDx;
+            const dy = (oldR.cy - newR.cy) + originDy;
+            if (oldR.tex === newR.tex) {
+              const uScale = Math.max(0.55, Math.min(1.65, (oldR.fontSizePx || 24) / Math.max(8, newR.fontSizePx || 24)));
+              if (Math.hypot(dx, dy) >= 0.8 || Math.abs(uScale - 1) >= 0.015) {
+                const anim = el.animate([
+                  { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${uScale.toFixed(3)})` },
+                  { transform: 'translate3d(0,0,0) scale(1)' }
+                ], { duration: flipDur, easing: flipEase });
+                activeAnims.push(anim);
+              }
             } else {
+              spawnGhost(oldR, newR.cx - originDx, newR.cy - originDy, T.exitGhostMs + 120, 0.86, 0);
               const anim = el.animate([
-                { transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${sx.toFixed(3)},${sy.toFixed(3)})` },
-                { transform: 'translate3d(0,0,0) scale(1,1)' }
-              ], { duration: 520, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+                { transform: `translate3d(${(dx * 0.45).toFixed(1)}px,${(dy * 0.45).toFixed(1)}px,0)`, clipPath: 'inset(0 100% 0 0)', opacity: 0.16 },
+                { transform: 'translate3d(0,0,0)', clipPath: 'inset(0 0% 0 0)', opacity: 1 }
+              ], { duration: T.writeMs, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
               activeAnims.push(anim);
+              spawnPen(newR, newR.color, T.penMs, 40);
             }
             return;
           }
 
-          const singleSrcId = (meta.from && oldSnap.map.has(meta.from))
-            ? meta.from
+          const singleSrcId = (tokMeta.from && oldSnap.map.has(tokMeta.from))
+            ? tokMeta.from
             : (mergeSrcs.length === 1 ? mergeSrcs[0] : null);
           if (singleSrcId) {
             usedOld.add(singleSrcId);
             const oldR = oldSnap.map.get(singleSrcId);
-            const dx = oldR.cx - newR.cx;
-            const dy = oldR.cy - newR.cy;
-            spawnGhost(oldR, newR.cx, newR.cy, 260, 0.72);
+            const dx = (oldR.cx - newR.cx) + originDx;
+            const dy = (oldR.cy - newR.cy) + originDy;
+            spawnGhost(oldR, newR.cx - originDx, newR.cy - originDy, T.ghostMs, 0.74, 0);
             const anim = el.animate([
-              { transform: `translate3d(${(dx * 0.55).toFixed(1)}px,${(dy * 0.55).toFixed(1)}px,0) scale(0.88)`, clipPath: 'inset(0 100% 0 0)', opacity: 0.18 },
+              { transform: `translate3d(${(dx * 0.52).toFixed(1)}px,${(dy * 0.52).toFixed(1)}px,0) scale(0.90)`, clipPath: 'inset(0 100% 0 0)', opacity: 0.16 },
               { transform: 'translate3d(0,0,0) scale(1)', clipPath: 'inset(0 0% 0 0)', opacity: 1 }
-            ], { duration: 480, delay: 30, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+            ], { duration: T.writeMs, delay: 40, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
             activeAnims.push(anim);
-            spawnPen(newR, newR.color, 440, 50);
+            spawnPen(newR, newR.color, T.penMs, 60);
             return;
           }
 
           const anim = el.animate([
-            { clipPath: 'inset(0 100% 0 0)', opacity: 0.15 },
+            { clipPath: 'inset(0 100% 0 0)', opacity: 0.14 },
             { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
-          ], { duration: 400, delay: 60, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+          ], { duration: T.rowMs, delay: 80, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
           activeAnims.push(anim);
         });
 
-        oldSnap.map.forEach((oldR, oldId) => {
-          if (usedOld.has(oldId) || oldR.isBar) return;
-          spawnGhost(oldR, oldR.cx, oldR.cy - 8, 240, 0.84);
+        // Animate newly introduced inline note chips gently
+        canvas.querySelectorAll('[data-inline-note="1"]').forEach(chip => {
+          const anim = chip.animate([
+            { opacity: 0, transform: 'translate3d(16px, 0, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+          ], { duration: 640, delay: 280, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
+          activeAnims.push(anim);
         });
-      }
 
-      // Schedule staggered row reveals (Step 3 cascade & Step 4 hero bloom)
-      if (!skipStagger) {
-        rowNodes.forEach(({ el, spec }) => {
-          if (!spec.delay || spec.delay <= 0) return;
-          const tid = setTimeout(() => {
-            if (myRun !== runId) return;
-            el.style.opacity = '1';
-            if (Array.isArray(spec.ghostPairs)) {
-              const liveSnap = snapshotRects();
-              spec.ghostPairs.forEach(([srcId, dstId]) => {
-                const sR = liveSnap.map.get(srcId);
-                const dR = liveSnap.map.get(dstId);
-                if (sR && dR) spawnGhost(sR, dR.cx, dR.cy, 480, 0.78);
-              });
-            }
-            if (spec.reveal === 'bloom') {
-              const anim = el.animate([
-                { transform: 'scale(0.86) translateY(8px)', opacity: 0 },
-                { transform: 'scale(1.02) translateY(0)', opacity: 1, offset: 0.72 },
-                { transform: 'scale(1) translateY(0)', opacity: 1 }
-              ], { duration: 520, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
-              activeAnims.push(anim);
-            } else {
-              const anim = el.animate([
-                { clipPath: 'inset(0 100% 0 0)', opacity: 0.2 },
-                { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
-              ], { duration: 480, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'both' });
-              activeAnims.push(anim);
-            }
-          }, spec.delay);
-          seqTimers.push(tid);
-        });
-      }
-
-      if (Array.isArray(stepSpec.annoPhases)) {
-        if (skipStagger) {
-          drawAnnotations(next, true, myRun);
-        } else {
-          drawAnnotations(next, false, myRun);
+        // Exit ghosts only when token set actually dropped old tokens
+        if (!identicalTokens) {
+          oldSnap.map.forEach((oldR, oldId) => {
+            if (usedOld.has(oldId) || oldR.isBar) return;
+            spawnGhost(oldR, oldR.cx, oldR.cy - 10, T.exitGhostMs, 0.84, 0);
+          });
         }
+      }
+
+      const annoDelay = stepSpec.annoDelay !== undefined ? stepSpec.annoDelay : T.annoDelay;
+      if (annoDelay <= 0) {
+        drawAnnotations(next, meta, myRun);
       } else {
         annoTimer = setTimeout(() => {
           if (myRun !== runId) return;
-          drawAnnotations(next, false, myRun);
-        }, 420);
+          drawAnnotations(next, meta, myRun);
+        }, annoDelay);
       }
     }
 
     function realign() {
       if (!mounted) return;
-      // Clear staggered timers & snap final state cleanly on resize / slide enter
-      seqTimers.forEach(t => clearTimeout(t));
-      seqTimers = [];
-      canvas.querySelectorAll('.fm-row-wrap, .fm-row, .p5-def-pill').forEach(el => { el.style.opacity = '1'; });
-      drawAnnotations(curStep, true);
+      cancelAll();
+      const spec = steps[curStep];
+      if (!spec) return;
+      const rowEls = Array.from(canvas.children);
+      spec.rows.forEach((rowSpec, idx) => {
+        const el = rowEls[idx];
+        if (!el) return;
+        el.dataset.rowVis = rowSpec.visible === false ? '0' : '1';
+      });
+      annoSvg.innerHTML = '';
+      drawAnnotations(curStep, { prevStep: curStep, nextStep: curStep, isBackward: false, instant: true, sameDom: false, replay: false }, runId);
     }
 
-    return { go, realign, getStep: () => curStep };
+    return { go, realign, cancelAll, getStep: () => curStep };
   }
 
   /* ==============================================================
-     2. P05 · SINGLE-CANVAS 4-STEP FORMULA CHOREOGRAPHY + FACE/CIRCLE
+     2. P05 · SINGLE-CANVAS 15-BEAT REVERSIBLE CHOREOGRAPHY (0 .. 14)
      ============================================================== */
-  let p5Step = 1;
+  let p5Beat = 0;
+  let setP5Beat = () => {};
   let setP5Step = () => {};
+  let getP5State = () => ({ beat: 0, macro: 1, domKey: 's1_bare', s2Reveal: 0, s3Merge: 0, s4Snr: 0 });
   let redrawP5 = () => {};
   let realignP5 = () => {};
   (function initP5() {
@@ -4777,11 +5169,42 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
     const btnPrev = document.getElementById('p5-prev');
     const btnNext = document.getElementById('p5-next');
     const btnReplay = document.getElementById('p5-replay');
-    const s2Lower = document.getElementById('p5-s2-lower');
     const s3Bars = Array.from(document.querySelectorAll('[data-p5bar]'));
+    const decayPath = document.getElementById('p5-decay-path');
+    const decayDot = document.getElementById('p5-decay-dot');
     const slider = document.getElementById('p5-beta');
     const faceC = document.getElementById('p5-face-c');
     if (!unified || !stage || !slider || !faceC) return;
+
+    let beatRunId = 0;
+    let p5AuxTimers = [];
+    let p5AuxAnims = [];
+
+    function cancelAux() {
+      p5AuxTimers.forEach(t => clearTimeout(t));
+      p5AuxTimers = [];
+      p5AuxAnims.forEach(a => { try { a.cancel(); } catch (_) {} });
+      p5AuxAnims = [];
+    }
+
+    // Orthogonal 15-beat state table (0 .. 14)
+    const BEAT_META = [
+      { macro: 1, domKey: 's1_bare', s2: 0, s3: 0, s4: 0 }, // 0: bare formula at center
+      { macro: 1, domKey: 's1_anno', s2: 0, s3: 0, s4: 0 }, // 1: glide left + anno + Gaussian card + question
+      { macro: 2, domKey: 's2_dock', s2: 0, s3: 0, s4: 0 }, // 2: glide up keeping a, b unchanged
+      { macro: 2, domKey: 's2_sub',  s2: 0, s3: 0, s4: 0 }, // 3: write-ink sqrt(1-beta), sqrt(beta) + alpha_t chip
+      { macro: 2, domKey: 's2_sub',  s2: 1, s3: 0, s4: 0 }, // 4: green variance-conservation proof box
+      { macro: 2, domKey: 's2_sub',  s2: 2, s3: 0, s4: 0 }, // 5: red decay box + slow 0.82^t stroke
+      { macro: 2, domKey: 's2_sub',  s2: 3, s3: 0, s4: 0 }, // 6: interactive face + unit circle + 0->36% tween
+      { macro: 3, domKey: 's3',      s2: 0, s3: 0, s4: 0 }, // 7: Row 1 (1 step) + blue underline + x_{t-1} circle
+      { macro: 3, domKey: 's3',      s2: 0, s3: 0, s4: 0 }, // 8: arrow + Row 2 (2 steps) + x_{t-2} circle
+      { macro: 3, domKey: 's3',      s2: 0, s3: 1, s4: 0 }, // 9: right Gaussian merge chalkboard slides in
+      { macro: 3, domKey: 's3',      s2: 0, s3: 1, s4: 0 }, // 10: arrow + Row 3 (3 steps) + ellipsis + chain + bar 3
+      { macro: 4, domKey: 's4',      s2: 0, s3: 0, s4: 0 }, // 11: Row A t-step product lifted to top
+      { macro: 4, domKey: 's4',      s2: 0, s3: 0, s4: 0 }, // 12: green oval + red wave + def alpha_bar pill
+      { macro: 4, domKey: 's4',      s2: 0, s3: 0, s4: 0 }, // 13: bypass arrows + ghosts + hero aura + under labels
+      { macro: 4, domKey: 's4',      s2: 0, s3: 0, s4: 1 }  // 14: bottom amber Min-SNR-5 strip rises
+    ];
 
     function highlightS3Bars(upTo) {
       s3Bars.forEach(row => {
@@ -4789,388 +5212,516 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
       });
     }
 
+    function animateDecayCurve(instant) {
+      if (!decayPath) return;
+      if (instant || prefersReduced()) {
+        decayPath.style.strokeDasharray = '';
+        decayPath.style.strokeDashoffset = '';
+        if (decayDot) decayDot.style.opacity = '1';
+        return;
+      }
+      let len = 480;
+      try { len = Math.max(40, decayPath.getTotalLength()); } catch (_) {}
+      decayPath.style.strokeDasharray = `${len.toFixed(1)}`;
+      decayPath.style.strokeDashoffset = `${len.toFixed(1)}`;
+      const aPath = decayPath.animate([
+        { strokeDashoffset: len },
+        { strokeDashoffset: 0 }
+      ], { duration: 880, delay: 240, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+      aPath.onfinish = () => {
+        decayPath.style.strokeDasharray = '';
+        decayPath.style.strokeDashoffset = '';
+      };
+      p5AuxAnims.push(aPath);
+      if (decayDot) {
+        const aDot = decayDot.animate([
+          { opacity: 0 },
+          { opacity: 1 }
+        ], { duration: 280, delay: 980, easing: 'ease-out', fill: 'both' });
+        p5AuxAnims.push(aDot);
+      }
+    }
+
+    // Shared row definitions for P05 orthogonal domKeys
+    const s1Tokens = () => [
+      { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
+      { id: 'eq', tex: '=', cls: 'fm-op' },
+      { id: 'a', tex: 'a', cls: 'fm-coef', mergeFrom: ['sa'] },
+      { id: 'xtm1', tex: 'x_{t-1}', cls: 'fm-sig' },
+      { id: 'plus', tex: '+', cls: 'fm-op' },
+      { id: 'b', tex: 'b', cls: 'fm-noise', mergeFrom: ['sb'] },
+      { id: 'eps1', tex: '\\epsilon_{t-1}', cls: 'fm-noise fm-pad-x' }
+    ];
+
+    const s2SubRow = () => [{
+      cls: 'p5-s2-row',
+      tokens: [
+        { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
+        { id: 'eq', tex: '=', cls: 'fm-op' },
+        { id: 'sa', tex: '\\sqrt{1-\\beta_t}', cls: 'fm-coef', from: 'a' },
+        { id: 'xtm1', tex: 'x_{t-1}', cls: 'fm-sig' },
+        { id: 'plus', tex: '+', cls: 'fm-op' },
+        { id: 'sb', tex: '\\sqrt{\\beta_t}', cls: 'fm-noise', from: 'b' },
+        { id: 'eps1', tex: '\\epsilon_{t-1}', cls: 'fm-noise' }
+      ],
+      inlineNote: {
+        cls: 'p5-s2-note-chip',
+        html: '记 $\\alpha_t := 1 - \\beta_t$'
+      }
+    }];
+
+    const annotateS2Sub = (ctx, meta) => {
+      ctx.syncLayers(['s2_sub']);
+      ctx.ensureLayer('s2_sub', ({ sr, boxOf, addPath, addLabel }) => {
+        const b1 = boxOf('sa');
+        const b2 = boxOf('sb');
+        if (b1) {
+          const y = Math.min(sr.height - 34, b1.y2 + 5);
+          addPath(handUnderlineD(b1.x1, y, b1.w), 'var(--p1)', 3, { dur: 760 });
+          addLabel(b1.cx, y + 6, '$a = \\sqrt{1-\\beta_t}$', 'var(--p1)', true, 168, { delay: 200 });
+        }
+        if (b2) {
+          const y = Math.min(sr.height - 34, b2.y2 + 5);
+          addPath(handUnderlineD(b2.x1, y, b2.w), 'var(--bad)', 3, { dur: 760, delay: 140 });
+          addLabel(b2.cx, y + 6, '$b = \\sqrt{\\beta_t}$', 'var(--bad)', true, 152, { delay: 300 });
+        }
+      });
+    };
+
+    const s3Rows = (visUpTo) => [
+      {
+        id: 'r1',
+        cls: 'p5-s3-row',
+        badge: { text: '1 步', cls: '' },
+        visible: visUpTo >= 1,
+        tokens: [
+          { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
+          { id: 'eq1', tex: '=', cls: 'fm-op' },
+          { id: 'sa1', tex: '\\sqrt{\\alpha_t}', cls: 'fm-coef', from: 'sa' },
+          { id: 'xtm1', tex: 'x_{t-1}', cls: 'fm-sig fm-pad-x' },
+          { id: 'p1', tex: '+', cls: 'fm-op' },
+          { id: 'sb1', tex: '\\sqrt{1-\\alpha_t}', cls: 'fm-noise', from: 'sb' },
+          { id: 'eps1', tex: '\\epsilon_{t-1}', cls: 'fm-noise' }
+        ]
+      },
+      {
+        id: 'r2',
+        cls: 'p5-s3-row',
+        badge: { text: '2 步', cls: '' },
+        spacerHtml: katexHtml('x_t'),
+        visible: visUpTo >= 2,
+        reveal: 'writeink',
+        revealDelay: 380,
+        tokens: [
+          { id: 'eq2', tex: '=', cls: 'fm-op' },
+          { id: 'sa2', tex: '\\sqrt{\\alpha_t\\alpha_{t-1}}', cls: 'fm-coef' },
+          { id: 'xtm2', tex: 'x_{t-2}', cls: 'fm-sig fm-pad-x' },
+          { id: 'p2', tex: '+', cls: 'fm-op' },
+          { id: 'sb2', tex: '\\sqrt{1-\\alpha_t\\alpha_{t-1}}', cls: 'fm-noise' },
+          { id: 'eps2', tex: '\\bar{\\epsilon}_2', cls: 'fm-noise' }
+        ]
+      },
+      {
+        id: 'r3',
+        cls: 'p5-s3-row',
+        badge: { text: '3 步', cls: '' },
+        spacerHtml: katexHtml('x_t'),
+        visible: visUpTo >= 3,
+        reveal: 'writeink',
+        revealDelay: 380,
+        tokens: [
+          { id: 'eq3', tex: '=', cls: 'fm-op' },
+          { id: 'sa3', tex: '\\sqrt{\\alpha_t\\alpha_{t-1}\\alpha_{t-2}}', cls: 'fm-coef' },
+          { id: 'xtm3', tex: 'x_{t-3}', cls: 'fm-sig' },
+          { id: 'p3', tex: '+', cls: 'fm-op' },
+          { id: 'sb3', tex: '\\sqrt{1-\\alpha_t\\alpha_{t-1}\\alpha_{t-2}}', cls: 'fm-noise' },
+          { id: 'eps3', tex: '\\bar{\\epsilon}_3', cls: 'fm-noise' }
+        ]
+      }
+    ];
+
+    function annotateS3(ctx, meta, level) {
+      const keep = ['b7'];
+      if (level >= 2) keep.push('b8');
+      if (level >= 3) keep.push('b10');
+      ctx.syncLayers(keep);
+
+      const jumpIn = !meta.sameDom && !meta.instant;
+
+      ctx.ensureLayer('b7', ({ sr, boxOf, addPath }) => {
+        const compact = sr.width < 880;
+        const x1 = boxOf('xtm1');
+        const s1 = boxOf('sa1');
+        const p1 = boxOf('p1');
+        if (s1) addPath(handUnderlineD(s1.x1, s1.y2 + 5, s1.w), 'var(--p1)', 2.8, { dur: 760 });
+        if (x1) {
+          const maxL = s1 ? (x1.cx - s1.x2 - 4 - 2.2) : 999;
+          const maxR = p1 ? (p1.x1 - x1.cx - 4 - 2.2) : 999;
+          const rx = Math.max(x1.w / 2 + 2, Math.min(x1.w / 2 + (compact ? 4.5 : 5.5), maxL, maxR));
+          addPath(handCircleD(x1.cx, x1.cy, rx, x1.h / 2 + (compact ? 4 : 5), -2.5), 'var(--amber)', 2.6, { dur: 820, delay: 160 });
+        }
+      }, { instant: jumpIn && level > 1 });
+
+      if (level >= 2) {
+        ctx.ensureLayer('b8', ({ sr, boxOf, addPath, addLabel }) => {
+          const compact = sr.width < 880;
+          const x1 = boxOf('xtm1');
+          const x2 = boxOf('xtm2');
+          const s2 = boxOf('sa2');
+          const p2 = boxOf('p2');
+          if (x1 && x2) {
+            const midY = (x1.y2 + x2.y1) / 2;
+            const ar = handArrowParts(x1.cx, x1.y2 + 7, x1.cx + 18, midY, x2.cx, x2.y1 - 8, 10);
+            addPath(ar.shaft, 'var(--amber)', 2.6, { dur: 740, delay: 0 });
+            addPath(ar.head, 'var(--amber)', 2.6, { dur: 320, delay: 500 });
+            addLabel(Math.max(x1.cx, x2.cx) + 74, midY - 16, '代入 $x_{t-1}$', 'var(--amber)', true, 134, { delay: 180 });
+          }
+          if (s2) addPath(handUnderlineD(s2.x1, s2.y2 + 5, s2.w), 'var(--p1)', 2.8, { dur: 760, delay: 680 });
+          if (x2) {
+            const maxL = s2 ? (x2.cx - s2.x2 - 4 - 2.2) : 999;
+            const maxR = p2 ? (p2.x1 - x2.cx - 4 - 2.2) : 999;
+            const rx = Math.max(x2.w / 2 + 2, Math.min(x2.w / 2 + (compact ? 4.5 : 5.5), maxL, maxR));
+            addPath(handCircleD(x2.cx, x2.cy, rx, x2.h / 2 + (compact ? 4 : 5), 2.5), 'var(--amber)', 2.6, { dur: 820, delay: 820 });
+          }
+        }, { instant: jumpIn && level > 2 });
+      }
+
+      if (level >= 3) {
+        ctx.ensureLayer('b10', ({ sr, boxOf, addPath, addLabel, addHtmlBox, addDot }) => {
+          const x2 = boxOf('xtm2');
+          const x3 = boxOf('xtm3');
+          const s3 = boxOf('sa3');
+          const compact = sr.width < 880;
+          if (x2 && x3) {
+            const midY = (x2.y2 + x3.y1) / 2;
+            const ar = handArrowParts(x2.cx, x2.y2 + 7, x2.cx + 18, midY, x3.cx, x3.y1 - 8, 10);
+            addPath(ar.shaft, 'var(--amber)', 2.6, { dur: 740, delay: 0 });
+            addPath(ar.head, 'var(--amber)', 2.6, { dur: 320, delay: 500 });
+            addLabel(Math.max(x2.cx, x3.cx) + 76, midY - 16, '代入 $x_{t-2}$', 'var(--amber)', true, 134, { delay: 180 });
+          }
+          if (s3) addPath(handUnderlineD(s3.x1, s3.y2 + 5, s3.w), 'var(--p1)', 2.8, { dur: 760, delay: 680 });
+
+          const dotX = s3 ? s3.cx : sr.width * 0.35;
+          const dotTop = s3 ? s3.y2 + 12 : sr.height - 90;
+          [0, 10, 20].forEach((dy, idx) => {
+            addDot(dotX, Math.min(sr.height - 56, dotTop + dy), 2.8, 'var(--p1)', { delay: 820 + idx * 90 });
+          });
+
+          const chainW = sr.width - 28;
+          const chainH = compact ? 38 : 44;
+          addHtmlBox(14, sr.height - chainH - 10, chainW, chainH, `
+            <div style="display:flex;align-items:center;justify-content:center;gap:${compact ? '6px' : '9px'};flex-wrap:nowrap;font-family:var(--font-display);font-size:${compact ? '13.5px' : '15.8px'};">
+              <span style="padding:3px 10px;border-radius:999px;background:var(--p1-soft);border:1.3px solid var(--p1-bd);color:var(--p1);white-space:nowrap;">1步 $\\alpha_t$</span>
+              <span style="color:var(--text-3);">→</span>
+              <span style="padding:3px 10px;border-radius:999px;background:var(--p1-soft);border:1.3px solid var(--p1-bd);color:var(--p1);white-space:nowrap;">2步 $\\alpha_t\\alpha_{t-1}$</span>
+              <span style="color:var(--text-3);">→</span>
+              <span style="padding:3px 10px;border-radius:999px;background:var(--p1-soft);border:1.3px solid var(--p1-bd);color:var(--p1);white-space:nowrap;">3步 $\\alpha_t\\alpha_{t-1}\\alpha_{t-2}$</span>
+              <span style="color:var(--text-3);">→</span>
+              <span style="padding:3px 11px;border-radius:999px;background:var(--good-soft);border:1.4px solid var(--good-bd);color:var(--good);white-space:nowrap;">··· $t$ 步直达 $x_0$</span>
+            </div>
+          `, { delay: 920 });
+        });
+      }
+    }
+
+    const s4Rows = (visUpTo) => [
+      {
+        id: 's4top',
+        cls: 'p5-s4-top',
+        visible: visUpTo >= 1,
+        tokens: [
+          { id: 'xt_top', tex: 'x_t', cls: 'fm-sig', from: 'xt' },
+          { id: 'eq_top', tex: '=', cls: 'fm-op' },
+          { id: 'sprod', tex: '\\sqrt{\\alpha_t\\alpha_{t-1}\\cdots\\alpha_1}', cls: 'fm-res fm-pad-x', from: 'sa3' },
+          { id: 'x0_top', tex: 'x_0', cls: 'fm-sig fm-pad-r', from: 'xtm3' },
+          { id: 'p_top', tex: '+', cls: 'fm-op' },
+          { id: 'nsprod', tex: '\\sqrt{1-\\alpha_t\\alpha_{t-1}\\cdots\\alpha_1}', cls: 'fm-noise', from: 'sb3' },
+          { id: 'eps_top', tex: '\\bar{\\epsilon}', cls: 'fm-noise', from: 'eps3' }
+        ]
+      },
+      {
+        isHtml: true,
+        id: 'p5-def-pill',
+        cls: 'p5-def-pill',
+        visible: visUpTo >= 2,
+        reveal: 'bloom',
+        revealDelay: 420,
+        html: '$\\text{定义}\\;\\;\\bar{\\alpha}_t \\triangleq \\prod_{s=1}^{t}\\alpha_s \\quad (\\alpha_s = 1-\\beta_s)$'
+      },
+      {
+        id: 's4hero',
+        cls: 'p5-s4-hero',
+        wrapCls: 'p5-hero-aura',
+        visible: visUpTo >= 3,
+        reveal: 'bloom',
+        revealDelay: 380,
+        ghostPairs: [['sprod', 'ab'], ['nsprod', 'nb']],
+        tokens: [
+          { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
+          { id: 'eq', tex: '=', cls: 'fm-op' },
+          { id: 'ab', tex: '\\sqrt{\\bar{\\alpha}_t}', cls: 'fm-res fm-pad-x' },
+          { id: 'x0', tex: 'x_0', cls: 'fm-sig' },
+          { id: 'plus', tex: '+', cls: 'fm-op' },
+          { id: 'nb', tex: '\\sqrt{1-\\bar{\\alpha}_t}', cls: 'fm-noise' },
+          { id: 'eps', tex: '\\epsilon', cls: 'fm-noise' }
+        ]
+      }
+    ];
+
+    function annotateS4(ctx, meta, level) {
+      const keep = [];
+      if (level >= 2) keep.push('b12');
+      if (level >= 3) keep.push('b13');
+      ctx.syncLayers(keep);
+
+      const jumpIn = !meta.sameDom && !meta.instant;
+
+      if (level >= 2) {
+        ctx.ensureLayer('b12', ({ sr, boxOf, addPath }) => {
+          const compact = sr.width < 1260;
+          const sp = boxOf('sprod');
+          const eqTop = boxOf('eq_top');
+          const x0Top = boxOf('x0_top');
+          const nsp = boxOf('nsprod');
+          if (sp) {
+            const maxL = eqTop ? (sp.cx - eqTop.x2 - 4.5 - 2.2) : 999;
+            const maxR = x0Top ? (x0Top.x1 - sp.cx - 4.5 - 2.2) : 999;
+            const rx = Math.max(sp.w / 2 + 1.5, Math.min(sp.w / 2 + (compact ? 4 : 5), maxL, maxR));
+            addPath(handCircleD(sp.cx, sp.cy, rx, sp.h / 2 + (compact ? 4.5 : 5.5), -1.5), 'var(--good)', 2.8, { dur: 840, delay: 0 });
+          }
+          if (nsp) addPath(handWaveD(nsp.x1, nsp.y2 + 6, nsp.w, 3.2, 18), 'var(--bad)', 2.8, { dur: 820, delay: 140 });
+        }, { instant: jumpIn && level > 2 });
+      }
+
+      if (level >= 3) {
+        ctx.ensureLayer('b13', ({ sr, boxOf, addPath, addLabel }) => {
+          const sp = boxOf('sprod');
+          const nsp = boxOf('nsprod');
+          const ab = boxOf('ab');
+          const nb = boxOf('nb');
+          const defBox = boxOf('p5-def-pill');
+          const auraEl = canvas.querySelector('.p5-hero-aura');
+          const auraTop = auraEl ? (auraEl.getBoundingClientRect().top - sr.top) : (ab ? ab.y1 - 14 : sr.height * 0.72);
+          const auraBottom = auraEl ? (auraEl.getBoundingClientRect().bottom - sr.top) : ((ab ? ab.y2 : sr.height - 80) + 18);
+
+          if (sp && ab && defBox) {
+            const sx = sp.cx - sp.w * 0.30, sy = sp.y2 + 9;
+            const ex = ab.cx - 8, ey = auraTop - 6;
+            const targetMidX = Math.max(36, Math.min(sp.x1 - 22, defBox.x1 - 38));
+            const ctrlX = Math.max(12, 2 * targetMidX - 0.5 * (sx + ex));
+            const arL = handArrowParts(sx, sy, ctrlX, defBox.cy, ex, ey, 11);
+            addPath(arL.shaft, 'var(--good)', 3.0, { dur: 900, delay: 0 });
+            addPath(arL.head, 'var(--good)', 3.0, { dur: 320, delay: 680 });
+          }
+          if (nsp && nb && defBox) {
+            const sx = nsp.cx + nsp.w * 0.28, sy = nsp.y2 + 9;
+            const ex = nb.cx + 8, ey = auraTop - 6;
+            const targetMidX = Math.min(sr.width - 36, Math.max(nsp.x2 + 22, defBox.x2 + 38));
+            const ctrlX = Math.min(sr.width - 12, 2 * targetMidX - 0.5 * (sx + ex));
+            const arR = handArrowParts(sx, sy, ctrlX, defBox.cy, ex, ey, 11);
+            addPath(arR.shaft, 'var(--bad)', 3.0, { dur: 900, delay: 80 });
+            addPath(arR.head, 'var(--bad)', 3.0, { dur: 320, delay: 740 });
+          }
+
+          const underY = Math.min(sr.height - 36, auraBottom + 9);
+          const tail = boxOf(['nb', 'eps']);
+          if (ab) addLabel(ab.cx, underY, '原图信号权重', 'var(--good)', false, 156, { delay: 780 });
+          if (tail) addLabel(tail.cx, underY, '训练免循环 · 一步直达', 'var(--amber)', false, 236, { delay: 880 });
+        });
+      }
+    }
+
     const p5Morph = createFormulaMorph({
       stage, traceEl, canvas, annoSvg,
-      onBeforeDom(next, prev, opts) {
-        unified.dataset.step = String(next);
-        stage.dataset.step = String(next);
-        if (next === 3) {
-          highlightS3Bars((opts.instant || opts.isBackward) ? 3 : 0);
-        }
-        if (next === 2 && s2Lower && !opts.instant && !prefersReduced()) {
-          s2Lower.animate([
-            { opacity: 0, transform: 'translate3d(0, 14px, 0)' },
-            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-          ], { duration: 420, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'both' });
-        }
+      timing: {
+        flipMs: 900,
+        writeMs: 840,
+        penMs: 780,
+        ghostMs: 640,
+        exitGhostMs: 380,
+        barMs: 740,
+        rowMs: 760,
+        pathMs: 860,
+        labelMs: 540,
+        annoDelay: 460
+      },
+      onBeforeDom(next) {
+        const bm = BEAT_META[next] || BEAT_META[0];
+        unified.dataset.macro = String(bm.macro);
+        unified.dataset.dom = bm.domKey;
+        stage.dataset.macro = String(bm.macro);
+        stage.dataset.dom = bm.domKey;
       },
       steps: {
-        1: {
+        0: {
+          domKey: 's1_bare',
+          flipMs: 780,
+          annoDelay: 0,
           initTrace: '前向加噪起点 · 单步线性混合模型',
-          traceTex: 'x_t = a\\,x_{t-1} + b\\,\\epsilon_{t-1}',
-          rows: [{
-            cls: 'p5-hero-row',
-            tokens: [
-              { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
-              { id: 'eq', tex: '=', cls: 'fm-op' },
-              { id: 'a', tex: 'a', cls: 'fm-coef', mergeFrom: ['sa'] },
-              { id: 'xtm1', tex: 'x_{t-1}', cls: 'fm-sig' },
-              { id: 'plus', tex: '+', cls: 'fm-op' },
-              { id: 'b', tex: 'b', cls: 'fm-noise', mergeFrom: ['sb'] },
-              { id: 'eps1', tex: '\\epsilon_{t-1}', cls: 'fm-noise fm-pad-x' }
-            ]
-          }],
-          annotate({ sr, boxOf, addPath, addLabel, addHtmlBox }) {
-            const ba = boxOf('a');
-            const bxm = boxOf('xtm1');
-            const bb = boxOf('b');
-            const beps = boxOf('eps1');
-            const compact = sr.width < 1260;
+          rows: [{ cls: 'p5-hero-row', tokens: s1Tokens() }],
+          annotate(ctx) { ctx.syncLayers([]); }
+        },
+        1: {
+          domKey: 's1_anno',
+          flipMs: 780,
+          annoDelay: 520,
+          initTrace: '前向加噪起点 · 单步线性混合模型',
+          rows: [{ cls: 'p5-hero-row', tokens: s1Tokens() }],
+          annotate(ctx) {
+            ctx.syncLayers(['b1']);
+            ctx.ensureLayer('b1', ({ sr, boxOf, addPath, addLabel, addHtmlBox }) => {
+              const ba = boxOf('a');
+              const bxm = boxOf('xtm1');
+              const bb = boxOf('b');
+              const beps = boxOf('eps1');
+              const compact = sr.width < 1260;
 
-            if (bxm) {
-              const tipY = Math.max(54, bxm.y1 - (compact ? 42 : 52));
-              const ar = handArrowParts(bxm.cx, bxm.y1 - 8, bxm.cx + 12, (bxm.y1 + tipY) / 2, bxm.cx + 4, tipY + 18, 10);
-              addPath(ar.shaft, 'var(--amber)', 2.8);
-              addPath(ar.head, 'var(--amber)', 2.8);
-              addLabel(bxm.cx + 4, Math.max(24, tipY - 18), '上一时刻图像 $x_{t-1}$', 'var(--amber)', true, compact ? 196 : 226);
-            }
-            if (ba) {
-              const uy = ba.y2 + 9;
-              addPath(handUnderlineD(ba.x1 - 6, uy, ba.w + 12), 'var(--p1)', 3.2);
-              const ly = uy + (compact ? 18 : 22);
-              const ar = handArrowParts(ba.cx, uy + 2, ba.cx - 8, uy + 12, ba.cx - 12, ly, 9);
-              addPath(ar.shaft, 'var(--p1)', 2.4);
-              addPath(ar.head, 'var(--p1)', 2.4);
-              addLabel(ba.cx - 18, ly + 4, '原图保留比例 $a$', 'var(--p1)', true, compact ? 176 : 204);
-            }
-            if (bb) {
-              const uy = bb.y2 + 9;
-              addPath(handUnderlineD(bb.x1 - 6, uy, bb.w + 12), 'var(--bad)', 3.2);
-              const ly = uy + (compact ? 18 : 22);
-              const ar = handArrowParts(bb.cx, uy + 2, bb.cx + 8, uy + 12, bb.cx + 12, ly, 9);
-              addPath(ar.shaft, 'var(--bad)', 2.4);
-              addPath(ar.head, 'var(--bad)', 2.4);
-              addLabel(bb.cx + 22, ly + 4, '掺噪比例 $b$', 'var(--bad)', true, compact ? 154 : 180);
-            }
-            if (beps) {
-              const maxRxLeft = bb ? (beps.cx - bb.x2 - 4.5 - 2.2) : 999;
-              const rx = Math.max(beps.w / 2 + 2.5, Math.min(beps.w / 2 + (compact ? 5.5 : 7), maxRxLeft));
-              const ry = beps.h / 2 + (compact ? 6 : 7.5);
-              addPath(handCircleD(beps.cx, beps.cy, rx, ry, -2.5), 'var(--bad)', 2.8);
-              const cardW = compact ? 228 : 268;
-              const cardH = compact ? 132 : 154;
-              const cardX = Math.min(sr.width - cardW - 22, beps.cx + rx + (compact ? 48 : 74));
-              const cardY = Math.max(46, Math.min(sr.height - cardH - 86, beps.cy - cardH / 2));
-              const ar = handArrowParts(beps.cx + rx + 5, beps.cy, (beps.cx + rx + cardX) / 2, beps.cy - 18, cardX - 6, cardY + cardH * 0.48, 11);
-              addPath(ar.shaft, 'var(--bad)', 2.8);
-              addPath(ar.head, 'var(--bad)', 2.8);
-              addHtmlBox(cardX, cardY, cardW, cardH, `
-                <div style="width:100%;height:100%;background:var(--surface);border:1.8px solid var(--bad-bd);border-radius:16px;padding:9px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 5px 16px rgba(185,76,59,0.10);">
-                  <div style="font-family:var(--font-display);font-size:${compact ? '15.5px' : '18px'};color:var(--bad);white-space:nowrap;">独立标准高斯噪声</div>
-                  <div style="font-size:${compact ? '15px' : '17.5px'};color:var(--text-1);">$\\epsilon_{t-1}\\sim\\mathcal{N}(0, I)$</div>
-                  <svg viewBox="0 0 180 56" style="width:100%;height:${compact ? '46px' : '56px'};display:block;">
-                    <line x1="10" y1="48" x2="170" y2="48" stroke="var(--svg-line)" stroke-width="1.6"/>
-                    <line x1="90" y1="48" x2="90" y2="8" stroke="var(--svg-border)" stroke-width="1.4" stroke-dasharray="4 3"/>
-                    <path d="M 16,48 C 46,48 64,10 90,10 C 116,10 134,48 164,48 Z" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.4"/>
-                  </svg>
+              if (bxm) {
+                const tipY = Math.max(54, bxm.y1 - (compact ? 42 : 52));
+                const ar = handArrowParts(bxm.cx, bxm.y1 - 8, bxm.cx + 12, (bxm.y1 + tipY) / 2, bxm.cx + 4, tipY + 18, 10);
+                addPath(ar.shaft, 'var(--amber)', 2.8, { dur: 760, delay: 0 });
+                addPath(ar.head, 'var(--amber)', 2.8, { dur: 300, delay: 520 });
+                addLabel(bxm.cx + 4, Math.max(24, tipY - 18), '上一时刻图像 $x_{t-1}$', 'var(--amber)', true, compact ? 196 : 226, { delay: 160 });
+              }
+              if (ba) {
+                const uy = ba.y2 + 9;
+                addPath(handUnderlineD(ba.x1 - 6, uy, ba.w + 12), 'var(--p1)', 3.2, { dur: 640, delay: 120 });
+                const ly = uy + (compact ? 18 : 22);
+                const ar = handArrowParts(ba.cx, uy + 2, ba.cx - 8, uy + 12, ba.cx - 12, ly, 9);
+                addPath(ar.shaft, 'var(--p1)', 2.4, { dur: 480, delay: 260 });
+                addPath(ar.head, 'var(--p1)', 2.4, { dur: 240, delay: 560 });
+                addLabel(ba.cx - 18, ly + 4, '原图保留比例 $a$', 'var(--p1)', true, compact ? 176 : 204, { delay: 320 });
+              }
+              if (bb) {
+                const uy = bb.y2 + 9;
+                addPath(handUnderlineD(bb.x1 - 6, uy, bb.w + 12), 'var(--bad)', 3.2, { dur: 640, delay: 180 });
+                const ly = uy + (compact ? 18 : 22);
+                const ar = handArrowParts(bb.cx, uy + 2, bb.cx + 8, uy + 12, bb.cx + 12, ly, 9);
+                addPath(ar.shaft, 'var(--bad)', 2.4, { dur: 480, delay: 320 });
+                addPath(ar.head, 'var(--bad)', 2.4, { dur: 240, delay: 620 });
+                addLabel(bb.cx + 22, ly + 4, '掺噪比例 $b$', 'var(--bad)', true, compact ? 154 : 180, { delay: 380 });
+              }
+              if (beps) {
+                const maxRxLeft = bb ? (beps.cx - bb.x2 - 4.5 - 2.2) : 999;
+                const rx = Math.max(beps.w / 2 + 2.5, Math.min(beps.w / 2 + (compact ? 5.5 : 7), maxRxLeft));
+                const ry = beps.h / 2 + (compact ? 6 : 7.5);
+                addPath(handCircleD(beps.cx, beps.cy, rx, ry, -2.5), 'var(--bad)', 2.8, { dur: 840, delay: 240 });
+                const cardW = compact ? 228 : 268;
+                const cardH = compact ? 132 : 154;
+                const cardX = Math.min(sr.width - cardW - 22, beps.cx + rx + (compact ? 48 : 74));
+                const cardY = Math.max(46, Math.min(sr.height - cardH - 86, beps.cy - cardH / 2));
+                const ar = handArrowParts(beps.cx + rx + 5, beps.cy, (beps.cx + rx + cardX) / 2, beps.cy - 18, cardX - 6, cardY + cardH * 0.48, 11);
+                addPath(ar.shaft, 'var(--bad)', 2.8, { dur: 740, delay: 420 });
+                addPath(ar.head, 'var(--bad)', 2.8, { dur: 280, delay: 920 });
+                addHtmlBox(cardX, cardY, cardW, cardH, `
+                  <div style="width:100%;height:100%;background:var(--surface);border:1.8px solid var(--bad-bd);border-radius:16px;padding:9px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 5px 16px rgba(185,76,59,0.10);">
+                    <div style="font-family:var(--font-display);font-size:${compact ? '15.5px' : '18px'};color:var(--bad);white-space:nowrap;">独立标准高斯噪声</div>
+                    <div style="font-size:${compact ? '15px' : '17.5px'};color:var(--text-1);">$\\epsilon_{t-1}\\sim\\mathcal{N}(0, I)$</div>
+                    <svg viewBox="0 0 180 56" style="width:100%;height:${compact ? '46px' : '56px'};display:block;">
+                      <line x1="10" y1="48" x2="170" y2="48" stroke="var(--svg-line)" stroke-width="1.6"/>
+                      <line x1="90" y1="48" x2="90" y2="8" stroke="var(--svg-border)" stroke-width="1.4" stroke-dasharray="4 3"/>
+                      <path d="M 16,48 C 46,48 64,10 90,10 C 116,10 134,48 164,48 Z" fill="var(--svg-rose-fill)" stroke="var(--svg-rose-stroke)" stroke-width="2.4"/>
+                    </svg>
+                  </div>
+                `, { delay: 560 });
+              }
+
+              const qW = Math.min(sr.width - 48, compact ? 740 : 880);
+              const qH = compact ? 44 : 52;
+              addHtmlBox((sr.width - qW) / 2, sr.height - qH - 16, qW, qH, `
+                <div style="background:var(--amber-soft);border:1.8px solid var(--amber-bd);border-radius:999px;padding:${compact ? '6px 18px' : '9px 26px'};font-family:var(--font-display);font-size:${compact ? '16.5px' : '19.5px'};color:var(--amber);white-space:nowrap;box-shadow:0 4px 14px rgba(184,105,20,0.10);">
+                  核心追问：如何选择 $a, b$，才能让迭代上千步后图像方差既不爆炸也不消失？
                 </div>
-              `);
-            }
-
-            // Bottom centered amber core question pill
-            const qW = Math.min(sr.width - 48, compact ? 740 : 880);
-            const qH = compact ? 44 : 52;
-            addHtmlBox((sr.width - qW) / 2, sr.height - qH - 16, qW, qH, `
-              <div style="background:var(--amber-soft);border:1.8px solid var(--amber-bd);border-radius:999px;padding:${compact ? '6px 18px' : '9px 26px'};font-family:var(--font-display);font-size:${compact ? '16.5px' : '19.5px'};color:var(--amber);white-space:nowrap;box-shadow:0 4px 14px rgba(184,105,20,0.10);">
-                核心追问：如何选择 $a, b$，才能让迭代上千步后图像方差既不爆炸也不消失？
-              </div>
-            `, { delay: 220 });
+              `, { delay: 680 });
+            });
           }
         },
         2: {
-          traceTex: 'x_t = \\sqrt{1-\\beta_t}\\,x_{t-1} + \\sqrt{\\beta_t}\\,\\epsilon_{t-1}',
-          rows: [{
-            cls: 'p5-s2-row',
-            tokens: [
-              { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
-              { id: 'eq', tex: '=', cls: 'fm-op' },
-              { id: 'sa', tex: '\\sqrt{1-\\beta_t}', cls: 'fm-coef', from: 'a' },
-              { id: 'xtm1', tex: 'x_{t-1}', cls: 'fm-sig' },
-              { id: 'plus', tex: '+', cls: 'fm-op' },
-              { id: 'sb', tex: '\\sqrt{\\beta_t}', cls: 'fm-noise', from: 'b' },
-              { id: 'eps1', tex: '\\epsilon_{t-1}', cls: 'fm-noise' }
-            ],
-            inlineNote: {
-              cls: 'p5-s2-note-chip',
-              html: '记 $\\alpha_t := 1 - \\beta_t$'
-            }
-          }],
-          annotate({ sr, boxOf, addPath, addLabel }) {
-            const b1 = boxOf('sa');
-            const b2 = boxOf('sb');
-            if (b1) {
-              const y = Math.min(sr.height - 36, b1.y2 + 5);
-              addPath(handUnderlineD(b1.x1, y, b1.w), 'var(--p1)', 3);
-              addLabel(b1.cx, y + 7, '$a = \\sqrt{1-\\beta_t}$', 'var(--p1)', true, 168);
-            }
-            if (b2) {
-              const y = Math.min(sr.height - 36, b2.y2 + 5);
-              addPath(handUnderlineD(b2.x1, y, b2.w), 'var(--bad)', 3);
-              addLabel(b2.cx, y + 7, '$b = \\sqrt{\\beta_t}$', 'var(--bad)', true, 152);
-            }
-          }
+          domKey: 's2_dock',
+          flipMs: 960,
+          flipEase: 'cubic-bezier(0.42, 0, 0.22, 1)',
+          annoDelay: 0,
+          initTrace: '进入方差守恒分析 · 先将单步加噪公式停靠顶栏',
+          rows: [{ cls: 'p5-s2-row', tokens: s1Tokens() }],
+          annotate(ctx) { ctx.syncLayers([]); }
         },
         3: {
-          initTrace: '反复代入上一时刻，合并独立高斯噪声',
-          traceTex: 'x_t = \\sqrt{\\alpha_t\\alpha_{t-1}\\alpha_{t-2}}\\,x_{t-3} + \\sqrt{1-\\alpha_t\\alpha_{t-1}\\alpha_{t-2}}\\,\\bar{\\epsilon}_3',
-          rows: [
-            {
-              id: 'r1',
-              cls: 'p5-s3-row',
-              badge: { text: '1 步', cls: '' },
-              delay: 0,
-              tokens: [
-                { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
-                { id: 'eq1', tex: '=', cls: 'fm-op' },
-                { id: 'sa1', tex: '\\sqrt{\\alpha_t}', cls: 'fm-coef', from: 'sa' },
-                { id: 'xtm1', tex: 'x_{t-1}', cls: 'fm-sig fm-pad-x' },
-                { id: 'p1', tex: '+', cls: 'fm-op' },
-                { id: 'sb1', tex: '\\sqrt{1-\\alpha_t}', cls: 'fm-noise', from: 'sb' },
-                { id: 'eps1', tex: '\\epsilon_{t-1}', cls: 'fm-noise' }
-              ]
-            },
-            {
-              id: 'r2',
-              cls: 'p5-s3-row',
-              badge: { text: '2 步', cls: '' },
-              spacerHtml: katexHtml('x_t'),
-              delay: 950,
-              reveal: 'writeink',
-              tokens: [
-                { id: 'eq2', tex: '=', cls: 'fm-op' },
-                { id: 'sa2', tex: '\\sqrt{\\alpha_t\\alpha_{t-1}}', cls: 'fm-coef' },
-                { id: 'xtm2', tex: 'x_{t-2}', cls: 'fm-sig fm-pad-x' },
-                { id: 'p2', tex: '+', cls: 'fm-op' },
-                { id: 'sb2', tex: '\\sqrt{1-\\alpha_t\\alpha_{t-1}}', cls: 'fm-noise' },
-                { id: 'eps2', tex: '\\bar{\\epsilon}_2', cls: 'fm-noise' }
-              ]
-            },
-            {
-              id: 'r3',
-              cls: 'p5-s3-row',
-              badge: { text: '3 步', cls: '' },
-              spacerHtml: katexHtml('x_t'),
-              delay: 1900,
-              reveal: 'writeink',
-              tokens: [
-                { id: 'eq3', tex: '=', cls: 'fm-op' },
-                { id: 'sa3', tex: '\\sqrt{\\alpha_t\\alpha_{t-1}\\alpha_{t-2}}', cls: 'fm-coef' },
-                { id: 'xtm3', tex: 'x_{t-3}', cls: 'fm-sig' },
-                { id: 'p3', tex: '+', cls: 'fm-op' },
-                { id: 'sb3', tex: '\\sqrt{1-\\alpha_t\\alpha_{t-1}\\alpha_{t-2}}', cls: 'fm-noise' },
-                { id: 'eps3', tex: '\\bar{\\epsilon}_3', cls: 'fm-noise' }
-              ]
-            }
-          ],
-          annoPhases: [
-            {
-              delay: 320,
-              draw({ sr, boxOf, addPath }) {
-                highlightS3Bars(1);
-                const compact = sr.width < 880;
-                const x1 = boxOf('xtm1');
-                const s1 = boxOf('sa1');
-                const p1 = boxOf('p1');
-                if (x1) {
-                  const maxL = s1 ? (x1.cx - s1.x2 - 4 - 2.2) : 999;
-                  const maxR = p1 ? (p1.x1 - x1.cx - 4 - 2.2) : 999;
-                  const rx = Math.max(x1.w / 2 + 2, Math.min(x1.w / 2 + (compact ? 4.5 : 5.5), maxL, maxR));
-                  addPath(handCircleD(x1.cx, x1.cy, rx, x1.h / 2 + (compact ? 4 : 5), -2.5), 'var(--amber)', 2.6);
-                }
-                if (s1) addPath(handUnderlineD(s1.x1, s1.y2 + 5, s1.w), 'var(--p1)', 2.8);
-              }
-            },
-            {
-              delay: 1220,
-              draw({ sr, boxOf, addPath, addLabel }) {
-                highlightS3Bars(2);
-                const compact = sr.width < 880;
-                const x1 = boxOf('xtm1');
-                const x2 = boxOf('xtm2');
-                const s2 = boxOf('sa2');
-                const p2 = boxOf('p2');
-                if (x1 && x2) {
-                  const midY = (x1.y2 + x2.y1) / 2;
-                  const ar = handArrowParts(x1.cx, x1.y2 + 7, x1.cx + 18, midY, x2.cx, x2.y1 - 8, 10);
-                  addPath(ar.shaft, 'var(--amber)', 2.6);
-                  addPath(ar.head, 'var(--amber)', 2.6);
-                  addLabel(Math.max(x1.cx, x2.cx) + 74, midY - 16, '代入 $x_{t-1}$', 'var(--amber)', true, 134);
-                }
-                if (s2) addPath(handUnderlineD(s2.x1, s2.y2 + 5, s2.w), 'var(--p1)', 2.8);
-                if (x2) {
-                  const maxL = s2 ? (x2.cx - s2.x2 - 4 - 2.2) : 999;
-                  const maxR = p2 ? (p2.x1 - x2.cx - 4 - 2.2) : 999;
-                  const rx = Math.max(x2.w / 2 + 2, Math.min(x2.w / 2 + (compact ? 4.5 : 5.5), maxL, maxR));
-                  addPath(handCircleD(x2.cx, x2.cy, rx, x2.h / 2 + (compact ? 4 : 5), 2.5), 'var(--amber)', 2.6);
-                }
-              }
-            },
-            {
-              delay: 2150,
-              draw({ sr, boxOf, addPath, addLabel, addHtmlBox }) {
-                highlightS3Bars(3);
-                const x2 = boxOf('xtm2');
-                const x3 = boxOf('xtm3');
-                const s3 = boxOf('sa3');
-                const compact = sr.width < 880;
-                if (x2 && x3) {
-                  const midY = (x2.y2 + x3.y1) / 2;
-                  const ar = handArrowParts(x2.cx, x2.y2 + 7, x2.cx + 18, midY, x3.cx, x3.y1 - 8, 10);
-                  addPath(ar.shaft, 'var(--amber)', 2.6);
-                  addPath(ar.head, 'var(--amber)', 2.6);
-                  addLabel(Math.max(x2.cx, x3.cx) + 76, midY - 16, '代入 $x_{t-2}$', 'var(--amber)', true, 134);
-                }
-                if (s3) addPath(handUnderlineD(s3.x1, s3.y2 + 5, s3.w), 'var(--p1)', 2.8);
-
-                // Vertical 3-dot SVG ellipsis below Row 3 + Chain Summary Pills
-                const dotX = s3 ? s3.cx : sr.width * 0.35;
-                const dotTop = s3 ? s3.y2 + 12 : sr.height - 90;
-                [0, 10, 20].forEach(dy => {
-                  const c = document.createElementNS(SVG_NS, 'circle');
-                  c.setAttribute('cx', dotX.toFixed(1));
-                  c.setAttribute('cy', Math.min(sr.height - 56, dotTop + dy).toFixed(1));
-                  c.setAttribute('r', '2.8');
-                  c.setAttribute('fill', 'var(--p1)');
-                  annoSvg.appendChild(c);
-                });
-
-                const chainW = sr.width - 28;
-                const chainH = compact ? 38 : 44;
-                addHtmlBox(14, sr.height - chainH - 10, chainW, chainH, `
-                  <div style="display:flex;align-items:center;justify-content:center;gap:${compact ? '6px' : '9px'};flex-wrap:nowrap;font-family:var(--font-display);font-size:${compact ? '13.5px' : '15.8px'};">
-                    <span style="padding:3px 10px;border-radius:999px;background:var(--p1-soft);border:1.3px solid var(--p1-bd);color:var(--p1);white-space:nowrap;">1步 $\\alpha_t$</span>
-                    <span style="color:var(--text-3);">→</span>
-                    <span style="padding:3px 10px;border-radius:999px;background:var(--p1-soft);border:1.3px solid var(--p1-bd);color:var(--p1);white-space:nowrap;">2步 $\\alpha_t\\alpha_{t-1}$</span>
-                    <span style="color:var(--text-3);">→</span>
-                    <span style="padding:3px 10px;border-radius:999px;background:var(--p1-soft);border:1.3px solid var(--p1-bd);color:var(--p1);white-space:nowrap;">3步 $\\alpha_t\\alpha_{t-1}\\alpha_{t-2}$</span>
-                    <span style="color:var(--text-3);">→</span>
-                    <span style="padding:3px 11px;border-radius:999px;background:var(--good-soft);border:1.4px solid var(--good-bd);color:var(--good);white-space:nowrap;">··· $t$ 步直达 $x_0$</span>
-                  </div>
-                `);
-              }
-            }
-          ]
+          domKey: 's2_sub',
+          flipMs: 860,
+          annoDelay: 540,
+          initTrace: '令 $a = \\sqrt{1-\\beta_t},\\; b = \\sqrt{\\beta_t}$ 以保持总方差守恒',
+          rows: s2SubRow(),
+          annotate: annotateS2Sub
         },
         4: {
+          domKey: 's2_sub',
+          initTrace: '令 $a = \\sqrt{1-\\beta_t},\\; b = \\sqrt{\\beta_t}$ 以保持总方差守恒',
+          rows: s2SubRow(),
+          annotate: annotateS2Sub
+        },
+        5: {
+          domKey: 's2_sub',
+          initTrace: '令 $a = \\sqrt{1-\\beta_t},\\; b = \\sqrt{\\beta_t}$ 以保持总方差守恒',
+          rows: s2SubRow(),
+          annotate: annotateS2Sub
+        },
+        6: {
+          domKey: 's2_sub',
+          initTrace: '令 $a = \\sqrt{1-\\beta_t},\\; b = \\sqrt{\\beta_t}$ 以保持总方差守恒',
+          rows: s2SubRow(),
+          annotate: annotateS2Sub
+        },
+        7: {
+          domKey: 's3',
+          flipMs: 900,
+          annoDelay: 520,
+          initTrace: '反复代入上一时刻，合并独立高斯噪声',
+          rows: s3Rows(1),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 1); }
+        },
+        8: {
+          domKey: 's3',
+          initTrace: '反复代入上一时刻，合并独立高斯噪声',
+          rows: s3Rows(2),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 2); }
+        },
+        9: {
+          domKey: 's3',
+          initTrace: '反复代入上一时刻，合并独立高斯噪声',
+          rows: s3Rows(2),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 2); }
+        },
+        10: {
+          domKey: 's3',
+          initTrace: '反复代入上一时刻，合并独立高斯噪声',
+          rows: s3Rows(3),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 3); }
+        },
+        11: {
+          domKey: 's4',
+          flipMs: 920,
+          annoDelay: 0,
           hideTrace: true,
-          traceTex: 'x_t = \\sqrt{\\bar{\\alpha}_t}\\,x_0 + \\sqrt{1-\\bar{\\alpha}_t}\\,\\epsilon',
-          rows: [
-            {
-              id: 's4top',
-              cls: 'p5-s4-top',
-              delay: 0,
-              tokens: [
-                { id: 'xt_top', tex: 'x_t', cls: 'fm-sig', from: 'xt' },
-                { id: 'eq_top', tex: '=', cls: 'fm-op' },
-                { id: 'sprod', tex: '\\sqrt{\\alpha_t\\alpha_{t-1}\\cdots\\alpha_1}', cls: 'fm-res fm-pad-x', from: 'sa3' },
-                { id: 'x0_top', tex: 'x_0', cls: 'fm-sig fm-pad-r', from: 'xtm3' },
-                { id: 'p_top', tex: '+', cls: 'fm-op' },
-                { id: 'nsprod', tex: '\\sqrt{1-\\alpha_t\\alpha_{t-1}\\cdots\\alpha_1}', cls: 'fm-noise', from: 'sb3' },
-                { id: 'eps_top', tex: '\\bar{\\epsilon}', cls: 'fm-noise', from: 'eps3' }
-              ]
-            },
-            {
-              isHtml: true,
-              id: 'p5-def-pill',
-              cls: 'p5-def-pill',
-              delay: 520,
-              reveal: 'bloom',
-              html: '$\\text{定义}\\;\\;\\bar{\\alpha}_t \\triangleq \\prod_{s=1}^{t}\\alpha_s \\quad (\\alpha_s = 1-\\beta_s)$'
-            },
-            {
-              id: 's4hero',
-              cls: 'p5-s4-hero',
-              wrapCls: 'p5-hero-aura',
-              delay: 1120,
-              reveal: 'bloom',
-              ghostPairs: [['sprod', 'ab'], ['nsprod', 'nb']],
-              tokens: [
-                { id: 'xt', tex: 'x_t', cls: 'fm-sig' },
-                { id: 'eq', tex: '=', cls: 'fm-op' },
-                { id: 'ab', tex: '\\sqrt{\\bar{\\alpha}_t}', cls: 'fm-res fm-pad-x' },
-                { id: 'x0', tex: 'x_0', cls: 'fm-sig' },
-                { id: 'plus', tex: '+', cls: 'fm-op' },
-                { id: 'nb', tex: '\\sqrt{1-\\bar{\\alpha}_t}', cls: 'fm-noise' },
-                { id: 'eps', tex: '\\epsilon', cls: 'fm-noise' }
-              ]
-            }
-          ],
-          annoPhases: [
-            {
-              delay: 340,
-              draw({ sr, boxOf, addPath }) {
-                const compact = sr.width < 1260;
-                const sp = boxOf('sprod');
-                const eqTop = boxOf('eq_top');
-                const x0Top = boxOf('x0_top');
-                const nsp = boxOf('nsprod');
-                if (sp) {
-                  const maxL = eqTop ? (sp.cx - eqTop.x2 - 4.5 - 2.2) : 999;
-                  const maxR = x0Top ? (x0Top.x1 - sp.cx - 4.5 - 2.2) : 999;
-                  const rx = Math.max(sp.w / 2 + 1.5, Math.min(sp.w / 2 + (compact ? 4 : 5), maxL, maxR));
-                  addPath(handCircleD(sp.cx, sp.cy, rx, sp.h / 2 + (compact ? 4.5 : 5.5), -1.5), 'var(--good)', 2.8);
-                }
-                if (nsp) addPath(handWaveD(nsp.x1, nsp.y2 + 6, nsp.w, 3.2, 18), 'var(--bad)', 2.8);
-              }
-            },
-            {
-              delay: 1180,
-              draw({ sr, boxOf, addPath }) {
-                const sp = boxOf('sprod');
-                const nsp = boxOf('nsprod');
-                const ab = boxOf('ab');
-                const nb = boxOf('nb');
-                const defBox = boxOf('p5-def-pill');
-                const auraEl = canvas.querySelector('.p5-hero-aura');
-                const auraTop = auraEl ? (auraEl.getBoundingClientRect().top - sr.top) : (ab ? ab.y1 - 14 : sr.height * 0.72);
-                if (sp && ab && defBox) {
-                  const sx = sp.cx - sp.w * 0.30, sy = sp.y2 + 9;
-                  const ex = ab.cx - 8, ey = auraTop - 6;
-                  // Exact quadratic Bezier control point so midpoint x(0.5) passes strictly 36px OUTSIDE defBox.x1
-                  const targetMidX = Math.max(36, Math.min(sp.x1 - 22, defBox.x1 - 38));
-                  const ctrlX = Math.max(12, 2 * targetMidX - 0.5 * (sx + ex));
-                  const arL = handArrowParts(sx, sy, ctrlX, defBox.cy, ex, ey, 11);
-                  addPath(arL.shaft, 'var(--good)', 3.0);
-                  addPath(arL.head, 'var(--good)', 3.0);
-                }
-                if (nsp && nb && defBox) {
-                  const sx = nsp.cx + nsp.w * 0.28, sy = nsp.y2 + 9;
-                  const ex = nb.cx + 8, ey = auraTop - 6;
-                  const targetMidX = Math.min(sr.width - 36, Math.max(nsp.x2 + 22, defBox.x2 + 38));
-                  const ctrlX = Math.min(sr.width - 12, 2 * targetMidX - 0.5 * (sx + ex));
-                  const arR = handArrowParts(sx, sy, ctrlX, defBox.cy, ex, ey, 11);
-                  addPath(arR.shaft, 'var(--bad)', 3.0);
-                  addPath(arR.head, 'var(--bad)', 3.0);
-                }
-              }
-            },
-            {
-              delay: 1560,
-              draw({ sr, boxOf, addLabel }) {
-                const ab = boxOf('ab');
-                const tail = boxOf(['nb', 'eps']);
-                const auraEl = canvas.querySelector('.p5-hero-aura');
-                const auraBottom = auraEl ? (auraEl.getBoundingClientRect().bottom - sr.top) : ((ab ? ab.y2 : sr.height - 80) + 18);
-                const underY = Math.min(sr.height - 36, auraBottom + 9);
-                if (ab) {
-                  addLabel(ab.cx, underY, '原图信号权重', 'var(--good)', false, 156);
-                }
-                if (tail) {
-                  addLabel(tail.cx, underY, '训练免循环 · 一步直达', 'var(--amber)', false, 236);
-                }
-              }
-            }
-          ]
+          rows: s4Rows(1),
+          annotate(ctx, meta) { annotateS4(ctx, meta, 1); }
+        },
+        12: {
+          domKey: 's4',
+          hideTrace: true,
+          rows: s4Rows(2),
+          annotate(ctx, meta) { annotateS4(ctx, meta, 2); }
+        },
+        13: {
+          domKey: 's4',
+          hideTrace: true,
+          rows: s4Rows(3),
+          annotate(ctx, meta) { annotateS4(ctx, meta, 3); }
+        },
+        14: {
+          domKey: 's4',
+          hideTrace: true,
+          rows: s4Rows(3),
+          annotate(ctx, meta) { annotateS4(ctx, meta, 3); }
         }
       }
     });
@@ -5265,7 +5816,6 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
         const foH = 36;
         const foW = 174;
         const foY = Math.min(162, Math.max(68, midY - foH / 2));
-        // Compute furthest right x of the green quarter-circle across the label's vertical span
         const yBot = Math.min(oy, foY + foH);
         const dyBot = Math.max(0, oy - yBot);
         const arcXMax = ox + Math.sqrt(Math.max(0, R * R - dyBot * dyBot));
@@ -5294,56 +5844,143 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
       );
     }
 
-    function tweenSliderTo(targetPct, instant) {
+    function tweenSliderTo(fromPct, targetPct, instant, durMs, delayMs) {
       stopFaceAnims();
-      const from = Number(slider.value);
-      if (instant || prefersReduced() || Math.abs(targetPct - from) < 0.5) {
+      if (instant || prefersReduced() || (deckShell && deckShell.classList.contains('no-trans'))) {
         slider.value = String(targetPct);
         drawBeta(targetPct);
         return;
       }
-      const start = performance.now();
-      const dur = 460;
-      function stepFrame(now) {
-        const u = Math.min(1, (now - start) / dur);
-        const ease = 1 - Math.pow(1 - u, 3);
-        const val = from + (targetPct - from) * ease;
-        slider.value = String(Math.round(val));
-        drawBeta(val);
-        if (u < 1) tweenAnim = requestAnimationFrame(stepFrame);
-        else tweenAnim = null;
+      slider.value = String(fromPct);
+      drawBeta(fromPct);
+      const myBeatRun = beatRunId;
+      const startRun = () => {
+        if (myBeatRun !== beatRunId) return;
+        const start = performance.now();
+        const dur = durMs || 880;
+        function stepFrame(now) {
+          if (myBeatRun !== beatRunId) return;
+          const u = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - u, 3);
+          const val = fromPct + (targetPct - fromPct) * ease;
+          slider.value = String(Math.round(val));
+          drawBeta(val);
+          if (u < 1) tweenAnim = requestAnimationFrame(stepFrame);
+          else tweenAnim = null;
+        }
+        tweenAnim = requestAnimationFrame(stepFrame);
+      };
+      if (delayMs && delayMs > 0) {
+        p5AuxTimers.push(setTimeout(startRun, delayMs));
+      } else {
+        startRun();
       }
-      tweenAnim = requestAnimationFrame(stepFrame);
     }
 
-    setP5Step = function(n, opts) {
-      const next = Math.max(1, Math.min(4, Number(n) || 1));
-      const instant = !!(opts && typeof opts === 'object' && opts.instant);
+    setP5Beat = function(b, opts) {
+      const raw = Number(b);
+      const next = Number.isFinite(raw) ? Math.max(0, Math.min(14, raw)) : 0;
+      const instant = !!(opts && typeof opts === 'object' && opts.instant) || prefersReduced() || (deckShell && deckShell.classList.contains('no-trans'));
       const force = !!(opts && typeof opts === 'object' && opts.force);
       const replay = !!(opts && typeof opts === 'object' && opts.replay);
-      p5Step = next;
 
-      pills.forEach(b => b.classList.toggle('active', Number(b.dataset.p5step) === next));
-      if (chip) chip.textContent = `步骤 ${next} / 4`;
-      if (btnPrev) btnPrev.disabled = next <= 1;
-      if (btnNext) btnNext.disabled = next >= 4;
-      if (btnReplay) btnReplay.style.display = next >= 3 ? 'inline-flex' : 'none';
+      // Authentic single-beat replay: snap to previous beat silently, then run forward!
+      if (replay && next >= 1 && !instant) {
+        setP5Beat(next - 1, { instant: true, force: true });
+        void unified.offsetWidth;
+        setP5Beat(next, { force: false });
+        return;
+      }
 
-      if (next !== 2) stopFaceAnims();
-      p5Morph.go(next, { instant, force, replay });
-      if (next === 2) tweenSliderTo(36, instant);
+      const prevBeat = p5Beat;
+      if (!force && !replay && next === prevBeat && unified.dataset.mountedP5 === '1') return;
+      unified.dataset.mountedP5 = '1';
+
+      const myBeatRun = ++beatRunId;
+      cancelAux();
+
+      p5Beat = next;
+      const bm = BEAT_META[next];
+
+      if (instant) unified.classList.add('p5-instant');
+      else unified.classList.remove('p5-instant');
+
+      unified.dataset.s2Reveal = String(bm.s2);
+      unified.dataset.s3Merge = String(bm.s3);
+      unified.dataset.s4Snr = String(bm.s4);
+
+      pills.forEach(btn => btn.classList.toggle('active', Number(btn.dataset.p5step) === bm.macro));
+      if (chip) chip.textContent = `步骤 ${next} / 14`;
+      if (btnPrev) btnPrev.disabled = next <= 0;
+      if (btnNext) btnNext.disabled = next >= 14;
+      if (btnReplay) btnReplay.style.display = next >= 1 ? 'inline-flex' : 'none';
+
+      if (bm.macro !== 2 || bm.s2 < 3) stopFaceAnims();
+
+      p5Morph.go(next, { instant, force });
+
+      // External panel synced animations
+      if (next === 5 && prevBeat < 5) {
+        animateDecayCurve(instant);
+      } else if (bm.s2 >= 2) {
+        animateDecayCurve(true);
+      }
+
+      if (next === 6 && prevBeat < 6) {
+        tweenSliderTo(0, 36, instant, 880, 180);
+      } else if (next === 6) {
+        tweenSliderTo(Number(slider.value), 36, true);
+      }
+
+      if (next === 7) {
+        highlightS3Bars(1);
+      } else if (next === 8 || next === 9) {
+        highlightS3Bars(2);
+      } else if (next === 10) {
+        if (!instant && prevBeat < 10) {
+          highlightS3Bars(2);
+          p5AuxTimers.push(setTimeout(() => {
+            if (myBeatRun === beatRunId) highlightS3Bars(3);
+          }, 480));
+        } else {
+          highlightS3Bars(3);
+        }
+      }
+
+      if (instant) {
+        void unified.offsetWidth;
+        unified.classList.remove('p5-instant');
+      }
+    };
+
+    const P5_MACRO_END = { 0: 0, 1: 1, 2: 6, 3: 10, 4: 14 };
+    const P5_MACRO_START = { 0: 0, 1: 0, 2: 2, 3: 7, 4: 11 };
+    setP5Step = function(n, opts) {
+      const k = Number(n);
+      const useStart = !!(opts && typeof opts === 'object' && opts.start);
+      const tbl = useStart ? P5_MACRO_START : P5_MACRO_END;
+      const targetBeat = Object.prototype.hasOwnProperty.call(tbl, k) ? tbl[k] : 0;
+      setP5Beat(targetBeat, opts);
+    };
+
+    getP5State = () => {
+      const bm = BEAT_META[p5Beat] || BEAT_META[0];
+      return { beat: p5Beat, macro: bm.macro, domKey: bm.domKey, s2Reveal: bm.s2, s3Merge: bm.s3, s4Snr: bm.s4 };
     };
 
     redrawP5 = () => drawBeta(Number(slider.value));
     realignP5 = () => {
-      if (p5Step === 3) highlightS3Bars(3);
+      if (p5Beat === 10) highlightS3Bars(3);
+      else if (p5Beat === 8 || p5Beat === 9) highlightS3Bars(2);
+      else if (p5Beat === 7) highlightS3Bars(1);
       p5Morph.realign();
     };
-    pills.forEach(b => b.addEventListener('click', () => setP5Step(Number(b.dataset.p5step))));
-    btnPrev?.addEventListener('click', () => setP5Step(p5Step - 1));
-    btnNext?.addEventListener('click', () => setP5Step(p5Step + 1));
+
+    pills.forEach(btn => btn.addEventListener('click', () => setP5Step(Number(btn.dataset.p5step))));
+    btnPrev?.addEventListener('click', () => setP5Beat(p5Beat - 1));
+    btnNext?.addEventListener('click', () => setP5Beat(p5Beat + 1));
     btnReplay?.addEventListener('click', () => {
-      if (p5Step >= 3) setP5Step(p5Step, { force: true, replay: true });
+      if (p5Beat >= 1) setP5Beat(p5Beat, { replay: true });
     });
     slider.addEventListener('input', () => {
       stopFaceAnims();
@@ -5366,7 +6003,9 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
       playAnim = requestAnimationFrame(tick);
     });
   })();
+  window.setP5Beat = (b, opts) => setP5Beat(b, opts);
   window.setP5Step = (n, opts) => setP5Step(n, opts);
+  window.getP5State = () => getP5State();
 
   /* ==============================================================
      3. P06 · UNIFIED DDPM ARCHITECTURE (SHADED .DIMMED SWITCHING)
@@ -5390,81 +6029,267 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   window.setP6Mode = (m) => setP6Mode(m);
 
   /* ==============================================================
-     4. P07 · SINGLE-CANVAS DDIM + EXPLICIT t_now / t_next NOTATION
+     4. P07 · SINGLE-CANVAS 8-BEAT DDIM + SINGLE-SLOT DDPM/DDIM
      ============================================================== */
-  let p7Step = 1;
+  let p7Beat = 0;
+  let setP7Beat = () => {};
   let setP7Step = () => {};
+  let getP7State = () => ({ beat: 0, macro: 0, track: 'ddpm' });
   let realignP7 = () => {};
   (function initP7() {
+    const unified = document.getElementById('p7-unified-canvas');
     const stage = document.getElementById('p7-fm-stage');
     const traceEl = document.getElementById('p7-fm-trace');
     const canvas = document.getElementById('p7-fm-canvas');
     const annoSvg = document.getElementById('p7-fm-anno');
-    const pills = Array.from(document.querySelectorAll('[data-p7step]'));
+    const pathZone = document.getElementById('p7-path-zone');
+    const pills = Array.from(document.querySelectorAll('[data-p7macro]'));
     const chip = document.getElementById('p7-step-chip');
     const btnPrev = document.getElementById('p7-prev');
     const btnNext = document.getElementById('p7-next');
-    const gDdpm = document.getElementById('p7-g-ddpm');
+    const btnReplay = document.getElementById('p7-replay');
     const gS1 = document.getElementById('p7-g-s1');
     const gS2 = document.getElementById('p7-g-s2');
-    const gS3 = document.getElementById('p7-g-s3');
-    const roleNext = document.getElementById('p7-role-next');
+    const gS3Mid = document.getElementById('p7-g-s3-mid');
+    const gS3Wings = document.getElementById('p7-g-s3-wings');
     const svgNote = document.getElementById('p7-svg-note');
-    if (!stage) return;
+    const noteBox = document.getElementById('p7-note-box');
+    if (!unified || !stage || !pathZone) return;
+
+    let p7AuxAnims = [];
+    function cancelP7Aux() {
+      p7AuxAnims.forEach(a => { try { a.cancel(); } catch (_) {} });
+      p7AuxAnims = [];
+    }
+
+    const BEAT_META = [
+      { macro: 0, track: 'ddpm', phase: 'ddpm' },      // 0: clean Row A + DDPM bottleneck chain
+      { macro: 1, track: 'ddim', phase: 'base' },      // 1: Row A up + Row B in + DDPM -> DDIM swap
+      { macro: 1, track: 'ddim', phase: 's1' },        // 2: green x0 circles + shared bracket + s1 amber arcs
+      { macro: 2, track: 'ddim', phase: 's2-prep' },   // 3: rearrange fraction (unknown eps) + s1 fades
+      { macro: 2, track: 'ddim', phase: 's2' },        // 4: eps -> eps_theta, x0 -> x0_hat + green reverse arc
+      { macro: 3, track: 'ddim', phase: 's3-mid' },    // 5: substitute into Row B + primary purple skip arc
+      { macro: 3, track: 'ddim', phase: 's3-decomp' }, // 6: bottom green/red curly braces
+      { macro: 3, track: 'ddim', phase: 's3-full' }    // 7: top purple skip arrow + outer wing arcs + speedup
+    ];
+
+    const rowATokens = () => [
+      { id: 'xt_now', tex: 'x_{t_{\\text{now}}}', cls: 'fm-sig' },
+      { id: 'eq1', tex: '=', cls: 'fm-op' },
+      { id: 'ab_now', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{now}}}}', cls: 'fm-coef' },
+      { id: 'x0', tex: 'x_0', cls: 'fm-res fm-pad-x' },
+      { id: 'op_plus', tex: '+', cls: 'fm-op' },
+      { id: 'nb_now', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{now}}}}', cls: 'fm-noise' },
+      { id: 'eps_now', tex: '\\epsilon', cls: 'fm-noise' }
+    ];
+
+    const rowBTokens = () => [
+      { id: 'xt_next', tex: 'x_{t_{\\text{next}}}', cls: 'fm-target' },
+      { id: 'eq2', tex: '=', cls: 'fm-op' },
+      { id: 'ab_next', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-coef' },
+      { id: 'x0_b', tex: 'x_0', cls: 'fm-res fm-pad-x' },
+      { id: 'plus2', tex: '+', cls: 'fm-op' },
+      { id: 'nb_next', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-noise' },
+      { id: 'eps_next', tex: '\\epsilon', cls: 'fm-noise' }
+    ];
+
+    const dualRows = () => [
+      {
+        id: 'A',
+        cls: 'p7-dual-row',
+        badge: { text: '当前时刻 · 已知 $x_{t_{\\text{now}}}$', cls: 'badge-amber', isMath: true },
+        tokens: rowATokens()
+      },
+      {
+        id: 'B',
+        cls: 'p7-dual-row fm-standby',
+        badge: { text: '目标时刻 · $t_{\\text{next}} < t_{\\text{now}}$', cls: 'badge-purple', isMath: true },
+        tokens: rowBTokens()
+      }
+    ];
+
+    const jumpRows = () => [{
+      id: 'B',
+      cls: 'p7-jump-row',
+      tokens: [
+        { id: 'xt_next', tex: 'x_{t_{\\text{next}}}', cls: 'fm-target' },
+        { id: 'eq2', tex: '=', cls: 'fm-op' },
+        { id: 'ab_next', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-coef' },
+        { id: 'x0_b', tex: '\\hat{x}_0(x_{t_{\\text{now}}})', cls: 'fm-res fm-pad-x', mergeFrom: ['x0', 'x0_b'] },
+        { id: 'plus2', tex: '+', cls: 'fm-op' },
+        { id: 'nb_next', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-noise' },
+        { id: 'eps_next', tex: '\\epsilon_\\theta(x_{t_{\\text{now}}}, t_{\\text{now}})', cls: 'fm-noise', mergeFrom: ['eps_now', 'eps_next'] }
+      ]
+    }];
+
+    function annotateS3(ctx, meta, level) {
+      const keep = [];
+      if (level >= 2) keep.push('b6');
+      if (level >= 3) keep.push('b7');
+      ctx.syncLayers(keep);
+      const jumpIn = !meta.sameDom && !meta.instant;
+
+      if (level >= 2) {
+        ctx.ensureLayer('b6', ({ sr, boxOf, addPath, addLabel }) => {
+          const g1 = boxOf(['ab_next', 'x0_b']);
+          const g2 = boxOf(['nb_next', 'eps_next']);
+          if (g1 && g2) {
+            const by = Math.min(sr.height - 56, Math.max(g1.y2, g2.y2) + 8);
+            addPath(curlyBraceDownD(g1.x1 + 2, g1.x2 - 2, by, 14), 'var(--good)', 2.8, { dur: 820, delay: 0 });
+            addLabel(g1.cx, by + 18, '预测原图方向', 'var(--good)', false, 156, { delay: 220 });
+            addPath(curlyBraceDownD(g2.x1 + 2, g2.x2 - 2, by, 14), 'var(--bad)', 2.8, { dur: 820, delay: 140 });
+            addLabel(g2.cx, by + 18, '指向 $t_{\\text{next}}$ 噪声方向', 'var(--bad)', true, 214, { delay: 340 });
+          }
+        }, { instant: jumpIn && level > 2 });
+      }
+
+      if (level >= 3) {
+        ctx.ensureLayer('b7', ({ sr, boxOf, addPath, addLabel }) => {
+          const bnext = boxOf('xt_next');
+          const bx0 = boxOf('x0_b');
+          if (bx0 && bnext) {
+            const topY = Math.min(bx0.y1, bnext.y1) - 10;
+            const apexY = Math.max(54, topY - 40);
+            const ar = handArrowParts(bx0.cx, topY, (bx0.cx + bnext.cx) / 2, apexY, bnext.cx, topY, 11);
+            addPath(ar.shaft, 'var(--p3)', 3.2, { dur: 880, delay: 0 });
+            addPath(ar.head, 'var(--p3)', 3.2, { dur: 320, delay: 640 });
+            addLabel((bx0.cx + bnext.cx) / 2, Math.max(24, apexY - 26), '确定性跳步：由 $x_{t_{\\text{now}}}$ 直达 $x_{t_{\\text{next}}}$', 'var(--p3)', true, 344, { delay: 240 });
+          }
+        });
+      }
+    }
 
     const p7Morph = createFormulaMorph({
       stage, traceEl, canvas, annoSvg,
+      timing: {
+        flipMs: 860,
+        writeMs: 840,
+        penMs: 780,
+        ghostMs: 640,
+        exitGhostMs: 360,
+        barMs: 740,
+        rowMs: 700,
+        pathMs: 860,
+        labelMs: 540,
+        annoDelay: 460
+      },
       steps: {
+        0: {
+          domKey: 'b0',
+          flipMs: 860,
+          annoDelay: 0,
+          initTrace: '承接上页：DDPM 需沿马尔可夫链逐格回退 1000 步 · 如何跳过中间步骤？',
+          rows: [{
+            id: 'A',
+            cls: 'p7-hero-row',
+            badge: { text: '当前时刻 · 已知 $x_{t_{\\text{now}}}$', cls: 'badge-amber', isMath: true },
+            tokens: rowATokens()
+          }],
+          annotate(ctx) { ctx.syncLayers([]); }
+        },
         1: {
+          domKey: 'b12',
+          flipMs: 860,
+          annoDelay: 0,
           initTrace: '任意当前时刻 $t_{\\text{now}}$ 与更干净目标时刻 $t_{\\text{next}}$ 共享同一原图 $x_0$',
-          traceTex: 'x_{t_{\\text{now}}} = \\sqrt{\\bar{\\alpha}_{t_{\\text{now}}}}\\,x_0 + \\sqrt{1-\\bar{\\alpha}_{t_{\\text{now}}}}\\,\\epsilon',
+          rows: dualRows(),
+          annotate(ctx) { ctx.syncLayers([]); }
+        },
+        2: {
+          domKey: 'b12',
+          initTrace: '任意当前时刻 $t_{\\text{now}}$ 与更干净目标时刻 $t_{\\text{next}}$ 共享同一原图 $x_0$',
+          rows: dualRows(),
+          annotate(ctx) {
+            ctx.syncLayers(['b2']);
+            ctx.ensureLayer('b2', ({ sr, boxOf, addPath, addLabel }) => {
+              const b1 = boxOf('x0');
+              const b2 = boxOf('x0_b');
+              const ab1 = boxOf('ab_now');
+              const p1 = boxOf('op_plus');
+              const ab2 = boxOf('ab_next');
+              const p2 = boxOf('plus2');
+              const bRight = boxOf(['eps_now', 'eps_next']);
+              if (b1) {
+                const maxL = ab1 ? (b1.cx - ab1.x2 - 4 - 2.2) : 999;
+                const maxR = p1 ? (p1.x1 - b1.cx - 4 - 2.2) : 999;
+                const rx = Math.max(b1.w / 2 + 2, Math.min(b1.w / 2 + 6, maxL, maxR));
+                addPath(handCircleD(b1.cx, b1.cy, rx, b1.h / 2 + 4.5, -3), 'var(--good)', 2.6, { dur: 820, delay: 0 });
+              }
+              if (b2) {
+                const maxL = ab2 ? (b2.cx - ab2.x2 - 4 - 2.2) : 999;
+                const maxR = p2 ? (p2.x1 - b2.cx - 4 - 2.2) : 999;
+                const rx = Math.max(b2.w / 2 + 2, Math.min(b2.w / 2 + 6, maxL, maxR));
+                addPath(handCircleD(b2.cx, b2.cy, rx, b2.h / 2 + 4.5, 3), 'var(--good)', 2.6, { dur: 820, delay: 160 });
+              }
+              if (b1 && b2 && bRight) {
+                const bx = Math.min(sr.width - 178, bRight.x2 + 20);
+                const d = `M ${(bx - 8).toFixed(1)},${b1.cy.toFixed(1)} L ${bx.toFixed(1)},${b1.cy.toFixed(1)} L ${bx.toFixed(1)},${b2.cy.toFixed(1)} L ${(bx - 8).toFixed(1)},${b2.cy.toFixed(1)}`;
+                addPath(d, 'var(--good)', 2.6, { dur: 760, delay: 280 });
+                addLabel(Math.min(sr.width - 84, bx + 86), (b1.cy + b2.cy) / 2 - 17, '共享原图 $x_0$', 'var(--good)', true, 152, { delay: 420 });
+              }
+              addLabel(sr.width / 2, sr.height - 38, '其中 $x_0$ 与 $\\epsilon$ 均未知', 'var(--text-2)', true, 224, { border: 'var(--border-strong)', delay: 460 });
+            });
+          }
+        },
+        3: {
+          domKey: 'b3',
+          flipMs: 880,
+          annoDelay: 520,
+          initTrace: '由当前时刻方程移项解出原图 $x_0$，唯缺未知噪声 $\\epsilon$',
           rows: [
             {
               id: 'A',
-              cls: 'p7-dual-row',
-              badge: { text: '当前时刻 · 已知 $x_{t_{\\text{now}}}$', cls: 'badge-amber', isMath: true },
+              cls: 'p7-frac-row',
               tokens: [
-                { id: 'xt_now', tex: 'x_{t_{\\text{now}}}', cls: 'fm-sig' },
+                { id: 'x0', tex: 'x_0', cls: 'fm-res fm-pad-r' },
                 { id: 'eq1', tex: '=', cls: 'fm-op' },
-                { id: 'ab_now', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{now}}}}', cls: 'fm-coef' },
-                { id: 'x0', tex: 'x_0', cls: 'fm-res fm-pad-x' },
-                { id: 'op_plus', tex: '+', cls: 'fm-op' },
-                { id: 'nb_now', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{now}}}}', cls: 'fm-noise' },
-                { id: 'eps_now', tex: '\\epsilon', cls: 'fm-noise' }
+                {
+                  isFrac: true,
+                  barId: 'fbar',
+                  num: [
+                    { id: 'xt_now', tex: 'x_{t_{\\text{now}}}', cls: 'fm-sig' },
+                    { id: 'op_plus', tex: '-', cls: 'fm-op' },
+                    { id: 'nb_now', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{now}}}}', cls: 'fm-noise' },
+                    { id: 'eps_now', tex: '\\epsilon', cls: 'fm-noise fm-pad-x' }
+                  ],
+                  den: [
+                    { id: 'ab_now', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{now}}}}', cls: 'fm-coef' }
+                  ]
+                }
               ]
             },
             {
               id: 'B',
-              cls: 'p7-dual-row fm-standby',
-              badge: { text: '目标时刻 · $t_{\\text{next}} < t_{\\text{now}}$', cls: 'badge-purple', isMath: true },
-              tokens: [
-                { id: 'xt_next', tex: 'x_{t_{\\text{next}}}', cls: 'fm-target' },
-                { id: 'eq2', tex: '=', cls: 'fm-op' },
-                { id: 'ab_next', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-coef' },
-                { id: 'x0_b', tex: 'x_0', cls: 'fm-res fm-pad-x' },
-                { id: 'plus2', tex: '+', cls: 'fm-op' },
-                { id: 'nb_next', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-noise' },
-                { id: 'eps_next', tex: '\\epsilon', cls: 'fm-noise' }
-              ]
+              cls: 'p7-dual-row fm-dim',
+              badge: { text: '下一步代入 →', cls: 'badge-purple' },
+              tokens: rowBTokens()
             }
           ],
-          annotate({ sr, boxOf, addPath, addLabel }) {
-            const b1 = boxOf('x0');
-            const b2 = boxOf('x0_b');
-            const bRight = boxOf(['eps_now', 'eps_next']);
-            if (b1) addPath(handCircleD(b1.cx, b1.cy, b1.w / 2 + 6, b1.h / 2 + 4, -3), 'var(--good)', 2.6);
-            if (b2) addPath(handCircleD(b2.cx, b2.cy, b2.w / 2 + 6, b2.h / 2 + 4, 3), 'var(--good)', 2.6);
-            if (b1 && b2 && bRight) {
-              const bx = Math.min(sr.width - 178, bRight.x2 + 20);
-              const d = `M ${(bx - 8).toFixed(1)},${b1.cy.toFixed(1)} L ${bx.toFixed(1)},${b1.cy.toFixed(1)} L ${bx.toFixed(1)},${b2.cy.toFixed(1)} L ${(bx - 8).toFixed(1)},${b2.cy.toFixed(1)}`;
-              addPath(d, 'var(--good)', 2.6);
-              addLabel(Math.min(sr.width - 84, bx + 86), (b1.cy + b2.cy) / 2 - 17, '共享原图 $x_0$', 'var(--good)', true, 152);
-            }
-            addLabel(sr.width / 2, sr.height - 38, '其中 $x_0$ 与 $\\epsilon$ 均未知', 'var(--text-2)', true, 224, { border: 'var(--border-strong)' });
+          annotate(ctx) {
+            ctx.syncLayers(['b3_known', 'b3_unk']);
+            ctx.ensureLayer('b3_known', ({ boxOf, addPath, addLabel }) => {
+              const bnow = boxOf('xt_now');
+              if (bnow) {
+                const uy = bnow.y1 - 6;
+                addPath(handUnderlineD(bnow.x1 - 2, uy, bnow.w + 4), 'var(--amber)', 2.6, { dur: 700 });
+                addLabel(bnow.cx, Math.max(28, uy - 40), '当前已知', 'var(--amber)', false, 114, { delay: 180 });
+              }
+            });
+            ctx.ensureLayer('b3_unk', ({ boxOf, addPath, addLabel }) => {
+              const beps = boxOf('eps_now');
+              if (beps) {
+                const uy = beps.y1 - 6;
+                addPath(handUnderlineD(beps.x1 - 4, uy, beps.w + 8), 'var(--bad)', 2.6, { dashed: '6 4', dur: 700, delay: 180 });
+                addLabel(beps.cx, Math.max(28, uy - 40), '未知噪声，怎么求？', 'var(--bad)', false, 184, { delay: 300 });
+              }
+            });
           }
         },
-        2: {
-          traceTex: '\\hat{x}_0 = \\big(x_{t_{\\text{now}}} - \\sqrt{1-\\bar{\\alpha}_{t_{\\text{now}}}}\\,\\epsilon_\\theta(x_{t_{\\text{now}}},t_{\\text{now}})\\big) / \\sqrt{\\bar{\\alpha}_{t_{\\text{now}}}}',
+        4: {
+          domKey: 'b4',
+          flipMs: 840,
+          annoDelay: 460,
+          initTrace: '复用已训好的 DDPM 权重 $\\epsilon_\\theta$ 替代未知噪声，反推干净估计 $\\hat{x}_0$',
           rows: [
             {
               id: 'A',
@@ -5491,121 +6316,204 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
               id: 'B',
               cls: 'p7-dual-row fm-dim',
               badge: { text: '下一步代入 →', cls: 'badge-purple' },
-              tokens: [
-                { id: 'xt_next', tex: 'x_{t_{\\text{next}}}', cls: 'fm-target' },
-                { id: 'eq2', tex: '=', cls: 'fm-op' },
-                { id: 'ab_next', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-coef' },
-                { id: 'x0_b', tex: 'x_0', cls: 'fm-res fm-pad-x' },
-                { id: 'plus2', tex: '+', cls: 'fm-op' },
-                { id: 'nb_next', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-noise' },
-                { id: 'eps_next', tex: '\\epsilon', cls: 'fm-noise' }
-              ]
+              tokens: rowBTokens()
             }
           ],
-          annotate({ sr, boxOf, addPath, addLabel }) {
-            const bx0 = boxOf('x0');
-            const bnow = boxOf('xt_now');
-            const beps = boxOf('eps_now');
-            if (bx0) {
-              addPath(handCircleD(bx0.cx, bx0.cy, bx0.w / 2 + 8, bx0.h / 2 + 6, -3), 'var(--good)', 2.8);
-              addLabel(Math.max(82, bx0.x1 - 82), bx0.cy - 17, '反推干净原图', 'var(--good)', false, 142);
-            }
-            if (bnow) {
-              const uy = bnow.y1 - 6;
-              addPath(handUnderlineD(bnow.x1 - 2, uy, bnow.w + 4), 'var(--amber)', 2.6);
-              addLabel(bnow.cx, Math.max(26, uy - 40), '当前已知', 'var(--amber)', false, 112);
-            }
-            if (beps) {
-              const uy = beps.y1 - 6;
-              addPath(handUnderlineD(beps.x1, uy, beps.w), 'var(--bad)', 2.6);
-              addLabel(beps.cx, Math.max(26, uy - 40), '复用已训权重 $\\epsilon_\\theta$', 'var(--bad)', true, 206);
-            }
+          annotate(ctx, meta) {
+            ctx.syncLayers(['b3_known', 'b4_new']);
+            // Inherit "当前已知" flicker-free when arriving directly from Beat 3
+            const keepStatic = meta.prevStep === 3 && !meta.replay;
+            ctx.ensureLayer('b3_known', ({ boxOf, addPath, addLabel }) => {
+              const bnow = boxOf('xt_now');
+              if (bnow) {
+                const uy = bnow.y1 - 6;
+                addPath(handUnderlineD(bnow.x1 - 2, uy, bnow.w + 4), 'var(--amber)', 2.6, { dur: 700, instant: keepStatic });
+                addLabel(bnow.cx, Math.max(28, uy - 40), '当前已知', 'var(--amber)', false, 114, { delay: 160, instant: keepStatic });
+              }
+            }, { instant: keepStatic });
+            ctx.ensureLayer('b4_new', ({ boxOf, addPath, addLabel }) => {
+              const bx0 = boxOf('x0');
+              const beps = boxOf('eps_now');
+              if (beps) {
+                const uy = beps.y1 - 6;
+                addPath(handUnderlineD(beps.x1, uy, beps.w), 'var(--bad)', 2.6, { dur: 780, delay: 0 });
+                addLabel(beps.cx, Math.max(28, uy - 40), '复用已训权重 $\\epsilon_\\theta$', 'var(--bad)', true, 210, { delay: 180 });
+              }
+              if (bx0) {
+                addPath(handCircleD(bx0.cx, bx0.cy, bx0.w / 2 + 8, bx0.h / 2 + 6, -3), 'var(--good)', 2.8, { dur: 840, delay: 220 });
+                addLabel(Math.max(82, bx0.x1 - 82), bx0.cy - 17, '反推干净原图', 'var(--good)', false, 144, { delay: 360 });
+              }
+            });
           }
         },
-        3: {
-          traceTex: 'x_{t_{\\text{next}}} = \\sqrt{\\bar{\\alpha}_{t_{\\text{next}}}}\\,\\hat{x}_0(x_{t_{\\text{now}}}) + \\sqrt{1-\\bar{\\alpha}_{t_{\\text{next}}}}\\,\\epsilon_\\theta(x_{t_{\\text{now}}},t_{\\text{now}})',
-          rows: [
-            {
-              id: 'B',
-              cls: 'p7-jump-row',
-              tokens: [
-                { id: 'xt_next', tex: 'x_{t_{\\text{next}}}', cls: 'fm-target' },
-                { id: 'eq2', tex: '=', cls: 'fm-op' },
-                { id: 'ab_next', tex: '\\sqrt{\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-coef' },
-                { id: 'x0_b', tex: '\\hat{x}_0(x_{t_{\\text{now}}})', cls: 'fm-res fm-pad-x', mergeFrom: ['x0', 'x0_b'] },
-                { id: 'plus2', tex: '+', cls: 'fm-op' },
-                { id: 'nb_next', tex: '\\sqrt{1-\\bar{\\alpha}_{t_{\\text{next}}}}', cls: 'fm-noise' },
-                { id: 'eps_next', tex: '\\epsilon_\\theta(x_{t_{\\text{now}}}, t_{\\text{now}})', cls: 'fm-noise', mergeFrom: ['eps_now', 'eps_next'] }
-              ]
-            }
-          ],
-          annotate({ sr, boxOf, addPath, addLabel }) {
-            const bnext = boxOf('xt_next');
-            const bx0 = boxOf('x0_b');
-            const g1 = boxOf(['ab_next', 'x0_b']);
-            const g2 = boxOf(['nb_next', 'eps_next']);
-            if (bx0 && bnext) {
-              const topY = Math.min(bx0.y1, bnext.y1) - 8;
-              const apexY = Math.max(58, topY - 34);
-              const ar = handArrowParts(bx0.cx, topY, (bx0.cx + bnext.cx) / 2, apexY, bnext.cx, topY, 11);
-              addPath(ar.shaft, 'var(--p3)', 3.0);
-              addPath(ar.head, 'var(--p3)', 3.0);
-              addLabel((bx0.cx + bnext.cx) / 2, Math.max(30, apexY - 26), '由 $x_{t_{\\text{now}}}$ 跨步直达 $x_{t_{\\text{next}}}$', 'var(--p3)', true, 268);
-            }
-            if (g1 && g2) {
-              const by = Math.min(sr.height - 56, Math.max(g1.y2, g2.y2) + 8);
-              addPath(curlyBraceDownD(g1.x1 + 2, g1.x2 - 2, by, 14), 'var(--good)', 2.8);
-              addLabel(g1.cx, by + 18, '预测原图方向', 'var(--good)', false, 152);
-              addPath(curlyBraceDownD(g2.x1 + 2, g2.x2 - 2, by, 14), 'var(--bad)', 2.8);
-              addLabel(g2.cx, by + 18, '指向 $t_{\\text{next}}$ 噪声方向', 'var(--bad)', true, 212);
-            }
-          }
+        5: {
+          domKey: 'b567',
+          flipMs: 880,
+          annoDelay: 0,
+          initTrace: '将 $\\hat{x}_0$ 与 $\\epsilon_\\theta$ 同步代入 $t_{\\text{next}}$ 方程，消除未知量',
+          rows: jumpRows(),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 1); }
+        },
+        6: {
+          domKey: 'b567',
+          initTrace: '确定性跳步拆解为「预测原图方向」与「指向 $t_{\\text{next}}$ 噪声方向」之和',
+          rows: jumpRows(),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 2); }
+        },
+        7: {
+          domKey: 'b567',
+          initTrace: '无需重新训练权重 · 单次前向即可跨步直达 $x_{t_{\\text{next}}}$',
+          rows: jumpRows(),
+          annotate(ctx, meta) { annotateS3(ctx, meta, 3); }
         }
       }
     });
 
     const noteHtml = {
-      1: '<div>① 边缘分布共享原图 $x_0$</div><div style="font-family:var(--font-sans);font-size:17px;color:var(--svg-text-2);">脱离逐格链，允许任意跨步</div>',
-      2: '<div>② 由 $x_{t_{\\text{now}}}$ 反推干净 $\\hat{x}_0$</div><div style="font-family:var(--font-sans);font-size:17px;color:var(--svg-text-2);">零重训，直接复用 DDPM 权重</div>',
-      3: '<div>③ 免重训提速 20×–50×</div><div style="font-family:var(--font-sans);font-size:17px;color:var(--svg-text-2);">20–50 步跨步直达替代 1000 步</div>'
+      1: '<div>DDIM 稀疏框架</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">任意目标时刻 $t_{\\text{next}} < t_{\\text{now}}$</div>',
+      2: '<div>① 边缘分布共享原图 $x_0$</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">脱离逐格链，允许任意跨步</div>',
+      3: '<div>② 移项解出原图 $x_0$</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">唯缺未知噪声 $\\epsilon$ 待估计</div>',
+      4: '<div>② 由 $x_{t_{\\text{now}}}$ 反推干净 $\\hat{x}_0$</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">零重训，直接复用 DDPM 权重</div>',
+      5: '<div>③ 代入 $t_{\\text{next}}$ 合成跳步</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">仅需 1 次网络前向即可跨步</div>',
+      6: '<div>③ 确定性双向量组合</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">原图方向 + $t_{\\text{next}}$ 噪声方向</div>',
+      7: '<div>③ 免重训提速 20×–50×</div><div style="font-family:var(--font-sans);font-size:16.8px;color:var(--svg-text-2);">20–50 步跨步直达替代 1000 步</div>'
     };
 
-    setP7Step = function(n, opts) {
-      const next = Math.max(1, Math.min(3, Number(n) || 1));
-      const instant = !!(opts && typeof opts === 'object' && opts.instant);
+    function animateArcGroup(grp, durMs, delayMs, instant) {
+      if (!grp) return;
+      const paths = grp.querySelectorAll('path');
+      const lbl = grp.querySelector('[id^="p7-lbl-"]');
+      if (instant || prefersReduced()) {
+        paths.forEach(p => {
+          p.style.strokeDasharray = '';
+          p.style.strokeDashoffset = '';
+        });
+        if (lbl) lbl.style.opacity = '1';
+        return;
+      }
+      paths.forEach((p, idx) => {
+        let len = 260;
+        try { len = Math.max(24, p.getTotalLength()); } catch (_) {}
+        p.style.strokeDasharray = `${len.toFixed(1)}`;
+        p.style.strokeDashoffset = `${len.toFixed(1)}`;
+        const anim = p.animate([
+          { strokeDashoffset: len },
+          { strokeDashoffset: 0 }
+        ], { duration: durMs || 840, delay: (delayMs || 0) + idx * 120, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+        anim.onfinish = () => {
+          p.style.strokeDasharray = '';
+          p.style.strokeDashoffset = '';
+        };
+        p7AuxAnims.push(anim);
+      });
+      if (lbl) {
+        const animL = lbl.animate([
+          { opacity: 0 },
+          { opacity: 1 }
+        ], { duration: 480, delay: (delayMs || 0) + 260, easing: 'ease-out', fill: 'both' });
+        p7AuxAnims.push(animL);
+      }
+    }
+
+    function setArcState(grp, mode) {
+      if (!grp) return;
+      grp.classList.toggle('lit', mode === 'lit');
+      grp.classList.toggle('faded', mode === 'faded');
+    }
+
+    setP7Beat = function(b, opts) {
+      const raw = Number(b);
+      const next = Number.isFinite(raw) ? Math.max(0, Math.min(7, raw)) : 0;
+      const instant = !!(opts && typeof opts === 'object' && opts.instant) || prefersReduced() || (deckShell && deckShell.classList.contains('no-trans'));
       const force = !!(opts && typeof opts === 'object' && opts.force);
-      p7Step = next;
+      const replay = !!(opts && typeof opts === 'object' && opts.replay);
 
-      pills.forEach(b => b.classList.toggle('active', Number(b.dataset.p7step) === next));
-      if (chip) chip.textContent = `步骤 ${next} / 3`;
-      if (btnPrev) btnPrev.disabled = next <= 1;
-      if (btnNext) btnNext.disabled = next >= 3;
+      if (replay && next >= 1 && !instant) {
+        setP7Beat(next - 1, { instant: true, force: true });
+        void unified.offsetWidth;
+        setP7Beat(next, { force: false });
+        return;
+      }
 
-      gDdpm?.classList.toggle('dimmed', next !== 1);
-      gS1?.classList.toggle('dimmed', next !== 1);
-      gS2?.classList.toggle('dimmed', next !== 2);
-      gS3?.classList.toggle('dimmed', next !== 3);
-      if (roleNext) roleNext.style.opacity = next === 2 ? '0' : '1';
-      const l1 = document.getElementById('p7-lbl-s1');
-      const l2 = document.getElementById('p7-lbl-s2');
-      const l3 = document.getElementById('p7-lbl-s3');
-      if (l1) l1.style.opacity = next === 1 ? '1' : '0';
-      if (l2) l2.style.opacity = next === 2 ? '1' : '0';
-      if (l3) l3.style.opacity = next === 3 ? '1' : '0';
-      if (svgNote) {
+      const prevBeat = p7Beat;
+      if (!force && !replay && next === prevBeat && unified.dataset.mountedP7 === '1') return;
+      unified.dataset.mountedP7 = '1';
+
+      cancelP7Aux();
+      p7Beat = next;
+      const bm = BEAT_META[next];
+
+      if (instant) unified.classList.add('p7-instant');
+      else unified.classList.remove('p7-instant');
+
+      pills.forEach(btn => btn.classList.toggle('active', Number(btn.dataset.p7macro) === bm.macro));
+      if (chip) chip.textContent = `步骤 ${next} / 7`;
+      if (btnPrev) btnPrev.disabled = next <= 0;
+      if (btnNext) btnNext.disabled = next >= 7;
+      if (btnReplay) btnReplay.style.display = next >= 1 ? 'inline-flex' : 'none';
+
+      // Single-slot DDPM <-> DDIM switcher
+      pathZone.dataset.track = bm.track;
+
+      const s1Mode = next === 2 ? 'lit' : (next === 3 ? 'faded' : 'off');
+      const s2Mode = next === 4 ? 'lit' : 'off';
+      const s3MidMode = next >= 5 ? 'lit' : 'off';
+      const s3WingsMode = next === 7 ? 'lit' : 'off';
+
+      const prevS3MidLit = prevBeat >= 5 && prevBeat !== next;
+      setArcState(gS1, s1Mode);
+      setArcState(gS2, s2Mode);
+      setArcState(gS3Mid, s3MidMode);
+      setArcState(gS3Wings, s3WingsMode);
+
+      if (s1Mode === 'lit') animateArcGroup(gS1, 860, 120, instant);
+      if (s2Mode === 'lit') animateArcGroup(gS2, 880, 220, instant);
+      if (s3MidMode === 'lit' && !prevS3MidLit) animateArcGroup(gS3Mid, 820, 180, instant);
+      else if (s3MidMode === 'lit') animateArcGroup(gS3Mid, 0, 0, true);
+      if (s3WingsMode === 'lit') animateArcGroup(gS3Wings, 840, 140, instant);
+
+      if (svgNote && noteHtml[next]) {
         svgNote.innerHTML = noteHtml[next];
         renderInlineMath(svgNote);
       }
+      if (noteBox) {
+        noteBox.setAttribute('stroke-width', next === 7 ? '2.8' : '2');
+      }
 
       p7Morph.go(next, { instant, force });
+
+      if (instant) {
+        void unified.offsetWidth;
+        unified.classList.remove('p7-instant');
+      }
+    };
+
+    const P7_MACRO_END = { 0: 0, 1: 2, 2: 4, 3: 7 };
+    const P7_MACRO_START = { 0: 0, 1: 1, 2: 3, 3: 5 };
+    setP7Step = function(n, opts) {
+      const k = Number(n);
+      const useStart = !!(opts && typeof opts === 'object' && opts.start);
+      const tbl = useStart ? P7_MACRO_START : P7_MACRO_END;
+      const targetBeat = Object.prototype.hasOwnProperty.call(tbl, k) ? tbl[k] : 0;
+      setP7Beat(targetBeat, opts);
+    };
+
+    getP7State = () => {
+      const bm = BEAT_META[p7Beat] || BEAT_META[0];
+      return { beat: p7Beat, macro: bm.macro, track: bm.track, phase: bm.phase };
     };
 
     realignP7 = () => p7Morph.realign();
-    pills.forEach(b => b.addEventListener('click', () => setP7Step(Number(b.dataset.p7step))));
-    btnPrev?.addEventListener('click', () => setP7Step(p7Step - 1));
-    btnNext?.addEventListener('click', () => setP7Step(p7Step + 1));
+    pills.forEach(btn => btn.addEventListener('click', () => setP7Step(Number(btn.dataset.p7macro))));
+    btnPrev?.addEventListener('click', () => setP7Beat(p7Beat - 1));
+    btnNext?.addEventListener('click', () => setP7Beat(p7Beat + 1));
+    btnReplay?.addEventListener('click', () => {
+      if (p7Beat >= 1) setP7Beat(p7Beat, { replay: true });
+    });
   })();
+  window.setP7Beat = (b, opts) => setP7Beat(b, opts);
   window.setP7Step = (n, opts) => setP7Step(n, opts);
+  window.getP7State = () => getP7State();
 
   /* ==============================================================
      5. P09 · 2×2 ORTHOGONAL SWITCHES + ALWAYS-LIT QKV + U-NET MODAL
@@ -6183,21 +7091,27 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
     if (e.key === 'Home') { go(0); return; }
     if (e.key === 'End') { go(total - 1); return; }
 
-    // 3. Nested steppers on P05 (steps 1-4 + R replay on 3-4) and P07 (steps 1-3)
+    // 3. Nested beat steppers on P05 (beats 0-14, 1-4 macro, 0 reset, R replay) and P07 (beats 0-7, 0-3 macro, R replay)
     const curSlideNum = curIdx + 1;
     if (curSlideNum === 5) {
-      if (e.key === 'ArrowDown' || e.key === ']') { e.preventDefault(); setP5Step(p5Step + 1); return; }
-      if (e.key === 'ArrowUp' || e.key === '[') { e.preventDefault(); setP5Step(p5Step - 1); return; }
+      if (e.key === 'ArrowDown' || e.key === ']') { e.preventDefault(); setP5Beat(p5Beat + 1); return; }
+      if (e.key === 'ArrowUp' || e.key === '[') { e.preventDefault(); setP5Beat(p5Beat - 1); return; }
+      if (e.key === '0') { setP5Beat(0); return; }
       if (/^[1-4]$/.test(e.key)) { setP5Step(Number(e.key)); return; }
-      if ((e.key === 'r' || e.key === 'R') && p5Step >= 3) {
+      if ((e.key === 'r' || e.key === 'R') && p5Beat >= 1) {
         e.preventDefault();
-        setP5Step(p5Step, { force: true, replay: true });
+        setP5Beat(p5Beat, { replay: true });
         return;
       }
     } else if (curSlideNum === 7) {
-      if (e.key === 'ArrowDown' || e.key === ']') { e.preventDefault(); setP7Step(p7Step + 1); return; }
-      if (e.key === 'ArrowUp' || e.key === '[') { e.preventDefault(); setP7Step(p7Step - 1); return; }
-      if (/^[1-3]$/.test(e.key)) { setP7Step(Number(e.key)); return; }
+      if (e.key === 'ArrowDown' || e.key === ']') { e.preventDefault(); setP7Beat(p7Beat + 1); return; }
+      if (e.key === 'ArrowUp' || e.key === '[') { e.preventDefault(); setP7Beat(p7Beat - 1); return; }
+      if (/^[0-3]$/.test(e.key)) { setP7Step(Number(e.key)); return; }
+      if ((e.key === 'r' || e.key === 'R') && p7Beat >= 1) {
+        e.preventDefault();
+        setP7Beat(p7Beat, { replay: true });
+        return;
+      }
     }
 
     // 4. Shell shortcuts
@@ -6245,9 +7159,9 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   window.addEventListener('load', () => {
     renderInlineMath(document.body);
     syncFromHash(true);
-    setP5Step(1, { instant: true, force: true });
+    setP5Beat(0, { instant: true, force: true });
     setP6Mode('train');
-    setP7Step(1, { instant: true, force: true });
+    setP7Beat(0, { instant: true, force: true });
     setP9State('train', 'ca');
     setP10Token('blonde');
     setP10Cfg(20);

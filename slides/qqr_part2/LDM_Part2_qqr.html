@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LDM · Stage 1：KL 正则 vs VQ 正则与潜空间机理实证</title>
+<link rel="stylesheet" href="./assets/fonts/floral_fonts.css">
+<link rel="stylesheet" href="./assets/katex/katex.min.css">
+<script defer src="./assets/katex/katex.min.js"></script>
+<script defer src="./assets/katex/auto-render.min.js"></script>
+<style>
+/* Canva Multicolor Playful Rainbow Organic Floral Wellness Theme CSS · v4 Projection Scale */
+:root {
+  --font-display: "Jua", "ZCOOL KuaiLe", "LXGW Marker Gothic", "LXGW Sym", sans-serif;
+  --font-sans: "Mali", "LXGW Marker Gothic", "LXGW Sym", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", "LXGW Marker Gothic", monospace;
+
+  --frame-bg: #f6e4cc;
+  --paper-bg: #faefe0;
+  --ornament: #e7c9a6;
+  --ornament-accent: #f3a655;
+  --surface: #fcfbf9;
+  --surface-2: #f7ebda;
+  --surface-3: #efe0ca;
+  --border: #ead7bf;
+  --border-strong: #d8be9e;
+
+  --text-1: #474242;
+  --text-2: #5b5452;
+  --text-3: #756b66;
+
+  --p1: #2f7d8f;      --p1-soft: #ebf6f8;      --p1-bd: #a0ced9;
+  --p2: #397c46;      --p2-soft: #eef8ea;      --p2-bd: #bce2ab;
+  --p3: #96526e;      --p3-soft: #faf0f4;      --p3-bd: #e5c2cd;
+  --amber: #b86914;   --amber-soft: #fff6e1;   --amber-bd: #f7cc8a;
+  --good: #2f7c48;    --good-soft: #edf8e9;    --good-bd: #b5dfa4;
+  --bad:  #b94c3b;    --bad-soft:  #fff0eb;    --bad-bd:  #f7b8a3;
+
+  --pill-blue: #3b8697;
+  --pill-teal: #498d56;
+  --pill-purple: #a5617c;
+  --pill-peach: #d47b27;
+
+  --top-p1: #8cc4d2;
+  --top-p2: #a8dc96;
+  --top-p3: #e3b7c5;
+  --top-amber: #ffc580;
+  --top-good: #9ed78c;
+  --top-bad: #fc9982;
+
+  --blob-peach: rgba(255, 192, 159, 0.42);
+  --blob-mint: rgba(205, 234, 192, 0.48);
+  --blob-sky: rgba(160, 206, 217, 0.42);
+  --blob-lilac: rgba(237, 216, 222, 0.56);
+  --blob-butter: rgba(253, 235, 172, 0.54);
+
+  --chrome-bg: #f8ebd8;
+  --math-bg: #fffcf7;
+  --on-accent: #ffffff;
+
+  --hero-glow: 0 0 48px rgba(255, 197, 128, 0.58), 0 12px 28px rgba(138, 98, 56, 0.08);
+  --veil-c1: rgba(255, 197, 128, 0.24);
+  --veil-c2: rgba(253, 235, 172, 0.16);
+}
+
+[data-theme="dark"] {
+  --frame-bg: #1b1715;
+  --paper-bg: #241f1c;
+  --ornament: #5a4b3f;
+  --ornament-accent: #ffc580;
+  --surface: #2d2723;
+  --surface-2: #362f2a;
+  --surface-3: #413832;
+  --border: #4d423a;
+  --border-strong: #67584d;
+
+  --text-1: #faf1e6;
+  --text-2: #dcd1c6;
+  --text-3: #b7a99e;
+
+  --p1: #a0ced9;    --p1-soft: #243337; --p1-bd: #517d88;
+  --p2: #cdeac0;    --p2-soft: #253328; --p2-bd: #5a8254;
+  --p3: #edd8de;    --p3-soft: #35282e; --p3-bd: #825b69;
+  --amber: #ffc580; --amber-soft: #372c20; --amber-bd: #8f673c;
+  --good: #b7e4a6;  --good-soft: #243427; --good-bd: #568553;
+  --bad:  #fc9982;  --bad-soft:  #382623; --bad-bd:  #8d5347;
+
+  --pill-blue: #4c8e9e;
+  --pill-teal: #518c5d;
+  --pill-purple: #9e647c;
+  --pill-peach: #c97d32;
+
+  --top-p1: #82b8c6;
+  --top-p2: #9fd08d;
+  --top-p3: #d6afb9;
+  --top-amber: #e6ac68;
+  --top-good: #94ca82;
+  --top-bad: #e38772;
+
+  --blob-peach: rgba(255, 192, 159, 0.13);
+  --blob-mint: rgba(205, 234, 192, 0.13);
+  --blob-sky: rgba(160, 206, 217, 0.13);
+  --blob-lilac: rgba(237, 216, 222, 0.13);
+  --blob-butter: rgba(253, 235, 172, 0.12);
+
+  --chrome-bg: #201b18;
+  --math-bg: #29231f;
+  --on-accent: #ffffff;
+
+  --hero-glow: 0 0 44px rgba(255, 197, 128, 0.24), 0 10px 28px rgba(0, 0, 0, 0.38);
+  --veil-c1: rgba(255, 197, 128, 0.14);
+  --veil-c2: rgba(160, 206, 217, 0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 1.44vw, 23px);
+  background: var(--frame-bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+}
+svg, svg text, svg tspan { font-family: var(--font-sans); }
+code {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: max(0.94em, 14px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--p1);
+  padding: 0 6px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.c-body strong, .c-body-sm strong, .c-list strong, td strong, .kpi-sub strong { font-weight: 700; color: var(--text-1); }
+sub, sup { font-size: max(0.76em, 16px); line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.36em; }
+sub { bottom: -0.20em; }
+
+/* Deck Shell */
+.deck-shell { width: 100vw; height: 100vh; display: flex; flex-direction: column; background: var(--frame-bg); }
+
+/* Top Navigation Bar */
+.topbar {
+  height: 46px; flex-shrink: 0;
+  background: var(--chrome-bg);
+  border-bottom: 1.5px solid var(--border);
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  z-index: 40;
+}
+.tb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tb-brand {
+  font-family: var(--font-display);
+  font-size: 19.5px; font-weight: 400; color: var(--text-1);
+  white-space: nowrap; display: flex; align-items: center; gap: 7px;
+  letter-spacing: 0.02em;
+}
+.tb-flower {
+  width: 24px; height: 24px; object-fit: contain; display: block;
+  animation: floralSpinSlow 24s linear infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tb-brand:hover .tb-flower { animation-play-state: paused; transform: rotate(72deg) scale(1.22); }
+
+.tb-chapters { display: flex; align-items: center; gap: 6px; }
+.ch-pill {
+  font-family: var(--font-display);
+  border: 1.4px solid transparent; background: transparent;
+  color: var(--text-2); font-size: 17.8px; font-weight: 400;
+  padding: 4px 13px; border-radius: 999px; cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+  letter-spacing: 0.015em;
+}
+.ch-pill:hover { background: var(--surface); color: var(--text-1); border-color: var(--border); transform: translateY(-1.5px) scale(1.02); }
+.ch-pill.active { background: var(--surface); color: var(--text-1); border-color: var(--border-strong); box-shadow: 0 2px 8px rgba(150,110,70,0.08); }
+.ch-pill[data-tone="amber"].active { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-bd); }
+.ch-pill[data-tone="sky"].active   { background: var(--p1-soft); color: var(--p1); border-color: var(--p1-bd); }
+.ch-pill[data-tone="mint"].active  { background: var(--p2-soft); color: var(--p2); border-color: var(--p2-bd); }
+.ch-pill[data-tone="lilac"].active { background: var(--p3-soft); color: var(--p3); border-color: var(--p3-bd); }
+
+.tb-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  font-family: var(--font-display);
+  border: 1.4px solid var(--border-strong); background: var(--surface);
+  color: var(--text-2); font-size: 16.8px; font-weight: 400;
+  padding: 3px 12px; border-radius: 999px; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--p1); color: var(--p1); background: var(--p1-soft); transform: translateY(-1.5px); }
+.icon-btn.on { background: var(--pill-blue); color: #fff; border-color: var(--pill-blue); }
+.page-ind {
+  font-family: var(--font-display); font-size: 17.5px; font-weight: 400;
+  color: var(--amber); padding: 3px 13px; border-radius: 999px;
+  background: var(--surface); border: 1.4px solid var(--amber-bd);
+  min-width: 78px; text-align: center;
+}
+
+.progress-track { height: 3px; background: var(--border); flex-shrink: 0; }
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #ffc580 0%, #fdebac 22%, #cdeac0 48%, #a0ced9 74%, #edd8de 100%);
+  transition: width 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frame-outer {
+  flex: 1; min-height: 0;
+  padding: 6px 9px 7px;
+  display: flex;
+  background: var(--frame-bg);
+}
+.paper-sheet {
+  flex: 1; min-height: 0;
+  background: var(--paper-bg);
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  display: flex; flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(120, 88, 56, 0.08);
+}
+
+/* ================================================================
+   5-SCENE CANVA BOTANICAL BACKDROP LAYER
+   ================================================================ */
+.floral-backdrop {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.fb-scene {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1.018);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fb-scene.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+[data-theme="dark"] .floral-backdrop .stk {
+  opacity: 0.38 !important;
+  filter: brightness(0.86) saturate(0.86);
+}
+
+.org-blob {
+  position: absolute;
+  border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+  pointer-events: none;
+  animation: blobDrift 14s ease-in-out infinite;
+}
+.stk {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes blobDrift {
+  0%, 100% { border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%; transform: translate3d(0, 0, 0) scale(1); }
+  50%      { border-radius: 48% 52% 46% 54% / 54% 44% 56% 46%; transform: translate3d(4px, -5px, 0) scale(1.03); }
+}
+@keyframes floralSway {
+  0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
+  50%      { transform: rotate(3.0deg) translateY(-5px); }
+}
+@keyframes floralBreath {
+  0%, 100% { transform: rotate(-3.5deg) scale(0.985); }
+  50%      { transform: rotate(5.5deg) scale(1.045); }
+}
+@keyframes floralTwinkle {
+  0%, 100% { opacity: 0.68; transform: scale(0.94) rotate(-3deg); }
+  50%      { opacity: 1;    transform: scale(1.08) rotate(5deg); }
+}
+@keyframes floralFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%      { transform: translateY(-7px) rotate(1.5deg); }
+}
+@keyframes floralWiggle {
+  0%, 100% { transform: rotate(-7deg) scale(0.97); }
+  50%      { transform: rotate(8deg) scale(1.05); }
+}
+@keyframes floralSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes haloPulse {
+  0%, 100% { box-shadow: var(--hero-glow); }
+  50%      { box-shadow: 0 0 62px rgba(255, 197, 128, 0.72), 0 14px 32px rgba(138, 98, 56, 0.10); }
+}
+.anim-sway    { animation: floralSway 6.8s ease-in-out infinite; transform-origin: 20% 80%; }
+.anim-breath  { animation: floralBreath 8.6s ease-in-out infinite; }
+.anim-twinkle { animation: floralTwinkle 4.0s ease-in-out infinite; }
+.anim-float   { animation: floralFloat 6.0s ease-in-out infinite; }
+.anim-wiggle  { animation: floralWiggle 5.2s ease-in-out infinite; }
+.anim-spin    { animation: floralSpinSlow 26s linear infinite; }
+
+.floral-backdrop.nudge-next .fb-scene.active { animation: bgGlideNext 0.68s cubic-bezier(0.16, 1, 0.3, 1); }
+.floral-backdrop.nudge-prev .fb-scene.active { animation: bgGlidePrev 0.68s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes bgGlideNext {
+  0%   { transform: translate3d(20px, 0, 0) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes bgGlidePrev {
+  0%   { transform: translate3d(-20px, 0, 0) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Botanical Breeze Transition Overlay */
+.transition-veil {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 30;
+  overflow: hidden;
+  opacity: 0;
+}
+.tv-mist {
+  position: absolute; inset: -10%;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, var(--veil-c1) 0%, var(--veil-c2) 48%, transparent 76%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.tv-petal {
+  position: absolute; width: 32px; height: 32px; object-fit: contain;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.transition-veil.sweep-next,
+.transition-veil.sweep-prev { opacity: 1; }
+.transition-veil.sweep-next .tv-mist { animation: mistGlideNext 0.64s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+.transition-veil.sweep-prev .tv-mist { animation: mistGlidePrev 0.64s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+.transition-veil.sweep-next .tv-petal { animation: breezePetalNext 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards; }
+.transition-veil.sweep-prev .tv-petal { animation: breezePetalPrev 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards; }
+
+@keyframes mistGlideNext {
+  0%   { opacity: 0; transform: translate3d(18%, 0, 0) scale(0.95); }
+  40%  { opacity: 0.78; transform: translate3d(0%, 0, 0) scale(1.02); }
+  100% { opacity: 0; transform: translate3d(-18%, 0, 0) scale(1.06); }
+}
+@keyframes mistGlidePrev {
+  0%   { opacity: 0; transform: translate3d(-18%, 0, 0) scale(0.95); }
+  40%  { opacity: 0.78; transform: translate3d(0%, 0, 0) scale(1.02); }
+  100% { opacity: 0; transform: translate3d(18%, 0, 0) scale(1.06); }
+}
+@keyframes breezePetalNext {
+  0%   { opacity: 0; transform: translate3d(88px, 18px, 0) rotate(-28deg) scale(0.62); }
+  35%  { opacity: 0.76; transform: translate3d(10px, -8px, 0) rotate(14deg) scale(1.02); }
+  75%  { opacity: 0.48; transform: translate3d(-66px, -4px, 0) rotate(48deg) scale(0.92); }
+  100% { opacity: 0; transform: translate3d(-128px, -22px, 0) rotate(78deg) scale(0.66); }
+}
+@keyframes breezePetalPrev {
+  0%   { opacity: 0; transform: translate3d(-88px, 18px, 0) rotate(28deg) scale(0.62); }
+  35%  { opacity: 0.76; transform: translate3d(-10px, -8px, 0) rotate(-14deg) scale(1.02); }
+  75%  { opacity: 0.48; transform: translate3d(66px, -4px, 0) rotate(-48deg) scale(0.92); }
+  100% { opacity: 0; transform: translate3d(128px, -22px, 0) rotate(-78deg) scale(0.66); }
+}
+
+/* ================================================================
+   SILKY 60FPS OVERLAPPED CROSS-GLIDE STAGE
+   ================================================================ */
+.stage { flex: 1; position: relative; overflow: hidden; min-height: 0; z-index: 2; }
+.slide {
+  position: absolute; inset: 0;
+  padding: 11px 24px 10px;
+  display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transform: translate3d(44px, 0, 0) scale(0.992);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.50s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+.slide.prep-left  { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.992); transition: none !important; }
+.slide.prep-right { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.992); transition: none !important; }
+.slide.exit-left  {
+  opacity: 0; transform: translate3d(-38px, 0, 0) scale(0.986);
+  transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1), transform 0.40s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.slide.exit-right {
+  opacity: 0; transform: translate3d(38px, 0, 0) scale(0.986);
+  transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1), transform 0.40s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.slide.active {
+  opacity: 1; pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.stage.no-trans .slide,
+.floral-backdrop.no-trans .fb-scene,
+.deck-shell.no-trans .slide,
+.deck-shell.no-trans .fb-scene,
+.deck-shell.no-trans .ch-pill,
+.deck-shell.no-trans .progress-fill {
+  transition: none !important;
+}
+
+@keyframes softSettle {
+  from { transform: translate3d(0, 7px, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.slide.just-entered .s-head { animation: softSettle 0.44s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide.just-entered .s-body { animation: softSettle 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.active *,
+  .anim-sway, .anim-breath, .anim-twinkle, .anim-float, .anim-wiggle, .anim-spin,
+  .org-blob, .tb-flower, .floral-backdrop *, .transition-veil *, .card-sticker {
+    transition: none !important; animation: none !important;
+  }
+}
+
+/* ================================================================
+   SLIDE HEADER
+   ================================================================ */
+.s-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding-bottom: 9px; margin-bottom: 10px;
+  position: relative;
+  flex-shrink: 0;
+}
+.s-head::before {
+  content: "";
+  position: absolute; left: 184px; right: 0; bottom: 0;
+  border-bottom: 2px dashed var(--border-strong);
+  pointer-events: none;
+}
+.s-head::after {
+  content: "";
+  position: absolute; left: 2px; bottom: -6px;
+  width: 174px; height: 13px;
+  background-color: transparent;
+  background-image: url('./assets/floral/zigzag_peach.png');
+  background-position: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+section.slide[data-zigzag="mint"] .s-head::after  { background-image: url('./assets/floral/zigzag_mint.png'); }
+section.slide[data-zigzag="peach"] .s-head::after { background-image: url('./assets/floral/zigzag_peach.png'); }
+section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./assets/floral/zigzag_lilac.png'); }
+
+.s-head > div:first-child { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.s-kicker { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.sh-flower {
+  width: 25px; height: 25px; object-fit: contain; display: block; flex-shrink: 0;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.s-head:hover .sh-flower { transform: rotate(28deg) scale(1.16); }
+
+.k-badge {
+  font-family: var(--font-display);
+  padding: 4px 14px; border-radius: 999px;
+  font-size: clamp(17.5px, 1.18vw, 19.2px); font-weight: 400;
+  white-space: nowrap; display: inline-block; letter-spacing: 0.02em;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+.k-badge:hover { transform: translateY(-1.5px) scale(1.03); }
+.kb-blue   { background: var(--p1-soft); color: var(--p1); border: 1.5px solid var(--p1-bd); }
+.kb-teal   { background: var(--p2-soft); color: var(--p2); border: 1.5px solid var(--p2-bd); }
+.kb-purple { background: var(--p3-soft); color: var(--p3); border: 1.5px solid var(--p3-bd); }
+.kb-amber  { background: var(--amber-soft); color: var(--amber); border: 1.5px solid var(--amber-bd); }
+.kb-good   { background: var(--good-soft); color: var(--good); border: 1.5px solid var(--good-bd); }
+.kb-rose   { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad-bd); }
+
+.s-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 2.55vw, 41px);
+  font-weight: 400; line-height: 1.12; letter-spacing: 0.015em; color: var(--text-1);
+  white-space: nowrap;
+}
+.s-title-sub {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.22vw, 19.8px);
+  font-weight: 400;
+  color: var(--p3);
+  background: var(--p3-soft);
+  border: 1.4px solid var(--p3-bd);
+  border-radius: 999px;
+  padding: 4px 15px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+/* Slide Body & Grids */
+.s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 11px; position: relative; z-index: 2; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.flex-grow { flex: 1; min-height: 0; }
+.col-stack { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+
+/* Page-specific Golden Proportions */
+.p2-grid { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 14px; flex: 1; min-height: 0; }
+.p3-top  { display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 14px; flex: 1; min-height: 0; }
+.p4-grid { display: grid; grid-template-columns: 1.06fr 1.14fr; gap: 14px; flex: 1; min-height: 0; }
+.p5-grid { display: grid; grid-template-columns: 1.08fr 1.12fr; gap: 14px; flex: 1; min-height: 0; }
+.p6-top  { display: grid; grid-template-columns: 1.44fr 0.86fr; gap: 14px; flex: 1; min-height: 0; }
+.p7-top  { display: grid; grid-template-columns: 1.82fr 0.58fr; gap: 13px; flex: 1; min-height: 0; }
+.p8-top  { display: grid; grid-template-columns: 1.56fr 0.84fr; gap: 13px; flex: 1; min-height: 0; }
+.p9-top  { display: grid; grid-template-columns: 1.56fr 0.84fr; gap: 13px; flex: 1; min-height: 0; }
+.dual-fig-stack { display: grid; grid-template-rows: 47fr 53fr; gap: 9px; min-height: 0; }
+
+/* ================================================================
+   CARDS, STICKERS, KPI STRIPS, TABLES & PROJECTION TYPOGRAPHY
+   ================================================================ */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1.6px solid var(--border);
+  border-radius: 18px;
+  padding: 13px 17px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 4px 16px rgba(135, 96, 62, 0.055);
+  min-height: 0;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.24s ease, border-color 0.22s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(145, 102, 62, 0.11);
+  border-color: var(--border-strong);
+}
+.card.card-lift:hover,
+.card[class*="card-tint-"]:hover {
+  transform: translateY(-4px) scale(1.011);
+  box-shadow: 0 13px 28px rgba(155, 110, 68, 0.14);
+}
+.card-blue:hover   { border-color: var(--p1-bd); }
+.card-teal:hover   { border-color: var(--p2-bd); }
+.card-purple:hover { border-color: var(--p3-bd); }
+.card-amber:hover  { border-color: var(--amber-bd); }
+.card-good:hover   { border-color: var(--good-bd); }
+.card-rose:hover   { border-color: var(--bad-bd); }
+
+.card-blue   { border-top: 4px solid var(--top-p1); }
+.card-teal   { border-top: 4px solid var(--top-p2); }
+.card-purple { border-top: 4px solid var(--top-p3); }
+.card-amber  { border-top: 4px solid var(--top-amber); }
+.card-good   { border-top: 4px solid var(--top-good); }
+.card-rose   { border-top: 4px solid var(--top-bad); }
+
+.card-tint-blue   { background: var(--p1-soft); border-color: var(--p1-bd); }
+.card-tint-teal   { background: var(--p2-soft); border-color: var(--p2-bd); }
+.card-tint-purple { background: var(--p3-soft); border-color: var(--p3-bd); }
+.card-tint-amber  { background: var(--amber-soft); border-color: var(--amber-bd); }
+.card-tint-good   { background: var(--good-soft); border-color: var(--good-bd); }
+.card-tint-rose   { background: var(--bad-soft); border-color: var(--bad-bd); }
+
+.card.has-stamp { padding-right: 46px !important; }
+.c-title-stamp { padding-right: 38px; }
+.card-sticker {
+  position: absolute; top: 9px; right: 11px;
+  width: 24px; height: 24px; object-fit: contain;
+  pointer-events: none; user-select: none; z-index: 2;
+  opacity: 0.92;
+  animation: floralWiggle 5.8s ease-in-out infinite;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+.card:hover > .card-sticker,
+.kpi-pill-card:hover > .card-sticker {
+  animation-play-state: paused;
+  transform: rotate(28deg) scale(1.24);
+  opacity: 1;
+}
+
+.c-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 1.68vw, 27.5px);
+  font-weight: 400; color: var(--text-1); line-height: 1.22;
+  letter-spacing: 0.015em;
+  display: block;
+}
+.c-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.c-body { font-size: clamp(20.5px, 1.40vw, 22.8px); color: var(--text-2); line-height: 1.40; }
+.c-body-sm { font-size: clamp(19.2px, 1.28vw, 21.0px); color: var(--text-2); line-height: 1.36; }
+.c-list {
+  list-style: none; display: grid; gap: 7px;
+  font-size: clamp(20.5px, 1.40vw, 22.8px); color: var(--text-2); line-height: 1.40;
+}
+.c-list.compact {
+  font-size: clamp(19.8px, 1.33vw, 21.6px);
+  gap: 6px;
+  line-height: 1.36;
+}
+.c-list li { padding-left: 22px; position: relative; }
+.c-list li::before {
+  content: "✿"; font-size: 15px; position: absolute; left: 0; top: 3px; color: var(--p1);
+}
+.c-list.teal li::before   { color: var(--p2); }
+.c-list.purple li::before { color: var(--p3); }
+.c-list.good li::before   { color: var(--good); }
+.c-list.amber li::before  { color: var(--amber); }
+.c-list.rose li::before   { color: var(--bad); }
+
+.t-good { color: var(--good); font-weight: 700; }
+.t-bad  { color: var(--bad); font-weight: 700; }
+.t-blue { color: var(--p1); font-weight: 700; }
+.t-amb  { color: var(--amber); font-weight: 700; }
+.t-purp { color: var(--p3); font-weight: 700; }
+
+/* KaTeX Math Containers */
+.math-box {
+  background: var(--math-bg);
+  border: 1.6px solid var(--amber-bd);
+  border-radius: 14px;
+  padding: 10px 14px;
+  text-align: center;
+  overflow-x: auto;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.math-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(155, 110, 68, 0.09);
+}
+.math-box .katex-display { margin: 0.08em 0 !important; }
+.katex { font-size: 1.08em; color: var(--text-1); }
+.math-box .katex { font-size: 1.18em; }
+.math-compact {
+  padding: 6px 12px;
+  border-color: var(--good-bd);
+  background: var(--good-soft);
+}
+.math-compact .katex { font-size: 1.06em; }
+
+/* Interactive Buttons */
+.ctrl-row { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; flex-shrink: 0; }
+.seg-btn {
+  font-family: var(--font-display);
+  border: 1.5px solid var(--border-strong); background: var(--surface);
+  color: var(--text-2); font-size: clamp(17.5px, 1.18vw, 19px); font-weight: 400;
+  padding: 4px 13px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
+}
+.seg-btn:hover { border-color: var(--p1); color: var(--p1); background: var(--p1-soft); transform: translateY(-1.5px); }
+.seg-btn.purple { border-color: var(--p3-bd); color: var(--p3); background: var(--p3-soft); }
+.seg-btn.purple:hover { background: var(--pill-purple); color: #fff; border-color: var(--pill-purple); }
+.seg-btn.sky { border-color: var(--p1-bd); color: var(--p1); background: var(--p1-soft); }
+.seg-btn.sky:hover { background: var(--pill-blue); color: #fff; border-color: var(--pill-blue); }
+
+/* White-backed Chart Frame (ZERO mix-blend-mode: multiply) */
+.chart-frame {
+  background: #ffffff !important;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 7px 9px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; cursor: zoom-in; min-height: 0;
+  mix-blend-mode: normal !important;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+}
+.chart-frame:hover {
+  transform: scale(1.007);
+  border-color: var(--amber-bd);
+  box-shadow: 0 8px 20px rgba(145, 102, 62, 0.12);
+}
+.chart-frame img {
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain; display: block;
+  mix-blend-mode: normal !important;
+}
+
+/* Data Tables (v4 Projection Scale) */
+table.s-table {
+  width: 100%; border-collapse: collapse;
+  font-size: clamp(18.5px, 1.24vw, 20.2px);
+  background: var(--surface); border-radius: 14px; overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+table.s-table th {
+  font-family: var(--font-display);
+  font-size: clamp(19.2px, 1.28vw, 20.8px);
+  background: var(--surface-2); color: var(--text-1); font-weight: 400;
+  text-align: center; padding: 8px 9px; border-bottom: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+table.s-table th:first-child,
+table.s-table td:first-child { text-align: left; padding-left: 12px; }
+table.s-table td {
+  padding: 7.5px 9px; border-bottom: 1px solid var(--border); color: var(--text-2);
+  text-align: center; line-height: 1.32; white-space: nowrap;
+  transition: background 0.18s ease;
+}
+table.s-table tbody tr:hover td { background: var(--surface-2); }
+table.s-table tr:last-child td { border-bottom: none; }
+table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--amber-soft); color: var(--text-1); font-weight: 700; }
+table.s-table tr.hi-blue td, table.s-table tbody tr.hi-blue:hover td { background: var(--p1-soft); color: var(--text-1); font-weight: 700; }
+table.s-table tr td.cell-good, table.s-table tbody tr:hover td.cell-good { background: var(--good-soft); color: var(--good); font-weight: 700; }
+table.s-table tr td.cell-bad,  table.s-table tbody tr:hover td.cell-bad  { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+table.s-table tr td.cell-amb,  table.s-table tbody tr:hover td.cell-amb  { background: var(--amber-soft); color: var(--amber); font-weight: 700; }
+table.s-table.spacious-p3 { font-size: clamp(19.5px, 1.30vw, 21.2px); }
+table.s-table.spacious-p3 th { font-size: clamp(20px, 1.34vw, 21.8px); padding: 15px 10px; }
+table.s-table.spacious-p3 td { padding: 17px 10px; }
+table.s-table.dense { font-size: clamp(18.2px, 1.18vw, 19.2px); }
+table.s-table.dense th { font-size: clamp(18.5px, 1.20vw, 19.6px); padding: 6.5px 7px; }
+table.s-table.dense td { padding: 6.5px 7px; }
+table.s-table.spacious-p4 th { padding: 13.5px 7px; }
+table.s-table.spacious-p4 td { padding: 15.5px 7px; }
+table.s-table.p5-table th { padding: 10px 7px; }
+table.s-table.p5-table td { padding: 10.5px 7px; }
+
+/* Balanced per-card vertical rhythm (aligned top headers + zero hollow belly across 3 viewports) */
+.p2-card { padding: 15px 19px; gap: 11px; }
+.p2-list { gap: 13px; line-height: 1.48; }
+.p3-obs-card { padding: 15px 19px; gap: 12px; }
+.p3-obs-list { gap: 15px; line-height: 1.48; }
+.p4-info-card { padding: 14px 46px 14px 17px !important; }
+.p5-explain-card { padding: 15px 18px; gap: 13px; }
+.p5-list { gap: 14px; line-height: 1.48; }
+.p6-find-card { padding: 14px 18px; gap: 11px; }
+.p6-list { gap: 12px; line-height: 1.46; }
+.tbl-footnote-bar {
+  background: var(--p1-soft);
+  border: 1.3px solid var(--p1-bd);
+  border-radius: 12px;
+  padding: 10px 14px;
+  flex-shrink: 0;
+}
+
+/* KPI Pill Cards (v4 Projection Scale) */
+.kpi-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; flex-shrink: 0; }
+.kpi-pill-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.6px solid var(--border);
+  border-radius: 16px;
+  padding: 9px 14px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  box-shadow: 0 3px 12px rgba(135, 96, 62, 0.05);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+.kpi-pill-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 10px 22px rgba(155, 110, 68, 0.13);
+}
+.kpi-pill-card.has-stamp { padding-right: 42px !important; }
+.kpi-lbl { font-family: var(--font-display); font-size: clamp(17.5px, 1.14vw, 18.4px); color: var(--text-3); line-height: 1.24; }
+.kpi-val { font-family: var(--font-display); font-size: clamp(25px, 1.75vw, 28.5px); font-weight: 400; color: var(--text-1); line-height: 1.16; }
+.kpi-sub { font-size: clamp(17.2px, 1.12vw, 18.2px); color: var(--text-2); line-height: 1.26; }
+
+/* Compact Metric Badge Cards (P03 bottom) & 2x2 Geo Mini-Grid (P06) */
+.metric-badge-card {
+  padding: 13px 16px;
+  gap: 6px;
+  justify-content: center;
+}
+.metric-badge-head {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 1.44vw, 23.5px);
+  line-height: 1.18;
+}
+.geo-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+}
+.geo-mini-item {
+  background: var(--surface);
+  border: 1.3px solid var(--amber-bd);
+  border-radius: 11px;
+  padding: 8px 11px;
+  font-size: clamp(17.5px, 1.14vw, 18.6px);
+  color: var(--text-2);
+  line-height: 1.32;
+}
+
+/* Full-width Takeaway Strip */
+.takeaway-strip {
+  padding: 10px 46px 10px 18px !important;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+/* ================================================================
+   COVER (P01) · IDENTICAL TO LM_PART1 V4
+   ================================================================ */
+.floral-hero-card {
+  align-self: center;
+  width: min(1220px, 90%);
+  background: var(--surface);
+  border-radius: 46% 54% 48% 52% / 16% 18% 16% 18%;
+  border: 2px solid rgba(255, 197, 128, 0.50);
+  box-shadow: var(--hero-glow);
+  animation: haloPulse 5.8s ease-in-out infinite;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 16px; padding: 40px 56px 38px;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.floral-hero-card:hover { transform: translateY(-2px) scale(1.006); }
+.hero-corner-fl {
+  position: absolute;
+  width: 34px; height: 34px; object-fit: contain;
+  pointer-events: none; user-select: none;
+  opacity: 0.94;
+}
+.hero-corner-tl { top: 24px; left: 42px; }
+.hero-corner-tr { top: 24px; right: 42px; }
+.hero-corner-bl { bottom: 24px; left: 42px; }
+.hero-corner-br { bottom: 24px; right: 42px; }
+
+.cover-course-title {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 1.80vw, 29px);
+  font-weight: 400;
+  color: var(--amber);
+  letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; gap: 14px;
+}
+.cover-course-title::before,
+.cover-course-title::after {
+  content: "";
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amber); opacity: 0.72;
+  display: inline-block; flex-shrink: 0;
+}
+.floral-cover-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(54px, 4.40vw, 72px); font-weight: 400;
+  color: var(--text-1); letter-spacing: 0.03em; line-height: 1.12;
+  display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 12px;
+}
+.cover-wave-word {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+.cover-word-wave {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  height: 22px;
+  bottom: -13px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.cover-paper-ref {
+  font-family: var(--font-sans);
+  font-size: clamp(20.5px, 1.40vw, 22.8px);
+  color: var(--text-3);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.cover-members {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 11px; margin-top: 4px;
+}
+.cover-members-lbl {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.38vw, 22.5px);
+  color: var(--text-2);
+  margin-right: 4px;
+}
+.rb-word { display: inline-flex; letter-spacing: 0.03em; }
+.rb-1 { color: #e89942; }
+.rb-2 { color: #d8ab34; }
+.rb-3 { color: #c78399; }
+.rb-4 { color: #5ca2b3; }
+.rb-5 { color: #67ad5f; }
+.rb-6 { color: #e08d6c; }
+[data-theme="dark"] .rb-1 { color: #ffc580; }
+[data-theme="dark"] .rb-2 { color: #fdebac; }
+[data-theme="dark"] .rb-3 { color: #edd8de; }
+[data-theme="dark"] .rb-4 { color: #a0ced9; }
+[data-theme="dark"] .rb-5 { color: #cdeac0; }
+[data-theme="dark"] .rb-6 { color: #ffc09f; }
+
+.floral-cover-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(29px, 2.25vw, 36px); font-weight: 400;
+  color: var(--p1); line-height: 1.28; letter-spacing: 0.015em;
+}
+
+/* Footer */
+.floral-footer {
+  flex-shrink: 0;
+  height: 26px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 2px 28px 3px;
+  user-select: none;
+  position: relative; z-index: 3;
+}
+.ff-dots {
+  flex: 1; height: 2px;
+  background-image: radial-gradient(circle, var(--ornament-accent) 1.6px, transparent 1.7px);
+  background-size: 16px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.58;
+}
+.ff-page-pill {
+  font-family: var(--font-display); font-size: 15.5px; font-weight: 400;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1.4px solid var(--amber-bd);
+  border-radius: 999px;
+  padding: 1px 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.ff-page-pill img { width: 15px; height: 15px; object-fit: contain; display: block; animation: floralSpinSlow 20s linear infinite; }
+
+/* ================================================================
+   MODALS: NOTES, 3x3 OVERVIEW, LIGHTBOX
+   ================================================================ */
+.notes-drawer {
+  position: fixed; right: 22px; bottom: 22px; width: 490px; max-height: 46vh;
+  background: var(--surface); border: 2px solid var(--amber-bd);
+  border-radius: 18px; padding: 15px 19px; box-shadow: 0 14px 36px rgba(64,46,32,0.22);
+  z-index: 90; display: none; overflow-y: auto;
+}
+.notes-drawer.open { display: block; }
+.notes-head {
+  font-family: var(--font-display);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 17px; font-weight: 400; color: var(--amber); margin-bottom: 8px;
+  padding-bottom: 6px; border-bottom: 1.5px dashed var(--border);
+}
+.notes-body { font-size: 17px; color: var(--text-2); line-height: 1.60; }
+
+.overview-modal {
+  position: fixed; inset: 0; background: rgba(34,26,21,0.88);
+  backdrop-filter: blur(6px); z-index: 120; display: none;
+  padding: 28px 42px; overflow-y: auto;
+}
+.overview-modal.open { display: block; }
+.ov-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+  max-width: 1260px; margin: 22px auto 0;
+}
+.ov-item {
+  background: var(--surface); border: 1.8px solid var(--border); border-radius: 16px;
+  padding: 16px 19px; cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+}
+.ov-item:hover, .ov-item.cur { border-color: var(--amber); background: var(--amber-soft); transform: translateY(-3px) scale(1.015); }
+.ov-num { font-family: var(--font-display); font-size: 16px; font-weight: 400; color: var(--amber); margin-bottom: 4px; }
+.ov-t { font-family: var(--font-display); font-size: 19px; font-weight: 400; color: var(--text-1); line-height: 1.35; }
+
+.lightbox {
+  position: fixed; inset: 0; background: rgba(24,18,14,0.88);
+  z-index: 150; display: none; align-items: center; justify-content: center;
+  padding: 28px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lb-box { max-width: 92vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lb-box img { max-width: 90vw; max-height: 80vh; background: #fff; padding: 10px; border-radius: 16px; border: 2px solid var(--amber-bd); mix-blend-mode: normal !important; }
+.lb-cap { color: #faefe0; font-size: 18px; text-align: center; }
+
+/* ================================================================
+   TIER-2 RESPONSIVE BREAKPOINT (1440×810 -> 0px OVERFLOW)
+   ================================================================ */
+@media (max-height: 830px), (max-width: 1460px) {
+  html, body { font-size: clamp(17.5px, 1.26vw, 19.5px); }
+  sub, sup { font-size: max(0.76em, 14.5px); }
+  .topbar { height: 41px; padding: 0 14px; }
+  .tb-brand { font-size: 17.2px; }
+  .ch-pill { font-size: 15.8px; padding: 3px 10px; }
+  .icon-btn { font-size: 15px; padding: 2px 10px; }
+  .page-ind { font-size: 15.6px; min-width: 70px; }
+  .slide { padding: 8px 18px 7px; }
+  .s-head { padding-bottom: 6px; margin-bottom: 7px; }
+  .s-title { font-size: clamp(28px, 2.15vw, 33px); }
+  .s-title-sub { font-size: clamp(15px, 1.06vw, 16.8px); padding: 3px 12px; }
+  .k-badge { font-size: clamp(15.5px, 1.08vw, 17px); padding: 3px 11px; }
+  .s-body { gap: 8px; }
+  .col-stack { gap: 8px; }
+  .p2-grid, .p3-top, .p4-grid, .p5-grid, .p6-top { gap: 11px; }
+  .p7-top, .p8-top, .p9-top { gap: 10px; }
+  .dual-fig-stack { gap: 7px; }
+  .grid-2, .grid-4 { gap: 10px; }
+  .card { padding: 10px 14px; gap: 6px; border-radius: 15px; }
+  .card.has-stamp { padding-right: 42px !important; }
+  .c-title-stamp { padding-right: 34px; }
+  .card-sticker { width: 21px; height: 21px; top: 8px; right: 9px; }
+  .c-title { font-size: clamp(20.5px, 1.48vw, 23px); }
+  .c-body, .c-list { font-size: clamp(17.5px, 1.24vw, 19.5px); line-height: 1.35; }
+  .c-list.compact { font-size: clamp(16.8px, 1.18vw, 18.4px); gap: 5px; line-height: 1.33; }
+  .c-body-sm { font-size: clamp(16.2px, 1.14vw, 17.8px); line-height: 1.32; }
+  .c-list { gap: 5px; }
+  .math-box { padding: 7px 11px; }
+  .math-box .katex { font-size: 1.08em; }
+  .math-compact { padding: 5px 10px; }
+  .math-compact .katex { font-size: 1.02em; }
+  .seg-btn { font-size: clamp(15.2px, 1.08vw, 16.8px); padding: 3px 11px; }
+  table.s-table { font-size: clamp(16.2px, 1.12vw, 17.8px); }
+  table.s-table th { font-size: clamp(16.6px, 1.16vw, 18.2px); padding: 6px 7px; }
+  table.s-table td { padding: 5.5px 7px; }
+  table.s-table.dense { font-size: clamp(15.4px, 1.07vw, 16.8px); }
+  table.s-table.dense th { font-size: clamp(15.6px, 1.09vw, 17.0px); padding: 5px 6px; }
+  table.s-table.dense td { padding: 5px 6px; }
+  table.s-table.spacious-p3 { font-size: clamp(17.0px, 1.18vw, 18.5px); }
+  table.s-table.spacious-p3 th { font-size: clamp(17.4px, 1.22vw, 19.0px); padding: 11.5px 8px; }
+  table.s-table.spacious-p3 td { padding: 13.5px 8px; }
+  table.s-table.spacious-p4 th { padding: 11px 6px; }
+  table.s-table.spacious-p4 td { padding: 12.5px 6px; }
+  table.s-table.p5-table th { padding: 8.5px 6px; }
+  table.s-table.p5-table td { padding: 9px 6px; }
+  .p2-card, .p3-obs-card, .p5-explain-card, .p6-find-card { padding: 12px 15px; gap: 10px; }
+  .p2-list, .p5-list, .p6-list { gap: 11px; line-height: 1.43; }
+  .p3-obs-list { gap: 13px; line-height: 1.44; }
+  .p4-info-card { padding: 11px 42px 11px 15px !important; }
+  .tbl-footnote-bar { padding: 7.5px 12px; }
+  .kpi-pill-card { padding: 7px 12px; gap: 2px; border-radius: 14px; }
+  .kpi-pill-card.has-stamp { padding-right: 38px !important; }
+  .kpi-lbl { font-size: clamp(15.2px, 1.08vw, 16.2px); }
+  .kpi-val { font-size: clamp(21.5px, 1.56vw, 24px); }
+  .kpi-sub { font-size: clamp(15px, 1.04vw, 15.8px); }
+  .metric-badge-card { padding: 10px 13px; gap: 4px; }
+  .metric-badge-head { font-size: clamp(18px, 1.28vw, 20px); }
+  .geo-mini-item { padding: 6.5px 9px; font-size: clamp(15.2px, 1.06vw, 16.4px); }
+  .takeaway-strip { padding: 8px 42px 8px 14px !important; }
+  .floral-hero-card { width: min(1100px, 90%); padding: 30px 44px 28px; gap: 12px; }
+  .cover-course-title { font-size: clamp(21px, 1.55vw, 24px); }
+  .floral-cover-h1 { font-size: clamp(44px, 3.8vw, 58px); margin-bottom: 10px; }
+  .cover-word-wave { height: 17px; bottom: -10px; }
+  .cover-paper-ref { font-size: clamp(17.5px, 1.24vw, 19.5px); }
+  .floral-cover-h2 { font-size: clamp(24px, 1.92vw, 30px); }
+  .cover-members-lbl { font-size: clamp(17px, 1.20vw, 19px); }
+  .floral-footer { height: 22px; padding: 1px 20px 2px; }
+  .ff-page-pill { font-size: 14.5px; }
+}
+
+/* ================================================================
+   TIER-3 RESPONSIVE BREAKPOINT (1366×768 -> 0px OVERFLOW, ZERO <14px)
+   ================================================================ */
+@media (max-height: 785px), (max-width: 1380px) {
+  html, body { font-size: clamp(16px, 1.18vw, 17.5px); }
+  sub, sup { font-size: max(0.76em, 14px); }
+  .topbar { height: 38px; padding: 0 12px; }
+  .tb-brand { font-size: 16px; }
+  .ch-pill { font-size: 14.6px; padding: 2.5px 9px; }
+  .icon-btn { font-size: 14px; padding: 2px 9px; }
+  .page-ind { font-size: 14.6px; min-width: 66px; }
+  .slide { padding: 7px 16px 6px; }
+  .s-head { padding-bottom: 5px; margin-bottom: 6px; }
+  .s-title { font-size: clamp(25px, 1.98vw, 29px); }
+  .s-title-sub { font-size: clamp(14px, 1.0vw, 15.5px); padding: 2.5px 10px; }
+  .k-badge { font-size: clamp(14.5px, 1.02vw, 15.6px); padding: 2.5px 10px; }
+  .s-body { gap: 7px; }
+  .col-stack { gap: 7px; }
+  .card { padding: 8px 12px; gap: 5px; }
+  .card.has-stamp { padding-right: 38px !important; }
+  .c-title { font-size: clamp(19px, 1.38vw, 21px); }
+  .c-body, .c-list { font-size: clamp(16.2px, 1.18vw, 17.8px); line-height: 1.32; }
+  .c-list.compact { font-size: clamp(15.6px, 1.13vw, 16.8px); gap: 4px; line-height: 1.30; }
+  .c-body-sm { font-size: clamp(15px, 1.08vw, 16.4px); line-height: 1.29; }
+  .seg-btn { font-size: clamp(14.2px, 1.02vw, 15.5px); padding: 2.5px 9px; }
+  .math-box { padding: 6px 9px; }
+  .math-box .katex { font-size: 1.04em; }
+  table.s-table { font-size: clamp(15px, 1.06vw, 16.2px); }
+  table.s-table th { font-size: clamp(15.2px, 1.08vw, 16.5px); padding: 5px 6px; }
+  table.s-table td { padding: 4.5px 6px; }
+  table.s-table.dense { font-size: clamp(14.5px, 1.03vw, 15.6px); }
+  table.s-table.dense th { font-size: clamp(14.6px, 1.04vw, 15.8px); padding: 4.5px 5px; }
+  table.s-table.dense td { padding: 4.5px 5px; }
+  table.s-table.spacious-p3 { font-size: clamp(15.8px, 1.12vw, 17.0px); }
+  table.s-table.spacious-p3 th { font-size: clamp(16.0px, 1.14vw, 17.2px); padding: 10px 7px; }
+  table.s-table.spacious-p3 td { padding: 11.5px 7px; }
+  table.s-table.spacious-p4 th { padding: 9.5px 5px; }
+  table.s-table.spacious-p4 td { padding: 10.5px 5px; }
+  table.s-table.p5-table th { padding: 7.5px 5px; }
+  table.s-table.p5-table td { padding: 8px 5px; }
+  .p2-card, .p3-obs-card, .p5-explain-card, .p6-find-card { padding: 10px 13px; gap: 8px; }
+  .p2-list, .p5-list, .p6-list { gap: 9.5px; line-height: 1.40; }
+  .p3-obs-list { gap: 11px; line-height: 1.41; }
+  .p4-info-card { padding: 9px 38px 9px 13px !important; }
+  .tbl-footnote-bar { padding: 6.5px 10px; }
+  .kpi-pill-card { padding: 6px 10px; gap: 2px; }
+  .kpi-lbl { font-size: clamp(14.5px, 1.02vw, 15.2px); }
+  .kpi-val { font-size: clamp(20px, 1.46vw, 21.5px); }
+  .kpi-sub { font-size: clamp(14.2px, 1.0vw, 14.8px); }
+  .metric-badge-card { padding: 9px 11px; gap: 3px; }
+  .metric-badge-head { font-size: clamp(16.8px, 1.20vw, 18.2px); }
+  .geo-mini-item { padding: 5.5px 8px; font-size: clamp(14.2px, 1.0vw, 15.2px); }
+  .takeaway-strip { padding: 7px 38px 7px 12px !important; }
+  .floral-hero-card { padding: 24px 36px 24px; gap: 10px; }
+  .floral-cover-h1 { font-size: clamp(40px, 3.4vw, 50px); margin-bottom: 8px; }
+  .cover-word-wave { height: 15px; bottom: -9px; }
+  .floral-cover-h2 { font-size: clamp(21px, 1.75vw, 26px); }
+  .floral-footer { height: 20px; }
+  .ff-page-pill { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="deck-shell">
+  <!-- TOP NAVIGATION BAR (4 CHAPTERS) -->
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="tb-brand">
+        <img class="tb-flower" src="./assets/floral/flower_peach.png" alt="">
+        <span>LDM · Stage 1</span>
+      </div>
+      <nav class="tb-chapters" id="chapter-nav">
+        <button class="ch-pill active" data-goto="1" data-tone="amber">一、底座选型</button>
+        <button class="ch-pill" data-goto="5" data-tone="sky">二、正则与几何</button>
+        <button class="ch-pill" data-goto="7" data-tone="mint">三、解码鲁棒性</button>
+        <button class="ch-pill" data-goto="9" data-tone="lilac">四、通道与白化</button>
+      </nav>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" id="btn-prev" title="上一页">←</button>
+      <div class="page-ind" id="page-ind">1 / 9</div>
+      <button class="icon-btn" id="btn-next" title="下一页">→</button>
+      <button class="icon-btn" id="btn-grid" title="全页总览">总览 G</button>
+      <button class="icon-btn" id="btn-notes" title="演讲备注">备注 N</button>
+      <button class="icon-btn" id="btn-theme" title="深浅主题">深色 T</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- CANVA FLORAL WELLNESS STAGE -->
+  <div class="frame-outer">
+    <div class="paper-sheet">
+      <!-- 5 Chapter-Aware Botanical Scenes -->
+      <div class="floral-backdrop" id="floral-backdrop" aria-hidden="true">
+        <!-- Scene 1: cover (P01) -->
+        <div class="fb-scene active" data-scene="cover">
+          <div class="org-blob" style="width:370px;height:330px;right:-90px;top:-42px;background:var(--blob-peach);"></div>
+          <div class="org-blob" style="width:320px;height:270px;left:-105px;bottom:-85px;background:var(--blob-butter);animation-delay:-5s;"></div>
+          <img class="stk anim-sway" src="./assets/floral/leaf_mint.png" alt="" style="top:-14px;left:-16px;width:246px;opacity:0.90;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:20px;right:44px;width:136px;opacity:0.95;">
+          <img class="stk anim-breath" src="./assets/floral/daisy_rainbow.png" alt="" style="bottom:-66px;left:-60px;width:280px;opacity:0.95;">
+          <img class="stk anim-breath" src="./assets/floral/daisy_rainbow.png" alt="" style="bottom:10px;right:-34px;width:180px;opacity:0.92;animation-delay:-3s;">
+          <img class="stk anim-float" src="./assets/floral/dots_mint.png" alt="" style="bottom:12px;right:136px;width:124px;opacity:0.86;">
+          <img class="stk anim-float" src="./assets/floral/tulips_pastel.png" alt="" style="bottom:-4px;left:50%;margin-left:-275px;width:550px;opacity:0.56;animation-duration:8.5s;">
+        </div>
+
+        <!-- Scene 2: base (P02-P04) -->
+        <div class="fb-scene" data-scene="base">
+          <div class="org-blob" style="width:320px;height:280px;right:-115px;top:-65px;background:var(--blob-peach);"></div>
+          <div class="org-blob" style="width:310px;height:260px;left:-120px;bottom:-85px;background:var(--blob-butter);animation-delay:-4s;"></div>
+          <img class="stk anim-sway" src="./assets/floral/leaf_mint.png" alt="" style="top:-22px;left:-26px;width:176px;opacity:0.68;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:14px;right:24px;width:98px;opacity:0.78;">
+          <img class="stk anim-float" src="./assets/floral/dots_mint.png" alt="" style="bottom:8px;right:16px;width:112px;opacity:0.74;">
+          <img class="stk anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="bottom:18px;left:16px;width:52px;opacity:0.76;">
+        </div>
+
+        <!-- Scene 3: klvq (P05-P06) -->
+        <div class="fb-scene" data-scene="klvq">
+          <div class="org-blob" style="width:340px;height:300px;left:-120px;top:-65px;background:var(--blob-mint);"></div>
+          <div class="org-blob" style="width:300px;height:260px;right:-110px;bottom:-80px;background:var(--blob-sky);animation-delay:-4s;"></div>
+          <img class="stk anim-sway" src="./assets/floral/leaf_mint.png" alt="" style="top:-20px;left:-24px;width:176px;opacity:0.68;">
+          <img class="stk anim-float" src="./assets/floral/hill_mint_squiggle.png" alt="" style="bottom:-24px;left:-18px;width:224px;opacity:0.70;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:14px;right:22px;width:96px;opacity:0.78;">
+          <img class="stk anim-float" src="./assets/floral/dots_orange.png" alt="" style="bottom:8px;right:14px;width:116px;opacity:0.74;">
+          <img class="stk anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="bottom:112px;right:-12px;width:48px;opacity:0.74;">
+        </div>
+
+        <!-- Scene 4: robust (P07-P08) -->
+        <div class="fb-scene" data-scene="robust">
+          <div class="org-blob" style="width:330px;height:290px;right:-115px;top:-55px;background:var(--blob-butter);"></div>
+          <div class="org-blob" style="width:320px;height:270px;left:-115px;bottom:-80px;background:var(--blob-peach);animation-delay:-6s;"></div>
+          <img class="stk anim-breath" src="./assets/floral/flower_watercolor.png" alt="" style="top:-22px;left:-26px;width:176px;opacity:0.66;">
+          <img class="stk anim-sway" src="./assets/floral/flower_tall_botanical.png" alt="" style="bottom:-14px;left:-12px;width:140px;opacity:0.70;">
+          <img class="stk anim-float" src="./assets/floral/dots_sky.png" alt="" style="top:14px;right:14px;width:116px;opacity:0.76;">
+          <img class="stk anim-float" src="./assets/floral/cloud_scallop_peach.png" alt="" style="bottom:-18px;left:50%;margin-left:-120px;width:236px;opacity:0.44;">
+          <img class="stk anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="bottom:20px;right:16px;width:52px;opacity:0.76;">
+        </div>
+
+        <!-- Scene 5: zca (P09) -->
+        <div class="fb-scene" data-scene="zca">
+          <div class="org-blob" style="width:340px;height:290px;left:-115px;top:-55px;background:var(--blob-lilac);"></div>
+          <div class="org-blob" style="width:320px;height:280px;right:-110px;bottom:-75px;background:var(--blob-mint);animation-delay:-3s;"></div>
+          <img class="stk anim-float" src="./assets/floral/dots_mint.png" alt="" style="top:10px;left:12px;width:112px;opacity:0.74;">
+          <img class="stk anim-twinkle" src="./assets/floral/sparkles_peach.png" alt="" style="top:12px;right:20px;width:98px;opacity:0.80;">
+          <img class="stk anim-breath" src="./assets/floral/daisy_rainbow.png" alt="" style="bottom:-54px;left:-52px;width:190px;opacity:0.76;">
+          <img class="stk anim-sway" src="./assets/floral/botanical_coral.png" alt="" style="bottom:-12px;right:-12px;width:162px;opacity:0.74;">
+        </div>
+      </div>
+
+      <!-- Silky Botanical Breeze Transition Overlay -->
+      <div class="transition-veil" id="transition-veil" aria-hidden="true">
+        <div class="tv-mist"></div>
+        <img class="tv-petal" src="./assets/floral/flower_peach.png" alt="" style="top:8%;left:32%;--d:0ms;width:28px;height:28px;">
+        <img class="tv-petal" src="./assets/floral/flower_mint.png" alt="" style="top:82%;left:42%;--d:50ms;width:26px;height:26px;">
+        <img class="tv-petal" src="./assets/floral/flower_lilac.png" alt="" style="top:14%;left:64%;--d:90ms;width:30px;height:30px;">
+        <img class="tv-petal" src="./assets/floral/flower_sky.png" alt="" style="top:78%;left:70%;--d:125ms;width:26px;height:26px;">
+      </div>
+
+      <!-- SLIDES STAGE (9 SLIDES) -->
+      <main class="stage" id="stage">
+
+        <!-- ================================================================ -->
+        <!-- P01 · 封面 · Stage 1                                             -->
+        <!-- ================================================================ -->
+        <section class="slide active" data-slide="1" data-chapter="1" data-bgscene="cover" data-zigzag="peach" data-title="Stage 1 · 感知压缩与潜空间机制"
+          data-notes="【建议时长 0.3 min】承接前序主线留下的核心问题：既然一阶段重建指标上 kl-f4 明显好于 vq-f4，为什么我们在二阶段主线选择了 vq-f4，且两类模型在低步扩散与解码微调上呈现截然不同的表现？接下来我打开第一阶段自编码器黑盒，先展示损失消融与 5 款官方模型选型，再用潜空间几何、解码鲁棒性与零参数 ZCA 因果实验给出完整解答。">
+          <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
+            <div class="floral-hero-card">
+              <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
+              <img class="hero-corner-fl hero-corner-tr anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.5s;">
+              <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
+              <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
+
+              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
+
+              <h1 class="floral-cover-h1">
+                <span class="cover-wave-word" aria-label="Stage 1">
+                  <span class="rb-word"><span class="rb-1">S</span><span class="rb-2">t</span><span class="rb-3">a</span><span class="rb-4">g</span><span class="rb-5">e</span><span class="rb-6">&nbsp;1</span></span>
+                  <img class="cover-word-wave" src="./assets/floral/zigzag_peach.png" alt="" aria-hidden="true">
+                </span>
+              </h1>
+
+              <div class="floral-cover-h2">KL 正则 vs VQ 正则 · 潜空间矛盾与因果验证</div>
+
+              <div class="cover-paper-ref">第一阶段感知压缩自编码器选型与潜空间机理实证 · CelebA-HQ 128×128</div>
+
+              <div class="cover-members">
+                <span class="cover-members-lbl">主讲人</span>
+                <span class="k-badge kb-teal">邱千柔</span>
+                <span class="k-badge kb-amber">5 款官方 VAE 实测</span>
+                <span class="k-badge kb-purple">潜空间几何与 ZCA 验证</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P02 · VAE 感知压缩框架                                           -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="2" data-chapter="1" data-bgscene="base" data-zigzag="peach" data-title="VAE 感知压缩框架"
+          data-notes="【建议时长 0.8 min】先看 Stage 1 感知压缩自编码器的统一框架：训练完成后冻结参数，专职去掉人眼不敏感的高频像素冗余。注意示意图沿用原论文 256x256 到 64x64x3 的标注，而本组 CelebA-HQ 统一为 128x128 到 32x32x3（f=4 对应 16 倍总压缩）。右侧总损失修正了示意图末尾笔误为 lambda_r * L_reg：单靠 L1/L2 会偏糊，需要 LPIPS 对齐深层语义、PatchGAN 约束局部纹理真实性；同一套主干只替换潜空间正则，即可得到连续高斯的 KL 与离散码本的 VQ 两条路线。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">底座选型 · 1/3</span></div>
+              <h2 class="s-title">VAE 感知压缩框架</h2>
+              <span class="s-title-sub">训练冻结 · 专职去除高频冗余</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p2-grid">
+              <!-- Left: Architecture Diagram + Dimension Calibrator -->
+              <div class="col-stack">
+                <div class="card card-blue flex-grow" style="padding:10px 12px;">
+                  <div class="chart-frame flex-grow" onclick="openLightbox('./assets/qqr/qqr_01_ppt_vae.png', 'LDM Stage 1 感知压缩自编码器（VAE）框架示意图')">
+                    <img src="./assets/qqr/qqr_01_ppt_vae.png" alt="LDM Stage 1 感知压缩自编码器框架示意图">
+                  </div>
+                </div>
+                <div class="card card-tint-amber card-lift has-stamp" style="padding:10px 46px 10px 16px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-body-sm">
+                    <strong>尺寸口径：</strong>示意图为原论文 ${256^2\!\to\!64^2\times 3}$；本组实测 ${128^2\!\to\!32^2\times 3}$（$f=4$，$16\times$）。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Corrected Total Loss + 2 Semantic Cards -->
+              <div class="col-stack">
+                <div class="math-box">
+                  $$L = L_{\text{rec}} + \lambda_p L_{\text{LPIPS}} + \lambda_{\text{adv}} L_{\text{GAN}} + \lambda_r L_{\text{reg}}$$
+                </div>
+
+                <div class="card card-purple card-lift flex-grow p2-card">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title c-title-stamp">感知与对抗损失</div>
+                  <ul class="c-list purple p2-list">
+                    <li><strong>像素损失局限：</strong>$\ell_1 / \ell_2$ 仅约束逐像素平均误差，容易产出平滑偏糊的五官与皮肤。</li>
+                    <li><strong>LPIPS 感知项：</strong>在深层特征空间对齐原图与重建图，保住轮廓与发丝质感。</li>
+                    <li><strong>PatchGAN 判别器：</strong>判别局部真假，抑制高频发灰。</li>
+                  </ul>
+                </div>
+
+                <div class="card card-blue card-lift flex-grow p2-card">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title c-title-stamp">KL 正则 vs VQ 正则</div>
+                  <ul class="c-list p2-list">
+                    <li><strong>KL 正则：</strong>约束潜变量逼近高斯，连续且可重参数化。</li>
+                    <li><strong>VQ 正则：</strong>经码本 $\mathcal{Z}$ 离散量化，以 STE 回传梯度。</li>
+                    <li><strong>对照设计：</strong>共享编解码主干，仅替换潜空间正则项。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P03 · L1/L2 vs LPIPS vs PatchGAN                                 -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="3" data-chapter="1" data-bgscene="base" data-zigzag="mint" data-title="L1/L2 vs LPIPS vs PatchGAN"
+          data-notes="【建议时长 0.9 min】我们固定官方 kl-f4 权重，仅替换重建损失做了 10k 步微调消融。可以看到非常直观的分歧：单用 MSE 或 L1 时，PSNR 涨到 31.27 和 32.67 dB、SSIM 涨到 0.9387，但 LPIPS 从 0.047 恶化到 0.164/0.115，重建 R-FID 直接升至 42.82 和 31.77，画面明显变糊。加入 LPIPS 后感知距离迅速恢复到 0.0433、R-FID 降至 6.916；再加 PatchGAN 后 R-FID 续降至 5.873，而充分训练的官方 baseline 仍保持 3.612。这里提醒一点：R-FID 是原图与重建图的分布距离，不是二阶段生成 FID。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-amber">底座选型 · 2/3</span></div>
+              <h2 class="s-title">L1/L2 vs LPIPS vs PatchGAN</h2>
+              <span class="s-title-sub">固定官方 kl-f4 · 10k 步微调</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p3-top">
+              <!-- Left: Native High-DPI Ablation Table -->
+              <div class="card card-blue" style="gap:15px;">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title c-title-stamp">重建损失函数消融实测（3k 验证集）</div>
+                <table class="s-table spacious-p3">
+                  <thead>
+                    <tr>
+                      <th>损失配置</th>
+                      <th>PSNR ↑</th>
+                      <th>SSIM ↑</th>
+                      <th>LPIPS ↓</th>
+                      <th>R-FID ↓</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hi-blue">
+                      <td>baseline (官方)</td>
+                      <td>30.364</td>
+                      <td>0.90462</td>
+                      <td>0.04696</td>
+                      <td class="cell-good">3.612</td>
+                    </tr>
+                    <tr>
+                      <td>MSE</td>
+                      <td>31.266</td>
+                      <td>0.9102</td>
+                      <td class="cell-bad">0.16377</td>
+                      <td class="cell-bad">42.824</td>
+                    </tr>
+                    <tr>
+                      <td>L1</td>
+                      <td class="cell-amb">32.665</td>
+                      <td class="cell-amb">0.9387</td>
+                      <td class="cell-bad">0.11481</td>
+                      <td class="cell-bad">31.766</td>
+                    </tr>
+                    <tr>
+                      <td>L1 + LPIPS</td>
+                      <td>31.259</td>
+                      <td>0.92552</td>
+                      <td class="cell-good">0.04332</td>
+                      <td>6.916</td>
+                    </tr>
+                    <tr>
+                      <td>L1 + LPIPS + PatchGAN</td>
+                      <td>30.888</td>
+                      <td>0.91624</td>
+                      <td>0.04394</td>
+                      <td class="cell-good">5.873</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="tbl-footnote-bar">
+                  <div class="c-body-sm">
+                    <strong>指标背离：</strong>纯 <code>L1</code> 获最高 PSNR/SSIM，但 <code>R-FID</code> 退化近 9 倍，分布保真须配感知与对抗项。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Observations + Core Takeaway -->
+              <div class="col-stack">
+                <div class="card card-teal card-lift flex-grow p3-obs-card">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="c-title c-title-stamp">消融观察</div>
+                  <ul class="c-list teal p3-obs-list">
+                    <li><strong>像素损失陷阱：</strong><code>MSE / L1</code> 拉高 PSNR 与 SSIM，却令 LPIPS 与 R-FID 明显恶化。</li>
+                    <li><strong>LPIPS 恢复感知：</strong>加入深层特征约束后 LPIPS 降至 <code>0.0433</code>，R-FID 降至 <code>6.916</code>。</li>
+                    <li><strong>PatchGAN 补细节：</strong>局部判别进一步压低 R-FID 至 <code>5.873</code>，减轻皮肤与边缘模糊。</li>
+                    <li><strong>充分训练基线：</strong>本次仅做 10k 步单目标微调，官方 baseline 仍保持最低 <code>3.612</code>。</li>
+                  </ul>
+                </div>
+
+                <div class="card card-tint-amber card-lift has-stamp" style="padding:11px 46px 11px 16px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-body">
+                    <strong>核心结论：</strong>像素、感知与分布指标并非同一目标，不能仅凭 PSNR / SSIM 判断优劣。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower 4-col Compact Metric Badges -->
+            <div class="grid-4" style="flex-shrink:0;">
+              <div class="card card-tint-blue card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--p1);">PSNR ↑</div>
+                <div class="c-body-sm">像素 MSE 换算 dB，奖励平滑平均</div>
+              </div>
+              <div class="card card-tint-teal card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--p2);">SSIM ↑</div>
+                <div class="c-body-sm">局部结构相似度，越高结构越接近</div>
+              </div>
+              <div class="card card-tint-purple card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--p3);">LPIPS ↓</div>
+                <div class="c-body-sm">深层特征距离，越低感知越贴近</div>
+              </div>
+              <div class="card card-tint-rose card-lift metric-badge-card">
+                <div class="metric-badge-head" style="color:var(--bad);">R-FID ↓</div>
+                <div class="c-body-sm">实图与重建分布距离，<strong>非生成 FID</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P04 · 5 款 Stage 1 模型冻结实测                                   -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="4" data-chapter="1" data-bgscene="base" data-zigzag="lilac" data-title="5 款 Stage 1 模型冻结实测"
+          data-notes="【建议时长 0.9 min】接下来在 CelebA-HQ 固定 3k 验证集上，冻结评估 5 款官方 Stage 1 权重。规律非常明确：同压缩倍率下 KL 重建始终优于 VQ，例如 f=4 上 kl-f4 R-FID 为 3.61、vq-f4 为 5.82（说明：4090 环境实测 3.61/5.82，A800 重测口径为 3.69/5.94，两者差值同为约 2.2，排序完全一致，答辩若被问到数字差异可直接说明硬件与插值算子微差）。随着 f 从 4 增大到 8 和 16，重建质量急剧退化，右侧放大图里 vq-f16 的眼睛和发丝已严重糊化。因此压缩倍率锚定 f=4。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-amber">底座选型 · 3/3</span></div>
+              <h2 class="s-title">5 款 Stage 1 模型冻结实测</h2>
+              <span class="s-title-sub">CelebA-HQ 3k 验证集</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p4-grid">
+              <!-- Left: Native 6-col Table + Conclusions -->
+              <div class="col-stack" style="gap:11px;">
+                <div class="card card-blue flex-grow" style="gap:14px;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title c-title-stamp">官方 Stage 1 冻结评估对比</div>
+                  <table class="s-table dense spacious-p4">
+                    <thead>
+                      <tr>
+                        <th>模型</th>
+                        <th>潜变量</th>
+                        <th>压缩</th>
+                        <th>PSNR ↑</th>
+                        <th>SSIM ↑</th>
+                        <th>R-FID ↓</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="hi-blue">
+                        <td>kl-f4</td>
+                        <td>3×32×32</td>
+                        <td>16×</td>
+                        <td class="cell-good">30.3641</td>
+                        <td class="cell-good">0.9046</td>
+                        <td class="cell-good">3.6117</td>
+                      </tr>
+                      <tr class="hi">
+                        <td>vq-f4</td>
+                        <td>3×32×32</td>
+                        <td>16×</td>
+                        <td>29.6469</td>
+                        <td>0.9011</td>
+                        <td>5.8240</td>
+                      </tr>
+                      <tr>
+                        <td>kl-f8</td>
+                        <td>4×16×16</td>
+                        <td>48×</td>
+                        <td>25.6244</td>
+                        <td>0.7806</td>
+                        <td>6.3166</td>
+                      </tr>
+                      <tr>
+                        <td>vq-f8</td>
+                        <td>4×16×16</td>
+                        <td>48×</td>
+                        <td>23.1428</td>
+                        <td>0.7129</td>
+                        <td>8.9732</td>
+                      </tr>
+                      <tr>
+                        <td>vq-f16</td>
+                        <td>8×8×8</td>
+                        <td>96×</td>
+                        <td class="cell-bad">20.6588</td>
+                        <td class="cell-bad">0.5898</td>
+                        <td class="cell-bad">20.1316</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="tbl-footnote-bar">
+                    <div class="c-body-sm">
+                      <strong>压缩比：</strong>输入 $3 \times 128^2$ 与潜张量元素数之比，<code>f=4</code> 兼顾保真与压缩。
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card card-tint-amber card-lift has-stamp p4-info-card" style="flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-body-sm">
+                    <strong>核心结论：</strong>同 $f$ 下 KL 重建全面优于 VQ；$f=4 \to 8 \to 16$ 退化明显，<code>vq-f16</code> 过压缩，主底座锁定 $f=4$。
+                  </div>
+                </div>
+
+                <div class="card card-tint-teal card-lift has-stamp p4-info-card" style="flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="c-body-sm">
+                    <strong>指标口径：</strong>$f$ 为空间下采样倍率（$f=4$ 对应 $128 \to 32$）；表中 <code>R-FID</code> 为重建分布距离，非生成 FID。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Full-Height Zoom Visual Card -->
+              <div class="card card-purple flex-grow">
+                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                <div class="c-title c-title-stamp">眼睛、睫毛与发丝局部重建对照</div>
+                <div class="chart-frame flex-grow" onclick="openLightbox('./assets/qqr/qqr_03_ppt_models.jpg', '5 款官方 Stage 1 模型在 CelebA-HQ 局部重建视觉对照')">
+                  <img src="./assets/qqr/qqr_03_ppt_models.jpg" alt="5 款官方 Stage 1 模型局部重建视觉对照">
+                </div>
+                <div class="card card-tint-purple" style="padding:8px 14px;flex-shrink:0;">
+                  <div class="c-body-sm">
+                    <strong>视觉观察：</strong><code>kl-f4</code> 与 <code>vq-f4</code> 眼部纹理和发丝清晰；<code>f=8</code> 出现瞳孔变形，<code>vq-f16</code> 五官结构明显崩坏。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P05 · KL 正则 vs VQ 正则                                         -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="5" data-chapter="5" data-bgscene="klvq" data-zigzag="peach" data-title="KL 正则 vs VQ 正则"
+          data-notes="【建议时长 1.0 min】锁定 f=4 后，我们遇到一个经典反差：原论文 Table 8 中，KL 在一阶段重建明显优于 VQ（R-FID 0.27 vs 0.58）；但到 Table 11 二阶段生成时，VQ 反而略优于 KL（FID@2k 14.99 vs 15.21），训练吞吐也更快。原论文作者将其归因于潜空间方差对扩散 SNR 的影响：KL 潜空间方差偏大，未缩放时 SNR 偏高，模型早期分配过多语义细节；按标准差缩放后右侧 Fig. 15 风景生成效果显著改善（注意这是二阶段生成对比，不是一阶段重建）。若听众想看完整数字，右上两枚按钮可随时展开 Table 8 与 Table 11 原表。但是，仅靠一个全局标量缩放，就真的解决 KL 与 VQ 的差异了吗？后面四页给出本组的机理验证。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">正则与几何 · 1/2</span></div>
+              <h2 class="s-title">KL 正则 vs VQ 正则</h2>
+              <span class="s-title-sub">原论文 Table 8 &amp; Table 11 现象</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p5-grid">
+              <!-- Left: Merged Native Table + Author Explanation -->
+              <div class="col-stack">
+                <div class="card card-purple" style="flex-shrink:0;">
+                  <div class="c-title c-title-row">
+                    <span>原论文 $256^2$ 重建与生成对照</span>
+                    <div class="ctrl-row">
+                      <button class="seg-btn purple" type="button" onclick="openLightbox('./assets/qqr/qqr_06_ppt_kl_paper.png', '原论文 Table 8 · ImageNet 256×256 第一阶段重建指标')">Table 8 原表</button>
+                      <button class="seg-btn sky" type="button" onclick="openLightbox('./assets/qqr/qqr_05_ppt_kl_table.png', '原论文 Table 11 · 第二阶段吞吐与 FID@2k（epoch 6）')">Table 11 原表</button>
+                    </div>
+                  </div>
+                  <table class="s-table dense p5-table">
+                    <thead>
+                      <tr>
+                        <th>模型配置</th>
+                        <th>R-FID ↓</th>
+                        <th>PSNR ↑</th>
+                        <th>FID@2k ↓</th>
+                        <th>耗时 (h/ep)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>LDM-1 (无一阶段)</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td class="cell-bad">24.74</td>
+                        <td>20.66</td>
+                      </tr>
+                      <tr class="hi-blue">
+                        <td>LDM-4 (KL, w/ attn)</td>
+                        <td class="cell-good">0.27</td>
+                        <td class="cell-good">27.53</td>
+                        <td>15.21</td>
+                        <td>7.66</td>
+                      </tr>
+                      <tr class="hi">
+                        <td>LDM-4 (VQ, w/ attn)</td>
+                        <td>0.58</td>
+                        <td>27.43</td>
+                        <td class="cell-good">14.99</td>
+                        <td class="cell-good">7.04</td>
+                      </tr>
+                      <tr>
+                        <td>$f=8$ (KL vs VQ)</td>
+                        <td>0.90 vs 1.14</td>
+                        <td>24.19 vs 23.07</td>
+                        <td>—</td>
+                        <td>—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="card card-amber card-lift flex-grow p5-explain-card">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title c-title-stamp">作者解释：潜空间方差与 SNR 缩放</div>
+                  <ul class="c-list amber p5-list">
+                    <li><strong>重建与生成倒挂：</strong>Stage 1 重建 KL 更优，而 Stage 2 生成 VQ 略胜且更快。</li>
+                    <li><strong>方差影响 $\text{SNR}$：</strong>KL 潜空间方差偏大、未缩放时 $\text{SNR}$ 过高，去噪早期过早定型细节；按标准差缩放后 $\text{SNR}$ 下移，生成过程随之改善。</li>
+                    <li><strong>VQ 近单位方差：</strong>VQ 码本方差近 $1$，无需同等缩放即可稳定扩散。</li>
+                  </ul>
+                  <div class="math-box math-compact" style="border-color:var(--amber-bd);background:var(--amber-soft);padding:9px 14px;">
+                    $\text{SNR}(t) \propto \mathrm{Var}(z),\qquad z_{\text{scaled}} = z / \sigma_z$
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Fig 15 Stage 2 Landscape Generation + Transition Strip -->
+              <div class="col-stack">
+                <div class="card card-blue flex-grow">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title c-title-stamp">原论文 Fig. 15 · Stage 2 风景生成对比</div>
+                  <div class="chart-frame flex-grow" onclick="openLightbox('./assets/qqr/qqr_07_ppt_kl_visual.jpg', '原论文 Fig. 15 · KL 未缩放 / KL 标准差缩放 / VQ 未缩放的 Stage 2 风景生成对比')">
+                    <img src="./assets/qqr/qqr_07_ppt_kl_visual.jpg" alt="原论文 Fig. 15 Stage 2 风景生成对比">
+                  </div>
+                  <div class="c-body-sm" style="text-align:center;">
+                    依次为 KL 未缩放、KL 缩放与 VQ 未缩放的 <strong>Stage 2 生成</strong>样本（非重建图）。
+                  </div>
+                </div>
+
+                <div class="card card-tint-purple card-lift has-stamp" style="padding:11px 46px 11px 16px;flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-body">
+                    <strong>核心追问：</strong>仅靠标量缩放是否足够？后四页从潜空间几何、解码鲁棒性与通道条件数逐层实证。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P06 · VQ 潜空间是否更平滑                                         -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="6" data-chapter="5" data-bgscene="klvq" data-zigzag="mint" data-title="VQ 潜空间是否更平滑"
+          data-notes="【建议时长 0.9 min】首先检验一个常见猜测：是不是 VQ 的潜空间更平滑、更容易让扩散模型学？我们在 3k 验证集上统计了四项潜空间几何指标。结果恰好相反：KL 的有效秩只有 102、Lag-1 空间自相关高达 0.761；而 VQ 的有效秩达 685、空间自相关只有 0.349，且量化前 h 与量化后 q(h) 几乎完全重合。也就是说 VQ 并不更平滑，反而是 KL 更低秩更平滑。但右上和左上子图同时暴露了 KL 的两个隐患：三个通道的标准差严重失衡 [1.26, 1.02, 0.48]，且超额峰度高达 1.006，尾部明显重于高斯分布。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_sky.png" alt=""><span class="k-badge kb-blue">正则与几何 · 2/2</span></div>
+              <h2 class="s-title">VQ 潜空间是否更平滑</h2>
+              <span class="s-title-sub">3k 验证集潜空间几何</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p6-top">
+              <!-- Left: 4-Panel Latent Geometry Chart -->
+              <div class="card card-blue" style="padding:10px 12px;">
+                <div class="chart-frame flex-grow" onclick="openLightbox('../../ldm-project/outputs/stage2_mechanism_20261225/results/fig_latent_geometry.png', 'CelebA-HQ 3k 验证集 KL-f4 与 VQ-f4 潜空间四项几何统计')">
+                  <img src="../../ldm-project/outputs/stage2_mechanism_20261225/results/fig_latent_geometry.png" alt="KL-f4 与 VQ-f4 潜空间几何统计对比">
+                </div>
+              </div>
+
+              <!-- Right: Dual KPI + Findings + 2x2 Metric Legend -->
+              <div class="col-stack">
+                <div class="kpi-row-2">
+                  <div class="kpi-pill-card card-tint-blue">
+                    <div class="kpi-lbl">有效秩 (KL vs VQ)</div>
+                    <div class="kpi-val" style="color:var(--p1);">102 vs 685</div>
+                    <div class="kpi-sub">KL 占据方向更紧凑</div>
+                  </div>
+                  <div class="kpi-pill-card card-tint-teal">
+                    <div class="kpi-lbl">Lag-1 空间自相关</div>
+                    <div class="kpi-val" style="color:var(--p2);">0.761 vs 0.349</div>
+                    <div class="kpi-sub">KL 邻域相关性更高</div>
+                  </div>
+                </div>
+
+                <div class="card card-blue card-lift flex-grow p6-find-card">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title c-title-stamp">实验发现</div>
+                  <ul class="c-list p6-list">
+                    <li><strong>与平滑猜测相反：</strong>VQ 的 $h$ 与 $q(h)$ 几乎重合，更近高斯、通道均衡，但<strong>并不更平滑</strong>。</li>
+                    <li><strong>KL 隐含几何隐患：</strong>KL 更低秩平滑，却伴随通道失衡 <code>[1.26, 1.02, 0.48]</code> 与重尾峰度 <code>1.006</code>。</li>
+                    <li><strong>跨通道尺差悬殊：</strong>KL 第 3 通道标准差仅 <code>0.48</code>，不足第 1 通道四成（约 38%），埋下条件数隐患。</li>
+                  </ul>
+                </div>
+
+                <div class="card card-amber card-lift" style="flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title c-title-stamp">几何指标速读</div>
+                  <div class="geo-mini-grid">
+                    <div class="geo-mini-item"><strong style="display:block;">有效秩</strong>实占特征方向数</div>
+                    <div class="geo-mini-item"><strong style="display:block;">Lag-1 自相关</strong>相邻空间平滑度</div>
+                    <div class="geo-mini-item"><strong style="display:block;">超额峰度</strong>尾部偏离高斯程度</div>
+                    <div class="geo-mini-item"><strong style="display:block;">分通道 std</strong>三通道尺度均衡度</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full-width Coral Takeaway Strip -->
+            <div class="card card-tint-rose card-lift has-stamp takeaway-strip">
+              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+              <div class="c-body">
+                <strong>实验结论：</strong>实测不支持“VQ 潜空间更平滑”；相反，KL 更低秩更平滑，但伴随通道尺度失衡 <code>[1.26, 1.02, 0.48]</code> 与重尾峰度 <code>1.006</code>。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P07 · VQ 解码器鲁棒性                                            -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="7" data-chapter="7" data-bgscene="robust" data-zigzag="mint" data-title="VQ 解码器鲁棒性"
+          data-notes="【建议时长 0.8 min】既然 VQ 潜空间并不更平滑，为什么扩散生成仍偏向稳定？我们接着做解码器抗噪压测：取 256 张验证潜变量，直接加入标准差 sigma 从 0 到 1 的高斯噪声后解码。仅在无噪原点 KL 略高于 VQ；一旦噪声达到 0.1 以上，VQ 立刻反超。在 sigma=0.25 时 VQ 领先 3.46 dB（26.36 vs 22.90）；在 sigma=0.50 时领先扩大到 4.23 dB（21.49 vs 17.26），SSIM 也保持在 0.66 对 0.38。更关键的是橙线 quantized 与紫虚线 no-quant 几乎完全重合，说明抗噪红利主要来自解码器本身，而非仅仅依靠码本查表纠偏。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">解码鲁棒性 · 1/2</span></div>
+              <h2 class="s-title">VQ 解码器鲁棒性</h2>
+              <span class="s-title-sub">256 张验证潜变量加噪测试</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <!-- Top: Wide Chart + 2 Stacked Rich KPI Cards -->
+            <div class="p7-top">
+              <div class="card card-teal" style="padding:9px 11px;">
+                <div class="chart-frame flex-grow" onclick="openLightbox('../../ldm-project/outputs/stage2_mechanism_20261225/results/fig_decoder_robustness.png', '256 张验证潜变量加噪后 VQ 与 KL 解码器 PSNR 与 SSIM 鲁棒性对比')">
+                  <img src="../../ldm-project/outputs/stage2_mechanism_20261225/results/fig_decoder_robustness.png" alt="VQ 与 KL 解码器潜空间加噪鲁棒性曲线">
+                </div>
+              </div>
+
+              <div class="col-stack" style="gap:8px;">
+                <div class="kpi-pill-card card-tint-blue has-stamp flex-grow" style="gap:4px;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="kpi-lbl">$\sigma = 0.00$ 无噪原点 (KL vs VQ)</div>
+                  <div class="kpi-val" style="color:var(--p1);">30.36 vs 29.64 dB</div>
+                  <div class="kpi-sub">仅零噪时 KL 小胜 <strong>+0.72 dB</strong></div>
+                </div>
+
+                <div class="kpi-pill-card card-tint-teal has-stamp flex-grow" style="gap:4px;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="kpi-lbl">$\sigma = 0.25$ 中噪保真 (VQ vs KL)</div>
+                  <div class="kpi-val" style="color:var(--p2);">26.36 vs 22.90 dB</div>
+                  <div class="kpi-sub">反超 <strong>+3.46 dB</strong>，SSIM <code>0.83 vs 0.67</code></div>
+                </div>
+
+                <div class="kpi-pill-card card-tint-amber has-stamp flex-grow" style="gap:4px;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="kpi-lbl">$\sigma = 0.50$ 强噪容错 (VQ vs KL)</div>
+                  <div class="kpi-val" style="color:var(--amber);">21.49 vs 17.26 dB</div>
+                  <div class="kpi-sub">领先 <strong>+4.23 dB</strong>，SSIM <code>0.66 vs 0.38</code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle: Two Equal Semantic Cards (Zero Hollow Box) -->
+            <div class="grid-2" style="flex-shrink:0;">
+              <div class="card card-blue card-lift">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title c-title-stamp">加噪协议与交叉拐点</div>
+                <div class="c-body-sm">
+                  在 256 张验证潜变量上注入 $\sigma \in [0, 1]$ 高斯噪声后直接解码。仅在 $\sigma=0$ 原点 KL 略高；<span style="white-space:nowrap;">$\sigma \ge 0.1$</span> 后 VQ 全面反超，随噪声增强差距持续拉大。
+                </div>
+              </div>
+
+              <div class="card card-purple card-lift">
+                <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                <div class="c-title c-title-stamp">量化层消融关键线索</div>
+                <div class="c-body-sm">
+                  <code>VQ quantized</code> 与 <code>VQ no-quant</code> 两条曲线几乎重合，说明抗噪优势并非仅靠离散码本把噪声拉回，而是解码器本身对潜空间扰动更耐受。
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Full-Width Mint Takeaway Strip -->
+            <div class="card card-tint-teal card-lift has-stamp takeaway-strip">
+              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+              <div class="c-body">
+                <strong>实验结论：</strong>面对潜空间噪声与生成残差，VQ 解码链路显著比 KL 更鲁棒，且该抗噪特性主要内生于解码器本身。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P08 · KL 解码器对 OOD 残差敏感                                    -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="8" data-chapter="7" data-bgscene="robust" data-zigzag="lilac" data-title="KL 解码器对 OOD 残差敏感"
+          data-notes="【建议时长 1.0 min】为排除合成高斯噪声与真实扩散残差的偏差，我们进一步在真实扩散回环（SDEdit roundtrip）和 A800 因果微调上检验。左上图可见，面对同样幅度的真实扩散残差，KL 的 Delta FID 始终更大，解码器误差放大倍率 G 约为 13.5 对 6.7，达到 VQ 的两倍。左下和右下对照更揭示了去 GAN 税：使用同样 6 轮无 GAN 目标（L1 + 0.5 VGG16）微调解码器，VQ（C1a）重建微降 -0.11、生成 FID 做到 14.17；而 KL（C2a/C2b）却因脱离原训练的 PatchGAN 约束，R-FID 立刻付出 +1.83 和 +2.12 的平滑税。不过在同无 GAN 目标内，加噪增强的 C2b 确实在 10 步和 20 步优于干净微调的 C2a，验证了解码器抗噪方向本身有效。">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_mint.png" alt=""><span class="k-badge kb-teal">解码鲁棒性 · 2/2</span></div>
+              <h2 class="s-title">KL 解码器对 OOD 残差敏感</h2>
+              <span class="s-title-sub">真实扩散残差与无 GAN 微调</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p8-top">
+              <!-- Left: 47%/53% Vertically Stacked Research Charts -->
+              <div class="dual-fig-stack">
+                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_5_sdedit.png', '真实扩散残差回环损伤与解码器放大倍率 G（KL vs VQ）')">
+                  <img src="../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_5_sdedit.png" alt="真实扩散残差损伤与解码器放大倍率对比">
+                </div>
+                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_decoder_asymmetry.png', '无 GAN 微调在 VQ 与 KL 上的 R-FID 平滑税与配对生成 FID 变化')">
+                  <img src="../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_decoder_asymmetry.png" alt="无 GAN 微调在 VQ 与 KL 上的非对称效应对比">
+                </div>
+              </div>
+
+              <!-- Right: Dual KPI + 3 Concise Semantic Cards -->
+              <div class="col-stack" style="gap:8px;">
+                <div class="kpi-row-2">
+                  <div class="kpi-pill-card card-tint-rose">
+                    <div class="kpi-lbl">残差放大倍率 $G$</div>
+                    <div class="kpi-val" style="color:var(--bad);">13.5 vs 6.7</div>
+                    <div class="kpi-sub">KL 约为 VQ 的 $2\times$</div>
+                  </div>
+                  <div class="kpi-pill-card card-tint-good">
+                    <div class="kpi-lbl">C1a 最优生成 FID</div>
+                    <div class="kpi-val" style="color:var(--good);">14.17</div>
+                    <div class="kpi-sub">VQ 干净微调胜出</div>
+                  </div>
+                </div>
+
+                <div class="card card-rose card-lift flex-grow" style="padding:10px 14px;gap:4px;justify-content:center;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title c-title-stamp">真实扩散残差放大</div>
+                  <div class="c-body-sm">
+                    真实扩散回环中，KL 的 $\Delta\text{FID}$ 全程高于 VQ，解码器放大倍率 $G$ 达 <code>13.5 vs 6.7</code>。
+                  </div>
+                </div>
+
+                <div class="card card-amber card-lift flex-grow" style="padding:10px 14px;gap:4px;justify-content:center;">
+                  <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
+                  <div class="c-title c-title-stamp">无 GAN 微调平滑税</div>
+                  <div class="c-body-sm">
+                    同用 6 轮无 GAN 微调：VQ（C1a）降 <code>-0.11</code>，KL（C2a/C2b）却付 <code>+1.83 / +2.12</code> R-FID 平滑税。
+                  </div>
+                </div>
+
+                <div class="card card-blue card-lift flex-grow" style="padding:10px 14px;gap:4px;justify-content:center;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title c-title-stamp">同目标内 C2b 低步有效</div>
+                  <div class="c-body-sm">
+                    同无 GAN 目标下，C2b 的 RAE 噪声增强在 10/20 步优于 C2a，但全局最佳仍是 C1a。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full-width Coral Takeaway Strip -->
+            <div class="card card-tint-rose card-lift has-stamp takeaway-strip">
+              <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+              <div class="c-body">
+                <strong>实验结论：</strong>KL 解码器对 OOD 扩散残差更敏感，且强依赖原训练中的 PatchGAN 锐化项；对其做抗噪微调须保留对抗约束。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- P09 · KL 通道几何与条件数问题                                     -->
+        <!-- ================================================================ -->
+        <section class="slide" data-slide="9" data-chapter="9" data-bgscene="zca" data-zigzag="peach" data-title="KL 通道几何与条件数问题"
+          data-notes="【建议时长 1.2 min】最后收束到我们发现的第二条主因：KL 的病态通道几何。三个潜通道不仅标准差失衡 [1.26, 1.02, 0.48]，前两通道相关系数 R01 更高达 -0.868，协方差条件数 kappa=20.51，只乘一个全局标量根本无法去相关。左上图证实了一个反直觉现象：KL 在无权噪声预测 MSE 上比 VQ 低得多，但在白化后的 48 维 Patch-LFD 分布距离上反而差一倍（0.1696 对 0.0828），说明低训练 Loss 并不等于低生成 FID。为了给这条假说做严格因果验证，我们在 S1 中引入零可学参数的 3x3 可逆 ZCA 白化，直接把条件数从 20.51 压到 1.00。左下和右下对比非常直观：S1 的 Min-SNR-5 训练 Loss 反而升高了 49.5%，但 DPM-10s 的生成 FID 从 25.59 显著降到 21.52，5 种采样器全部反超官方 vq-f4。综上，本组给出清晰收束：当前实用工程最优解仍是 vq-f4 叠加无 GAN 解码微调（14.11 / 14.17）；而对 kl-f4 联用 ZCA 白化与保 GAN 抗噪微调，则能同时化解通道病态与解码敏感，进一步释放生成上限。谢谢老师和同学，欢迎提问！">
+          <div class="s-head">
+            <div>
+              <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">通道与白化 · 因果验证</span></div>
+              <h2 class="s-title">KL 通道几何与条件数问题</h2>
+              <span class="s-title-sub">零参数 3×3 ZCA 因果验证</span>
+            </div>
+          </div>
+
+          <div class="s-body">
+            <div class="p9-top">
+              <!-- Left: 47%/53% Vertically Stacked Research Charts -->
+              <div class="dual-fig-stack">
+                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_4_latent_fit.png', '白化后 48 维 Patch-LFD 潜空间拟合与无权扩散 MSE 对比')">
+                  <img src="../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_4_latent_fit.png" alt="白化后 Patch-LFD 与无权扩散 Loss 对比">
+                </div>
+                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png', 'S1 零参数 3×3 ZCA 白化：训练 Loss 升 49.5% 却在 5 组采样器全胜官方 VQ-f4')">
+                  <img src="../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png" alt="S0 与 S1 ZCA 白化训练 Loss 与五组采样器 FID 对照">
+                </div>
+              </div>
+
+              <!-- Right: Dual KPI + 3 Semantic Cards (incl. compact ZCA eq) -->
+              <div class="col-stack" style="gap:8px;">
+                <div class="kpi-row-2">
+                  <div class="kpi-pill-card card-tint-purple">
+                    <div class="kpi-lbl">条件数 $\kappa$</div>
+                    <div class="kpi-val" style="color:var(--p3);">20.51 → 1.00</div>
+                    <div class="kpi-sub">零参数 3×3 ZCA 白化</div>
+                  </div>
+                  <div class="kpi-pill-card card-tint-good">
+                    <div class="kpi-lbl">DPM-10s FID</div>
+                    <div class="kpi-val" style="color:var(--good);">25.59 → 21.52</div>
+                    <div class="kpi-sub">5/5 采样器全胜 VQ</div>
+                  </div>
+                </div>
+
+                <div class="card card-rose card-lift flex-grow" style="padding:9px 14px;gap:4px;justify-content:center;">
+                  <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
+                  <div class="c-title c-title-stamp">病态通道几何</div>
+                  <div class="c-body-sm">
+                    KL 三通道 std <code>[1.26, 1.02, 0.48]</code>，相关 $R_{01}=-0.868$ 且 $\kappa=20.51$，全局标量缩放无法去相关。
+                  </div>
+                </div>
+
+                <div class="card card-blue card-lift flex-grow" style="padding:9px 14px;gap:4px;justify-content:center;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                  <div class="c-title c-title-stamp">低 Loss 不等于低 FID</div>
+                  <div class="c-body-sm">
+                    白化后 Patch-LFD 达 <code>0.1696 vs 0.0828</code>；无权噪声 MSE 更低，但弱方差方向易放大失真。
+                  </div>
+                </div>
+
+                <div class="card card-good card-lift flex-grow" style="padding:9px 14px;gap:5px;justify-content:center;">
+                  <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+                  <div class="c-title c-title-stamp">S1 可逆 ZCA 因果验证</div>
+                  <div class="math-box math-compact">$\tilde{z} = W(z - \mu),\quad \kappa: 20.51 \to 1.00$</div>
+                  <div class="c-body-sm">
+                    Loss 反升 <code>+49.5%</code>，而 <code>DPM-10s</code> 从 <code>25.59</code> 降至 <code>21.52</code>，全采样器反超 VQ。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final Full-Width Mint Closing Summary Strip -->
+            <div class="card card-tint-good card-lift has-stamp takeaway-strip">
+              <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
+              <div class="c-body" style="display:flex;align-items:center;gap:10px;">
+                <span class="k-badge kb-good" style="flex-shrink:0;">全组总结</span>
+                <span>实用最优解仍是 <code>vq-f4</code> 与无 GAN 微调（<code>14.11 / 14.17</code>）；<code>kl-f4</code> 叠加 ZCA 白化与保 GAN 抗噪微调可进一步释放上限。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Floral Footer -->
+      <div class="floral-footer" aria-hidden="true">
+        <div class="ff-dots"></div>
+        <div class="ff-page-pill">
+          <img src="./assets/floral/flower_peach.png" alt="">
+          <span id="sg-page-num">1</span>
+        </div>
+        <div class="ff-dots"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPEAKER NOTES DRAWER (N) -->
+<aside class="notes-drawer" id="notes-drawer" aria-label="演讲备注">
+  <div class="notes-head">
+    <span id="notes-title">演讲备注 · P01</span>
+    <button class="icon-btn" id="btn-notes-close">关闭</button>
+  </div>
+  <div class="notes-body" id="notes-body"></div>
+</aside>
+
+<!-- OVERVIEW MODAL (G, 3x3 GRID) -->
+<div class="overview-modal" id="overview-modal" role="dialog" aria-label="全页总览">
+  <div style="max-width:1260px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+    <div style="font-family:var(--font-display);font-size:24px;color:#faefe0;">全页总览（9 页 · 按 Esc 关闭）</div>
+    <button class="icon-btn" id="btn-grid-close">关闭 Esc</button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图表放大查看">
+  <div class="lb-box">
+    <img id="lb-img" src="" alt="图表原图放大">
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  function renderInlineMath(el) {
+    if (el && typeof window.renderMathInElement === 'function') {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    }
+  }
+
+  const deckShell = document.querySelector('.deck-shell');
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('section.slide'));
+  const total = slides.length;
+  const chPills = Array.from(document.querySelectorAll('#chapter-nav .ch-pill'));
+  const pageInd = document.getElementById('page-ind');
+  const sgPageNum = document.getElementById('sg-page-num');
+  const progressFill = document.getElementById('progress-fill');
+  const floralBackdrop = document.getElementById('floral-backdrop');
+  const transitionVeil = document.getElementById('transition-veil');
+  const btnTheme = document.getElementById('btn-theme');
+  const btnNotes = document.getElementById('btn-notes');
+  const btnGrid = document.getElementById('btn-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const ovModal = document.getElementById('overview-modal');
+  const ovGrid = document.getElementById('ov-grid');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+
+  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VEIL_TONES = {
+    amber: ['rgba(255,197,128,0.24)', 'rgba(253,235,172,0.16)'],
+    sky:   ['rgba(160,206,217,0.26)', 'rgba(205,234,192,0.14)'],
+    mint:  ['rgba(205,234,192,0.26)', 'rgba(160,206,217,0.14)'],
+    lilac: ['rgba(237,216,222,0.30)', 'rgba(205,234,192,0.14)']
+  };
+  const VEIL_CYCLE = [VEIL_TONES.amber, VEIL_TONES.sky, VEIL_TONES.mint, VEIL_TONES.lilac];
+
+  let curIdx = 0;
+  let initialized = false;
+  let veilTimer = null;
+  let settleTimer = null;
+  const exitTimers = new Map();
+
+  if (ovGrid) {
+    ovGrid.innerHTML = slides.map((s, i) => {
+      const title = s.dataset.title || `第 ${i + 1} 页`;
+      return `<div class="ov-item" data-idx="${i}"><div class="ov-num">P${String(i + 1).padStart(2, '0')}</div><div class="ov-t">${title}</div></div>`;
+    }).join('');
+    ovGrid.addEventListener('click', (e) => {
+      const item = e.target.closest('.ov-item');
+      if (!item) return;
+      toggleOverview(false);
+      go(Number(item.dataset.idx));
+    });
+  }
+
+  function resolveChapterIndex(slideEl) {
+    const chVal = String(slideEl.dataset.chapter || '1');
+    const idx = chPills.findIndex(p => String(p.dataset.goto) === chVal);
+    if (idx >= 0) return idx;
+    const sNum = Number(slideEl.dataset.slide || (slides.indexOf(slideEl) + 1));
+    for (let i = chPills.length - 1; i >= 0; i--) {
+      if (Number(chPills[i].dataset.goto || 1) <= sNum) return i;
+    }
+    return 0;
+  }
+
+  function getVeilTint(chIdx) {
+    const pill = chPills[chIdx];
+    const tone = pill && pill.dataset.tone;
+    if (tone && VEIL_TONES[tone]) return VEIL_TONES[tone];
+    return VEIL_CYCLE[chIdx % VEIL_CYCLE.length];
+  }
+
+  function syncFloralBackdrop(sceneKey, chIdx, slideIdx) {
+    if (!floralBackdrop) return;
+    const scenes = Array.from(floralBackdrop.querySelectorAll('.fb-scene'));
+    if (!scenes.length) return;
+    const exactIdx = scenes.findIndex(sc => String(sc.dataset.scene) === String(sceneKey));
+    let pickIdx;
+    if (exactIdx >= 0) pickIdx = exactIdx;
+    else if (slideIdx === 0 || scenes.length === 1) pickIdx = 0;
+    else pickIdx = 1 + (Math.max(0, chIdx) % (scenes.length - 1));
+    scenes.forEach((sc, i) => sc.classList.toggle('active', i === pickIdx));
+  }
+
+  function triggerFloralBreeze(isNext, chIdx) {
+    if (!transitionVeil || !floralBackdrop || prefersReduced()) return;
+    const [c1, c2] = getVeilTint(chIdx);
+    transitionVeil.style.setProperty('--veil-c1', c1);
+    transitionVeil.style.setProperty('--veil-c2', c2);
+    transitionVeil.classList.remove('sweep-next', 'sweep-prev');
+    floralBackdrop.classList.remove('nudge-next', 'nudge-prev');
+    requestAnimationFrame(() => {
+      transitionVeil.classList.add(isNext ? 'sweep-next' : 'sweep-prev');
+      floralBackdrop.classList.add(isNext ? 'nudge-next' : 'nudge-prev');
+    });
+    if (veilTimer) clearTimeout(veilTimer);
+    veilTimer = setTimeout(() => {
+      transitionVeil.classList.remove('sweep-next', 'sweep-prev');
+      floralBackdrop.classList.remove('nudge-next', 'nudge-prev');
+    }, 780);
+  }
+
+  function go(idx, opts) {
+    if (!total) return;
+    const target = Math.max(0, Math.min(total - 1, Number(idx) || 0));
+    const prev = curIdx;
+    const instant = !!(opts && opts.instant) || !initialized || prefersReduced();
+    const targetEl = slides[target];
+    const sceneKey = targetEl.dataset.bgscene || targetEl.dataset.chapter || String(target + 1);
+    const chIdx = resolveChapterIndex(targetEl);
+
+    if (instant && deckShell) deckShell.classList.add('no-trans');
+    if (instant && stage) stage.classList.add('no-trans');
+    if (instant && floralBackdrop) floralBackdrop.classList.add('no-trans');
+
+    if (target !== prev) {
+      const isNext = target > prev;
+      if (!instant) {
+        const outSlide = slides[prev];
+        const inSlide = targetEl;
+        if (exitTimers.has(outSlide)) clearTimeout(exitTimers.get(outSlide));
+        if (exitTimers.has(inSlide)) { clearTimeout(exitTimers.get(inSlide)); exitTimers.delete(inSlide); }
+
+        outSlide.classList.remove('active', 'just-entered', 'prep-left', 'prep-right', 'exit-left', 'exit-right');
+        outSlide.classList.add(isNext ? 'exit-left' : 'exit-right');
+        exitTimers.set(outSlide, setTimeout(() => {
+          outSlide.classList.remove('exit-left', 'exit-right');
+          exitTimers.delete(outSlide);
+        }, 440));
+
+        inSlide.classList.remove('exit-left', 'exit-right', 'just-entered', 'prep-left', 'prep-right', 'active');
+        inSlide.classList.add(isNext ? 'prep-right' : 'prep-left');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            inSlide.classList.remove('prep-right', 'prep-left');
+            inSlide.classList.add('active', 'just-entered');
+          });
+        });
+        if (settleTimer) clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => inSlide.classList.remove('just-entered'), 600);
+        syncFloralBackdrop(sceneKey, chIdx, target);
+        triggerFloralBreeze(isNext, chIdx);
+      } else {
+        slides.forEach((s, i) => {
+          if (exitTimers.has(s)) { clearTimeout(exitTimers.get(s)); exitTimers.delete(s); }
+          s.classList.remove('exit-left', 'exit-right', 'prep-left', 'prep-right', 'just-entered');
+          s.classList.toggle('active', i === target);
+        });
+        syncFloralBackdrop(sceneKey, chIdx, target);
+      }
+    } else {
+      slides.forEach((s, i) => s.classList.toggle('active', i === target));
+      syncFloralBackdrop(sceneKey, chIdx, target);
+    }
+
+    curIdx = target;
+    initialized = true;
+
+    if (pageInd) pageInd.textContent = `${target + 1} / ${total}`;
+    if (sgPageNum) sgPageNum.textContent = String(target + 1);
+    if (progressFill) progressFill.style.width = `${((target + 1) / total) * 100}%`;
+    chPills.forEach((p, i) => p.classList.toggle('active', i === chIdx));
+
+    if (instant) {
+      if (deckShell) void deckShell.offsetHeight;
+      if (deckShell) deckShell.classList.remove('no-trans');
+      if (stage) stage.classList.remove('no-trans');
+      if (floralBackdrop) floralBackdrop.classList.remove('no-trans');
+    }
+
+    if (ovGrid) ovGrid.querySelectorAll('.ov-item').forEach((it, i) => it.classList.toggle('cur', i === target));
+    if (notesTitle) notesTitle.textContent = `P${String(target + 1).padStart(2, '0')} · ${targetEl.dataset.title || '演讲备注'}`;
+    if (notesBody) notesBody.textContent = targetEl.dataset.notes || '本页暂无额外备注。';
+
+    const wantHash = `#${target + 1}`;
+    if (location.hash !== wantHash) {
+      try { history.replaceState(null, '', wantHash); } catch (_) {}
+    }
+
+    if (typeof window.onSlideEnter === 'function') {
+      requestAnimationFrame(() => window.onSlideEnter(target + 1, targetEl));
+    }
+  }
+
+  function goSlide(n, opts) { go(Number(n) - 1, opts); }
+
+  function toggleTheme(force) {
+    const html = document.documentElement;
+    const next = force || (html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    html.setAttribute('data-theme', next);
+    if (btnTheme) {
+      btnTheme.textContent = next === 'dark' ? '浅色 T' : '深色 T';
+      btnTheme.classList.toggle('on', next === 'dark');
+    }
+    if (typeof window.onThemeChange === 'function') window.onThemeChange(next);
+  }
+
+  function toggleNotes(force) {
+    if (!notesDrawer) return;
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    if (btnNotes) btnNotes.classList.toggle('on', open);
+  }
+
+  function toggleOverview(force) {
+    if (!ovModal) return;
+    const open = typeof force === 'boolean' ? force : !ovModal.classList.contains('open');
+    ovModal.classList.toggle('open', open);
+    if (btnGrid) btnGrid.classList.toggle('on', open);
+  }
+
+  function openLightbox(src, cap) {
+    if (!lightbox || !lbImg) return;
+    lbImg.src = src;
+    if (lbCap) lbCap.textContent = cap || '';
+    lightbox.classList.add('open');
+  }
+  function closeLightbox() { if (lightbox) lightbox.classList.remove('open'); }
+
+  document.getElementById('btn-prev')?.addEventListener('click', () => go(curIdx - 1));
+  document.getElementById('btn-next')?.addEventListener('click', () => go(curIdx + 1));
+  btnTheme?.addEventListener('click', () => toggleTheme());
+  btnNotes?.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-notes-close')?.addEventListener('click', () => toggleNotes(false));
+  btnGrid?.addEventListener('click', () => toggleOverview());
+  document.getElementById('btn-grid-close')?.addEventListener('click', () => toggleOverview(false));
+  lightbox?.addEventListener('click', closeLightbox);
+  chPills.forEach(p => p.addEventListener('click', () => goSlide(Number(p.dataset.goto || 1))));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') { closeLightbox(); toggleOverview(false); toggleNotes(false); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(curIdx + 1); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(curIdx - 1); return; }
+    if (e.key === 'Home') { go(0); return; }
+    if (e.key === 'End') { go(total - 1); return; }
+    if (e.key === 't' || e.key === 'T') { toggleTheme(); }
+    else if (e.key === 'g' || e.key === 'G') { toggleOverview(); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  function syncFromHash(instant) {
+    const m = (location.hash || '').match(/(?:slide=)?(\d+)/);
+    const n = m ? Number(m[1]) : 1;
+    goSlide(n >= 1 && n <= total ? n : 1, { instant });
+  }
+  window.addEventListener('hashchange', () => syncFromHash(true));
+
+  window.go = go;
+  window.goSlide = goSlide;
+  window.toggleTheme = toggleTheme;
+  window.openLightbox = openLightbox;
+  window.closeLightbox = closeLightbox;
+
+  window.addEventListener('load', () => {
+    renderInlineMath(document.body);
+    syncFromHash(true);
+  });
+  syncFromHash(true);
+})();
+</script>
+</body>
+</html>
