@@ -1232,20 +1232,21 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   background: var(--surface);
   border: 1.5px solid var(--border-strong);
   border-radius: 13px;
-  padding: 9px 14px;
-  display: flex; align-items: baseline; gap: 10px; flex-wrap: nowrap;
+  padding: 8px 12px;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: nowrap;
 }
 .p4-cost-card.cost-p3 { border-color: var(--p3-bd); }
 .p4-cost-card.cost-amber { border-color: var(--amber-bd); }
 .p4-cost-lbl {
   font-family: var(--font-display);
-  font-size: clamp(20px, 1.38vw, 22px);
+  font-size: clamp(19.5px, 1.29vw, 20.8px);
   white-space: nowrap; flex-shrink: 0;
 }
 .p4-cost-desc {
-  font-size: clamp(20.5px, 1.32vw, 21.2px);
+  font-size: clamp(19.2px, 1.29vw, 20.6px);
   color: var(--text-2);
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 /* ================================================================
@@ -2195,8 +2196,8 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p4-cost-band { padding: 10px 46px 10px 16px; gap: 7px; }
   .p4-cost-head { font-size: clamp(19.5px, 1.40vw, 22px); }
   .p4-cost-card { padding: 7px 11px; gap: 8px; }
-  .p4-cost-lbl { font-size: 17.5px; }
-  .p4-cost-desc { font-size: 17.2px; }
+  .p4-cost-lbl { font-size: 17.6px; }
+  .p4-cost-desc { font-size: 17.4px; }
 
   .fm-prev-trace { font-size: 17.0px; top: 6px; }
   .p5-formula-zone[data-dom="s1_bare"] .fm-canvas { padding: 16px 24px 26px; }
@@ -2325,7 +2326,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .p4-chip { padding: 6px 9px; font-size: 15.8px; }
   .p4-cost-band { padding: 8px 42px 8px 14px; gap: 5px; }
   .p4-cost-head { font-size: 18.5px; }
-  .p4-cost-card { padding: 6px 10px; }
+  .p4-cost-card { padding: 6px 10px; gap: 7px; }
   .p4-cost-lbl { font-size: 16px; }
   .p4-cost-desc { font-size: 15.8px; }
 
@@ -2396,7 +2397,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 }
 
 /* ================================================================
-   MERGED 32-SLIDE SHELL ENHANCEMENTS (6-PILL TOPBAR, COVERS, 4x8 OVERVIEW)
+   MERGED 32-SLIDE SHELL ENHANCEMENTS (6-PILL TOPBAR, EDITORIAL DIVIDERS, 4x8 OVERVIEW)
    ================================================================ */
 :root {
   --teal: #287a6b;
@@ -2417,7 +2418,7 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   --text-3: #b7a99e;
   --svg-text-3: #b7a99e;
 }
-/* Global hero corner botanical accents (consistent across all 4 section covers) */
+/* Corner botanical accents for P15 Stage 2 hero */
 .hero-corner-fl {
   position: absolute;
   width: 34px; height: 34px; object-fit: contain;
@@ -2428,6 +2429,264 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
 .hero-corner-tr { top: 24px; right: 42px; }
 .hero-corner-bl { bottom: 24px; left: 42px; }
 .hero-corner-br { bottom: 24px; right: 42px; }
+
+/* ================================================================
+   ASYMMETRIC EDITORIAL CHAPTER DIVIDER SPREADS (P04 / P12 / P27)
+   ================================================================ */
+.ch-div-shell {
+  justify-content: center;
+  align-items: center;
+  padding: 10px 8px;
+}
+.ch-div-card {
+  width: min(1260px, 91%);
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: 284px 1fr;
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 14px 38px rgba(135, 96, 62, 0.11), 0 4px 12px rgba(135, 96, 62, 0.05);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease;
+}
+[data-theme="dark"] .ch-div-card {
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.44);
+}
+.ch-div-card.div-amber { border-color: var(--amber-bd); }
+.ch-div-card.div-mint  { border-color: var(--p2-bd); }
+.ch-div-card.div-lilac { border-color: var(--p3-bd); }
+
+.ch-div-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 24px;
+  text-align: center;
+  position: relative;
+}
+.div-amber .ch-div-side { background: var(--amber-soft); border-right: 2.5px dashed var(--amber-bd); }
+.div-mint  .ch-div-side { background: var(--p2-soft);    border-right: 2.5px dashed var(--p2-bd); }
+.div-lilac .ch-div-side { background: var(--p3-soft);    border-right: 2.5px dashed var(--p3-bd); }
+
+.ch-div-fl-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 14px rgba(120, 88, 56, 0.09);
+  flex-shrink: 0;
+}
+.div-amber .ch-div-fl-ring { border-color: var(--amber-bd); }
+.div-mint  .ch-div-fl-ring { border-color: var(--p2-bd); }
+.div-lilac .ch-div-fl-ring { border-color: var(--p3-bd); }
+.ch-div-fl {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+.ch-div-num {
+  font-family: var(--font-display);
+  font-size: clamp(92px, 6.8vw, 114px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+.div-amber .ch-div-num { color: var(--amber); }
+.div-mint  .ch-div-num { color: var(--p2); }
+.div-lilac .ch-div-num { color: var(--p3); }
+
+.ch-div-part {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.24vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+.div-amber .ch-div-part { color: var(--amber); border-color: var(--amber-bd); }
+.div-mint  .ch-div-part { color: var(--p2);    border-color: var(--p2-bd); }
+.div-lilac .ch-div-part { color: var(--p3);    border-color: var(--p3-bd); }
+
+.ch-div-speaker {
+  font-family: var(--font-display);
+  font-size: clamp(18.5px, 1.26vw, 20.4px);
+  font-weight: 400;
+  padding: 5px 17px;
+  border-radius: 999px;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(100, 72, 44, 0.14);
+}
+.div-amber .ch-div-speaker { background: var(--pill-peach); }
+.div-mint  .ch-div-speaker { background: var(--pill-teal); }
+.div-lilac .ch-div-speaker { background: var(--pill-purple); }
+
+.ch-div-main {
+  background: var(--surface);
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+  position: relative;
+  text-align: left;
+}
+.ch-div-corner-fl {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.92;
+}
+.ch-div-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-right: 46px;
+}
+.ch-div-eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.20vw, 19.4px);
+  font-weight: 400;
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+}
+.ch-div-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 2.85vw, 46px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  color: var(--text-1);
+}
+.ch-div-en-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ch-div-en {
+  font-family: var(--font-display);
+  font-size: clamp(23px, 1.66vw, 27px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.ch-div-wave {
+  height: 14px;
+  width: 156px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+.ch-div-lead {
+  font-size: clamp(22px, 1.44vw, 23.4px);
+  color: var(--text-2);
+  line-height: 1.44;
+  margin-top: 2px;
+}
+.ch-div-divider {
+  width: 100%;
+  border-top: 1.8px dashed var(--border);
+}
+.ch-div-agenda {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+.ch-div-agenda.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ch-div-agenda.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.ch-div-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 15px;
+  border-radius: 17px;
+  border: 1.8px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+}
+.ch-div-item:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 11px 24px rgba(145, 102, 62, 0.13);
+}
+[data-theme="dark"] .ch-div-item:hover {
+  box-shadow: 0 11px 24px rgba(0, 0, 0, 0.36);
+}
+.ch-div-item.item-amber { background: var(--amber-soft); border-color: var(--amber-bd); }
+.ch-div-item.item-sky   { background: var(--p1-soft);    border-color: var(--p1-bd); }
+.ch-div-item.item-mint  { background: var(--p2-soft);    border-color: var(--p2-bd); }
+.ch-div-item.item-lilac { background: var(--p3-soft);    border-color: var(--p3-bd); }
+
+.ch-div-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ch-div-pg {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.12vw, 18.2px);
+  font-weight: 400;
+  padding: 2.5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.4px solid var(--border-strong);
+  white-space: nowrap;
+}
+.item-amber .ch-div-pg { color: var(--amber); border-color: var(--amber-bd); }
+.item-sky   .ch-div-pg { color: var(--p1);    border-color: var(--p1-bd); }
+.item-mint  .ch-div-pg { color: var(--p2);    border-color: var(--p2-bd); }
+.item-lilac .ch-div-pg { color: var(--p3);    border-color: var(--p3-bd); }
+
+.ch-div-arr {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.22s ease;
+}
+.item-amber .ch-div-arr { color: var(--amber); }
+.item-sky   .ch-div-arr { color: var(--p1); }
+.item-mint  .ch-div-arr { color: var(--p2); }
+.item-lilac .ch-div-arr { color: var(--p3); }
+.ch-div-item:hover .ch-div-arr { transform: translateX(4px); }
+
+.ch-div-item-t {
+  font-family: var(--font-display);
+  font-size: clamp(19.5px, 1.28vw, 20.8px);
+  font-weight: 400;
+  color: var(--text-1);
+  line-height: 1.24;
+}
+.ch-div-item-d {
+  font-size: clamp(17.2px, 1.13vw, 18.4px);
+  color: var(--text-2);
+  line-height: 1.36;
+}
 
 .tb-chapters { gap: 4px; flex-wrap: nowrap; }
 .stage, .paper-sheet, .slide { overflow: clip !important; }
@@ -2478,6 +2737,27 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .hero-corner-br { bottom: 20px; right: 34px; }
   .p3-col .sg-toc-card { padding: 22px 11px 13px; }
   .p3-tag { font-size: 16.4px; padding: 2px 7px; }
+
+  .ch-div-card { width: min(1200px, 92%); grid-template-columns: 240px 1fr; border-radius: 25px; }
+  .ch-div-side { padding: 26px 18px; gap: 11px; }
+  .ch-div-fl-ring { width: 62px; height: 62px; }
+  .ch-div-fl { width: 44px; height: 44px; }
+  .ch-div-num { font-size: clamp(78px, 5.8vw, 92px); }
+  .ch-div-part { font-size: 17.0px; padding: 3.5px 12px; }
+  .ch-div-speaker { font-size: 17.5px; padding: 4.5px 14px; }
+  .ch-div-main { padding: 28px 32px; gap: 14px; }
+  .ch-div-corner-fl { width: 28px; height: 28px; top: 18px; right: 22px; }
+  .ch-div-eyebrow { font-size: 16.8px; }
+  .ch-div-h1 { font-size: clamp(32px, 2.50vw, 38px); }
+  .ch-div-en { font-size: 22.0px; }
+  .ch-div-wave { width: 138px; height: 13px; }
+  .ch-div-lead { font-size: 19.6px; }
+  .ch-div-agenda { gap: 11px; }
+  .ch-div-item { padding: 12px 13px; gap: 6px; border-radius: 15px; }
+  .ch-div-pg { font-size: 15.8px; padding: 2px 10px; }
+  .ch-div-arr { font-size: 18px; }
+  .ch-div-item-t { font-size: 18.4px; }
+  .ch-div-item-d { font-size: 16.2px; }
 }
 @media (max-height: 785px), (max-width: 1380px) {
   .topbar { padding: 0 10px; gap: 6px; }
@@ -2496,10 +2776,33 @@ section.slide[data-zigzag="lilac"] .s-head::after { background-image: url('./ass
   .hero-corner-br { bottom: 16px; right: 26px; }
   .p3-col .sg-toc-card { padding: 20px 10px 12px; }
   .p3-tag { font-size: 15.2px; padding: 2px 6.5px; }
+
+  .ch-div-card { width: min(1160px, 94%); grid-template-columns: 215px 1fr; border-radius: 22px; }
+  .ch-div-side { padding: 22px 14px; gap: 9px; }
+  .ch-div-fl-ring { width: 54px; height: 54px; }
+  .ch-div-fl { width: 38px; height: 38px; }
+  .ch-div-num { font-size: clamp(66px, 5.2vw, 78px); }
+  .ch-div-part { font-size: 15.4px; padding: 3px 10px; }
+  .ch-div-speaker { font-size: 15.8px; padding: 4px 13px; }
+  .ch-div-main { padding: 22px 26px; gap: 12px; }
+  .ch-div-corner-fl { width: 24px; height: 24px; top: 16px; right: 18px; }
+  .ch-div-head { gap: 6px; padding-right: 36px; }
+  .ch-div-eyebrow { font-size: 15.4px; }
+  .ch-div-h1 { font-size: clamp(28px, 2.25vw, 34px); }
+  .ch-div-en { font-size: 19.5px; }
+  .ch-div-wave { width: 124px; height: 12px; }
+  .ch-div-lead { font-size: 17.6px; }
+  .ch-div-agenda { gap: 10px; }
+  .ch-div-agenda.cols-2 { gap: 12px; }
+  .ch-div-item { padding: 10px 12px; gap: 5px; border-radius: 14px; }
+  .ch-div-pg { font-size: 14.8px; padding: 2px 9px; }
+  .ch-div-arr { font-size: 17px; }
+  .ch-div-item-t { font-size: 16.8px; }
+  .ch-div-item-d { font-size: 15.0px; }
 }
 
 /* ================================================================
-   SCOPED QQR STYLES (.qqr-scope · Slides 12-14, 27-32)
+   SCOPED QQR STYLES (.qqr-scope · Slides 13-14, 28-32)
    ================================================================ */
 .qqr-scope code { font-family: var(--font-display);
   font-weight: 400;
@@ -3717,7 +4020,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
 
         <!-- ========== MERGED P03 (lm P03) ========== -->
         <section class="slide" data-slide="3" data-chapter="1" data-bgscene="intro" data-zigzag="peach" data-title="全组汇报脉络与主线衔接"
-          data-notes="【建议时长 0.5 min】全组汇报按四大板块顺次展开，每个板块前均有独立封面衔接：板块一由李萌讲清多步扩散原理、DDPM 与 DDIM 动态推导以及 LDM 两阶段全景；板块二由邱千柔引入 Stage 1 感知压缩框架，并实测对比 L1/L2、LPIPS 与 PatchGAN 损失消融；板块三由付钰茜展示 Stage 2 复现与三项改进及文生图跨模态实证；板块四由邱千柔压轴冻结评估 5 款官方 VAE，验证 KL/VQ 矛盾的几何、鲁棒性与 ZCA 因果成因。点击任意卡片可直接跳转对应板块封面。">
+          data-notes="【建议时长 0.5 min】全组汇报按四大板块顺次展开，每个板块前均有独立章节扉页衔接：板块一由李萌讲清多步扩散原理、DDPM 与 DDIM 动态推导以及 LDM 两阶段全景；板块二由邱千柔引入 Stage 1 感知压缩框架，并实测对比 L1/L2、LPIPS 与 PatchGAN 损失消融；板块三由付钰茜展示 Stage 2 复现与三项改进及文生图跨模态实证；板块四由邱千柔压轴冻结评估 5 款官方 VAE，验证 KL/VQ 矛盾的几何、鲁棒性与 ZCA 因果成因。点击任意卡片可直接跳转对应章节扉页。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">开场与分工 · 2/2</span></div>
@@ -3818,36 +4121,66 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P04 (NEW Section 1 Cover) ========== -->
-        <section class="slide" data-slide="4" data-chapter="1" data-bgscene="cover" data-zigzag="peach" data-title="板块一 · Diffusion &amp; LDM"
-          data-notes="【建议时长 0.3 min】进入板块一：扩散原理与 LDM 潜空间全景（由李萌主讲）。先从多步去噪直觉切入，逐步推导 DDPM 前向闭式公式与 DDIM 跳步采样机制，再通过信息论率失真曲线引出 LDM 两阶段潜空间解耦全景，并附文字条件 Cross-Attention 与 CFG 交互演示。">
-          <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
-            <div class="floral-hero-card">
-              <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
-              <img class="hero-corner-fl hero-corner-tr anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.5s;">
-              <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
-              <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
+        <!-- ========== MERGED P04 (Section 1 Editorial Divider) ========== -->
+        <section class="slide" data-slide="4" data-chapter="1" data-bgscene="diff" data-zigzag="peach" data-title="板块一 · Diffusion &amp; LDM"
+          data-notes="【建议时长 0.3 min】进入板块一：扩散原理与 LDM 潜空间全景（由李萌主讲）。先从多步去噪直觉切入，逐步推导 DDPM 前向闭式公式与 DDIM 跳步采样机制，再通过信息论率失真曲线引出 LDM 两阶段潜空间解耦全景，并附文字条件 Cross-Attention 与 CFG 交互演示。点击下方任意导览卡片可直接跳转对应小节。">
+          <div class="s-body ch-div-shell">
+            <div class="ch-div-card div-amber">
+              <aside class="ch-div-side">
+                <div class="ch-div-fl-ring">
+                  <img class="ch-div-fl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
+                </div>
+                <div class="ch-div-num">01</div>
+                <div class="ch-div-part">PART 01</div>
+                <div class="ch-div-speaker">主讲人 · 李萌</div>
+              </aside>
 
-              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
+              <div class="ch-div-main">
+                <img class="ch-div-corner-fl anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.6s;">
+                <div class="ch-div-head">
+                  <div class="ch-div-eyebrow">深度学习翻转课堂 · Latent Diffusion Models</div>
+                  <h1 class="ch-div-h1">扩散原理与 LDM 全景</h1>
+                  <div class="ch-div-en-row">
+                    <span class="ch-div-en" aria-label="Diffusion &amp; LDM">
+                      <span class="rb-word"><span class="rb-1">D</span><span class="rb-2">i</span><span class="rb-3">f</span><span class="rb-4">f</span><span class="rb-5">u</span><span class="rb-6">s</span><span class="rb-1">i</span><span class="rb-4">o</span><span class="rb-5">n</span></span>
+                      <span class="rb-word" style="margin:0 5px;"><span class="rb-3">&amp;</span></span>
+                      <span class="rb-word"><span class="rb-4">L</span><span class="rb-1">D</span><span class="rb-5">M</span></span>
+                    </span>
+                    <img class="ch-div-wave" src="./assets/floral/zigzag_peach.png" alt="" aria-hidden="true">
+                  </div>
+                  <p class="ch-div-lead">从多步去噪推导 DDPM 与 DDIM，拆解 LDM 两阶段潜空间解耦全景。</p>
+                </div>
 
-              <h1 class="floral-cover-h1">
-                <span class="cover-wave-word" aria-label="Diffusion">
-                  <span class="rb-word"><span class="rb-1">D</span><span class="rb-2">i</span><span class="rb-3">f</span><span class="rb-4">f</span><span class="rb-5">u</span><span class="rb-6">s</span><span class="rb-1">i</span><span class="rb-4">o</span><span class="rb-5">n</span></span>
-                  <img class="cover-word-wave" src="./assets/floral/zigzag_peach.png" alt="" aria-hidden="true">
-                </span>
-                <span class="rb-word" aria-label="&amp;"><span class="rb-3">&amp;</span></span>
-                <span class="rb-word" aria-label="LDM"><span class="rb-4">L</span><span class="rb-1">D</span><span class="rb-5">M</span></span>
-              </h1>
+                <div class="ch-div-divider" aria-hidden="true"></div>
 
-              <div class="floral-cover-h2">扩散原理与 LDM 潜空间全景</div>
+                <div class="ch-div-agenda cols-3">
+                  <div class="ch-div-item item-amber" role="button" tabindex="0" onclick="goSlide(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(5);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P05–P06</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">多步扩散与前向推导</div>
+                    <div class="ch-div-item-d">拆解模糊根因与前向闭式公式</div>
+                  </div>
 
-              <div class="cover-paper-ref">从多步去噪推导 DDPM / DDIM，到两阶段潜空间解耦架构</div>
+                  <div class="ch-div-item item-sky" role="button" tabindex="0" onclick="goSlide(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(7);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P07–P08</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">DDPM 架构与 DDIM 跳步</div>
+                    <div class="ch-div-item-d">U-Net 去噪与非马尔可夫加速</div>
+                  </div>
 
-              <div class="cover-members">
-                <span class="cover-members-lbl">主讲人</span>
-                <span class="k-badge kb-amber">李萌</span>
-                <span class="k-badge kb-blue">DDPM &amp; DDIM 推导</span>
-                <span class="k-badge kb-teal">Stage 1 &amp; 2 全景</span>
+                  <div class="ch-div-item item-mint" role="button" tabindex="0" onclick="goSlide(9)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(9);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P09–P11</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">LDM 动机与两阶段全景</div>
+                    <div class="ch-div-item-d">率失真解耦与文字条件注意力</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -3951,11 +4284,11 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
               <div class="p4-cost-grid">
                 <div class="p4-cost-card cost-p3">
                   <span class="p4-cost-lbl" style="color:var(--p3);">① 采样推理慢</span>
-                  <span class="p4-cost-desc">串行回退 1000 步耗时高 → 后文引入 DDIM 跳步加速</span>
+                  <span class="p4-cost-desc">串行 1000 步耗时高 → 后文用 DDIM 跳步加速</span>
                 </div>
                 <div class="p4-cost-card cost-amber">
                   <span class="p4-cost-lbl" style="color:var(--amber);">② 像素计算重</span>
-                  <span class="p4-cost-desc">高维像素训练显存与算力吃紧 → 下章迁入 LDM 潜空间</span>
+                  <span class="p4-cost-desc">高维像素显存算力吃紧 → 下章迁入 LDM 潜空间</span>
                 </div>
               </div>
             </div>
@@ -5020,34 +5353,58 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
           </div>
         </section>
 
-        <!-- ========== MERGED P12 (qqr P01 · Stage 1 Cover) ========== -->
-        <section class="slide qqr-scope" data-slide="12" data-chapter="12" data-bgscene="cover" data-zigzag="peach" data-title="Stage 1 · 框架与损失消融"
-          data-notes="【建议时长 0.3 min】承接前序 LDM 两阶段全景，先由邱千柔打开 Stage 1 感知压缩自编码器：第 1 页介绍 VAE 编解码框架、复合总损失与 KL/VQ 两条正则路线；第 2 页用 10k 步微调消融实测对比 MSE、L1、LPIPS 与 PatchGAN 对 PSNR/SSIM 与感知指标 R-FID 的不同影响，随后交由付钰茜展开 Stage 2 复现与三项改进。">
-          <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
-            <div class="floral-hero-card">
-              <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
-              <img class="hero-corner-fl hero-corner-tr anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.5s;">
-              <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
-              <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
+        <!-- ========== MERGED P12 (Section 2 Editorial Divider · Stage 1) ========== -->
+        <section class="slide" data-slide="12" data-chapter="12" data-bgscene="ldm" data-zigzag="mint" data-title="Stage 1 · 框架与损失消融"
+          data-notes="【建议时长 0.3 min】承接前序 LDM 两阶段全景，先由邱千柔打开 Stage 1 感知压缩自编码器：第 13 页介绍 VAE 编解码框架、复合总损失与 KL/VQ 两条正则路线；第 14 页用 10k 步微调消融实测对比 MSE、L1、LPIPS 与 PatchGAN 对 PSNR/SSIM 与感知指标 R-FID 的不同影响，随后交由付钰茜展开 Stage 2 复现与三项改进。">
+          <div class="s-body ch-div-shell">
+            <div class="ch-div-card div-mint">
+              <aside class="ch-div-side">
+                <div class="ch-div-fl-ring">
+                  <img class="ch-div-fl anim-wiggle" src="./assets/floral/flower_mint.png" alt="">
+                </div>
+                <div class="ch-div-num">02</div>
+                <div class="ch-div-part">PART 02 · STAGE 1</div>
+                <div class="ch-div-speaker">主讲人 · 邱千柔</div>
+              </aside>
 
-              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
+              <div class="ch-div-main">
+                <img class="ch-div-corner-fl anim-wiggle" src="./assets/floral/flower_peach.png" alt="" style="animation-delay:-1.4s;">
+                <div class="ch-div-head">
+                  <div class="ch-div-eyebrow">深度学习翻转课堂 · CelebA-HQ 128×128</div>
+                  <h1 class="ch-div-h1">Stage 1 框架与损失</h1>
+                  <div class="ch-div-en-row">
+                    <span class="ch-div-en" aria-label="Perceptual VAE &amp; Loss">
+                      <span class="rb-word"><span class="rb-5">P</span><span class="rb-4">e</span><span class="rb-2">r</span><span class="rb-1">c</span><span class="rb-3">e</span><span class="rb-5">p</span><span class="rb-4">t</span><span class="rb-1">u</span><span class="rb-2">a</span><span class="rb-6">l</span></span>
+                      <span class="rb-word" style="margin-left:6px;"><span class="rb-4">V</span><span class="rb-5">A</span><span class="rb-1">E</span></span>
+                      <span class="rb-word" style="margin:0 5px;"><span class="rb-3">&amp;</span></span>
+                      <span class="rb-word"><span class="rb-1">L</span><span class="rb-6">o</span><span class="rb-5">s</span><span class="rb-4">s</span></span>
+                    </span>
+                    <img class="ch-div-wave" src="./assets/floral/zigzag_mint.png" alt="" aria-hidden="true">
+                  </div>
+                  <p class="ch-div-lead">打开感知压缩自编码器框架，实测对比各类重建损失的画质权衡。</p>
+                </div>
 
-              <h1 class="floral-cover-h1">
-                <span class="cover-wave-word" aria-label="Stage 1">
-                  <span class="rb-word"><span class="rb-1">S</span><span class="rb-2">t</span><span class="rb-3">a</span><span class="rb-4">g</span><span class="rb-5">e</span><span class="rb-6">&nbsp;1</span></span>
-                  <img class="cover-word-wave" src="./assets/floral/zigzag_peach.png" alt="" aria-hidden="true">
-                </span>
-              </h1>
+                <div class="ch-div-divider" aria-hidden="true"></div>
 
-              <div class="floral-cover-h2">感知压缩自编码器 · 框架与损失消融</div>
+                <div class="ch-div-agenda cols-2">
+                  <div class="ch-div-item item-mint" role="button" tabindex="0" onclick="goSlide(13)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(13);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P13</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">VAE 感知压缩框架</div>
+                    <div class="ch-div-item-d">编码压缩、LPIPS / PatchGAN 与 KL / VQ 路线</div>
+                  </div>
 
-              <div class="cover-paper-ref">像素到潜空间的感知压缩 · L1/L2、LPIPS 与 PatchGAN 重建消融 · CelebA-HQ 128×128</div>
-
-              <div class="cover-members">
-                <span class="cover-members-lbl">主讲人</span>
-                <span class="k-badge kb-teal">邱千柔</span>
-                <span class="k-badge kb-amber">VAE 编解码框架</span>
-                <span class="k-badge kb-purple">LPIPS &amp; PatchGAN 消融</span>
+                  <div class="ch-div-item item-amber" role="button" tabindex="0" onclick="goSlide(14)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(14);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P14</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">重建损失函数消融实测</div>
+                    <div class="ch-div-item-d">L1 / L2 vs LPIPS vs PatchGAN 重建画质对比</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -5213,7 +5570,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
         </section>
 
         <!-- ========== MERGED P15 (fyx P01 · Stage 2 Cover) ========== -->
-        <section class="slide fyx-scope" data-slide="15" data-chapter="15" data-bgscene="cover" data-zigzag="peach" data-title="Stage 2 · 复现与三项改进"
+        <section class="slide fyx-scope" data-slide="15" data-chapter="15" data-bgscene="intro" data-zigzag="peach" data-title="Stage 2 · 复现与三项改进"
           data-notes="【建议时长 0.7 min】承接前序扩散理论与 Stage 1 感知压缩框架及损失消融，接下来进入 Stage 2 复现与三项改进主线（共 12 页），由付钰茜围绕三条主线展开：第一，交代全组共用的 128×128 CelebA-HQ 数据底座与固定划分，在统一 A800 条件下复现像素扩散与潜空间扩散的真实差距，拆解 FID 原理及与人眼视觉分歧的原因；第二，针对采样慢和解码上限两大局限，从训练、采样、解码三个独立环节做针对性改进与控制变量消融，把无条件生成推到 14.11；第三，沿用官方原解码器完成 CLIP 文生图实战与词级注意力热力图实证，最后总结全链路端到端成果并交由邱千柔展开 5 款官方 VAE 选型与 KL/VQ 矛盾探究。">
           <div class="s-body fyx-cover-body">
             <div class="floral-hero-card">
@@ -5222,7 +5579,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
               <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
               <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
 
-              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
+              <div class="cover-course-title">PART 03 · STAGE 2 · Latent Diffusion Models</div>
 
               <h1 class="floral-cover-h1">
                 <span class="cover-wave-word" aria-label="Stage 2">
@@ -6336,34 +6693,67 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
         </section>
 
-        <!-- ========== MERGED P27 (NEW Section 4 Cover) ========== -->
-        <section class="slide qqr-scope" data-slide="27" data-chapter="27" data-bgscene="cover" data-zigzag="lilac" data-title="选型与探究 · KL vs VQ"
+        <!-- ========== MERGED P27 (Section 4 Editorial Divider · KL vs VQ) ========== -->
+        <section class="slide" data-slide="27" data-chapter="27" data-bgscene="ext" data-zigzag="lilac" data-title="选型与探究 · KL vs VQ"
           data-notes="【建议时长 0.3 min】进入压轴板块四：VAE 冻结选型与潜空间矛盾探究（由邱千柔主讲）。我们在 CelebA-HQ 3k 验证集上冻结实测 5 款官方 Stage 1 模型，直面 KL 一阶段重建更强而 VQ 二阶段生成略优的反差，并依次从潜空间几何平滑度、解码器抗噪鲁棒性与通道条件数 ZCA 白化三层实验给出直接因果验证。">
-          <div class="s-body" style="justify-content:center;align-items:center;padding:10px;">
-            <div class="floral-hero-card">
-              <img class="hero-corner-fl hero-corner-tl anim-wiggle" src="./assets/floral/flower_peach.png" alt="">
-              <img class="hero-corner-fl hero-corner-tr anim-wiggle" src="./assets/floral/flower_sky.png" alt="" style="animation-delay:-1.5s;">
-              <img class="hero-corner-fl hero-corner-bl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-3s;">
-              <img class="hero-corner-fl hero-corner-br anim-wiggle" src="./assets/floral/flower_lilac.png" alt="" style="animation-delay:-4.2s;">
+          <div class="s-body ch-div-shell">
+            <div class="ch-div-card div-lilac">
+              <aside class="ch-div-side">
+                <div class="ch-div-fl-ring">
+                  <img class="ch-div-fl anim-wiggle" src="./assets/floral/flower_lilac.png" alt="">
+                </div>
+                <div class="ch-div-num">04</div>
+                <div class="ch-div-part">PART 04 · DEEP DIVE</div>
+                <div class="ch-div-speaker">主讲人 · 邱千柔</div>
+              </aside>
 
-              <div class="cover-course-title">深度学习翻转课堂 · Latent Diffusion Models</div>
+              <div class="ch-div-main">
+                <img class="ch-div-corner-fl anim-wiggle" src="./assets/floral/flower_mint.png" alt="" style="animation-delay:-1.8s;">
+                <div class="ch-div-head">
+                  <div class="ch-div-eyebrow">深度学习翻转课堂 · 潜空间机理实证</div>
+                  <h1 class="ch-div-h1">选型与 KL / VQ 矛盾探究</h1>
+                  <div class="ch-div-en-row">
+                    <span class="ch-div-en" aria-label="KL vs VQ · Deep Dive">
+                      <span class="rb-word"><span class="rb-3">K</span><span class="rb-4">L</span></span>
+                      <span class="rb-word" style="margin:0 5px;"><span class="rb-2">v</span><span class="rb-1">s</span></span>
+                      <span class="rb-word"><span class="rb-5">V</span><span class="rb-6">Q</span></span>
+                      <span class="rb-word" style="margin-left:8px;color:var(--p2);font-size:0.88em;">·&nbsp;Latent Mechanism</span>
+                    </span>
+                    <img class="ch-div-wave" src="./assets/floral/zigzag_lilac.png" alt="" aria-hidden="true">
+                  </div>
+                  <p class="ch-div-lead">冻结实测 5 款官方 VAE，层层验证 KL 与 VQ 反差的几何与因果成因。</p>
+                </div>
 
-              <h1 class="floral-cover-h1">
-                <span class="cover-wave-word" aria-label="KL vs VQ">
-                  <span class="rb-word"><span class="rb-1">K</span><span class="rb-4">L</span><span class="rb-2">&nbsp;v</span><span class="rb-3">s&nbsp;</span><span class="rb-5">V</span><span class="rb-6">Q</span></span>
-                  <img class="cover-word-wave" src="./assets/floral/zigzag_lilac.png" alt="" aria-hidden="true">
-                </span>
-              </h1>
+                <div class="ch-div-divider" aria-hidden="true"></div>
 
-              <div class="floral-cover-h2">VAE 冻结选型与潜空间矛盾探究</div>
+                <div class="ch-div-agenda cols-3">
+                  <div class="ch-div-item item-lilac" role="button" tabindex="0" onclick="goSlide(28)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(28);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P28–P29</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">5 款冻结选型与原论文矛盾</div>
+                    <div class="ch-div-item-d">3k 实测直面 KL / VQ 反差</div>
+                  </div>
 
-              <div class="cover-paper-ref">5 款官方 Stage 1 实测对比 · 潜空间几何、解码鲁棒性与 ZCA 因果验证</div>
+                  <div class="ch-div-item item-sky" role="button" tabindex="0" onclick="goSlide(30)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(30);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P30–P31</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">潜空间几何与解码鲁棒性</div>
+                    <div class="ch-div-item-d">潜空间平滑度与抗噪容错测试</div>
+                  </div>
 
-              <div class="cover-members">
-                <span class="cover-members-lbl">主讲人</span>
-                <span class="k-badge kb-teal">邱千柔</span>
-                <span class="k-badge kb-amber">5 款官方 VAE 实测</span>
-                <span class="k-badge kb-purple">通道条件数与 ZCA 验证</span>
+                  <div class="ch-div-item item-mint" role="button" tabindex="0" onclick="goSlide(32)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSlide(32);}">
+                    <div class="ch-div-item-top">
+                      <span class="ch-div-pg">P32</span>
+                      <span class="ch-div-arr" aria-hidden="true">→</span>
+                    </div>
+                    <div class="ch-div-item-t">通道条件数与 ZCA 因果验证</div>
+                    <div class="ch-div-item-d">零参数白化全胜 VQ-f4</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
