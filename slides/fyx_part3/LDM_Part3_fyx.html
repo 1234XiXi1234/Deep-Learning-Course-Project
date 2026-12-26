@@ -1266,7 +1266,7 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
             </div>
             <div class="s-head-right">
               <button class="seg-btn active" data-p2view="curve">① 收敛双曲线</button>
-              <button class="seg-btn teal" data-p2view="faces">② 视觉四列图</button>
+              <button class="seg-btn teal" data-p2view="faces">② 视觉三列图</button>
               <button class="seg-btn purple" data-p2view="steps">③ 步数演进</button>
             </div>
           </div>
@@ -1334,17 +1334,17 @@ table.s-table tr.hi td, table.s-table tbody tr.hi:hover td { background: var(--a
               </div>
             </div>
 
-            <!-- View 2: 4-Col Faces -->
+            <!-- View 2: 3-Col 60k Faces -->
             <div id="p2-pane-faces" class="card card-teal flex-grow" style="display:none;gap:7px;padding:10px 14px;">
               <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
-              <div class="c-title" style="font-size:20px;padding-right:34px;">128×128 CelebA-HQ 四列纯基线生成样图横向对比</div>
+              <div class="c-title" style="font-size:20px;padding-right:34px;">128×128 CelebA-HQ 三列 60k 纯基线样图横向对比</div>
               <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_compare.png" alt="Pixel@20k vs Pixel@60k vs LDM-8 vs 基础版 LDM-4 视觉对比">
+                <img src="../../ldm-project/outputs/ppt_figures/fig_exp1_faces_60k_3col.png" alt="Pixel-DDPM @ 60k vs LDM-8 @ 60k vs LDM-4 @ 60k 三列视觉对比">
               </div>
               <div class="card card-tint-teal has-stamp" style="padding:7px 44px 7px 14px;flex-shrink:0;">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;">
                 <div class="c-body" style="font-size:17.2px;">
-                  <strong>视觉直觉：</strong>同等 67 分钟耗时下 Pixel@20k 五官明显扭曲；LDM-8 构图快但眼唇略糊；最右基础版 LDM-4（68 分钟）清晰度与五官锐度明显胜出。
+                  <strong>视觉直觉：</strong>同样跑满 60k 步，左列 Pixel-DDPM 耗时 201 分钟仍有局部畸变（FID 30.7）；中列 LDM-8 构图快但眼唇略糊；右列基础版 LDM-4（68 分钟）清晰度与五官锐度明显胜出。
                 </div>
               </div>
             </div>
@@ -1646,7 +1646,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
         <!-- P06 · 改进二（采样端 · 零重训）：DPM-Solver++ 少步加速               -->
         <!-- ================================================================ -->
         <section class="slide" data-slide="6" data-chapter="5" data-zigzag="peach" data-title="改进二：DPM-Solver++ 少步加速"
-          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒讲过的 ODE 确定性采样思想。先看左上方原理和路径图：扩散去噪本质上就是从纯噪声 zT 沿着一条微分方程轨迹往回走到清晰人脸 z0。传统 DDPM 像带着随机抖动的小碎步，往往需要 100 到 250 步；原论文常用的 DDIM 相当于一阶折线迈步，通常要 50 步；而 NeurIPS 2022 提出的 DPM-Solver++ 利用扩散方程已知的解析结构，用二阶高精曲率大步往前跨，只需 20 步就能走得很准。再看左中方的 3 行代码：我们直接加载刚才训好的 LDM-4 权重，完全不用重训 U-Net，推理时换一行调度器配置就能零成本生效。看右边的速度与画质平衡曲线和左下角小表：DPM-Solver++ 20 步就能达到 17.17 的 FID、每秒生成 122.8 张，比原论文 DDIM-50 快 2.41 倍而且画质更优，相比像素版更是提速 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。大家还可以看标签二的潜空间去噪全过程图，或者切到标签三的同种子 3×4 人脸矩阵，直观对比 DDPM 为什么每列换了 4 张脸、而 DPM-Solver++ 10 步就清晰锐利。">
+          data-notes="【建议时长 1.7 min】第二项改进在采样端，直接对应原论文第 5 节的第一个局限（迭代采样慢）以及第 1 棒讲过的 ODE 确定性采样思想。先看左上方原理和路径图：扩散去噪本质上就是从纯噪声 zT 沿着一条微分方程轨迹往回走到清晰人脸 z0。传统 DDPM 像带着随机抖动的小碎步，往往需要 100 到 250 步；原论文常用的 DDIM 相当于一阶折线迈步，通常要 50 步；而 NeurIPS 2022 提出的 DPM-Solver++ 利用扩散方程已知的解析结构，用二阶高精曲率大步往前跨，只需 20 步就能走得很准。再看左中方的 3 行代码：我们直接加载刚才训好的 LDM-4 权重，完全不用重训 U-Net，推理时换一行调度器配置就能零成本生效。看右边的速度与画质平衡曲线和左下角小表：DPM-Solver++ 20 步就能达到 17.17 的 FID、每秒生成 122.8 张，比原论文 DDIM-50 快 2.41 倍而且画质更优，相比像素版更是提速 8.2 倍；50 步达 15.97，直接超越 200 步 DDIM 和 250 步 DDPM。大家还可以切到右上角标签二的同种子 3×4 人脸矩阵，直观对比 DDPM 为什么每列换了 4 张脸、而 DPM-Solver++ 10 步就清晰锐利。">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">二、三项改进 · 2/3</span></div>
@@ -1654,8 +1654,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
             </div>
             <div class="s-head-right">
               <button class="seg-btn active" data-p6view="main">① 原理、代码与效果</button>
-              <button class="seg-btn teal" data-p6view="traj">② 潜空间去噪过程图</button>
-              <button class="seg-btn purple" data-p6view="matrix">③ 同种子视觉对比矩阵</button>
+              <button class="seg-btn teal" data-p6view="matrix">② 同种子视觉对比矩阵</button>
             </div>
           </div>
 
@@ -1766,7 +1765,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
 
                 <div class="card card-purple card-lift" style="gap:7px;padding:11px 14px;flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-                  <div class="c-title" style="font-size:19.4px;padding-right:34px;">三组关键收益与过程延伸</div>
+                  <div class="c-title" style="font-size:19.4px;padding-right:34px;">三组关键收益与视觉对比</div>
                   <div class="grid-3" style="gap:8px;">
                     <div class="card card-tint-good" style="padding:7px 10px;gap:2px;text-align:center;">
                       <div style="font-family:var(--font-display);font-size:21px;color:var(--good);">2.41× 快</div>
@@ -1782,36 +1781,13 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                     </div>
                   </div>
                   <div class="c-body" style="font-size:16.6px;line-height:1.45;">
-                    <strong>延伸演示：</strong>点击右上角 <code>② 潜空间去噪过程图</code> 可观察 $t=1000 \to 0$ 逐帧成形；点击 <code>③ 同种子视觉对比矩阵</code> 可直观对比 DDPM 随机轨迹与 DPM++ 确定性少步锐度。
+                    <strong>延伸演示：</strong>点击右上角 <code>② 同种子视觉对比矩阵</code>，可直观对比 DDPM、DDIM 与 DPM-Solver++ 在 10/20/50/100 步下的同噪声出图锐度。
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Mode 2: Latent Denoising Trajectory -->
-            <div id="p6-pane-traj" class="card card-purple flex-grow" style="display:none;gap:8px;padding:10px 14px;">
-              <img class="card-sticker" src="./assets/floral/flower_lilac.png" alt="">
-              <div class="c-title" style="font-size:20.2px;padding-right:34px;">潜空间逆向去噪全过程（LDM-4 + vq-f4 解码器，$t=1000 \to 0$）</div>
-              <div class="chart-frame" style="flex:1;min-height:0;">
-                <img src="../../ldm-project/outputs/ppt_figures/fig_exp3_denoising_trajectory_labeled.png" alt="潜空间逆向去噪轨迹">
-              </div>
-              <div class="grid-3" style="flex-shrink:0;gap:10px;">
-                <div class="card card-tint-amber" style="padding:8px 12px;gap:2px;">
-                  <div style="font-family:var(--font-display);font-size:17.5px;color:var(--amber);">① 高噪声阶段（$t=1000 \to 660$）</div>
-                  <div style="font-size:16.2px;color:var(--text-2);">先从纯高斯噪声中定下大致色块、脸部朝向与背景色调。</div>
-                </div>
-                <div class="card card-tint-blue" style="padding:8px 12px;gap:2px;">
-                  <div style="font-family:var(--font-display);font-size:17.5px;color:var(--p1);">② 中噪声阶段（$t=480 \to 300$）</div>
-                  <div style="font-size:16.2px;color:var(--text-2);">眼睛、鼻梁、嘴唇与发型轮廓快速浮现，人物身份定型。</div>
-                </div>
-                <div class="card card-tint-good" style="padding:8px 12px;gap:2px;">
-                  <div style="font-family:var(--font-display);font-size:17.5px;color:var(--good);">③ 低噪声阶段（$t=140 \to 0$）</div>
-                  <div style="font-size:16.2px;color:var(--text-2);">集中精修瞳孔高光、发丝边缘与皮肤纹理，最终解码输出。</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mode 3: Fixed-Seed 3x4 Matrix -->
+            <!-- Mode 2: Fixed-Seed 3x4 Matrix -->
             <div id="p6-pane-matrix" class="grid-asym-l flex-grow" style="display:none;grid-template-columns:1.05fr 0.95fr;">
               <div class="card card-blue" style="gap:8px;padding:10px 14px;">
                 <div class="c-title-row">
@@ -2726,7 +2702,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
   }
 
   bindTabGroup('data-p2view', { curve: 'p2-pane-curve', faces: 'p2-pane-faces', steps: 'p2-pane-steps' });
-  bindTabGroup('data-p6view', { main: 'p6-pane-main', traj: 'p6-pane-traj', matrix: 'p6-pane-matrix' });
+  bindTabGroup('data-p6view', { main: 'p6-pane-main', matrix: 'p6-pane-matrix' });
   bindTabGroup('data-p7view', { ablation: 'p7-pane-ablation', visual: 'p7-pane-visual' });
   bindTabGroup('data-p8view', { curve: 'p8-pane-curve', cfgvis: 'p8-pane-cfgvis', wall: 'p8-pane-wall' });
   bindTabGroup('data-p11view', { slerp: 'p11-pane-slerp', sdedit: 'p11-pane-sdedit' });
