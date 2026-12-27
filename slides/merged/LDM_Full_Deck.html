@@ -3905,6 +3905,12 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
 .qqr-scope .geo-mini-item { font-size: clamp(20.8px, 1.36vw, 24px); padding: 11px 12px; }
 .qqr-scope .p8-sem-card { padding: 14px 18px; gap: 8px; }
 .qqr-scope .p8-sem-card .c-body { line-height: 1.38; }
+.qqr-scope .qqr-p32-clean { grid-template-columns: 1.50fr 0.90fr; gap: 15px; }
+.qqr-scope .qqr-p32-chart-card { gap: 10px; padding: 14px 18px; }
+.qqr-scope .qqr-p32-cards { gap: 15px; }
+.qqr-scope .qqr-p32-card { justify-content: center; padding: 22px 24px; gap: 14px; }
+.qqr-scope .qqr-p32-card .c-body { font-size: clamp(23.5px, 1.58vw, 28px); line-height: 1.48; }
+.qqr-scope .qqr-p32-card .math-box .katex { font-size: 1.18em; }
 .qqr-scope .p2-card, .qqr-scope .p3-obs-card, .qqr-scope .p5-explain-card, .qqr-scope .p6-find-card { padding: 14px 18px; gap: 10px; }
 .qqr-scope .p2-list, .qqr-scope .p6-list { gap: 12px; line-height: 1.42; }
 .qqr-scope .p3-obs-list { gap: 14px; line-height: 1.44; }
@@ -4005,6 +4011,8 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
   .qqr-scope .geo-mini-item { font-size: clamp(18px, 1.24vw, 19.8px); padding: 8px 10px; }
   .qqr-scope .p8-sem-card { padding: 10px 14px; gap: 6px; }
   .qqr-scope .p8-sem-card .c-body { line-height: 1.32; }
+  .qqr-scope .qqr-p32-card { padding: 16px 18px; gap: 10px; }
+  .qqr-scope .qqr-p32-card .c-body { font-size: clamp(20.5px, 1.42vw, 22.8px); line-height: 1.42; }
   .qqr-scope .p2-card, .qqr-scope .p3-obs-card, .qqr-scope .p5-explain-card, .qqr-scope .p6-find-card { padding: 11px 14px; gap: 8px; }
   .qqr-scope .p2-list, .qqr-scope .p6-list, .qqr-scope .p3-obs-list, .qqr-scope .p5-list { gap: 9px; line-height: 1.36; }
 
@@ -4121,6 +4129,10 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
   .qqr-scope .geo-mini-item { font-size: clamp(16.8px, 1.18vw, 18.6px); padding: 6px 8px; }
   .qqr-scope .p8-sem-card { padding: 8px 12px; gap: 4.5px; }
   .qqr-scope .p8-sem-card .c-body { line-height: 1.26; }
+  .qqr-scope .qqr-p32-chart-card { gap: 7px; padding: 10px 12px; }
+  .qqr-scope .qqr-p32-cards { gap: 10px; }
+  .qqr-scope .qqr-p32-card { padding: 14px 16px; gap: 8px; }
+  .qqr-scope .qqr-p32-card .c-body { font-size: clamp(19.0px, 1.34vw, 21.2px); line-height: 1.38; }
   .qqr-scope .p2-card, .qqr-scope .p3-obs-card, .qqr-scope .p5-explain-card, .qqr-scope .p6-find-card { padding: 9px 12px; gap: 6px; }
   .qqr-scope .p2-list, .qqr-scope .p6-list, .qqr-scope .p3-obs-list, .qqr-scope .p5-list { gap: 7px; line-height: 1.32; }
 
@@ -7474,7 +7486,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
 
         <!-- ========== MERGED P32 (qqr P08) ========== -->
         <section class="slide qqr-scope" data-slide="32" data-chapter="27" data-bgscene="ext" data-zigzag="peach" data-title="KL 通道几何与条件数问题"
-          data-notes="【建议时长 1.2 min】最后收束到我们发现的核心主因：KL 的病态通道几何。三个潜通道不仅标准差失衡 [1.26, 1.02, 0.48]，前两通道相关系数 R01 更高达 -0.868，协方差条件数 kappa=20.51，只乘一个全局标量根本无法去相关。左上图证实了一个反直觉现象：KL 在无权噪声预测 MSE 上比 VQ 低得多，但在白化后的 48 维 Patch-LFD 分布距离上反而差一倍（0.1696 对 0.0828），说明低训练 Loss 并不等于低生成 FID。为了给这条假说做严格因果验证，我们在 S1 中引入零可学参数的 3x3 可逆 ZCA 白化，直接把条件数从 20.51 压到 1.00。左下和右下对比非常直观：S1 的 Min-SNR-5 训练 Loss 反而升高了 49.5%，但 DPM-10s 的生成 FID 从 25.59 显著降到 21.52，5 种采样器全部反超官方 vq-f4。口头收束时可总结：工程上 vq-f4 叠加无 GAN 解码微调仍是实用最优（14.11 / 14.17），而对 kl-f4 联用 ZCA 白化可进一步释放生成上限。谢谢老师和同学，欢迎提问！">
+          data-notes="【建议时长 1.2 min】最后收束到我们发现的核心主因：KL 的病态通道几何。三个潜通道不仅标准差失衡 [1.26, 1.02, 0.48]，前两通道相关系数 R01 更高达 -0.868，协方差条件数 kappa=20.51，只乘一个全局标量根本无法去相关。为了给这条假说做严格因果验证，我们在 S1 中引入零可学参数的 3x3 可逆 ZCA 白化，直接把条件数从 20.51 压到 1.00。左图对比非常直观：S1 的 Min-SNR-5 训练 Loss 反而升高了 49.5%，但 DPM-10s 的生成 FID 从 25.59 显著降到 21.52，5 种采样器全部反超官方 vq-f4。口头收束时可总结：工程上 vq-f4 叠加无 GAN 解码微调仍是实用最优（14.11 / 14.17），而对 kl-f4 联用 ZCA 白化可进一步释放生成上限。谢谢老师和同学，欢迎提问！">
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_lilac.png" alt=""><span class="k-badge kb-purple">选型与探究 · 5/5</span></div>
@@ -7484,20 +7496,25 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
           </div>
 
           <div class="s-body">
-            <div class="p9-top">
-              <!-- Left: Full-Height 47%/53% Vertically Stacked Research Charts -->
-              <div class="dual-fig-stack">
-                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_4_latent_fit.png', '白化后 48 维 Patch-LFD 潜空间拟合与无权扩散 MSE 对比')">
-                  <img src="../../ldm-project/outputs/phase0_t0345_20261226/fig_t0_4_latent_fit.png" alt="白化后 Patch-LFD 与无权扩散 Loss 对比">
-                </div>
-                <div class="chart-frame" onclick="openLightbox('../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png', 'S1 零参数 3×3 ZCA 白化：训练 Loss 升 49.5% 却在 5 组采样器全胜官方 VQ-f4')">
+            <div class="p9-top qqr-p32-clean">
+              <!-- Left: Single Full-Height Causal Verification Card -->
+              <div class="card card-blue qqr-p32-chart-card">
+                <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
+                <div class="c-title c-title-stamp">S0 原始 KL-f4 vs S1 零参数 ZCA 白化因果对照</div>
+                <div class="chart-frame flex-grow" onclick="openLightbox('../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png', 'S1 零参数 3×3 ZCA 白化：训练 Loss 升 49.5% 却在 5 组采样器全胜官方 VQ-f4')">
                   <img src="../../ldm-project/outputs/phase1_a800_causal_20261226/fig_phase1_s0_vs_s1_paradox.png" alt="S0 与 S1 ZCA 白化训练 Loss 与五组采样器 FID 对照">
+                </div>
+                <div class="card card-tint-blue has-stamp" style="flex-shrink:0;">
+                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="" style="width:20px;height:20px;top:8px;right:10px;">
+                  <div class="c-body-sm">
+                    <strong>图注：</strong>左图显示 ZCA 白化后 Min-SNR-5 训练 Loss 反升 <code>+49.5%</code>；右图显示 5 组采样器生成 FID 全部反超官方 <code>vq-f4</code>。
+                  </div>
                 </div>
               </div>
 
-              <!-- Right: 3 Full-Height Semantic Cards (Clean, Bold, Zero Hollow Belly) -->
-              <div class="col-stack" style="gap:12px;">
-                <div class="card card-rose card-lift flex-grow p8-sem-card">
+              <!-- Right: 2 Balanced Semantic Cards -->
+              <div class="col-stack qqr-p32-cards">
+                <div class="card card-rose card-lift flex-grow p8-sem-card qqr-p32-card">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title c-title-stamp">病态通道几何</div>
                   <div class="c-body">
@@ -7505,18 +7522,10 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                   </div>
                 </div>
 
-                <div class="card card-blue card-lift flex-grow p8-sem-card">
-                  <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                  <div class="c-title c-title-stamp">低 Loss 不等于低 FID</div>
-                  <div class="c-body">
-                    KL 无权噪声预测 MSE 明显更低，但白化后 48 维 Patch-LFD 达 <code>0.1696 vs 0.0828</code>；弱方差方向易在低步采样中被放大失真。
-                  </div>
-                </div>
-
-                <div class="card card-good card-lift flex-grow p8-sem-card">
+                <div class="card card-good card-lift flex-grow p8-sem-card qqr-p32-card">
                   <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
                   <div class="c-title c-title-stamp">S1 可逆 ZCA 因果验证</div>
-                  <div class="math-box math-compact" style="padding:8px 14px;">$\tilde{z} = W(z - \mu),\quad \kappa: 20.51 \to 1.00$</div>
+                  <div class="math-box math-compact" style="padding:10px 14px;">$\tilde{z} = W(z - \mu),\quad \kappa: 20.51 \to 1.00$</div>
                   <div class="c-body">
                     零参数 3×3 ZCA 使训练 Loss 反升 <code>+49.5%</code>，而 <code>DPM-10s</code> 从 <code>25.59</code> 降至 <code>21.52</code>，5 组采样器全部反超官方 <code>vq-f4</code>。
                   </div>
