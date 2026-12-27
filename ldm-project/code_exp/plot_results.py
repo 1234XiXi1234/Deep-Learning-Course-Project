@@ -1081,87 +1081,214 @@ def plot_klf4_and_scaling(out_dir: Path, fig_dir: Path) -> None:
 
 
 def plot_t2i_orig_dec_curve(out_dir: Path, fig_dir: Path) -> None:
-    """Plot 3-point Official vq-f4 Decoder T2I CFG trade-off (FID@3k vs CLIP Score)."""
+    """Plot complete 5-point Official vq-f4 Decoder T2I CFG trade-off & official-decoder visuals."""
+    ext_dir = out_dir / "t2i_orig_dec_ext"
+    p_ext = ext_dir / "t2i_orig_dec_ext_metrics.json"
     p_rig = out_dir / "ov_job1_rigor_demos" / "rigor_demos_metrics.json"
-    if not p_rig.is_file():
+
+    real_clip = 25.8144
+    rows = []
+    if p_ext.is_file():
+        d_ext = json.loads(p_ext.read_text(encoding="utf-8"))
+        rows = sorted(d_ext.get("full_5pt_orig_decoder", []), key=lambda r: float(r["cfg_scale"]))
+        if d_ext.get("real_val_clip_score") is not None:
+            real_clip = float(d_ext["real_val_clip_score"])
+    elif p_rig.is_file():
+        d_rig = json.loads(p_rig.read_text(encoding="utf-8"))
+        rows = sorted(d_rig.get("t2i_decoder_paired", []), key=lambda r: float(r["cfg_scale"]))
+    if not rows:
         return
-    d_rig = json.loads(p_rig.read_text(encoding="utf-8"))
-    paired = sorted(d_rig.get("t2i_decoder_paired", []), key=lambda r: r["cfg_scale"])
-    if not paired:
-        return
 
-    real_clip = 25.81
-    p_t2i = out_dir / "t2i_ldm4_vqf4" / "t2i_metrics.json"
-    if p_t2i.is_file():
-        d_t2i = json.loads(p_t2i.read_text(encoding="utf-8"))
-        if d_t2i.get("real_val_clip_score") is not None:
-            real_clip = float(d_t2i["real_val_clip_score"])
+    scales = [float(r["cfg_scale"]) for r in rows]
+    fids = [float(r["orig_decoder"]["fid_3k"]) for r in rows]
+    clips = [float(r["orig_decoder"]["clip_score"]) for r in rows]
+    precs = [float(r["orig_decoder"]["precision"]) for r in rows]
+    recs = [float(r["orig_decoder"]["recall"]) for r in rows]
 
-    scales = [float(r["cfg_scale"]) for r in paired]
-    fids = [float(r["orig_decoder"]["fid_3k"]) for r in paired]
-    clips = [float(r["orig_decoder"]["clip_score"]) for r in paired]
-    precs = [float(r["orig_decoder"]["precision"]) for r in paired]
-    recs = [float(r["orig_decoder"]["recall"]) for r in paired]
-
+    # 1. 5-Point Official vq-f4 Decoder Curve (FID@3k vs CLIP Score)
     fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.1))
     ax0, ax1 = axes
 
-    # Left: FID@3k (Official vq-f4 Decoder)
-    ax0.plot(scales, fids, "o-", lw=2.6, ms=8.0, color="#1f77b4", label="Official vq-f4 Decoder FID@3k ↓")
+    ax0.plot(scales, fids, "o-", lw=2.6, ms=7.6, color="#1f77b4", label="Official vq-f4 Decoder FID@3k ↓")
+    best_i = int(np.argmin(fids))
     for idx, (x, y) in enumerate(zip(scales, fids)):
-        dy = -18 if idx == 0 else (10 if idx == 1 else 10)
-        dx = 12 if idx == 0 else (0 if idx == 1 else -14)
+        if x == 1.0:
+            dx, dy = 6, 10
+        elif idx == best_i:
+            dx, dy = 0, -18
+        elif x == 3.0:
+            dx, dy = -4, 11
+        elif x == 5.0:
+            dx, dy = -12, 10
+        else:
+            dx, dy = -12, 10
         ax0.annotate(f"{y:.2f}", (x, y), xytext=(dx, dy), textcoords="offset points",
-                     ha="center", fontsize=10.2, fontweight="bold", color="#1f77b4")
+                     ha="center", fontsize=10.0, fontweight="bold", color="#1f77b4")
 
     ax0.annotate(
-        f"Best Balance (s=2.0):\nFID {fids[0]:.2f} | P={precs[0]:.3f}, R={recs[0]:.3f}",
-        xy=(scales[0], fids[0] + 0.15), xytext=(1.92, 19.95),
+        f"Best Balance (s={scales[best_i]:g}):\nFID {fids[best_i]:.2f} | P={precs[best_i]:.3f}, R={recs[best_i]:.3f}",
+        xy=(scales[best_i], fids[best_i] + 0.25), xytext=(1.55, 22.8),
         arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.6),
-        fontsize=9.5, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.38", fc="#eefbe8", ec="#1b7837", alpha=0.97),
+        fontsize=9.3, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.36", fc="#eefbe8", ec="#1b7837", alpha=0.97),
     )
     ax0.annotate(
-        f"Precision drops\n{precs[0]:.3f} → {precs[-1]:.3f}",
-        xy=(scales[-1], fids[-1] - 0.18), xytext=(3.82, 15.85),
+        f"Over-guidance (s={scales[-1]:g}):\nPrecision drops {precs[best_i]:.3f} → {precs[-1]:.3f}",
+        xy=(scales[-1], fids[-1] - 0.30), xytext=(4.35, 16.5),
         arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.6),
-        fontsize=9.4, fontweight="bold", color="#922b21",
-        bbox=dict(boxstyle="round,pad=0.36", fc="#fdf2f2", ec="#c0392b", alpha=0.97),
+        fontsize=9.2, fontweight="bold", color="#922b21",
+        bbox=dict(boxstyle="round,pad=0.35", fc="#fdf2f2", ec="#c0392b", alpha=0.97),
     )
 
     ax0.set_xticks(scales)
-    ax0.set_xticklabels([f"s = {s:.1f}" for s in scales], fontsize=10.5, fontweight="bold")
-    ax0.set_xlim(1.65, 5.45)
-    ax0.set_ylim(12.8, 22.8)
-    ax0.set_xlabel("Classifier-Free Guidance Scale (DPM++ 25s)", fontsize=11.0, fontweight="bold")
-    ax0.set_ylabel("FID@3k ↓ (Lower is Better)", fontsize=11.0, fontweight="bold")
-    ax0.set_title("Official vq-f4 Decoder: Distribution Quality (FID)", fontsize=11.8, fontweight="bold", pad=8)
+    ax0.set_xticklabels([f"{s:g}" for s in scales], fontsize=10.4, fontweight="bold")
+    ax0.set_xlim(0.65, 7.95)
+    ax0.set_ylim(12.2, 28.4)
+    ax0.set_xlabel("Classifier-Free Guidance Scale s (DPM++ 25s)", fontsize=10.8, fontweight="bold")
+    ax0.set_ylabel("FID@3k ↓ (Lower is Better)", fontsize=10.8, fontweight="bold")
+    ax0.set_title("Official vq-f4 Decoder: Distribution Quality (FID)", fontsize=11.6, fontweight="bold", pad=8)
     ax0.grid(True, alpha=0.32)
-    ax0.legend(fontsize=9.5, loc="lower right")
+    ax0.legend(fontsize=9.2, loc="lower right")
 
-    # Right: CLIP Score (Official vq-f4 Decoder)
-    ax1.plot(scales, clips, "D-", lw=2.6, ms=7.5, color="#2ca02c", label="Official vq-f4 Decoder CLIP Score ↑")
+    ax1.plot(scales, clips, "D-", lw=2.6, ms=7.2, color="#2ca02c", label="Official vq-f4 Decoder CLIP Score ↑")
     for idx, (x, y) in enumerate(zip(scales, clips)):
-        dy = 10 if idx < 2 else -18
-        dx = 8 if idx == 0 else (-10 if idx == 2 else 0)
+        if x == 1.0:
+            dx, dy = 2, 13
+        elif x == 2.0:
+            dx, dy = -4, 11
+        elif x == 3.0:
+            dx, dy = 0, 11
+        elif x == 5.0:
+            dx, dy = 0, 11
+        else:
+            dx, dy = -12, -18
         ax1.annotate(f"{y:.2f}", (x, y), xytext=(dx, dy), textcoords="offset points",
-                     ha="center", fontsize=10.2, fontweight="bold", color="#1b7837")
+                     ha="center", fontsize=10.0, fontweight="bold", color="#1b7837")
 
     ax1.axhline(real_clip, color="#d62728", ls="--", lw=1.8,
                 label=f"Real CelebA-HQ Val Reference ({real_clip:.2f})")
     ax1.set_xticks(scales)
-    ax1.set_xticklabels([f"s = {s:.1f}" for s in scales], fontsize=10.5, fontweight="bold")
-    ax1.set_xlim(1.65, 5.45)
-    ax1.set_ylim(25.1, 29.2)
-    ax1.set_xlabel("Classifier-Free Guidance Scale (DPM++ 25s)", fontsize=11.0, fontweight="bold")
-    ax1.set_ylabel("CLIP Score ↑ (Text-Image Alignment)", fontsize=11.0, fontweight="bold")
-    ax1.set_title("Official vq-f4 Decoder: Text Alignment (CLIP)", fontsize=11.8, fontweight="bold", pad=8)
+    ax1.set_xticklabels([f"{s:g}" for s in scales], fontsize=10.4, fontweight="bold")
+    ax1.set_xlim(0.65, 7.95)
+    ax1.set_ylim(25.1, 29.4)
+    ax1.set_xlabel("Classifier-Free Guidance Scale s (DPM++ 25s)", fontsize=10.8, fontweight="bold")
+    ax1.set_ylabel("CLIP Score ↑ (Text-Image Alignment)", fontsize=10.8, fontweight="bold")
+    ax1.set_title("Official vq-f4 Decoder: Text Alignment (CLIP)", fontsize=11.6, fontweight="bold", pad=8)
     ax1.grid(True, alpha=0.32)
-    ax1.legend(fontsize=9.5, loc="lower right")
+    ax1.legend(fontsize=9.2, loc="lower right")
 
     fig.tight_layout(w_pad=2.4)
     fig.savefig(fig_dir / "fig_exp6_t2i_cfg_orig_dec.png", bbox_inches="tight")
     plt.close(fig)
+
+    # 2. Official-Decoder 4x5 Fixed-Seed CFG Visual Matrix
+    p_cfg_orig = ext_dir / "t2i_cfg_ablation_grid_orig.png"
+    if p_cfg_orig.is_file():
+        im = Image.open(p_cfg_orig)
+        prompts_short = [
+            '"Smiling woman,\nblonde hair, red lipstick"',
+            '"Young man,\nblack sunglasses, dark suit"',
+            '"Man with thick beard\nand glasses, smiling"',
+            '"Young man wearing\nblack hat & dark jacket"',
+        ]
+        scales_v = [1.0, 2.0, 3.0, 5.0, 7.5]
+        fig, ax = plt.subplots(figsize=(10.4, 7.4))
+        ax.imshow(im)
+        ax.set_xticks([64 + i * 128 for i in range(len(scales_v))])
+        ax.set_xticklabels([f"CFG s = {s:g}" + ("\n(Uncond-free)" if s == 1.0 else "") for s in scales_v],
+                           fontsize=10.2, fontweight="bold")
+        ax.set_yticks([64 + i * 128 for i in range(len(prompts_short))])
+        ax.set_yticklabels(prompts_short, fontsize=9.6, fontweight="bold")
+        ax.tick_params(length=0)
+        ax.set_title("Text-to-Face LDM-4: Fixed-Seed Classifier-Free Guidance (CFG) Ablation",
+                     fontsize=12.0, fontweight="bold", pad=12)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_exp6_t2i_cfg_visual_orig.png", bbox_inches="tight")
+        plt.close(fig)
+
+    # 3. Official-Decoder 8x4 Custom Prompt Showcase (clean title without CFG s=4.0)
+    p_cust_orig = ext_dir / "t2i_custom_prompts_grid_orig.png"
+    if p_cust_orig.is_file():
+        im = Image.open(p_cust_orig)
+        short_lbls = [
+            "1. Smiling blonde woman,\n    red lipstick",
+            "2. Young man, black\n    sunglasses & dark suit",
+            "3. Man with thick beard\n    & glasses, smiling",
+            "4. Woman with curly red\n    hair, white background",
+            "5. Young man wearing\n    black hat & dark jacket",
+            "6. Woman with black hair\n    wearing glasses",
+            "7. Older man with mustache,\n    white shirt & suit",
+            "8. Glamorous blonde woman\n    with earrings, red carpet",
+        ]
+        fig, ax = plt.subplots(figsize=(9.2, 12.2))
+        ax.imshow(im)
+        ax.set_xticks([64 + i * 128 for i in range(4)])
+        ax.set_xticklabels([f"Seed #{i + 1}" for i in range(4)], fontsize=10.2, fontweight="bold")
+        ax.set_yticks([64 + i * 128 for i in range(len(short_lbls))])
+        ax.set_yticklabels(short_lbls, fontsize=9.5, fontweight="bold")
+        ax.tick_params(length=0)
+        ax.set_title("Sec. 4.3.1 Text-to-Face LDM-4 Showcase (CLIP Cross-Attn Q/K/V)",
+                     fontsize=12.0, fontweight="bold", pad=12)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_exp6_t2i_custom_prompts_orig.png", bbox_inches="tight")
+        plt.close(fig)
+
+    # 4. Official-Decoder Cross-Attention Word-Specific Heatmaps
+    p_attn_orig = ext_dir / "t2i_cross_attn_maps.json"
+    if p_attn_orig.is_file():
+        ad = json.loads(p_attn_orig.read_text(encoding="utf-8"))
+        samples = ad.get("samples", [])
+        target_words_per_row = [
+            ["blonde", "glasses", "smiling"],
+            ["beard", "sunglasses", "suit"],
+            ["hat", "man", "smiling"],
+            ["red", "lipstick", "smiling"],
+        ]
+        if len(samples) == 4:
+            short_row_labels = [
+                'Row 1: "Blonde woman,\nglasses, smiling"',
+                'Row 2: "Bearded man,\nsunglasses, black suit"',
+                'Row 3: "Young man,\nblack hat, smiling"',
+                'Row 4: "Woman, red hair,\nred lipstick, smiling"',
+            ]
+            fig, axes = plt.subplots(4, 4, figsize=(11.4, 11.2))
+            for r_i, (s_rec, kw_list) in enumerate(zip(samples, target_words_per_row)):
+                face_path = ext_dir / s_rec["image_file"]
+                if not face_path.is_file():
+                    continue
+                face_im = np.asarray(Image.open(face_path).convert("RGB"))
+                toks = [t.replace("</w>", "").lower() for t in s_rec["tokens"]]
+                maps = np.asarray(s_rec["maps_16x16"], dtype=np.float32)
+                content_maps = maps[:, :, 1:-1] if maps.shape[-1] > 3 else maps
+                content_mean = content_maps.mean(axis=-1, keepdims=False)
+
+                axes[r_i, 0].imshow(face_im)
+                axes[r_i, 0].set_title(f"Generated Face #{r_i + 1}", fontsize=9.8, fontweight="bold")
+                axes[r_i, 0].set_ylabel(short_row_labels[r_i], fontsize=8.8, fontweight="bold", labelpad=8)
+                axes[r_i, 0].set_xticks([])
+                axes[r_i, 0].set_yticks([])
+
+                for c_i, kw in enumerate(kw_list, start=1):
+                    idxs = [ti for ti, tk in enumerate(toks) if kw in tk or (len(kw) >= 4 and tk.startswith(kw[:4]))]
+                    if not idxs:
+                        idxs = [min(c_i + 1, maps.shape[-1] - 1)]
+                    raw_hm = maps[:, :, idxs].mean(axis=-1)
+                    rel_hm = raw_hm / np.maximum(content_mean, 1e-6)
+                    hm16 = (rel_hm - rel_hm.min()) / max(float(rel_hm.max() - rel_hm.min()), 1e-8)
+                    hm128 = np.asarray(
+                        Image.fromarray((hm16 * 255).astype(np.uint8)).resize((128, 128), Image.Resampling.BICUBIC),
+                        dtype=np.float32,
+                    ) / 255.0
+                    axes[r_i, c_i].imshow(face_im)
+                    axes[r_i, c_i].imshow(hm128, cmap="jet", alpha=0.50, vmin=0.0, vmax=1.0)
+                    axes[r_i, c_i].set_title(f'Attn(Q, K="{kw}")', fontsize=9.8, fontweight="bold", color="#b45309")
+                    axes[r_i, c_i].axis("off")
+
+            fig.suptitle("Cross-Attention (Q, K, V) Word-Specific Heatmaps (Relative to Mean Token Attn)",
+                         fontsize=12.4, fontweight="bold", y=0.995)
+            fig.tight_layout(rect=[0, 0, 1, 0.97])
+            fig.savefig(fig_dir / "fig_exp6_t2i_cross_attn_heatmaps_orig.png", bbox_inches="tight")
+            plt.close(fig)
 
 
 def main() -> None:

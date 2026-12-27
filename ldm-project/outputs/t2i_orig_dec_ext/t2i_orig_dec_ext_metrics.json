@@ -1,0 +1,113 @@
+{
+  "decoder_tag": "official_vqf4",
+  "dpm_steps": 25,
+  "n_samples": 3000,
+  "seed": 42,
+  "real_val_clip_score": 25.8144,
+  "new_scales_run": [
+    {
+      "cfg_scale": 1.0,
+      "orig_decoder": {
+        "fid_3k": 15.4091,
+        "fid_1k": 22.1917,
+        "kid_x1e3_mean": 6.2198,
+        "kid_x1e3_std": 0.8668,
+        "precision": 0.741,
+        "recall": 0.4467,
+        "clip_score": 25.8468,
+        "throughput_img_s": 63.154
+      }
+    },
+    {
+      "cfg_scale": 7.5,
+      "orig_decoder": {
+        "fid_3k": 25.8274,
+        "fid_1k": 31.9968,
+        "kid_x1e3_mean": 13.4045,
+        "kid_x1e3_std": 1.1495,
+        "precision": 0.594,
+        "recall": 0.5173,
+        "clip_score": 28.6596,
+        "throughput_img_s": 39.967
+      }
+    }
+  ],
+  "full_5pt_orig_decoder": [
+    {
+      "cfg_scale": 1.0,
+      "orig_decoder": {
+        "fid_3k": 15.4091,
+        "fid_1k": 22.1917,
+        "kid_x1e3_mean": 6.2198,
+        "kid_x1e3_std": 0.8668,
+        "precision": 0.741,
+        "recall": 0.4467,
+        "clip_score": 25.8468,
+        "throughput_img_s": 63.154
+      }
+    },
+    {
+      "cfg_scale": 2.0,
+      "orig_decoder": {
+        "fid_3k": 14.6085,
+        "fid_1k": 21.4454,
+        "kid_x1e3_mean": 5.1937,
+        "kid_x1e3_std": 0.7833,
+        "precision": 0.7477,
+        "recall": 0.4697,
+        "clip_score": 27.2922
+      }
+    },
+    {
+      "cfg_scale": 3.0,
+      "orig_decoder": {
+        "fid_3k": 16.1674,
+        "fid_1k": 23.0435,
+        "kid_x1e3_mean": 5.9156,
+        "kid_x1e3_std": 0.8318,
+        "precision": 0.7373,
+        "recall": 0.4937,
+        "clip_score": 27.877
+      }
+    },
+    {
+      "cfg_scale": 5.0,
+      "orig_decoder": {
+        "fid_3k": 20.4022,
+        "fid_1k": 26.8263,
+        "kid_x1e3_mean": 8.8442,
+        "kid_x1e3_std": 0.9862,
+        "precision": 0.6773,
+        "recall": 0.4943,
+        "clip_score": 28.4368
+      }
+    },
+    {
+      "cfg_scale": 7.5,
+      "orig_decoder": {
+        "fid_3k": 25.8274,
+        "fid_1k": 31.9968,
+        "kid_x1e3_mean": 13.4045,
+        "kid_x1e3_std": 1.1495,
+        "precision": 0.594,
+        "recall": 0.5173,
+        "clip_score": 28.6596,
+        "throughput_img_s": 39.967
+      }
+    }
+  ],
+  "custom_prompts_orig": {
+    "cfg_scale": 4.0,
+    "clip_score": 30.7643,
+    "prompts": [
+      "A smiling young woman with blonde hair and red lipstick in a portrait.",
+      "A young man wearing black sunglasses and a dark suit in a portrait.",
+      "A man with a thick beard and glasses smiling at the camera in a portrait.",
+      "A woman with curly red hair smiling against a white background in a portrait.",
+      "A young man wearing a black hat and a dark jacket in a portrait.",
+      "A woman with black hair wearing glasses in a studio portrait.",
+      "A smiling older man with a mustache wearing a white shirt and a suit in a portrait.",
+      "A glamorous woman with blonde wavy hair and earrings smiling on a red carpet."
+    ]
+  }
+}
