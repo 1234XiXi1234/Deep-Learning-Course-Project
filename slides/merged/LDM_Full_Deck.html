@@ -3797,6 +3797,361 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
   .fyx-scope .fyx-attr-card-title { font-size: clamp(16.4px, 1.16vw, 17.6px); }
   .fyx-scope .fyx-attr-card-desc { font-size: clamp(15.2px, 1.08vw, 16.4px); line-height: 1.25; }
 }
+
+/* ================================================================
+   GLOBAL PROJECTION-GRADE TYPOGRAPHY BOOST (ALL 32 SLIDES · ALL VIEWPORTS)
+   & P20 OVERALL FORMULA EXPLANATION STYLING
+   ================================================================ */
+.fyx-scope .fyx-p20-top { gap: 5px; padding: 9px 14px; }
+.fyx-scope .fyx-p20-math { padding: 4px 8px; }
+.fyx-scope .fyx-p20-math .katex { font-size: 1.06em; }
+.fyx-scope .fyx-p20-explain {
+  background: var(--surface-2);
+  border: 1.4px solid var(--amber-bd);
+  border-radius: 11px;
+  padding: 5px 10px;
+  font-size: clamp(19.2px, 1.24vw, 22.2px);
+  color: var(--text-2);
+  line-height: 1.32;
+}
+.fyx-scope .fyx-p20-explain strong { color: var(--amber); font-weight: 700; }
+.fyx-scope .fyx-p20-explain .katex { font-size: 1.02em; }
+
+/* --- TIER-1 DEFAULT (>1460px & >830px: 1600x900 and 1920x1080 Projector) --- */
+html, body { font-size: clamp(22px, 1.50vw, 27px); }
+.s-title { font-size: clamp(36px, 2.65vw, 48px); }
+.s-head:has(.seg-btn) .s-title { font-size: clamp(31px, 2.26vw, 41px); }
+.s-title-sub, .k-badge { font-size: clamp(19px, 1.26vw, 22.5px); }
+.c-title { font-size: clamp(26px, 1.78vw, 32px); }
+.c-body, .c-list { font-size: clamp(22.5px, 1.50vw, 26.8px); line-height: 1.38; }
+.c-body-sm { font-size: clamp(20.5px, 1.36vw, 24.2px); line-height: 1.35; }
+.seg-btn, .step-pill { font-size: clamp(18.5px, 1.22vw, 21.5px); }
+.code-box { font-size: clamp(19.2px, 1.26vw, 22.5px); }
+.math-box .katex { font-size: 1.28em; }
+.math-lg .katex  { font-size: 1.40em; }
+.math-xl .katex  { font-size: 1.54em; }
+
+/* P11 (Cross-Attention + CFG) right-card & formula overflow guard */
+section[data-slide="11"] .grid-asym-l > *,
+section[data-slide="11"] .grid-2 > * { min-width: 0; }
+section[data-slide="11"] .math-box { padding: 7px 10px; }
+section[data-slide="11"] .math-box .katex { font-size: 0.99em !important; }
+section[data-slide="11"] .p10-cfg-bar label { font-size: clamp(19px, 1.24vw, 21.5px); }
+section[data-slide="11"] .p10-cfg-bar .val-chip { font-size: clamp(17.5px, 1.15vw, 19.8px); padding: 2px 7px; }
+section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10vw, 19px); padding: 2.5px 7px; }
+
+/* LM custom classes Tier-1 boost */
+.cover-course-title { font-size: clamp(27px, 1.90vw, 34px); }
+.floral-cover-h1 { font-size: clamp(54px, 4.30vw, 76px); }
+.floral-cover-h2 { font-size: clamp(31px, 2.38vw, 42px); }
+.cover-paper-ref { font-size: clamp(22px, 1.50vw, 26.5px); }
+.cover-members-lbl { font-size: clamp(21.5px, 1.46vw, 26px); }
+.role-num { font-size: clamp(36px, 2.4vw, 44px); }
+.role-name { font-size: clamp(27.5px, 1.92vw, 34px); }
+.role-title { font-size: clamp(25.5px, 1.76vw, 31px); }
+.role-mid .c-list { font-size: clamp(21.5px, 1.44vw, 25.5px); }
+.role-chip, .role-handoff { font-size: clamp(20.5px, 1.36vw, 24px); }
+.p3-col .sg-toc-box { font-size: clamp(23px, 1.56vw, 27.5px); }
+.p3-tag, .p3-pending-tag { font-size: clamp(18.5px, 1.22vw, 21.5px); }
+.p4-band-head { font-size: clamp(25.5px, 1.76vw, 31px); }
+.p4-step-lbl, .p4-chip { font-size: clamp(20.8px, 1.40vw, 24.5px); }
+.p4-cost-head { font-size: clamp(24.5px, 1.70vw, 30px); }
+.p4-cost-lbl { font-size: clamp(20.2px, 1.34vw, 24px); }
+.p4-cost-desc { font-size: clamp(19.6px, 1.30vw, 23.4px); }
+.p5-s2-blk-h { font-size: clamp(23px, 1.56vw, 27.5px); }
+.p5-s2-premise { font-size: clamp(21px, 1.40vw, 24.8px); }
+.p5-s2-eq-stack, .p5-s2-eq { font-size: clamp(21.5px, 1.44vw, 25.5px); }
+.p8-slide .p8-fig-cap { font-size: clamp(20.5px, 1.36vw, 24px); }
+.metric-tile .m-lbl { font-size: clamp(20.5px, 1.36vw, 24px); }
+.metric-tile .m-val { font-size: clamp(21.5px, 1.44vw, 25.5px); }
+.metric-tile .m-sub { font-size: clamp(20.2px, 1.36vw, 24px); }
+.p10-eq-legend, .prompt-bar, .prompt-bar .tok-btn, .p10-cbar { font-size: clamp(20.5px, 1.36vw, 24px); }
+.p10-tok-pill { font-size: clamp(21.2px, 1.40vw, 24.8px); }
+.ch-div-h1 { font-size: clamp(42px, 3.05vw, 54px); }
+.ch-div-en { font-size: clamp(25px, 1.78vw, 31px); }
+.ch-div-lead { font-size: clamp(23.5px, 1.54vw, 27.5px); }
+.ch-div-item-t { font-size: clamp(21px, 1.38vw, 24.8px); }
+.ch-div-item-d { font-size: clamp(19px, 1.24vw, 22px); }
+
+/* QQR scope Tier-1 boost + fix P32 overflow */
+.qqr-scope .s-title { font-size: clamp(36px, 2.65vw, 48px); }
+.qqr-scope .s-title-sub, .qqr-scope .k-badge { font-size: clamp(19px, 1.26vw, 22.5px); }
+.qqr-scope .c-title { font-size: clamp(26px, 1.78vw, 32px); }
+.qqr-scope .c-body, .qqr-scope .c-list { font-size: clamp(22.5px, 1.50vw, 26.5px); line-height: 1.38; }
+.qqr-scope .c-list.compact { font-size: clamp(21.4px, 1.42vw, 25px); gap: 5px; line-height: 1.34; }
+.qqr-scope .c-body-sm { font-size: clamp(20.5px, 1.36vw, 24px); line-height: 1.34; }
+.qqr-scope table.s-table { font-size: clamp(20.5px, 1.36vw, 24px); }
+.qqr-scope table.s-table th { font-size: clamp(21px, 1.40vw, 24.8px); }
+.qqr-scope table.s-table.spacious-p3 { font-size: clamp(21.8px, 1.44vw, 25.5px); }
+.qqr-scope table.s-table.spacious-p3 th { font-size: clamp(22.2px, 1.48vw, 26px); padding: 14px 10px; }
+.qqr-scope table.s-table.spacious-p3 td { padding: 17px 10px; }
+.qqr-scope table.s-table.spacious-p4 { font-size: clamp(20.8px, 1.36vw, 24px); }
+.qqr-scope table.s-table.spacious-p4 th { font-size: clamp(21px, 1.38vw, 24.5px); padding: 15px 8px; }
+.qqr-scope table.s-table.spacious-p4 td { padding: 18px 8px; }
+.qqr-scope table.s-table.dense { font-size: clamp(19.6px, 1.28vw, 22.6px); }
+.qqr-scope table.s-table.dense th { font-size: clamp(20px, 1.30vw, 23px); }
+.qqr-scope .kpi-lbl { font-size: clamp(19px, 1.24vw, 22px); }
+.qqr-scope .kpi-val { font-size: clamp(27px, 1.88vw, 33px); }
+.qqr-scope .kpi-sub { font-size: clamp(18.8px, 1.22vw, 21.6px); }
+.qqr-scope .metric-badge-head { font-size: clamp(23px, 1.56vw, 27.5px); }
+.qqr-scope .geo-mini-item { font-size: clamp(20.8px, 1.36vw, 24px); padding: 11px 12px; }
+.qqr-scope .p8-sem-card { padding: 14px 18px; gap: 8px; }
+.qqr-scope .p8-sem-card .c-body { line-height: 1.38; }
+.qqr-scope .p2-card, .qqr-scope .p3-obs-card, .qqr-scope .p5-explain-card, .qqr-scope .p6-find-card { padding: 14px 18px; gap: 10px; }
+.qqr-scope .p2-list, .qqr-scope .p6-list { gap: 12px; line-height: 1.42; }
+.qqr-scope .p3-obs-list { gap: 14px; line-height: 1.44; }
+.qqr-scope .p5-list { gap: 10px; line-height: 1.40; }
+
+/* FYX scope Tier-1 boost (bring up to full projection parity!) */
+.fyx-scope .s-title { font-size: clamp(35px, 2.52vw, 46px); }
+.fyx-scope .s-head:has(.seg-btn) .s-title { font-size: clamp(31px, 2.22vw, 40px); }
+.fyx-scope .k-badge { font-size: clamp(19px, 1.26vw, 22.5px); }
+.fyx-scope .seg-btn { font-size: clamp(18px, 1.18vw, 21px); padding: 3.5px 11px; }
+.fyx-scope .card { padding: 10px 15px; gap: 6px; }
+.fyx-scope .c-title { font-size: clamp(26px, 1.74vw, 31.5px); }
+.fyx-scope .c-body, .fyx-scope .c-list { font-size: clamp(22.2px, 1.48vw, 26.2px); line-height: 1.36; }
+.fyx-scope .c-body.compact, .fyx-scope .c-list.compact { font-size: clamp(21.2px, 1.40vw, 24.6px); line-height: 1.32; gap: 4.5px; }
+.fyx-scope .c-body-sm { font-size: clamp(20.4px, 1.34vw, 23.6px); line-height: 1.33; }
+.fyx-scope table.s-table { font-size: clamp(20.2px, 1.34vw, 23.6px); }
+.fyx-scope table.s-table th { font-size: clamp(20.6px, 1.38vw, 24.2px); padding: 6px 9px; }
+.fyx-scope table.s-table td { padding: 5.5px 9px; }
+.fyx-scope table.s-table.dense { font-size: clamp(19.2px, 1.26vw, 22.2px); }
+.fyx-scope table.s-table.dense th { font-size: clamp(19.6px, 1.30vw, 22.8px); padding: 4.5px 7px; }
+.fyx-scope table.s-table.dense td { padding: 4px 7px; }
+.fyx-scope table.s-table.fyx-p6-compact th, .fyx-scope table.s-table.fyx-p6-compact td { padding: 3.5px 7px; }
+.fyx-scope .code-box { font-size: clamp(18.8px, 1.22vw, 21.8px); line-height: 1.28; padding: 6px 11px; }
+.fyx-scope .math-box .katex { font-size: 1.24em; }
+.fyx-scope .math-box.compact .katex { font-size: 1.12em; }
+.fyx-scope .kpi-lbl { font-size: clamp(19.6px, 1.30vw, 23px); }
+.fyx-scope .kpi-val { font-size: clamp(28.5px, 1.94vw, 34.5px); }
+.fyx-scope .kpi-sub, .fyx-scope .fyx-mini-stat-sub, .fyx-scope .fyx-table-note { font-size: clamp(19.2px, 1.26vw, 22.2px); }
+.fyx-scope #fyx-p12-kpi-grid .kpi-lbl { font-size: clamp(21px, 1.38vw, 24.5px); }
+.fyx-scope #fyx-p12-kpi-grid .kpi-val { font-size: clamp(31px, 2.12vw, 37.5px); }
+.fyx-scope #fyx-p12-kpi-grid .kpi-sub { font-size: clamp(20.0px, 1.30vw, 23.2px); }
+.fyx-scope .fyx-step-pane-head { font-size: clamp(21px, 1.38vw, 24.5px); }
+.fyx-scope .fyx-mini-stat-val { font-size: clamp(24.5px, 1.66vw, 29px); }
+.fyx-scope .fyx-caption-bar { font-size: clamp(20.4px, 1.34vw, 23.6px); }
+.fyx-scope .fyx-attr-card-title { font-size: clamp(22px, 1.44vw, 25.5px); }
+.fyx-scope .fyx-attr-card-desc { font-size: clamp(21px, 1.38vw, 24.2px); }
+.fyx-scope .cover-course-title { font-size: clamp(25px, 1.76vw, 31px); }
+.fyx-scope .floral-cover-h1 { font-size: clamp(50px, 4.05vw, 68px); }
+.fyx-scope .floral-cover-h2 { font-size: clamp(28px, 2.18vw, 37px); }
+.fyx-scope .cover-paper-ref, .fyx-scope .cover-members-lbl { font-size: clamp(21px, 1.42vw, 25px); }
+.fyx-scope .sg-toc-box { font-size: clamp(25px, 1.68vw, 30px); }
+.fyx-scope .sg-toc-desc { font-size: clamp(22px, 1.44vw, 25.5px); }
+
+/* --- TIER-2 (<=830px height OR <=1460px width: e.g. 1440x810) --- */
+@media (max-height: 830px), (max-width: 1460px) {
+  html, body { font-size: clamp(19.5px, 1.38vw, 21.5px); }
+  .topbar { height: 39px; padding: 0 14px; }
+  .slide { padding: 7px 16px 6px; }
+  .s-head { padding-bottom: 5px; margin-bottom: 6px; }
+  .s-title { font-size: clamp(31px, 2.30vw, 36px); }
+  .s-head:has(.seg-btn) .s-title { font-size: clamp(26.5px, 1.98vw, 32px); }
+  .s-title-sub, .k-badge { font-size: clamp(17.2px, 1.18vw, 19px); padding: 2.5px 11px; }
+  .s-body { gap: 7px; }
+  .card { padding: 9px 13px; gap: 5px; }
+  .c-title { font-size: clamp(22.5px, 1.60vw, 25.5px); }
+  .c-body, .c-list { font-size: clamp(19.8px, 1.36vw, 21.8px); line-height: 1.34; }
+  .c-body-sm { font-size: clamp(18.2px, 1.26vw, 20px); line-height: 1.30; }
+  .seg-btn, .step-pill { font-size: clamp(16.4px, 1.12vw, 18.0px); padding: 2.5px 9.5px; }
+  .code-box { font-size: clamp(17.2px, 1.18vw, 18.8px); padding: 7px 10px; }
+  .math-box .katex { font-size: 1.18em; }
+  section[data-slide="11"] .math-box .katex { font-size: 0.96em !important; }
+  .role-mid .c-list { font-size: clamp(18.8px, 1.30vw, 20.8px); }
+  .role-chip, .role-handoff { font-size: 18.4px; }
+  .p4-band-head, .p4-cost-head { font-size: clamp(21.5px, 1.52vw, 24px); }
+  .p4-step-lbl, .p4-chip { font-size: 18.5px; }
+  .p4-cost-lbl { font-size: 18.2px; }
+  .p4-cost-desc { font-size: 17.8px; }
+  .ch-div-h1 { font-size: clamp(36px, 2.65vw, 42px); }
+  .ch-div-lead { font-size: 21px; }
+  .ch-div-item-t { font-size: 19.6px; }
+  .ch-div-item-d { font-size: 17.6px; }
+
+  /* QQR Tier-2 */
+  section.slide.qqr-scope { padding: 7px 16px 6px; }
+  .qqr-scope .s-head { padding-bottom: 5px; margin-bottom: 6px; }
+  .qqr-scope .s-title { font-size: clamp(31px, 2.30vw, 36px); }
+  .qqr-scope .s-title-sub, .qqr-scope .k-badge { font-size: clamp(17.2px, 1.18vw, 19px); }
+  .qqr-scope .card { padding: 9px 13px; gap: 5px; }
+  .qqr-scope .c-title { font-size: clamp(22.5px, 1.60vw, 25.5px); }
+  .qqr-scope .c-body, .qqr-scope .c-list { font-size: clamp(19.8px, 1.36vw, 21.8px); line-height: 1.33; }
+  .qqr-scope .c-list.compact { font-size: clamp(18.8px, 1.28vw, 20.6px); gap: 4.5px; line-height: 1.30; }
+  .qqr-scope .c-body-sm { font-size: clamp(18.2px, 1.24vw, 19.8px); }
+  .qqr-scope table.s-table { font-size: clamp(18.2px, 1.24vw, 19.8px); }
+  .qqr-scope table.s-table th { font-size: clamp(18.6px, 1.28vw, 20.2px); padding: 5px 7px; }
+  .qqr-scope table.s-table td { padding: 4.5px 7px; }
+  .qqr-scope table.s-table.spacious-p3 { font-size: clamp(19.4px, 1.34vw, 21.2px); }
+  .qqr-scope table.s-table.spacious-p3 th { font-size: clamp(19.8px, 1.36vw, 21.6px); padding: 11px 8px; }
+  .qqr-scope table.s-table.spacious-p3 td { padding: 13px 8px; }
+  .qqr-scope table.s-table.spacious-p4 { font-size: clamp(18.4px, 1.26vw, 20px); }
+  .qqr-scope table.s-table.spacious-p4 th { font-size: clamp(18.8px, 1.28vw, 20.4px); padding: 11px 7px; }
+  .qqr-scope table.s-table.spacious-p4 td { padding: 13px 7px; }
+  .qqr-scope table.s-table.dense { font-size: clamp(17.4px, 1.18vw, 19px); }
+  .qqr-scope table.s-table.dense th { font-size: clamp(17.8px, 1.20vw, 19.4px); }
+  .qqr-scope .kpi-lbl { font-size: clamp(17px, 1.16vw, 18.4px); }
+  .qqr-scope .kpi-val { font-size: clamp(24px, 1.70vw, 26.5px); }
+  .qqr-scope .kpi-sub { font-size: clamp(16.8px, 1.14vw, 18.2px); }
+  .qqr-scope .metric-badge-head { font-size: clamp(20.5px, 1.42vw, 22.5px); }
+  .qqr-scope .geo-mini-item { font-size: clamp(18px, 1.24vw, 19.8px); padding: 8px 10px; }
+  .qqr-scope .p8-sem-card { padding: 10px 14px; gap: 6px; }
+  .qqr-scope .p8-sem-card .c-body { line-height: 1.32; }
+  .qqr-scope .p2-card, .qqr-scope .p3-obs-card, .qqr-scope .p5-explain-card, .qqr-scope .p6-find-card { padding: 11px 14px; gap: 8px; }
+  .qqr-scope .p2-list, .qqr-scope .p6-list, .qqr-scope .p3-obs-list, .qqr-scope .p5-list { gap: 9px; line-height: 1.36; }
+
+  /* FYX Tier-2 */
+  section.slide.fyx-scope { padding: 7px 16px 5px; }
+  .fyx-scope .s-head { padding-bottom: 5px; margin-bottom: 6px; gap: 7px; }
+  .fyx-scope .s-title { font-size: clamp(30px, 2.24vw, 35px); }
+  .fyx-scope .s-head:has(.seg-btn) .s-title { font-size: clamp(26px, 1.94vw, 31px); }
+  .fyx-scope .k-badge { font-size: clamp(17px, 1.16vw, 18.8px); padding: 2.5px 10px; }
+  .fyx-scope .seg-btn { font-size: clamp(16.2px, 1.10vw, 17.8px); padding: 2.5px 9px; }
+  .fyx-scope .s-body { gap: 7px; }
+  .fyx-scope .col-stack { gap: 6px; }
+  .fyx-scope .card { padding: 8px 12px; gap: 4.5px; }
+  .fyx-scope .c-title { font-size: clamp(22.5px, 1.56vw, 25px); }
+  .fyx-scope .c-body, .fyx-scope .c-list { font-size: clamp(19.6px, 1.35vw, 21.5px); line-height: 1.32; }
+  .fyx-scope .c-body.compact, .fyx-scope .c-list.compact { font-size: clamp(18.6px, 1.28vw, 20.2px); line-height: 1.28; gap: 3.5px; }
+  .fyx-scope .c-body-sm { font-size: clamp(18.0px, 1.24vw, 19.6px); line-height: 1.28; }
+  .fyx-scope .fyx-p20-top { gap: 4px; padding: 7px 11px; }
+  .fyx-scope .fyx-p20-math .katex { font-size: 0.96em; }
+  .fyx-scope .fyx-p20-explain { font-size: clamp(17.0px, 1.16vw, 18.4px); padding: 4px 8px; line-height: 1.26; }
+  .fyx-scope .code-box { font-size: clamp(16.8px, 1.14vw, 18.2px); line-height: 1.26; padding: 5px 9px; }
+  .fyx-scope table.s-table { font-size: clamp(17.8px, 1.22vw, 19.4px); }
+  .fyx-scope table.s-table th { font-size: clamp(18.2px, 1.26vw, 19.8px); padding: 4.5px 7px; }
+  .fyx-scope table.s-table td { padding: 4px 7px; }
+  .fyx-scope table.s-table.dense { font-size: clamp(17.0px, 1.16vw, 18.4px); }
+  .fyx-scope table.s-table.dense th { font-size: clamp(17.4px, 1.18vw, 18.8px); padding: 4px 6px; }
+  .fyx-scope table.s-table.dense td { padding: 3.5px 6px; }
+  .fyx-scope table.s-table.fyx-p6-compact th, .fyx-scope table.s-table.fyx-p6-compact td { padding: 3px 5.5px; }
+  .fyx-scope .math-box .katex { font-size: 1.14em; }
+  .fyx-scope .math-box.compact .katex { font-size: 1.06em; }
+  .fyx-scope .kpi-lbl { font-size: clamp(17.4px, 1.20vw, 19px); }
+  .fyx-scope .kpi-val { font-size: clamp(24px, 1.68vw, 26.8px); }
+  .fyx-scope .kpi-sub, .fyx-scope .fyx-mini-stat-sub, .fyx-scope .fyx-table-note { font-size: clamp(17.0px, 1.16vw, 18.4px); }
+  .fyx-scope #fyx-p12-kpi-grid .kpi-lbl { font-size: clamp(18.4px, 1.26vw, 20px); }
+  .fyx-scope #fyx-p12-kpi-grid .kpi-val { font-size: clamp(26.5px, 1.86vw, 29.5px); }
+  .fyx-scope #fyx-p12-kpi-grid .kpi-sub { font-size: clamp(17.6px, 1.20vw, 19.2px); }
+  .fyx-scope .fyx-step-pane-head { font-size: clamp(18.2px, 1.26vw, 19.8px); }
+  .fyx-scope .fyx-mini-stat-val { font-size: clamp(21.5px, 1.48vw, 23.5px); }
+  .fyx-scope .fyx-caption-bar { font-size: clamp(17.8px, 1.22vw, 19.4px); }
+  .fyx-scope .fyx-attr-card-title { font-size: clamp(19.6px, 1.34vw, 21.4px); }
+  .fyx-scope .fyx-attr-card-desc { font-size: clamp(18.6px, 1.26vw, 20.2px); line-height: 1.26; }
+  .fyx-scope .sg-toc-box { font-size: clamp(21.5px, 1.50vw, 23.8px); }
+  .fyx-scope .sg-toc-desc { font-size: clamp(19.0px, 1.30vw, 20.8px); line-height: 1.32; }
+}
+
+/* --- TIER-3 (<=785px height OR <=1380px width: e.g. 1536x750 laptop browser & 1366x768) --- */
+@media (max-height: 785px), (max-width: 1380px) {
+  html, body { font-size: clamp(18.2px, 1.30vw, 20.2px); }
+  .topbar { height: 36px; padding: 0 12px; }
+  .tb-brand { font-size: 16.4px; }
+  .ch-pill { font-size: 15.2px; padding: 2.5px 9px; }
+  .icon-btn { font-size: 14.8px; padding: 2px 8px; }
+  .page-ind { font-size: 15.2px; min-width: 66px; }
+  .slide { padding: 6px 14px 5px; }
+  .s-head { padding-bottom: 4px; margin-bottom: 5px; }
+  .s-title { font-size: clamp(27.5px, 2.12vw, 33px); }
+  .s-head:has(.seg-btn) .s-title { font-size: clamp(23.5px, 1.80vw, 28.5px); }
+  .s-title-sub, .k-badge { font-size: clamp(16.0px, 1.12vw, 17.8px); padding: 2px 9px; }
+  .s-body { gap: 6px; }
+  .card { padding: 7px 11px; gap: 4px; border-radius: 14px; }
+  .c-title { font-size: clamp(20.5px, 1.48vw, 23.8px); }
+  .c-body, .c-list { font-size: clamp(18.2px, 1.28vw, 20.4px); line-height: 1.30; }
+  .c-body-sm { font-size: clamp(16.8px, 1.18vw, 18.8px); line-height: 1.26; }
+  .seg-btn, .step-pill { font-size: clamp(15.2px, 1.06vw, 16.8px); padding: 2px 8.5px; }
+  .code-box { font-size: clamp(15.8px, 1.10vw, 17.4px); line-height: 1.26; padding: 5.5px 9px; }
+  .math-box { padding: 5px 9px; }
+  .math-box .katex { font-size: 1.12em; }
+  section[data-slide="11"] .math-box .katex { font-size: 0.90em !important; }
+  .role-mid .c-list { font-size: clamp(17.4px, 1.22vw, 19.4px); gap: 2.5px; }
+  .role-chip, .role-handoff { font-size: 17.0px; }
+  .p4-band-head, .p4-cost-head { font-size: clamp(19.8px, 1.42vw, 22px); }
+  .p4-step-lbl, .p4-chip { font-size: 17.2px; }
+  .p4-cost-lbl { font-size: 16.6px; }
+  .p4-cost-desc { font-size: 16.2px; }
+  .ch-div-h1 { font-size: clamp(32px, 2.40vw, 38px); }
+  .ch-div-lead { font-size: 19.2px; }
+  .ch-div-item-t { font-size: 18.2px; }
+  .ch-div-item-d { font-size: 16.4px; }
+  .floral-footer { height: 20px; padding: 0 18px 2px; }
+
+  /* QQR Tier-3 */
+  section.slide.qqr-scope { padding: 6px 14px 5px; }
+  .qqr-scope .s-head { padding-bottom: 4px; margin-bottom: 5px; }
+  .qqr-scope .s-title { font-size: clamp(27.5px, 2.12vw, 33px); }
+  .qqr-scope .s-title-sub, .qqr-scope .k-badge { font-size: clamp(16.0px, 1.12vw, 17.8px); }
+  .qqr-scope .card { padding: 7px 11px; gap: 4px; }
+  .qqr-scope .c-title { font-size: clamp(20.5px, 1.48vw, 23.8px); }
+  .qqr-scope .c-body, .qqr-scope .c-list { font-size: clamp(18.2px, 1.28vw, 20.4px); line-height: 1.29; }
+  .qqr-scope .c-list.compact { font-size: clamp(17.2px, 1.22vw, 19.2px); gap: 3.5px; line-height: 1.27; }
+  .qqr-scope .c-body-sm { font-size: clamp(16.8px, 1.18vw, 18.6px); line-height: 1.26; }
+  .qqr-scope table.s-table { font-size: clamp(16.8px, 1.18vw, 18.6px); }
+  .qqr-scope table.s-table th { font-size: clamp(17.2px, 1.20vw, 19.0px); padding: 4px 6px; }
+  .qqr-scope table.s-table td { padding: 4px 6px; }
+  .qqr-scope table.s-table.spacious-p3 { font-size: clamp(17.8px, 1.26vw, 19.8px); }
+  .qqr-scope table.s-table.spacious-p3 th { font-size: clamp(18.2px, 1.28vw, 20.2px); padding: 9px 7px; }
+  .qqr-scope table.s-table.spacious-p3 td { padding: 10.5px 7px; }
+  .qqr-scope table.s-table.spacious-p4 { font-size: clamp(17.0px, 1.18vw, 18.8px); }
+  .qqr-scope table.s-table.spacious-p4 th { font-size: clamp(17.4px, 1.20vw, 19.2px); padding: 9px 6px; }
+  .qqr-scope table.s-table.spacious-p4 td { padding: 11px 6px; }
+  .qqr-scope table.s-table.dense { font-size: clamp(16.2px, 1.12vw, 17.8px); }
+  .qqr-scope table.s-table.dense th { font-size: clamp(16.5px, 1.14vw, 18.2px); padding: 3.5px 5px; }
+  .qqr-scope table.s-table.dense td { padding: 3.5px 5px; }
+  .qqr-scope .kpi-lbl { font-size: clamp(16.0px, 1.10vw, 17.4px); }
+  .qqr-scope .kpi-val { font-size: clamp(22px, 1.58vw, 24.5px); }
+  .qqr-scope .kpi-sub { font-size: clamp(15.8px, 1.08vw, 17.2px); }
+  .qqr-scope .metric-badge-head { font-size: clamp(19px, 1.34vw, 21px); }
+  .qqr-scope .geo-mini-item { font-size: clamp(16.8px, 1.18vw, 18.6px); padding: 6px 8px; }
+  .qqr-scope .p8-sem-card { padding: 8px 12px; gap: 4.5px; }
+  .qqr-scope .p8-sem-card .c-body { line-height: 1.26; }
+  .qqr-scope .p2-card, .qqr-scope .p3-obs-card, .qqr-scope .p5-explain-card, .qqr-scope .p6-find-card { padding: 9px 12px; gap: 6px; }
+  .qqr-scope .p2-list, .qqr-scope .p6-list, .qqr-scope .p3-obs-list, .qqr-scope .p5-list { gap: 7px; line-height: 1.32; }
+
+  /* FYX Tier-3 */
+  section.slide.fyx-scope { padding: 6px 14px 4px; }
+  .fyx-scope .s-head { padding-bottom: 4px; margin-bottom: 5px; gap: 6px; }
+  .fyx-scope .s-title { font-size: clamp(26.5px, 2.04vw, 31.5px); }
+  .fyx-scope .s-head:has(.seg-btn) .s-title { font-size: clamp(23.0px, 1.76vw, 28px); }
+  .fyx-scope .k-badge { font-size: clamp(15.8px, 1.10vw, 17.6px); padding: 2px 9px; }
+  .fyx-scope .seg-btn { font-size: clamp(15.0px, 1.04vw, 16.6px); padding: 2px 8px; }
+  .fyx-scope .s-body { gap: 5.5px; }
+  .fyx-scope .col-stack { gap: 5px; }
+  .fyx-scope .card { padding: 6.5px 10px; gap: 3.5px; border-radius: 13px; }
+  .fyx-scope .c-title { font-size: clamp(20.4px, 1.44vw, 23.2px); }
+  .fyx-scope .c-body, .fyx-scope .c-list { font-size: clamp(18.0px, 1.26vw, 20.0px); line-height: 1.28; }
+  .fyx-scope .c-body.compact, .fyx-scope .c-list.compact { font-size: clamp(17.0px, 1.19vw, 18.8px); line-height: 1.24; gap: 3px; }
+  .fyx-scope .c-body-sm { font-size: clamp(16.6px, 1.16vw, 18.4px); line-height: 1.25; }
+  .fyx-scope .fyx-p20-top { gap: 3px; padding: 5.5px 9px; }
+  .fyx-scope .fyx-p20-math { padding: 3px 6px; }
+  .fyx-scope .fyx-p20-math .katex { font-size: 0.90em; }
+  .fyx-scope .fyx-p20-explain { font-size: clamp(15.6px, 1.09vw, 17.2px); padding: 3.5px 7px; line-height: 1.22; }
+  .fyx-scope .code-box { font-size: clamp(15.6px, 1.08vw, 17.0px); line-height: 1.24; padding: 4.5px 8px; }
+  .fyx-scope table.s-table { font-size: clamp(16.6px, 1.16vw, 18.4px); }
+  .fyx-scope table.s-table th { font-size: clamp(17.0px, 1.18vw, 18.8px); padding: 3.5px 6px; }
+  .fyx-scope table.s-table td { padding: 3.5px 6px; }
+  .fyx-scope table.s-table.dense { font-size: clamp(15.8px, 1.10vw, 17.4px); }
+  .fyx-scope table.s-table.dense th { font-size: clamp(16.2px, 1.12vw, 17.8px); padding: 3.5px 5px; }
+  .fyx-scope table.s-table.dense td { padding: 3px 5px; }
+  .fyx-scope table.s-table.fyx-p6-compact th, .fyx-scope table.s-table.fyx-p6-compact td { padding: 2.5px 5px; }
+  .fyx-scope .math-box .katex { font-size: 1.08em; }
+  .fyx-scope .math-box.compact .katex { font-size: 1.00em; }
+  .fyx-scope .kpi-lbl { font-size: clamp(16.2px, 1.12vw, 17.8px); }
+  .fyx-scope .kpi-val { font-size: clamp(22px, 1.56vw, 24.8px); }
+  .fyx-scope .kpi-sub, .fyx-scope .fyx-mini-stat-sub, .fyx-scope .fyx-table-note { font-size: clamp(15.8px, 1.10vw, 17.4px); }
+  .fyx-scope #fyx-p12-kpi-grid .kpi-lbl { font-size: clamp(17.2px, 1.20vw, 18.8px); }
+  .fyx-scope #fyx-p12-kpi-grid .kpi-val { font-size: clamp(24.5px, 1.72vw, 27.5px); }
+  .fyx-scope #fyx-p12-kpi-grid .kpi-sub { font-size: clamp(16.4px, 1.14vw, 18.0px); }
+  .fyx-scope .fyx-step-pane-head { font-size: clamp(17.0px, 1.18vw, 18.6px); }
+  .fyx-scope .fyx-mini-stat-val { font-size: clamp(20px, 1.38vw, 22px); }
+  .fyx-scope .fyx-caption-bar { font-size: clamp(16.6px, 1.16vw, 18.2px); }
+  .fyx-scope .fyx-attr-card-title { font-size: clamp(18.2px, 1.26vw, 20px); }
+  .fyx-scope .fyx-attr-card-desc { font-size: clamp(17.2px, 1.20vw, 18.8px); line-height: 1.22; }
+  .fyx-scope .sg-toc-box { font-size: clamp(19.8px, 1.40vw, 22px); }
+  .fyx-scope .sg-toc-desc { font-size: clamp(17.6px, 1.22vw, 19.4px); line-height: 1.28; }
+}
+
 </style>
 </head>
 <body>
@@ -4205,7 +4560,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
               </div>
               <div class="p4-vae-grid">
                 <div style="display:flex;flex-direction:column;gap:6px;">
-                  <div class="c-body" style="color:var(--text-1);">单次前向映射直接输出整张像素图，容错空间有限。</div>
+                  <div class="c-body" style="color:var(--text-1);">单次前向直接输出整张像素图，容错有限。</div>
                   <div class="c-body" style="color:var(--text-2);">面对多种合理人脸画法，像素 MSE 被迫输出条件期望 <span style="white-space:nowrap;">$\mathbb{E}[x\mid z]$</span>，高频纹理与五官边界在平均中相互抵消。</div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
@@ -5655,7 +6010,7 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
                   <ul class="c-list amber compact">
                     <li><strong>来源：</strong><code>CelebA-HQ</code>（30,000 张 <code>1024×1024</code> 高清人脸）。</li>
                     <li><strong>预处理（<code>prepare_data.py</code>）：</strong>转 RGB → 中心裁方 → <code>LANCZOS</code> 缩至 <code>128×128</code> PNG。</li>
-                    <li><strong>固定划分（<code>seed=42</code>）：</strong>训练 <strong>27,000</strong> / 验证 <strong>3,000</strong> 张（零重叠）。</li>
+                    <li><strong>固定划分（<code>seed=42</code>）：</strong>训练 <strong>27,000</strong> / 验证 <strong>3,000</strong> 张，零重叠。</li>
                   </ul>
                 </div>
               </div>
@@ -5959,7 +6314,7 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
                 <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                 <div class="c-title" style="color:var(--amber);">① 评测网络不是人脸专家</div>
                 <div class="c-body compact">
-                  <code>InceptionV3</code> 在通用物体数据集 ImageNet 上训练，对整体构图与色温敏感，但对瞳孔对称、牙齿、睫毛等局部人脸微瑕疵相对迟钝。
+                  <code>InceptionV3</code> 在通用物体数据集 ImageNet 上训练，对整体构图与色温敏感，但对瞳孔对称、牙齿、睫毛等局部人脸微瑕疵较迟钝。
                 </div>
                 <div class="card card-tint-amber" style="margin-top:auto;">
                   <div class="c-body compact"><strong>核心盲区：</strong>偏重整体色调与轮廓，难以惩罚细微五官失真。</div>
@@ -6003,19 +6358,19 @@ loader = <span class="fn">build_dataloader</span>(data_root, split=<span class="
           </div>
 
           <div class="s-body">
-            <div class="grid-asym-l flex-grow" style="grid-template-columns:1.05fr 0.95fr;">
+            <div class="grid-asym-l flex-grow fyx-p20-grid" style="grid-template-columns:1.10fr 0.90fr;">
               <!-- Left: Formula + 3-Line Code + 5-Row Full-Metric Table -->
               <div class="col-stack">
-                <div class="card card-amber card-lift" style="flex-shrink:0;">
+                <div class="card card-amber card-lift fyx-p20-top" style="flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title c-title-stamp">缓解跨时间步梯度冲突（ICCV 2023）</div>
-                  <div class="c-body compact">
-                    Eq. (2) 等权训练易让低噪细修压制高噪构图，按 $\mathrm{SNR}(t)$ 截断加权（$\gamma=5$）：
+                  <div class="math-box compact fyx-p20-math">
+                    $$\mathrm{SNR}(t)=\frac{\bar{\alpha}_t}{1-\bar{\alpha}_t},\;\; w_t=\frac{\min(\mathrm{SNR}(t),\,5)}{\mathrm{SNR}(t)},\;\; \mathcal{L}_{\text{Min-SNR}}=\mathbb{E}\!\left[w_t\|\epsilon-\epsilon_\theta(z_t,t)\|_2^2\right]$$
                   </div>
-                  <div class="math-box compact">
-                    $$w_t = \frac{\min(\mathrm{SNR}(t),\, 5)}{\mathrm{SNR}(t)}, \qquad \mathcal{L}_{\text{Min-SNR}} = \mathbb{E}\!\left[w_t \|\epsilon - \epsilon_\theta(z_t, t)\|_2^2\right]$$
+                  <div class="fyx-p20-explain">
+                    <strong>总体公式说明：</strong>$\mathrm{SNR}(t)$ 为第 $t$ 步信号与噪声方差比（衔接前文 $\bar{\alpha}_t$），权重 $w_t$ 对各步 MSE 重加权：高噪构图步（$\mathrm{SNR}\le 5$）保持 $w_t=1$，低噪细修步（$\mathrm{SNR}>5$）截断为 $5/\mathrm{SNR}(t)<1$，防止低噪梯度压制高噪构图。
                   </div>
-                  <div class="code-box"><span class="cm"># 仅增 3 行代码，不增加参数量与显存占用</span>
+                  <div class="code-box"><span class="cm"># 仅增 3 行代码（与上方三式一一对应，零额外开销）</span>
 snr = alphas_cumprod[t] / (<span class="num">1.0</span> - alphas_cumprod[t])
 w_t = torch.<span class="fn">clamp</span>(snr, max=<span class="num">5.0</span>) / snr
 loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
@@ -6038,7 +6393,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
                   <div class="card card-tint-good has-stamp" style="flex-shrink:0;margin-top:auto;">
                     <img class="card-sticker sm" src="./assets/floral/flower_mint.png" alt="">
                     <div class="c-body compact">
-                      <strong>3 种子验证稳定胜出：</strong>平均 FID 从 <strong>18.29</strong> 降至 <strong>17.96</strong>（±0.22），3/3 全胜且零额外开销。
+                      <strong>3 种子验证稳定胜出：</strong>平均 FID 由 <strong>18.29</strong> 降至 <strong>17.96</strong>（±0.22），3/3 全胜零开销。
                     </div>
                   </div>
                 </div>
@@ -6047,7 +6402,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
               <!-- Right: Convergence Curve + Analysis -->
               <div class="card card-blue">
                 <img class="card-sticker" src="./assets/floral/flower_sky.png" alt="">
-                <div class="c-title c-title-stamp">训练收敛加速曲线（完全一致的超参与随机种子）</div>
+                <div class="c-title c-title-stamp">训练收敛加速曲线（同超参与种子）</div>
                 <div class="chart-frame flex-grow">
                   <img src="../../ldm-project/outputs/ppt_figures/fig_exp2_minsnr_convergence.png" alt="LDM-4 vs +Min-SNR-5 训练收敛曲线">
                 </div>
@@ -6068,7 +6423,7 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
           <div class="s-head">
             <div>
               <div class="s-kicker"><img class="sh-flower anim-wiggle" src="./assets/floral/flower_peach.png" alt=""><span class="k-badge kb-amber">三项改进 · 2/3</span></div>
-              <h2 class="s-title">改进二（采样端 · 零重训）：DPM-Solver++ 少步加速</h2>
+              <h2 class="s-title">改进二（采样端）：DPM-Solver++ 少步加速</h2>
             </div>
             <div class="s-head-right">
               <button class="seg-btn active" data-fyx-p7view="main">① 原理、代码与效果</button>
@@ -6317,7 +6672,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                   </tbody>
                 </table>
                 <div class="fyx-table-note">
-                  注：No-GAN 1–6 ep 收敛，FT-GAN+ 需 12 ep 预热（EMA 0.995）；0.15·VGG 重建退化未测生成。
+                  注：No-GAN 1–6 ep 收敛，FT-GAN+ 需 12 ep 预热（EMA 0.995）；0.15·VGG 退化已淘汰。
                 </div>
               </div>
             </div>
@@ -6649,7 +7004,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                   <img class="card-sticker sm" src="./assets/floral/flower_lilac.png" alt="">
                   <div class="kpi-lbl">文生图 (CFG 2.0)</div>
                   <div class="kpi-val" style="color:var(--p3);">FID 14.61</div>
-                  <div class="kpi-sub">CLIP 27.29 · 官方原解码器</div>
+                  <div class="kpi-sub">CLIP 27.29 · 官方解码器</div>
                 </div>
               </div>
             </div>
@@ -6661,7 +7016,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                 <div class="c-title" style="text-align:center;">数据底座与指标辨析</div>
                 <ul class="c-list" style="gap:9px;line-height:1.45;">
                   <li>统一 128<sup>2</sup>、65M 参数，复现 Fig. 6/17。</li>
-                  <li>拆解 FID 原理与视觉分歧，建立多维评测。</li>
+                  <li>拆解 FID 与视觉分歧，建多维评测。</li>
                 </ul>
                 <div class="card card-tint-blue" style="flex-shrink:0;margin-top:auto;">
                   <div class="c-body compact"><strong>带走一句：</strong><code>LDM-4</code> 兼顾 <strong>4×</strong> 省显存、<strong>3×</strong> 提速与锐度。</div>
@@ -6671,8 +7026,8 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                 <div class="toc-medallion" style="border-color:var(--p2-bd);"><img src="./assets/floral/flower_mint.png" alt=""></div>
                 <div class="c-title" style="text-align:center;">三项针对性改进与消融</div>
                 <ul class="c-list teal" style="gap:9px;line-height:1.45;">
-                  <li>训练 / 采样 / 解码协同，兼顾速度与锐度。</li>
-                  <li>控制变量消融，厘清感知权重与 GAN 贡献。</li>
+                  <li>训练/采样/解码协同，兼顾速度与锐度。</li>
+                  <li>控变消融，厘清感知权重与 GAN 贡献。</li>
                 </ul>
                 <div class="card card-tint-teal" style="flex-shrink:0;margin-top:auto;">
                   <div class="c-body compact"><strong>带走一句：</strong><code>0.50·VGG</code> 创 <strong>14.11</strong>，<code>FT-GAN+</code> 创 <strong>5.38</strong>。</div>
@@ -6682,7 +7037,7 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
                 <div class="toc-medallion" style="border-color:var(--p3-bd);"><img src="./assets/floral/flower_lilac.png" alt=""></div>
                 <div class="c-title" style="text-align:center;">文生图与前沿演进</div>
                 <ul class="c-list purple" style="gap:9px;line-height:1.45;">
-                  <li>官方原解码器达 FID 14.61，热图精准定位。</li>
+                  <li>官方解码器达 FID 14.61，热图精准定位。</li>
                   <li><strong>LDM → SDXL → DiT / SD3 / FLUX / Sora</strong>。</li>
                 </ul>
                 <div class="card card-tint-purple" style="flex-shrink:0;margin-top:auto;">
