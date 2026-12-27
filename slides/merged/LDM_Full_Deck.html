@@ -3824,6 +3824,21 @@ section[data-slide="21"] .col-stack { gap: 7px; }
 section[data-slide="21"] .card { padding: 8px 13px; gap: 5px; }
 section[data-slide="21"] .code-box { padding: 5px 10px; line-height: 1.24; }
 section[data-slide="21"] table.s-table th, section[data-slide="21"] table.s-table td { padding: 4.5px 8px; }
+.fyx-scope .fyx-p22-fbar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 40px 6px 12px !important;
+  border-radius: 14px;
+}
+.fyx-scope .fyx-p22-math { padding: 4px 12px; background: var(--surface); border-color: var(--amber-bd); }
+.fyx-scope .fyx-p22-math .katex { font-size: 1.06em; }
+.fyx-scope .fyx-p22-explain { font-size: clamp(18.6px, 1.20vw, 21.4px); color: var(--text-2); line-height: 1.30; }
+.fyx-scope .fyx-p22-explain strong { color: var(--amber); font-weight: 700; }
+.fyx-scope .fyx-p22-explain .katex { font-size: 1.01em; }
+section[data-slide="22"] .card:not(.fyx-p22-fbar) { padding: 8px 13px; gap: 5px; }
+section[data-slide="22"] table.s-table.dense th, section[data-slide="22"] table.s-table.dense td { padding: 3.5px 7px; }
 
 /* --- TIER-1 DEFAULT (>1460px & >830px: 1600x900 and 1920x1080 Projector) --- */
 html, body { font-size: clamp(22px, 1.50vw, 27px); }
@@ -4040,6 +4055,12 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
   section[data-slide="21"] .col-stack { gap: 5px; }
   section[data-slide="21"] .card { padding: 6.5px 10px; gap: 3.5px; }
   section[data-slide="21"] table.s-table th, section[data-slide="21"] table.s-table td { padding: 3px 6px; }
+  .fyx-scope .fyx-p22-fbar { gap: 9px; padding: 5px 34px 5px 10px !important; }
+  .fyx-scope .fyx-p22-math { padding: 3px 9px; }
+  .fyx-scope .fyx-p22-math .katex { font-size: 0.96em; }
+  .fyx-scope .fyx-p22-explain { font-size: clamp(16.6px, 1.12vw, 18.2px); line-height: 1.25; }
+  section[data-slide="22"] .card:not(.fyx-p22-fbar) { padding: 6.5px 10px; gap: 4px; }
+  section[data-slide="22"] table.s-table.dense th, section[data-slide="22"] table.s-table.dense td { padding: 3px 6px; }
   .fyx-scope .code-box { font-size: clamp(16.8px, 1.14vw, 18.2px); line-height: 1.26; padding: 5px 9px; }
   .fyx-scope table.s-table { font-size: clamp(17.8px, 1.22vw, 19.4px); }
   .fyx-scope table.s-table th { font-size: clamp(18.2px, 1.26vw, 19.8px); padding: 4.5px 7px; }
@@ -4162,6 +4183,13 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
   section[data-slide="21"] .card { padding: 5.5px 9px; gap: 3px; }
   section[data-slide="21"] .code-box { padding: 4px 8px; line-height: 1.20; }
   section[data-slide="21"] table.s-table th, section[data-slide="21"] table.s-table td { padding: 2.5px 5px; }
+  .fyx-scope .fyx-p22-body { gap: 4.5px !important; }
+  .fyx-scope .fyx-p22-fbar { gap: 8px; padding: 4px 32px 4px 8px !important; }
+  .fyx-scope .fyx-p22-math { padding: 2.5px 7px; }
+  .fyx-scope .fyx-p22-math .katex { font-size: 0.90em; }
+  .fyx-scope .fyx-p22-explain { font-size: clamp(15.4px, 1.06vw, 16.8px); line-height: 1.22; }
+  section[data-slide="22"] .card:not(.fyx-p22-fbar) { padding: 5.5px 9px; gap: 3px; }
+  section[data-slide="22"] table.s-table.dense th, section[data-slide="22"] table.s-table.dense td { padding: 2.5px 5px; }
   .fyx-scope .code-box { font-size: clamp(15.6px, 1.08vw, 17.0px); line-height: 1.24; padding: 4.5px 8px; }
   .fyx-scope table.s-table { font-size: clamp(16.6px, 1.16vw, 18.4px); }
   .fyx-scope table.s-table th { font-size: clamp(17.0px, 1.18vw, 18.8px); padding: 3.5px 6px; }
@@ -6655,7 +6683,17 @@ sched.<span class="fn">set_timesteps</span>(<span class="num">20</span>)  <span 
             </div>
           </div>
 
-          <div class="s-body" style="gap:8px;">
+          <div class="s-body fyx-p22-body" style="gap:7px;">
+            <div class="card card-tint-amber fyx-p22-fbar has-stamp" style="flex-shrink:0;">
+              <img class="card-sticker sm" src="./assets/floral/flower_peach.png" alt="">
+              <div class="math-box compact fyx-p22-math">
+                $$\mathcal{L}_{\text{Dec}} = \mathcal{L}_1(x, \hat{x}) + \lambda_{\text{p}}\mathcal{L}_{\text{VGG}}(x, \hat{x}) + \lambda_{\text{adv}}\mathcal{L}_{\text{GAN}}(\hat{x})$$
+              </div>
+              <div class="fyx-p22-explain">
+                <strong>总体公式说明：</strong>冻结编码器与码本只训解码器；$\mathcal{L}_1$ 保像素一致，$\lambda_{\text{p}}\mathcal{L}_{\text{VGG}}$ 提感知锐度（<code>0.15→0.50</code>），$\lambda_{\text{adv}}\mathcal{L}_{\text{GAN}}$ 为 PatchGAN 项（<code>No-GAN</code> 取 <code>0</code>，<code>FT-GAN+</code> 预热后取 <code>0.05</code>）。
+              </div>
+            </div>
+
             <div class="grid-asym-r" style="grid-template-columns:0.84fr 1.16fr;flex-shrink:0;">
               <div class="card card-teal card-lift">
                 <img class="card-sticker" src="./assets/floral/flower_mint.png" alt="">
