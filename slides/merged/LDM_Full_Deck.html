@@ -3816,6 +3816,14 @@ section.slide.fyx-scope { padding: 10px 24px 8px; }
 }
 .fyx-scope .fyx-p20-explain strong { color: var(--amber); font-weight: 700; }
 .fyx-scope .fyx-p20-explain .katex { font-size: 1.02em; }
+.fyx-scope .fyx-p21-top { gap: 4.5px; padding: 8px 13px; }
+.fyx-scope .fyx-p21-ode { padding: 4px 8px; }
+.fyx-scope .fyx-p21-ode .katex { font-size: 1.02em; }
+.fyx-scope .fyx-p7-svg { height: 98px; }
+section[data-slide="21"] .col-stack { gap: 7px; }
+section[data-slide="21"] .card { padding: 8px 13px; gap: 5px; }
+section[data-slide="21"] .code-box { padding: 5px 10px; line-height: 1.24; }
+section[data-slide="21"] table.s-table th, section[data-slide="21"] table.s-table td { padding: 4.5px 8px; }
 
 /* --- TIER-1 DEFAULT (>1460px & >830px: 1600x900 and 1920x1080 Projector) --- */
 html, body { font-size: clamp(22px, 1.50vw, 27px); }
@@ -4017,6 +4025,13 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
   .fyx-scope .fyx-p20-top { gap: 4px; padding: 7px 11px; }
   .fyx-scope .fyx-p20-math .katex { font-size: 0.96em; }
   .fyx-scope .fyx-p20-explain { font-size: clamp(17.0px, 1.16vw, 18.4px); padding: 4px 8px; line-height: 1.26; }
+  .fyx-scope .fyx-p21-top { gap: 3.5px; padding: 6.5px 10px; }
+  .fyx-scope .fyx-p21-ode { padding: 3px 6px; }
+  .fyx-scope .fyx-p21-ode .katex { font-size: 0.90em; }
+  .fyx-scope .fyx-p7-svg { height: 82px; }
+  section[data-slide="21"] .col-stack { gap: 5px; }
+  section[data-slide="21"] .card { padding: 6.5px 10px; gap: 3.5px; }
+  section[data-slide="21"] table.s-table th, section[data-slide="21"] table.s-table td { padding: 3px 6px; }
   .fyx-scope .code-box { font-size: clamp(16.8px, 1.14vw, 18.2px); line-height: 1.26; padding: 5px 9px; }
   .fyx-scope table.s-table { font-size: clamp(17.8px, 1.22vw, 19.4px); }
   .fyx-scope table.s-table th { font-size: clamp(18.2px, 1.26vw, 19.8px); padding: 4.5px 7px; }
@@ -4127,6 +4142,14 @@ section[data-slide="11"] .p10-cfg-quick .seg-btn { font-size: clamp(16.5px, 1.10
   .fyx-scope .fyx-p20-math { padding: 3px 6px; }
   .fyx-scope .fyx-p20-math .katex { font-size: 0.90em; }
   .fyx-scope .fyx-p20-explain { font-size: clamp(15.6px, 1.09vw, 17.2px); padding: 3.5px 7px; line-height: 1.22; }
+  .fyx-scope .fyx-p21-top { gap: 2.5px; padding: 5px 9px; }
+  .fyx-scope .fyx-p21-ode { padding: 2.5px 5px; }
+  .fyx-scope .fyx-p21-ode .katex { font-size: 0.84em; }
+  .fyx-scope .fyx-p7-svg { height: 70px; }
+  section[data-slide="21"] .col-stack { gap: 4px; }
+  section[data-slide="21"] .card { padding: 5.5px 9px; gap: 3px; }
+  section[data-slide="21"] .code-box { padding: 4px 8px; line-height: 1.20; }
+  section[data-slide="21"] table.s-table th, section[data-slide="21"] table.s-table td { padding: 2.5px 5px; }
   .fyx-scope .code-box { font-size: clamp(15.6px, 1.08vw, 17.0px); line-height: 1.24; padding: 4.5px 8px; }
   .fyx-scope table.s-table { font-size: clamp(16.6px, 1.16vw, 18.4px); }
   .fyx-scope table.s-table th { font-size: clamp(17.0px, 1.18vw, 18.8px); padding: 3.5px 6px; }
@@ -6433,13 +6456,16 @@ loss = (w_t * mse_per_sample).<span class="fn">mean</span>()</div>
 
           <div class="s-body">
             <!-- Mode 1: Principle + Path SVG + 3-Line Code + Table | Right: Curve + Highlights -->
-            <div id="fyx-p7-pane-main" class="grid-asym-l flex-grow" style="grid-template-columns:0.98fr 1.02fr;">
+            <div id="fyx-p7-pane-main" class="grid-asym-l flex-grow" style="grid-template-columns:0.99fr 1.01fr;">
               <div class="col-stack">
-                <div class="card card-amber card-lift" style="flex-shrink:0;">
+                <div class="card card-amber card-lift fyx-p21-top" style="flex-shrink:0;">
                   <img class="card-sticker" src="./assets/floral/flower_peach.png" alt="">
                   <div class="c-title c-title-stamp">原理：为什么 20 步就能走准？（NeurIPS 2022）</div>
+                  <div class="math-box compact fyx-p21-ode">
+                    $$\frac{dz_t}{dt} = \underbrace{f(t)\, z_t}_{\text{① 已知线性项（只由 }\bar{\alpha}_t\text{ 决定）}} + \underbrace{g(t)\, \epsilon_\theta(z_t, t)}_{\text{② 神经网络预测项（U-Net 输出）}}$$
+                  </div>
                   <div class="c-body compact">
-                    去噪沿 ODE 轨迹走回人脸：<strong>DDPM</strong> 随机小碎步（100–250 步）；<strong>DDIM</strong> 一阶折线（50 步）；<strong>DPM-Solver++</strong> 用<strong>二阶曲率大步</strong>推进，<strong>20 步即准且零重训</strong>。
+                    解析积分已知线性项、二阶曲率推进网络项，<strong>20 步即准且零重训</strong>（DDPM 随机小碎步，DDIM 一阶折线）。
                   </div>
                   <div class="svg-wrap fyx-p7-svg">
                     <svg viewBox="0 0 680 122" aria-label="DDPM、DDIM 与 DPM-Solver++ 去噪路径对比示意图">
